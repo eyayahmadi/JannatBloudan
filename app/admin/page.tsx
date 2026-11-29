@@ -12,6 +12,7 @@ import {
   Star,
   ArrowUpRight,
   ArrowDownRight,
+  BarChart3,
 } from "lucide-react"
 import Link from "next/link"
 import { useAdminPortal } from "@/components/admin/admin-portal-context"
@@ -155,7 +156,7 @@ const DAY_KEYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"] as const
 const CHART_BAR_AREA_PX = 160
 
 function WidgetSkeleton({ className }: { className?: string }) {
-  return <div className={`animate-pulse rounded-lg bg-slate-200/60 dark:bg-slate-700/40 ${className ?? ""}`} />
+  return <div className={`skeleton-warm ${className ?? ""}`} />
 }
 
 const resolveIntlLocale = (locale: Locale): string => {
@@ -518,24 +519,33 @@ export default function AdminDashboard() {
   return (
     <RequireAuth roles={["ADMIN"]} fallback={<div className="p-6 text-center">{t("admin.dashboard.loading")}</div>}>
       <div className="animate-fade-up space-y-8">
-        <div className="border-b border-[color:var(--lux-bordeaux)]/10 pb-6 dark:border-zinc-800">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-amber-900/45 dark:text-amber-200/50">
-            {t("admin.dashboard.eyebrow")}
-          </p>
-          <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight text-amber-950 dark:text-amber-50 sm:text-3xl">
-            {t("admin.dashboard.title")}
-          </h1>
-          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-amber-900/65 dark:text-amber-200/65">
-            {t("admin.dashboard.subtitle")}{" "}
-            <span className="font-medium text-amber-950 dark:text-amber-100">
-              {selectedPeriod === "today"
-                ? t("admin.dashboard.periodToday")
-                : selectedPeriod === "week"
-                  ? t("admin.dashboard.periodWeek")
-                  : t("admin.dashboard.periodMonth")}
-            </span>
-            . {t("admin.dashboard.subtitleHint")}
-          </p>
+        <div className="flex flex-col gap-4 border-b border-[color:var(--lux-bordeaux)]/10 pb-6 dark:border-zinc-800 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-amber-900/45 dark:text-amber-200/50">
+              {t("admin.dashboard.eyebrow")}
+            </p>
+            <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight text-amber-950 dark:text-amber-50 sm:text-3xl">
+              {t("admin.dashboard.title")}
+            </h1>
+            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-amber-900/65 dark:text-amber-200/65">
+              {t("admin.dashboard.subtitle")}{" "}
+              <span className="font-medium text-amber-950 dark:text-amber-100">
+                {selectedPeriod === "today"
+                  ? t("admin.dashboard.periodToday")
+                  : selectedPeriod === "week"
+                    ? t("admin.dashboard.periodWeek")
+                    : t("admin.dashboard.periodMonth")}
+              </span>
+              . {t("admin.dashboard.subtitleHint")}
+            </p>
+          </div>
+          <Link
+            href="/admin/bi"
+            className="inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-gradient-to-r from-[#2c1e16] to-[#4a2f1d] px-4 py-2 text-xs font-semibold text-amber-100 shadow-sm transition hover:brightness-110 sm:self-auto"
+          >
+            <BarChart3 className="h-4 w-4 text-amber-400" />
+            Ouvrir le Studio BI &amp; Décisions Temps Réel
+          </Link>
         </div>
 
         {dashboardErrorMessage ? (
@@ -778,18 +788,18 @@ export default function AdminDashboard() {
                         className="flex min-w-0 flex-1 flex-col items-center gap-2"
                       >
                         <div
-                          className="relative flex w-full items-end rounded-lg bg-slate-100 dark:bg-slate-800/50"
+                          className="relative flex w-full items-end overflow-hidden rounded-xl bg-[#F3EBE0] dark:bg-white/[0.06]"
                           style={{ height: CHART_BAR_AREA_PX }}
                         >
                           <div
-                            className="w-full rounded-t-lg bg-gradient-to-t from-blue-600 to-blue-400 transition-[height] duration-300 hover:from-blue-700 hover:to-blue-500"
+                            className="w-full rounded-t-xl bg-gradient-to-t from-[#744E36] via-[#A97848] to-[#D9B76A] transition-[height,filter] duration-300 hover:brightness-110"
                             style={{ height: barHeightPx }}
                             title={`${dayLabel}: ${formatCurrency(point.amount)}`}
                           />
                         </div>
-                        <div className="shrink-0 text-center">
-                          <p className="text-xs font-medium text-slate-900 dark:text-slate-100">{dayLabel}</p>
-                          <p className="text-xs text-slate-600 dark:text-slate-400" translate="no">
+                        <div className="min-w-0 w-full text-center">
+                          <p className="truncate text-xs font-semibold text-amber-950 dark:text-amber-50">{dayLabel}</p>
+                          <p className="truncate text-[11px] text-amber-900/65 dark:text-amber-200/65" translate="no">
                             {formatCurrency(point.amount)}
                           </p>
                         </div>
@@ -823,21 +833,28 @@ export default function AdminDashboard() {
                 ) : dashboardErrorMessage ? (
                   <div className="text-sm text-red-600 dark:text-red-400">{dashboardErrorMessage}</div>
                 ) : topProducts.length === 0 ? (
-                  <div className="text-sm text-slate-500">{t("admin.dashboard.topProducts.empty")}</div>
+                  <div className="rounded-xl border border-dashed border-amber-900/15 bg-[#FAF6F0]/70 p-6 text-center text-sm text-amber-900/65 dark:border-amber-200/15 dark:bg-white/[0.03] dark:text-amber-200/65">
+                    {t("admin.dashboard.topProducts.empty")}
+                  </div>
                 ) : (
                   topProducts.map((product) => (
-                    <div key={product.id} className="flex items-center justify-between">
-                      <div className="flex-1">
-                        <p className="font-medium text-slate-900 text-sm">{product.name}</p>
-                        <p className="text-xs text-slate-600">
+                    <div
+                      key={product.id}
+                      className="flex items-center justify-between gap-3 rounded-xl px-2.5 py-2 transition-colors hover:bg-[#FAF6F0]/80 dark:hover:bg-white/[0.04]"
+                    >
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-sm font-semibold text-amber-950 dark:text-amber-50">{product.name}</p>
+                        <p className="text-xs text-amber-900/65 dark:text-amber-200/65">
                           {formatMessage(t("admin.dashboard.topProducts.sales"), { count: product.sales })}
                         </p>
                       </div>
-                      <div className="text-right" translate="no">
-                        <p className="font-bold text-slate-900 text-sm">{formatCurrencyDetailed(product.revenue)}</p>
+                      <div className="shrink-0 text-right" translate="no">
+                        <p className="text-sm font-bold text-amber-950 dark:text-amber-50">{formatCurrencyDetailed(product.revenue)}</p>
                         <div
-                          className={`flex items-center gap-1 text-xs ${
-                            product.trend > 0 ? "text-green-600" : "text-red-600"
+                          className={`inline-flex items-center justify-end gap-1 text-xs font-medium ${
+                            product.trend > 0
+                              ? "text-emerald-700 dark:text-emerald-400"
+                              : "text-rose-700 dark:text-rose-400"
                           }`}
                         >
                           {product.trend > 0 ? (
@@ -878,28 +895,28 @@ export default function AdminDashboard() {
                 ) : dashboardErrorMessage ? (
                   <div className="text-sm text-red-600 dark:text-red-400">{dashboardErrorMessage}</div>
                 ) : recentOrders.length === 0 ? (
-                  <div className="text-sm text-slate-500">{t("admin.dashboard.recentOrders.empty")}</div>
+                  <div className="rounded-xl border border-dashed border-amber-900/15 bg-[#FAF6F0]/70 p-6 text-center text-sm text-amber-900/65 dark:border-amber-200/15 dark:bg-white/[0.03] dark:text-amber-200/65">
+                    {t("admin.dashboard.recentOrders.empty")}
+                  </div>
                 ) : (
                   recentOrders.map((order) => (
                     <div
                       key={order.id}
-                      className="flex items-center justify-between p-4 bg-slate-50 rounded-lg hover:bg-slate-100 transition-colors"
+                      className="flex flex-col gap-3 rounded-xl border border-amber-900/8 bg-[#FAF6F0]/80 p-4 transition-colors hover:border-amber-900/15 hover:bg-[#F5EEE4] dark:border-amber-200/8 dark:bg-white/[0.03] dark:hover:bg-white/[0.06] sm:flex-row sm:items-center sm:justify-between"
                     >
-                      <div className="flex items-center gap-4">
-                        <div>
-                          <p className="font-semibold text-slate-900">{order.id}</p>
-                          <p className="text-sm text-slate-600">{order.customer}</p>
-                        </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate font-semibold text-amber-950 dark:text-amber-50">{order.id}</p>
+                        <p className="truncate text-sm text-amber-900/65 dark:text-amber-200/65">{order.customer}</p>
                       </div>
-                      <div className="flex items-center gap-4">
-                        <div className="text-right" translate="no">
-                          <p className="text-sm text-slate-600">
+                      <div className="flex flex-wrap items-center justify-between gap-3 sm:justify-end sm:gap-4">
+                        <div className="text-left sm:text-right" translate="no">
+                          <p className="text-xs text-amber-900/60 dark:text-amber-200/60">
                             {formatMessage(t("admin.dashboard.recentOrders.articles"), { count: order.items })}
                           </p>
-                          <p className="font-bold text-slate-900">{formatCurrencyDetailed(order.total)}</p>
+                          <p className="font-bold text-amber-950 dark:text-amber-50">{formatCurrencyDetailed(order.total)}</p>
                         </div>
                         <Badge className={getStatusColor(order.rawStatus)}>{order.status}</Badge>
-                        <p className="text-sm text-slate-500 w-12">{order.time}</p>
+                        <p className="shrink-0 text-xs font-medium text-amber-900/55 dark:text-amber-200/55">{order.time}</p>
                       </div>
                     </div>
                   ))
@@ -929,21 +946,34 @@ export default function AdminDashboard() {
                 ) : dashboardErrorMessage ? (
                   <div className="text-sm text-red-600 dark:text-red-400">{dashboardErrorMessage}</div>
                 ) : inventoryAlerts.length === 0 ? (
-                  <div className="text-sm text-slate-500">{t("admin.dashboard.inventoryAlerts.empty")}</div>
+                  <div className="rounded-xl border border-dashed border-amber-900/15 bg-[#FAF6F0]/70 p-6 text-center text-sm text-amber-900/65 dark:border-amber-200/15 dark:bg-white/[0.03] dark:text-amber-200/65">
+                    {t("admin.dashboard.inventoryAlerts.empty")}
+                  </div>
                 ) : (
                   inventoryAlerts.map((item) => (
-                    <div key={item.item} className="flex items-center justify-between p-3 bg-slate-50 rounded-lg">
-                      <div className="flex items-center gap-3">
+                    <div
+                      key={item.item}
+                      className="flex items-center justify-between gap-3 rounded-xl border border-amber-900/8 bg-[#FAF6F0]/80 p-3 dark:border-amber-200/8 dark:bg-white/[0.03]"
+                    >
+                      <div className="flex min-w-0 items-center gap-3">
                         <div
-                          className={`p-2 rounded-lg ${item.status === "critical" ? "bg-red-100" : "bg-orange-100"}`}
+                          className={`shrink-0 rounded-xl p-2 ${
+                            item.status === "critical"
+                              ? "bg-red-100/90 dark:bg-red-500/20"
+                              : "bg-amber-100/90 dark:bg-amber-500/20"
+                          }`}
                         >
                           <AlertTriangle
-                            className={`w-4 h-4 ${item.status === "critical" ? "text-red-600" : "text-orange-600"}`}
+                            className={`h-4 w-4 ${
+                              item.status === "critical"
+                                ? "text-red-600 dark:text-red-400"
+                                : "text-amber-700 dark:text-amber-300"
+                            }`}
                           />
                         </div>
-                        <div>
-                          <p className="font-medium text-slate-900 text-sm">{item.item}</p>
-                          <p className="text-xs text-slate-600">
+                        <div className="min-w-0">
+                          <p className="truncate text-sm font-semibold text-amber-950 dark:text-amber-50">{item.item}</p>
+                          <p className="text-xs text-amber-900/65 dark:text-amber-200/65">
                             {formatMessage(t("admin.dashboard.inventoryAlerts.stock"), {
                               stock: item.stock,
                               unit: item.unit,
@@ -951,8 +981,10 @@ export default function AdminDashboard() {
                           </p>
                         </div>
                       </div>
-                      <Button size="sm" variant="outline">
-                        {t("admin.dashboard.inventoryAlerts.order")}
+                      <Button size="sm" variant="outline" className="shrink-0" asChild>
+                        <Link href="/admin/inventory">
+                          {t("admin.dashboard.inventoryAlerts.order")}
+                        </Link>
                       </Button>
                     </div>
                   ))

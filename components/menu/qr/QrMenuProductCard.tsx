@@ -8,6 +8,8 @@ import { ProductAttributeBadges } from "@/components/menu/ProductAttributeBadges
 import { HighlightText } from "@/components/menu/HighlightText"
 import { MenuProductImage } from "@/components/menu/MenuProductImage"
 import { isQrItemSpicy, qrDisplayRating } from "@/lib/menu/qr-menu-helpers"
+import { localizeStationBadge } from "@/lib/menu/menu-i18n"
+import { useI18n } from "@/lib/i18n/context"
 import type { QrMenuItem } from "@/lib/menu/qr-menu-types"
 import { cn } from "@/lib/utils"
 
@@ -37,6 +39,7 @@ function QrMenuProductCardInner({
   onDecrement,
   showLineControls,
 }: QrMenuProductCardProps) {
+  const { locale, t } = useI18n()
   const priceLabel = formatMenuPriceLabel({
     price: item.price,
     hasVariants: item.hasVariants,
@@ -46,7 +49,11 @@ function QrMenuProductCardInner({
   const rating = qrDisplayRating(item)
   const needsSheet = item.isCustomizable || item.hasVariants
   const disabled = !item.canOrder
-  const blockLabel = item.unavailableLabel ?? (item.soldOut ? "Ausverkauft" : null)
+  const blockLabel =
+    item.unavailableLabel ?? (item.soldOut ? localizeStationBadge("sold_out", locale) : null)
+  const showArabicDescriptionSeparately =
+    Boolean(item.description_ar) &&
+    item.description_ar?.trim() !== item.description?.trim()
 
   return (
     <article
@@ -89,42 +96,42 @@ function QrMenuProductCardInner({
         <div className="absolute left-2 top-2 flex max-w-[85%] flex-wrap gap-1">
           {productHasTag(item.tags, "best_seller") ? (
             <span className="rounded-full bg-gradient-to-r from-amber-500 to-yellow-500 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-white shadow">
-              🏆 Bestseller
+              🏆 {locale === "fr" ? "Best-seller" : locale === "ar" ? "الأكثر مبيعاً" : "Bestseller"}
             </span>
           ) : productHasTag(item.tags, "popular") ? (
             <span className="rounded-full bg-amber-600/95 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-white shadow">
-              ⭐ Beliebt
+              ⭐ {t("menu.tagPopular", "Populaire")}
             </span>
           ) : null}
           {item.isNew ? (
             <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-600/90 px-2 py-0.5 text-[9px] font-bold text-white shadow">
               <Sparkles className="h-2.5 w-2.5" />
-              Neu
+              {t("menu.tagNew", "Nouveau")}
             </span>
           ) : null}
           {productHasTag(item.tags, "today_recommended") ? (
             <span className="rounded-full bg-orange-600/90 px-2 py-0.5 text-[9px] font-bold text-white shadow">
-              🔥 Heute
+              🔥 {locale === "fr" ? "Aujourd'hui" : locale === "en" ? "Today" : locale === "ar" ? "اليوم" : "Heute"}
             </span>
           ) : null}
           {productHasTag(item.tags, "featured") ? (
             <span className="rounded-full bg-amber-700/90 px-2 py-0.5 text-[9px] font-bold text-white shadow">
-              ✦ Featured
+              ✦ {locale === "fr" ? "Sélection" : locale === "ar" ? "مختار" : "Featured"}
             </span>
           ) : null}
           {productHasTag(item.tags, "seasonal") ? (
             <span className="rounded-full bg-emerald-700/90 px-2 py-0.5 text-[9px] font-bold text-white shadow">
-              🌿 Saisonal
+              🌿 {locale === "fr" ? "Saison" : locale === "en" ? "Seasonal" : locale === "ar" ? "موسمي" : "Saisonal"}
             </span>
           ) : null}
           {productHasTag(item.tags, "promotion") ? (
             <span className="rounded-full bg-rose-600/90 px-2 py-0.5 text-[9px] font-bold text-white shadow">
-              🎁 Angebot
+              🎁 {locale === "fr" ? "Offre" : locale === "en" ? "Offer" : locale === "ar" ? "عرض" : "Angebot"}
             </span>
           ) : null}
           {productHasTag(item.tags, "chef_recommendation") ? (
             <span className="rounded-full bg-violet-600/90 px-2 py-0.5 text-[9px] font-bold text-white shadow">
-              👨‍🍳 Chef Choice
+              👨‍🍳 {locale === "fr" ? "Choix du chef" : locale === "ar" ? "اختيار الشيف" : "Chef Choice"}
             </span>
           ) : null}
         </div>
@@ -168,12 +175,12 @@ function QrMenuProductCardInner({
         {item.description ? (
           <p
             className="mt-1.5 line-clamp-2 text-[11px] leading-relaxed text-amber-300/45"
-            dir="ltr"
+            dir={locale === "ar" && !showArabicDescriptionSeparately ? "rtl" : "ltr"}
           >
             {item.description}
           </p>
         ) : null}
-        {item.description_ar ? (
+        {showArabicDescriptionSeparately && item.description_ar ? (
           <p
             className="mt-1 line-clamp-2 text-[10px] leading-relaxed text-amber-300/40"
             dir="rtl"

@@ -67,8 +67,18 @@ export async function POST(req: Request) {
 
   const map: Record<string, string> = {}
   keys.forEach((k, i) => {
-    map[k] = translated[i]!
+    const val = translated[i]
+    if (typeof val === "string" && val.length > 0 && val !== values[i]) {
+      map[k] = val
+    }
   })
+
+  if (Object.keys(map).length === 0) {
+    return NextResponse.json(
+      { error: "Translation provider returned unchanged source strings", code: "TRANSLATE_EMPTY" },
+      { status: 503 },
+    )
+  }
 
   return NextResponse.json({
     version: I18N_SOURCE_VERSION,

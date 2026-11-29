@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import { createServiceRoleClient, requireAdmin } from "@/lib/auth/admin-api"
 import { hasServerSupabaseEnv } from "@/lib/supabase/config"
+import { invalidateMenuCache } from "@/lib/menu/menu-catalog-service"
 
 type Ctx = { params: Promise<{ productId: string }> }
 
@@ -23,6 +24,7 @@ export async function PUT(request: Request, ctx: Ctx) {
   if (delErr) return NextResponse.json({ error: delErr.message }, { status: 500 })
 
   if (lines.length === 0) {
+    invalidateMenuCache()
     return NextResponse.json({ success: true, count: 0 })
   }
 
@@ -36,5 +38,6 @@ export async function PUT(request: Request, ctx: Ctx) {
 
   const { error: insErr } = await supabase.from("product_ingredients").insert(rows)
   if (insErr) return NextResponse.json({ error: insErr.message }, { status: 500 })
+  invalidateMenuCache()
   return NextResponse.json({ success: true, count: rows.length })
 }

@@ -585,8 +585,10 @@ Sidebar : *Livraisons assignées* + *Vue chauffeur (carte)*.
 - `app/delivery/checkout/page.tsx`, `app/delivery/orders/page.tsx`, `app/delivery/track/[orderId]/page.tsx`,
   `app/driver/page.tsx`, `app/driver/[orderId]/page.tsx` ne portent pas de `RequireAuth` — par design
   pour le parcours client / livraison invité. Si un usage staff doit être restreint, ajouter le garde.
-- `app/api/admin/staff/route.ts` n'importe pas `requireAdmin` — vérifier la garde au niveau RLS Supabase
-  ou ajouter le helper. *(à valider lors du prochain audit)*
+- `app/api/admin/staff/route.ts`, ainsi que `/api/stock/*`, `/api/expenses/*`, `/api/settings`,
+  `/api/pos/daily-summary`, `/api/agents/stats` et les mutations `PATCH`/`DELETE` de `/api/invoices/[id]`
+  sont désormais protégés côté serveur via `requireAdmin()` / `requireRoles()` (vérifié automatiquement
+  par `npm run test:security`).
 
 ---
 

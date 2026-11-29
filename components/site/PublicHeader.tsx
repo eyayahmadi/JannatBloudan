@@ -148,10 +148,10 @@ export function PublicHeader() {
             <span className="aurora-ring" aria-hidden />
           </div>
           <div className="hidden min-w-0 leading-tight sm:block">
-            <p className="font-display text-base font-semibold tracking-tight text-amber-950">
+            <p className="font-display text-base font-semibold tracking-tight text-amber-950 dark:text-amber-50">
               {SITE.name}
             </p>
-            <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-amber-800/70">
+            <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-amber-800/70 dark:text-amber-200/70">
               {t("landing.footer.tagline")}
             </p>
           </div>
@@ -176,8 +176,8 @@ export function PublicHeader() {
                     "md:hover:-translate-y-px md:hover:bg-[color:var(--lux-gold)]/10 motion-reduce:md:hover:translate-y-0",
                     "focus-visible:ring-2 focus-visible:ring-[color:var(--lux-gold)]/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--lux-cream)] dark:focus-visible:ring-offset-zinc-950",
                     active
-                      ? "text-amber-950"
-                      : "text-amber-900/85 hover:text-amber-950",
+                      ? "text-amber-950 dark:text-amber-50"
+                      : "text-amber-900/85 hover:text-amber-950 dark:text-amber-100/80 dark:hover:text-amber-50",
                   )}
                 >
                   {item.label}
@@ -201,12 +201,12 @@ export function PublicHeader() {
             <DropdownMenuTrigger
               type="button"
               className={cn(
-                "relative inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-sm font-medium outline-none transition-colors duration-200",
+                "relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2.5 text-sm font-medium outline-none transition-colors duration-200",
                 "md:hover:-translate-y-px md:hover:bg-[color:var(--lux-gold)]/10 motion-reduce:md:hover:translate-y-0",
                 "focus-visible:ring-2 focus-visible:ring-[color:var(--lux-gold)]/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--lux-cream)] dark:focus-visible:ring-offset-zinc-950",
                 discoverGroupActive(pathname)
-                  ? "text-amber-950"
-                  : "text-amber-900/85 hover:text-amber-950",
+                  ? "text-amber-950 dark:text-amber-50"
+                  : "text-amber-900/85 hover:text-amber-950 dark:text-amber-100/80 dark:hover:text-amber-50",
               )}
               aria-label={t("nav.discover", "Découvrir")}
             >
@@ -242,12 +242,12 @@ export function PublicHeader() {
                   href={item.href}
                   aria-current={anchorActive ? "page" : undefined}
                   className={cn(
-                    "relative rounded-full px-4 py-2.5 text-sm font-medium outline-none transition-colors duration-200",
+                    "relative whitespace-nowrap rounded-full px-4 py-2.5 text-sm font-medium outline-none transition-colors duration-200",
                     "md:hover:-translate-y-px md:hover:bg-[color:var(--lux-gold)]/10 motion-reduce:md:hover:translate-y-0",
                     "focus-visible:ring-2 focus-visible:ring-[color:var(--lux-gold)]/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--lux-cream)] dark:focus-visible:ring-offset-zinc-950",
                     anchorActive
-                      ? "text-amber-950"
-                      : "text-amber-900/85 hover:text-amber-950",
+                      ? "text-amber-950 dark:text-amber-50"
+                      : "text-amber-900/85 hover:text-amber-950 dark:text-amber-100/80 dark:hover:text-amber-50",
                   )}
                 >
                   {item.label}

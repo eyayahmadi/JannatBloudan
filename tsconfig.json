@@ -38,6 +38,9 @@
   "exclude": [
     "node_modules",
     "frontend",
-    "**/frontend/**"
+    "**/frontend/**",
+    "services",
+    "**/services/**",
+    "packages"
   ]
 }

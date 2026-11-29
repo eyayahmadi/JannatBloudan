@@ -1,7 +1,17 @@
 import { createClient } from "@/lib/supabase/server"
 import { type NextRequest, NextResponse } from "next/server"
+import { apiGatewayBaseUrl, isApiGatewayEnabled } from "@/lib/microservices/gateway"
 
 export async function GET() {
+  if (isApiGatewayEnabled()) {
+    try {
+      const res = await fetch(`${apiGatewayBaseUrl()}/api/reservations`, { cache: "no-store" })
+      const data = await res.json()
+      return NextResponse.json(data, { status: res.status })
+    } catch {
+      return NextResponse.json({ error: "Gateway indisponible" }, { status: 502 })
+    }
+  }
   try {
     const supabase = await createClient()
 
@@ -26,6 +36,30 @@ export async function GET() {
 export async function POST(request: NextRequest) {
   try {
     const payload = await request.json()
+    if (isApiGatewayEnabled()) {
+      const body = {
+        date: payload.date,
+        time: payload.time,
+        guests: payload.guests,
+        name: payload.name,
+        email: payload.email,
+        phone: payload.phone,
+        specialRequest: [
+          payload.specialRequest,
+          payload.tableNumber ? `Table: ${payload.tableNumber}` : null,
+          payload.zone ? `Zone: ${payload.zone}` : null,
+        ]
+          .filter(Boolean)
+          .join(" | "),
+      }
+      const res = await fetch(`${apiGatewayBaseUrl()}/api/reservations`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(body),
+      })
+      const data = await res.json()
+      return NextResponse.json(data, { status: res.status })
+    }
     const requiredFields = ["date", "time", "guests", "name", "email", "phone"]
 
     for (const field of requiredFields) {

@@ -16,7 +16,7 @@ import { translatePage } from "@/lib/client/translate-page"
 import { useI18n } from "@/lib/i18n/context"
 import { getSeedDictionary } from "@/lib/i18n/seed-dictionary"
 
-const CACHE_PREFIX = "i18n_mt_ui_v2"
+const CACHE_PREFIX = "i18n_mt_ui_v3"
 const DEBOUNCE_MS = 90
 
 type MachineTranslateCtx = {
@@ -98,7 +98,10 @@ export function MachineTranslateProvider({ children }: { children: ReactNode }) 
         const batch = need.slice(offset, offset + max)
         const { translations } = await translatePage(batch, locale)
         batch.forEach((src, idx) => {
-          mergedUpdates[src] = translations[idx] ?? src
+          const out = translations[idx]
+          if (typeof out === "string" && out.length > 0 && out.trim() !== src.trim()) {
+            mergedUpdates[src] = out
+          }
         })
       }
 

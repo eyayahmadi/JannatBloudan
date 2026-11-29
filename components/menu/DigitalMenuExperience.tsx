@@ -178,8 +178,15 @@ export function DigitalMenuExperience() {
       const qs = new URLSearchParams({
         locale,
         include_unavailable: "1",
+        _: String(Date.now()),
       })
-      const res = await fetch(`/api/menu?${qs.toString()}`, { cache: "no-store" })
+      const res = await fetch(`/api/menu?${qs.toString()}`, {
+        cache: "no-store",
+        headers: {
+          "Cache-Control": "no-cache",
+          Pragma: "no-cache",
+        },
+      })
       const j = await res.json()
       if (!res.ok) throw new Error(j.error)
 
@@ -217,13 +224,18 @@ export function DigitalMenuExperience() {
 
   useEffect(() => {
     void load()
-    const pollId = window.setInterval(() => void load({ silent: true }), 20_000)
+    const pollId = window.setInterval(() => void load({ silent: true }), 15_000)
     const unsub = onRealtimeRefresh((scope) => {
       if (scopeMatches("menu", scope)) void load({ silent: true })
     })
+    const onVisibility = () => {
+      if (document.visibilityState === "visible") void load({ silent: true })
+    }
+    document.addEventListener("visibilitychange", onVisibility)
     return () => {
       window.clearInterval(pollId)
       unsub()
+      document.removeEventListener("visibilitychange", onVisibility)
     }
   }, [load])
 

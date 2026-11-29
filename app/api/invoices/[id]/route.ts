@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import { createClient } from "@/lib/supabase/server"
 import { hasServerSupabaseEnv } from "@/lib/supabase/config"
+import { requireRoles } from "@/lib/auth/admin-api"
 
 type Params = { params: Promise<{ id: string }> }
 
@@ -36,6 +37,9 @@ export async function GET(_request: Request, { params }: Params) {
 }
 
 export async function PATCH(request: Request, { params }: Params) {
+  const guard = await requireRoles(["ADMIN", "CASHIER"])
+  if (!guard.ok) return guard.response
+
   const { id } = await params
   const body = await request.json().catch(() => ({}))
 
@@ -81,6 +85,9 @@ export async function PATCH(request: Request, { params }: Params) {
 }
 
 export async function DELETE(_request: Request, { params }: Params) {
+  const guard = await requireRoles(["ADMIN", "CASHIER"])
+  if (!guard.ok) return guard.response
+
   const { id } = await params
 
   if (!hasServerSupabaseEnv()) {

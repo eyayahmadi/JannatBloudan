@@ -8,6 +8,8 @@ import type {
   SafeDeleteResult,
 } from "@/lib/menu/menu-catalog-types"
 import { filterVisibleCategories, isProductListedInCatalog } from "@/lib/menu/menu-visibility"
+import { fetchCatalogFromMenuService } from "@/lib/microservices/catalog-gateway"
+import { allowMonolithFallback, isApiGatewayEnabled } from "@/lib/microservices/gateway"
 
 export const MENU_CATALOG_CACHE_TAG = "menu-catalog"
 
@@ -90,7 +92,7 @@ export async function getActiveCategories(
 export const MENU_PRODUCTS_SELECT = `id, name, name_ar, slug, description, description_ar, price, image_url, is_available, is_popular, is_new,
   is_chef_choice, is_recommended, is_vegetarian, spice_level, stock_quantity, tags, station, display_order, created_at,
   is_archived, deleted_at,
-  categories ( id, name, slug, section, display_order, is_active, deleted_at ),
+  categories ( id, name, name_ar, slug, section, display_order, is_active, deleted_at ),
   product_ingredients ( quantity, ingredients ( id, name, unit, stock_quantity, threshold_low, threshold_critical ) )`
 
 /** Charge les produits bruts — filtrage visibilité via isProductListedInCatalog. */
@@ -139,6 +141,14 @@ export async function getLiveMenuCatalog(
   products: Record<string, unknown>[]
   error: string | null
 }> {
+  if (isApiGatewayEnabled()) {
+    const viaGateway = await fetchCatalogFromMenuService()
+    if (!viaGateway.error) return viaGateway
+    console.error("[menu-catalog] gateway unreachable:", viaGateway.error)
+    if (!allowMonolithFallback()) {
+      return { categories: [], products: [], error: viaGateway.error }
+    }
+  }
   const [catRes, prodRes] = await Promise.all([
     getActiveCategories(supabase),
     getActiveProducts(supabase),
@@ -184,6 +194,14 @@ export async function getAdminMenuCatalog(
   products: Record<string, unknown>[]
   error: string | null
 }> {
+  if (isApiGatewayEnabled()) {
+    const viaGateway = await fetchCatalogFromMenuService({ admin: true })
+    if (!viaGateway.error) return viaGateway
+    console.error("[menu-catalog] admin gateway unreachable:", viaGateway.error)
+    if (!allowMonolithFallback()) {
+      return { categories: [], products: [], error: viaGateway.error }
+    }
+  }
   const [catRes, prodRes] = await Promise.all([
     getActiveCategories(supabase, { includeInactive: true }),
     getActiveProducts(supabase, { includeInactive: true }),

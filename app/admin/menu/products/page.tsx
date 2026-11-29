@@ -78,7 +78,7 @@ const EMPTY_FORM: ProductFormState = {
   description_ar: "",
   price: "",
   category_id: "",
-  stock_quantity: "0",
+  stock_quantity: "100",
   image_url: "",
   station: "KITCHEN",
   display_order: "0",
@@ -292,6 +292,13 @@ export default function AdminMenuProductsPage() {
     setSaving(true)
     try {
       const avail = rowFromMenuStatus(form.menu_status)
+      const parsedStock = parseInt(form.stock_quantity, 10)
+      const safeStock =
+        Number.isFinite(parsedStock) && parsedStock > 0
+          ? parsedStock
+          : avail.is_available
+            ? 100
+            : 0
       const payload = {
         name: form.name.trim(),
         name_ar: form.name_ar.trim() || null,
@@ -299,7 +306,7 @@ export default function AdminMenuProductsPage() {
         description_ar: form.description_ar.trim() || null,
         price: parseFloat(form.price) || 0,
         category_id: form.category_id || null,
-        stock_quantity: parseInt(form.stock_quantity, 10) || 0,
+        stock_quantity: safeStock,
         image_url: form.image_url || null,
         station: form.station,
         display_order: parseInt(form.display_order, 10) || 0,
@@ -402,10 +409,14 @@ export default function AdminMenuProductsPage() {
     const cur = menuStatusFromRow(p)
     const next = cur === "available" ? "sold_out" : "available"
     const row = rowFromMenuStatus(next)
+    const patchBody =
+      next === "available" && (p.stock_quantity ?? 0) <= 0
+        ? { ...row, stock_quantity: 100 }
+        : row
     await fetch(`/api/admin/products/${p.id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(row),
+      body: JSON.stringify(patchBody),
     })
     invalidateMenuCacheClient()
     await load()

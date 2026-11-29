@@ -1,4 +1,6 @@
 import type { DigitalMenuProduct } from "@/lib/menu/digital-menu-product"
+import type { Locale } from "@/lib/i18n/config"
+import { localizeStationBadge } from "@/lib/menu/menu-i18n"
 import type { Station } from "@/lib/stations/config"
 import {
   AVAILABILITY_META,
@@ -14,6 +16,7 @@ export function isProductOrderable(p: DigitalMenuProduct): boolean {
 export function stationBadgeForProduct(
   p: DigitalMenuProduct,
   stationAvailability: StationAvailability[],
+  locale: Locale = "fr",
 ): { label: string; tone: "ok" | "warn" | "muted" | "danger" } | null {
   const station = (p.station ?? "KITCHEN") as Station
   const avail = stationAvailability.find((a) => a.station === station)
@@ -22,31 +25,30 @@ export function stationBadgeForProduct(
 
   if (status === "OPEN") {
     if (!p.can_order && p.availability === "out") {
-      return { label: "Ausverkauft", tone: "muted" }
+      return { label: localizeStationBadge("sold_out", locale), tone: "muted" }
     }
     return null
   }
 
   if (status === "BUSY") {
-    const wait = avail?.estimated_wait_minutes
     return {
-      label: wait ? `Hohe Wartezeit · ~${wait} Min` : "Hohe Wartezeit",
+      label: localizeStationBadge("busy", locale, avail?.estimated_wait_minutes),
       tone: "warn",
     }
   }
 
   if (status === "CLOSING_SOON") {
-    return { label: "Schließt bald", tone: "warn" }
+    return { label: localizeStationBadge("closing_soon", locale), tone: "warn" }
   }
 
   if (status === "PAUSED") {
-    return { label: "Bestellung pausiert", tone: "muted" }
+    return { label: localizeStationBadge("paused", locale), tone: "muted" }
   }
 
   if (status === "CLOSED") {
-    if (station === "BAR") return { label: "Bar geschlossen", tone: "danger" }
-    if (station === "SHISHA") return { label: "Shisha geschlossen", tone: "danger" }
-    return { label: "Küche geschlossen", tone: "danger" }
+    if (station === "BAR") return { label: localizeStationBadge("bar_closed", locale), tone: "danger" }
+    if (station === "SHISHA") return { label: localizeStationBadge("shisha_closed", locale), tone: "danger" }
+    return { label: localizeStationBadge("kitchen_closed", locale), tone: "danger" }
   }
 
   return meta ? { label: status, tone: meta.tone } : null

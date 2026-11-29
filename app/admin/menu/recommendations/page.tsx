@@ -8,6 +8,7 @@ import { MenuAdminShell } from "@/components/admin/menu/MenuAdminShell"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
 import { Card, CardContent } from "@/components/ui/card"
+import { invalidateMenuCacheClient } from "@/lib/menu/invalidate-menu-cache-client"
 
 type Product = { id: string; name: string }
 
@@ -45,6 +46,7 @@ export default function AdminMenuRecommendationsPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ recommended_product_ids: selectedRecs }),
       })
+      invalidateMenuCacheClient()
       await load()
     } finally {
       setSaving(false)

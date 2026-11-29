@@ -1,3 +1,5 @@
+import type { Locale } from "@/lib/i18n/config"
+
 /** Statut menu admin : disponible / épuisé (visible) / masqué (QR). */
 export type ProductMenuStatus = "available" | "sold_out" | "hidden"
 
@@ -19,8 +21,15 @@ export function rowFromMenuStatus(status: ProductMenuStatus): {
   return { is_available: true, is_archived: false }
 }
 
-export const MENU_STATUS_LABELS: Record<ProductMenuStatus, { de: string; en: string }> = {
-  available: { de: "Verfügbar", en: "Available" },
-  sold_out: { de: "Ausverkauft", en: "Sold Out" },
-  hidden: { de: "Versteckt", en: "Hidden" },
+export const MENU_STATUS_LABELS: Record<
+  ProductMenuStatus,
+  { fr: string; de: string; en: string; ar: string }
+> = {
+  available: { fr: "Disponible", de: "Verfügbar", en: "Available", ar: "متوفر" },
+  sold_out: { fr: "Épuisé", de: "Ausverkauft", en: "Sold Out", ar: "نفذت الكمية" },
+  hidden: { fr: "Masqué", de: "Versteckt", en: "Hidden", ar: "مخفي" },
+}
+
+export function menuStatusLabel(status: ProductMenuStatus, locale: Locale = "fr"): string {
+  return MENU_STATUS_LABELS[status][locale] ?? MENU_STATUS_LABELS[status].fr
 }

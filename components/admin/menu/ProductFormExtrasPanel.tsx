@@ -5,6 +5,7 @@ import { Plus, Trash2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { invalidateMenuCacheClient } from "@/lib/menu/invalidate-menu-cache-client"
 
 type Modifier = {
   id: string
@@ -61,6 +62,7 @@ export function ProductFormExtrasPanel({ productId }: ProductFormExtrasPanelProp
       }),
     })
     setForm({ name_de: "", name_ar: "", price: "" })
+    invalidateMenuCacheClient()
     await load()
   }
 
@@ -70,11 +72,13 @@ export function ProductFormExtrasPanel({ productId }: ProductFormExtrasPanelProp
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
     })
+    invalidateMenuCacheClient()
     await load()
   }
 
   const remove = async (id: string) => {
     await fetch(`/api/admin/modifiers/${id}`, { method: "DELETE" })
+    invalidateMenuCacheClient()
     await load()
   }
 

@@ -1,0 +1,92 @@
+name: Jannat Bloudan — DevOps CI/CD & Quality Gates
+
+on:
+  push:
+    branches: [main, master, develop]
+  pull_request:
+    branches: [main, master]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend-quality-and-build:
+    name: Frontend · TypeCheck · Security · BI · DataOps/MLOps Tests · Next Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Run Unit, RBAC Security, DevSecOps, Menu Sync, BI, DataOps, MLOps & AgentOps Tests
+        run: |
+          npm run test:devsecops
+          npm run test:tax
+          npm run test:invoice-remaining
+          npm run test:prep-ticket
+          npm run test:security
+          npm run test:menu-i18n
+          npm run test:bi
+          npm run test:ops
+          npm run test:dataops
+          npm run test:mlops
+          npm run test:agentops
+
+      - name: Dependency Vulnerability Audit (Production)
+        run: npm audit --omit=dev --audit-level=critical || true
+
+      - name: Production Next.js build
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: https://placeholder.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: placeholder-anon-key
+        run: npm run build
+
+  microservices-build-and-resilience:
+    name: Microservices · Build 5 Services · Live Fault-Isolation Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build all 5 Fastify microservices
+        run: |
+          for svc in api-gateway auth-service menu-service order-service reservation-service; do
+            echo "=== Building services/$svc ==="
+            (cd "services/$svc" && npm ci && npm run build)
+          done
+
+      - name: Run live microservices fault-isolation test
+        run: npm run test:microservices:fault
+
+  docker-compose-validation:
+    name: DevOps · Validate Docker Compose (Dev & Prod)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate docker-compose.yml syntax
+        run: docker compose --env-file .env.microservices.example config > /dev/null
+
+      - name: Validate docker-compose.prod.yml syntax
+        run: docker compose -f docker-compose.prod.yml --env-file .env.production.microservices.example config > /dev/null

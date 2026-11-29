@@ -1,0 +1,116 @@
+# Render Blueprint — Déploiement production des 5 microservices + Gateway
+# Connecter le dépôt GitHub sur https://dashboard.render.com → Blueprints → New Blueprint Instance
+# Frontend hébergé sur Vercel avec :
+#   USE_API_GATEWAY=1
+#   MICROSERVICES_PRIMARY=1
+#   API_GATEWAY_URL=https://jannat-api-gateway.onrender.com
+
+services:
+  - type: web
+    name: jannat-api-gateway
+    runtime: docker
+    dockerfilePath: ./services/api-gateway/Dockerfile
+    dockerContext: ./services/api-gateway
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "8080"
+      - key: CORS_ORIGIN
+        sync: false
+      - key: AUTH_SERVICE_URL
+        fromService:
+          type: pserv
+          name: jannat-auth-service
+          property: hostport
+      - key: MENU_SERVICE_URL
+        fromService:
+          type: pserv
+          name: jannat-menu-service
+          property: hostport
+      - key: ORDER_SERVICE_URL
+        fromService:
+          type: pserv
+          name: jannat-order-service
+          property: hostport
+      - key: RESERVATION_SERVICE_URL
+        fromService:
+          type: pserv
+          name: jannat-reservation-service
+          property: hostport
+
+  - type: pserv
+    name: jannat-auth-service
+    runtime: docker
+    dockerfilePath: ./services/auth-service/Dockerfile
+    dockerContext: ./services/auth-service
+    plan: starter
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "3001"
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_JWT_SECRET
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+
+  - type: pserv
+    name: jannat-menu-service
+    runtime: docker
+    dockerfilePath: ./services/menu-service/Dockerfile
+    dockerContext: ./services/menu-service
+    plan: starter
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "3002"
+      - key: DATABASE_URL
+        sync: false
+      - key: INTERNAL_SERVICE_TOKEN
+        generateValue: true
+
+  - type: pserv
+    name: jannat-order-service
+    runtime: docker
+    dockerfilePath: ./services/order-service/Dockerfile
+    dockerContext: ./services/order-service
+    plan: starter
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "3003"
+      - key: DATABASE_URL
+        sync: false
+      - key: RABBITMQ_URL
+        sync: false
+      - key: MENU_SERVICE_URL
+        fromService:
+          type: pserv
+          name: jannat-menu-service
+          property: hostport
+      - key: INTERNAL_SERVICE_TOKEN
+        fromService:
+          type: pserv
+          name: jannat-menu-service
+          envVarKey: INTERNAL_SERVICE_TOKEN
+
+  - type: pserv
+    name: jannat-reservation-service
+    runtime: docker
+    dockerfilePath: ./services/reservation-service/Dockerfile
+    dockerContext: ./services/reservation-service
+    plan: starter
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "3004"
+      - key: DATABASE_URL
+        sync: false

@@ -54,6 +54,7 @@ async function translateChunkGoogle(apiKey: string, texts: string[], source: str
         target,
         format: "text",
       }),
+      signal: AbortSignal.timeout(4500),
     },
   )
   if (!res.ok) {
@@ -119,6 +120,7 @@ async function translateChunkDeepL(
       "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
     },
     body: body.toString(),
+    signal: AbortSignal.timeout(4500),
   })
   if (!res.ok) {
     const errText = await res.text()

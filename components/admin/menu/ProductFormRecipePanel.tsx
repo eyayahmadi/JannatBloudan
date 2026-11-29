@@ -5,6 +5,7 @@ import { Plus, Save, Trash2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { invalidateMenuCacheClient } from "@/lib/menu/invalidate-menu-cache-client"
 
 type Ingredient = {
   id: string
@@ -85,7 +86,10 @@ export function ProductFormRecipePanel({
             })),
         }),
       })
-      if (res.ok) setSaved(true)
+      if (res.ok) {
+        setSaved(true)
+        invalidateMenuCacheClient()
+      }
     } finally {
       setSaving(false)
     }

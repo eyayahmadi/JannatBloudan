@@ -1,13 +1,16 @@
 import type { QrMenuItem } from "@/lib/menu/qr-menu-types"
+import type { Locale } from "@/lib/i18n/config"
 import { isPlaceholderImage } from "@/lib/menu/menu-display"
 import { normalizeProductTags, productHasAnyTag, productHasTag } from "@/lib/menu/product-attributes"
 import { stationBadgeForProduct } from "@/lib/menu/station-order-block"
+import { localizeStationBadge } from "@/lib/menu/menu-i18n"
 import type { StockAvailability } from "@/lib/menu/availability"
 import type { StationAvailability } from "@/lib/stations/availability"
 
 export function mapApiToQrMenuItem(
   p: Record<string, unknown>,
   stationAvailability: StationAvailability[] = [],
+  locale: Locale = "fr",
 ): QrMenuItem {
   const tags = normalizeProductTags(p.tags)
   const canOrder = p.can_order !== false
@@ -48,6 +51,7 @@ export function mapApiToQrMenuItem(
       has_variants: false,
     },
     stationAvailability,
+    locale,
   )
 
   return {
@@ -77,7 +81,9 @@ export function mapApiToQrMenuItem(
     soldOut,
     stationStatus: String(p.station_status ?? "OPEN"),
     stationAcceptingOrders: stationAccepting,
-    unavailableLabel: !canOrder ? badge?.label ?? (soldOut ? "Ausverkauft" : null) : null,
+    unavailableLabel: !canOrder
+      ? badge?.label ?? (soldOut ? localizeStationBadge("sold_out", locale) : null)
+      : null,
     isCustomizable: !!p.is_customizable,
     hasVariants: !!p.has_variants,
     modifiers: Array.isArray(p.modifiers) ? (p.modifiers as QrMenuItem["modifiers"]) : [],

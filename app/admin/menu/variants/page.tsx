@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Card, CardContent } from "@/components/ui/card"
+import { invalidateMenuCacheClient } from "@/lib/menu/invalidate-menu-cache-client"
 
 type Variant = {
   id: string
@@ -64,6 +65,7 @@ export default function AdminMenuVariantsPage() {
       }),
     })
     setForm({ product_id: form.product_id, name_de: "", name_ar: "", price: "" })
+    invalidateMenuCacheClient()
     await load()
   }
 
@@ -131,7 +133,12 @@ export default function AdminMenuVariantsPage() {
                         type="button"
                         size="sm"
                         variant="outline"
-                        onClick={() => void fetch(`/api/admin/variants/${v.id}`, { method: "DELETE" }).then(() => load())}
+                        onClick={() =>
+                          void fetch(`/api/admin/variants/${v.id}`, { method: "DELETE" }).then(() => {
+                            invalidateMenuCacheClient()
+                            return load()
+                          })
+                        }
                       >
                         <Trash2 className="h-4 w-4 text-red-600" />
                       </Button>

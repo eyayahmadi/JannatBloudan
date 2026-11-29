@@ -40,13 +40,13 @@ export default function GlobalError({
             <AlertTriangle className="h-10 w-10" />
           </div>
 
-          <p className="text-xs font-semibold uppercase tracking-[0.32em] text-red-700/80">
+          <p className="text-xs font-semibold uppercase tracking-[0.32em] text-red-700/80 dark:text-red-300">
             Une erreur est survenue
           </p>
-          <h1 className="mt-4 font-display text-4xl font-semibold tracking-tight text-amber-950 sm:text-5xl">
+          <h1 className="mt-4 font-display text-4xl font-semibold tracking-tight text-amber-950 dark:text-amber-50 sm:text-5xl">
             Oups, quelque chose s&apos;est mal passé
           </h1>
-          <p className="mx-auto mt-5 max-w-lg text-base text-amber-900/80 sm:text-lg">
+          <p className="mx-auto mt-5 max-w-lg text-base text-amber-900/80 dark:text-amber-100/75 sm:text-lg">
             Nous avons rencontré un problème inattendu. Vous pouvez réessayer, retourner
             à l&apos;accueil, ou nous contacter si le problème persiste.
           </p>

@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server"
 import { createClient } from "@/lib/supabase/server"
 import { hasServerSupabaseEnv } from "@/lib/supabase/config"
+import { requireRoles } from "@/lib/auth/admin-api"
+import { INTERNAL_ROLES } from "@/lib/auth/roles"
 
 const MOCK_ALERTS = [
   { productId: "1", name: "Poulet", stock: 3, threshold: 10, status: "critical" },
@@ -9,6 +11,9 @@ const MOCK_ALERTS = [
 ]
 
 export async function GET() {
+  const guard = await requireRoles(INTERNAL_ROLES)
+  if (!guard.ok) return guard.response
+
   if (!hasServerSupabaseEnv()) {
     return NextResponse.json({ alerts: MOCK_ALERTS, source: "mock" })
   }

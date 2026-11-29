@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+<title>Diagramme de Gantt — Modèle ESPRIT — Jannat Bloudan</title>
+  <style>
+    @page { size: A4 landscape; margin: 12mm; }
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 11px; color: #000; padding: 16px; }
+    h1 { font-size: 14px; text-align: center; margin: 0 0 4px; }
+    .meta { text-align: center; font-size: 11px; margin-bottom: 12px; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #000; padding: 4px 6px; vertical-align: middle; }
+    th { background: #d9d9d9; font-weight: bold; text-align: center; }
+    td.num { text-align: center; width: 28px; }
+    td.task { width: 220px; font-size: 10px; }
+    td.month { width: calc((100% - 248px) / 6); height: 22px; padding: 0; }
+    .bar-analyse { background: #4472c4; }
+    .bar-conception { background: #5b9bd5; }
+    .bar-dev { background: #70ad47; }
+    .bar-test { background: #ffc000; }
+    .bar-deploy { background: #c00000; }
+    .bar-maint { background: #92d050; }
+    .bar-doc { background: #7030a0; color: #fff; }
+    .legend { margin-top: 10px; font-size: 10px; }
+    .legend span { margin-right: 14px; }
+    .sw { display: inline-block; width: 12px; height: 10px; vertical-align: middle; margin-right: 4px; border: 1px solid #333; }
+    .note { margin-top: 8px; font-size: 10px; font-style: italic; }
+  </style>
+</head>
+<body>
+  <h1>Diagramme de Gantt — Plan de travail PFE</h1>
+  <p class="meta">
+    <strong>Projet :</strong> Plateforme digitale de gestion restaurant &amp; commande multi-canal — Jannat Bloudan<br />
+    <strong>Stagiaire :</strong> Eya Yahmadi &nbsp;|&nbsp;
+    <strong>Période :</strong> 01/01/2026 — 30/06/2026 (6 mois)
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>N°</th>
+        <th>Phase / Tâche</th>
+        <th>Janvier 2026</th>
+        <th>Février 2026</th>
+        <th>Mars 2026</th>
+        <th>Avril 2026</th>
+        <th>Mai 2026</th>
+        <th>Juin 2026</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="num">1</td>
+        <td class="task">Analyse de l'existant (WhatsApp, fiches menu) &amp; cahier des charges</td>
+        <td class="month bar-analyse"></td>
+        <td class="month"></td>
+        <td class="month"></td>
+        <td class="month"></td>
+        <td class="month"></td>
+        <td class="month"></td>
+      </tr>
+      <tr>
+        <td class="num">2</td>
+        <td class="task">Conception architecture (monolithe modulaire + Supabase) &amp; modèle de données</td>
+        <td class="month bar-conception"></td>
+        <td class="month bar-conception"></td>
+        <td class="month"></td>
+        <td class="month"></td>
+        <td class="month"></td>
+        <td class="month"></td>
+      </tr>
+      <tr>
+        <td class="num">3</td>
+        <td class="task">Mise en place environnement (Next.js, Git, Supabase, Vercel)</td>
+        <td class="month"></td>
+        <td class="month bar-conception"></td>
+        <td class="month"></td>
+        <td class="month"></td>
+        <td class="month"></td>
+        <td class="month"></td>
+      </tr>
+      <tr>
+        <td class="num">4</td>
+        <td class="task">Base de données : migrations PostgreSQL, auth, RLS</td>
+        <td class="month"></td>
+        <td class="month bar-dev"></td>
+        <td class="month bar-dev"></td>
+        <td class="month"></td>
+        <td class="month"></td>
+        <td class="month"></td>
+      </tr>
+      <tr>
+        <td class="num">5</td>
+        <td class="task">Admin &amp; catalogue unifié (source de vérité menu)</td>
+        <td class="month"></td>
+        <td class="month"></td>
+        <td class="month bar-dev"></td>
+        <td class="month"></td>
+        <td class="month"></td>
+        <td class="month"></td>
+      </tr>
+      <tr>
+        <td class="num">6</td>
+        <td class="task">Site public, API menu live, multilingue (FR/DE/AR/EN)</td>
+        <td class="month"></td>
+        <td class="month"></td>
+        <td class="month bar-dev"></td>
+        <td class="month bar-dev"></td>
+        <td class="month"></td>
+        <td class="month"></td>
+      </tr>
+      <tr>
+        <td class="num">7</td>
+        <td class="task">Menu QR table : scan, panier, commande (remplace WhatsApp)</td>
+        <td class="month"></td>
+        <td class="month"></td>
+        <td class="month"></td>
+        <td class="month bar-dev"></td>
+        <td class="month"></td>
+        <td class="month"></td>
+      </tr>
+      <tr>
+        <td class="num">8</td>
+        <td class="task">Stations production (cuisine, bar, shisha) &amp; temps réel</td>
+        <td class="month"></td>
+        <td class="month"></td>
+        <td class="month"></td>
+        <td class="month bar-dev"></td>
+        <td class="month bar-dev"></td>
+        <td class="month"></td>
+      </tr>
+      <tr>
+        <td class="num">9</td>
+        <td class="task">Interfaces staff : serveur, POS, caisse</td>
+        <td class="month"></td>
+        <td class="month"></td>
+        <td class="month"></td>
+        <td class="month"></td>
+        <td class="month bar-dev"></td>
+        <td class="month"></td>
+      </tr>
+      <tr>
+        <td class="num">10</td>
+        <td class="task">Livraison &amp; paiement en ligne (Stripe)</td>
+        <td class="month"></td>
+        <td class="month"></td>
+        <td class="month"></td>
+        <td class="month"></td>
+        <td class="month bar-dev"></td>
+        <td class="month"></td>
+      </tr>
+      <tr>
+        <td class="num">11</td>
+        <td class="task">Tests d'intégration &amp; recette (pré-production)</td>
+        <td class="month"></td>
+        <td class="month"></td>
+        <td class="month"></td>
+        <td class="month"></td>
+        <td class="month bar-test"></td>
+        <td class="month"></td>
+      </tr>
+      <tr>
+        <td class="num">12</td>
+        <td class="task">Premier hébergement production (Vercel + Supabase prod)</td>
+        <td class="month"></td>
+        <td class="month"></td>
+        <td class="month"></td>
+        <td class="month"></td>
+        <td class="month bar-deploy"></td>
+        <td class="month"></td>
+      </tr>
+      <tr>
+        <td class="num">13</td>
+        <td class="task">Maintenance corrective sur site hébergé (bugs, build, sync menu)</td>
+        <td class="month"></td>
+        <td class="month"></td>
+        <td class="month"></td>
+        <td class="month"></td>
+        <td class="month"></td>
+        <td class="month bar-maint"></td>
+      </tr>
+      <tr>
+        <td class="num">14</td>
+        <td class="task">Amélioration continue (UX QR, perf, cache) — en parallèle</td>
+        <td class="month"></td>
+        <td class="month"></td>
+        <td class="month"></td>
+        <td class="month"></td>
+        <td class="month"></td>
+        <td class="month bar-maint"></td>
+      </tr>
+      <tr>
+        <td class="num">15</td>
+        <td class="task">Tests d'acceptation sur URL production</td>
+        <td class="month"></td>
+        <td class="month"></td>
+        <td class="month"></td>
+        <td class="month"></td>
+        <td class="month"></td>
+        <td class="month bar-test"></td>
+      </tr>
+      <tr>
+        <td class="num">16</td>
+        <td class="task">Rédaction rapport PFE, documentation &amp; préparation soutenance</td>
+        <td class="month"></td>
+        <td class="month"></td>
+        <td class="month"></td>
+        <td class="month"></td>
+        <td class="month"></td>
+        <td class="month bar-doc"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="legend">
+    <span><i class="sw bar-analyse"></i>Analyse</span>
+    <span><i class="sw bar-conception"></i>Conception</span>
+    <span><i class="sw bar-dev"></i>Développement</span>
+    <span><i class="sw bar-test"></i>Tests</span>
+    <span><i class="sw bar-deploy"></i>Hébergement</span>
+    <span><i class="sw bar-maint"></i>Maintenance / amélioration</span>
+    <span><i class="sw bar-doc"></i>Documentation &amp; soutenance</span>
+  </p>
+  <p class="note">Note : à partir du déploiement production (mai), les tâches 13–15 se déroulent en parallèle sur le site en ligne.</p>
+</body>
+</html>

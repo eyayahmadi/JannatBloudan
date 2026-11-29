@@ -23,6 +23,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
 import { Label } from "@/components/ui/label"
+import { invalidateMenuCacheClient } from "@/lib/menu/invalidate-menu-cache-client"
 
 type Product = {
   id: string
@@ -139,6 +140,7 @@ export default function InventoryPage() {
         setAdjustModal(null)
         setAdjustQty(0)
         setAdjustReason("")
+        invalidateMenuCacheClient()
       }
     } catch {
       /* ignore */
@@ -158,6 +160,7 @@ export default function InventoryPage() {
         setProducts((prev) =>
           prev.map((p) => (p.id === product.id ? { ...p, is_available: !p.is_available } : p)),
         )
+        invalidateMenuCacheClient()
       }
     } catch {
       /* ignore */

@@ -29,6 +29,7 @@ import { useRealtimeOrders, type KitchenOrderInput } from "@/lib/hooks/useRealti
 import { useNotifications } from "@/lib/hooks/useNotifications"
 import { cashierAudience } from "@/lib/notifications/audience"
 import { useMenuCatalog } from "@/lib/hooks/useMenuCatalog"
+import { useI18n } from "@/lib/i18n/context"
 import { StaffMenuPicker } from "@/components/menu/StaffMenuPicker"
 import {
   mergeStaffCartLine,
@@ -70,9 +71,10 @@ function saveDaily(d: DailySummary) {
 }
 
 export default function PosPage() {
+  const { locale } = useI18n()
   const { addOrder } = useRealtimeOrders()
   const { add: addNotification } = useNotifications()
-  const { catalog, data: menuData, loading: menuLoading } = useMenuCatalog({ pollMs: 15_000 })
+  const { catalog, data: menuData, loading: menuLoading } = useMenuCatalog({ locale, pollMs: 15_000 })
 
   const [ticket, setTicket] = useState<TicketLine[]>([])
   const [ticketNumber, setTicketNumber] = useState(() =>

@@ -1,0 +1,68 @@
+{
+  "version": "2.0.0",
+  "description": "Catalogue DataOps, MLOps & AgentOps — sources ERP, lignage, modèles évalués et gouvernance (sans secrets).",
+  "dataSources": [
+    { "id": "orders", "table": "orders", "pii": "medium", "ragSource": true, "freshnessSla": "realtime" },
+    { "id": "order_items", "table": "order_items", "pii": "none", "ragSource": false, "freshnessSla": "realtime" },
+    { "id": "payments", "table": "payments", "pii": "medium", "ragSource": false, "freshnessSla": "realtime" },
+    { "id": "products", "table": "products", "pii": "none", "ragSource": false, "owner": "menu-service", "freshnessSla": "realtime" },
+    { "id": "categories", "table": "categories", "pii": "none", "ragSource": false, "owner": "menu-service", "freshnessSla": "realtime" },
+    { "id": "reservations", "table": "reservations", "pii": "high", "ragSource": false, "owner": "reservation-service", "freshnessSla": "realtime" },
+    { "id": "reviews", "table": "reviews", "pii": "low", "ragSource": true, "freshnessSla": "near-realtime" },
+    { "id": "audit_logs", "table": "audit_logs", "pii": "medium", "ragSource": false, "freshnessSla": "realtime" },
+    { "id": "client_memory", "table": "client_memory", "pii": "medium", "ragSource": true, "freshnessSla": "realtime" }
+  ],
+  "lineageModule": "lib/dataops/lineage.ts",
+  "embeddingPipeline": {
+    "script": "scripts/ingest-embeddings.mjs",
+    "model": "text-embedding-3-small",
+    "dimensions": 1536,
+    "targetTable": "client_memory_embeddings",
+    "matchRpc": "match_client_memory",
+    "vectorBackend": "pgvector"
+  },
+  "mlModels": [
+    {
+      "id": "sales-forecast-seasonal-ols",
+      "version": "2.0.0",
+      "rollbackVersion": "seasonal-naive-j7-v1.0",
+      "module": "lib/ml/sales-forecast-model.ts",
+      "endpoint": "/api/ai/forecast",
+      "validation": "chronological-80-20-no-leakage",
+      "metrics": ["MAE", "RMSE", "WAPE", "improvementVsBaselinePct"],
+      "purpose": "Prevision chiffre d'affaires journalier et volume commandes"
+    },
+    {
+      "id": "anomaly-zscore-detector",
+      "version": "1.2.0",
+      "module": "lib/ops/devops-dataops-mlops.ts",
+      "endpoint": "/api/admin/ops-hub",
+      "purpose": "Detection d'anomalies montants commandes (Z-score > 2.2)"
+    },
+    {
+      "id": "embeddings-openai",
+      "provider": "openai",
+      "envKey": "OPENAI_API_KEY",
+      "purpose": "RAG client memory"
+    },
+    {
+      "id": "ocr-supplier",
+      "provider": "openai",
+      "envKey": "OCR_API_KEY",
+      "purpose": "Supplier invoice OCR"
+    },
+    {
+      "id": "chatbot-llm",
+      "provider": "openai",
+      "envKey": "OPENAI_API_KEY",
+      "promptRegistry": "lib/ai/agentops.ts",
+      "purpose": "Public chatbot & Admin executive copilot with AgentOps guardrails"
+    }
+  ],
+  "observabilityTables": ["agent_executions", "agent_feedback", "audit_logs"],
+  "schedules": {
+    "ingestRecommended": "0 3 * * *",
+    "biRefreshRecommended": "realtime-on-demand",
+    "forecastRetrainRecommended": "0 4 * * 1"
+  }
+}

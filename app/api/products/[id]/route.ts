@@ -1,6 +1,8 @@
 import { createClient } from "@/lib/supabase/server"
 import { type NextRequest, NextResponse } from "next/server"
 import { isProductListedInCatalog } from "@/lib/menu/menu-visibility"
+import { invalidateMenuCache } from "@/lib/menu/menu-catalog-service"
+import { createServiceRoleClient, requireAdmin, requireRoles } from "@/lib/auth/admin-api"
 
 export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
@@ -38,9 +40,11 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
 }
 
 export async function PATCH(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const guard = await requireRoles(["ADMIN", "STAFF"])
+  if (!guard.ok) return guard.response
   try {
     const { id } = await params
-    const supabase = await createClient()
+    const supabase = createServiceRoleClient()
     const body = await request.json()
 
     const { data, error } = await supabase.from("products").update(body).eq("id", id).select().single()
@@ -49,6 +53,7 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
       return NextResponse.json({ error: error.message }, { status: 500 })
     }
 
+    invalidateMenuCache()
     return NextResponse.json({ product: data })
   } catch (error) {
     return NextResponse.json({ error: "Erreur serveur" }, { status: 500 })
@@ -56,15 +61,18 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
 }
 
 export async function DELETE(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const guard = await requireAdmin()
+  if (!guard.ok) return guard.response
   try {
     const { id } = await params
-    const supabase = await createClient()
+    const supabase = createServiceRoleClient()
     const { error } = await supabase.from("products").delete().eq("id", id)
 
     if (error) {
       return NextResponse.json({ error: error.message }, { status: 500 })
     }
 
+    invalidateMenuCache()
     return NextResponse.json({ message: "Produit supprimé" })
   } catch (error) {
     return NextResponse.json({ error: "Erreur serveur" }, { status: 500 })

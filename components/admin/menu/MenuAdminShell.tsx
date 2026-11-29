@@ -3,27 +3,52 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { cn } from "@/lib/utils"
+import { useI18n } from "@/lib/i18n/context"
+import type { Locale } from "@/lib/i18n/config"
 
-const TABS = [
-  { href: "/admin/menu/products", label: "Produkte", icon: "🍽️" },
-  { href: "/admin/menu/categories", label: "Kategorien", icon: "📂" },
-  { href: "/admin/menu/homepage", label: "Startseite", icon: "🏠" },
-  { href: "/admin/menu/extras", label: "Extras", icon: "✨" },
-  { href: "/admin/menu/variants", label: "Varianten", icon: "📐" },
-  { href: "/admin/menu/recommendations", label: "Empfehlungen", icon: "💡" },
-] as const
+const TABS: Array<{ href: string; icon: string; labels: Record<Locale, string> }> = [
+  { href: "/admin/menu/products", icon: "🍽️", labels: { fr: "Produits", en: "Products", de: "Produkte", ar: "المنتجات" } },
+  { href: "/admin/menu/categories", icon: "📂", labels: { fr: "Catégories", en: "Categories", de: "Kategorien", ar: "الفئات" } },
+  { href: "/admin/menu/homepage", icon: "🏠", labels: { fr: "Accueil QR", en: "QR Home", de: "Startseite", ar: "واجهة QR" } },
+  { href: "/admin/menu/extras", icon: "✨", labels: { fr: "Extras", en: "Extras", de: "Extras", ar: "الإضافات" } },
+  { href: "/admin/menu/variants", icon: "📐", labels: { fr: "Variantes", en: "Variants", de: "Varianten", ar: "الأحجام" } },
+  { href: "/admin/menu/recommendations", icon: "💡", labels: { fr: "Recommandations", en: "Recommendations", de: "Empfehlungen", ar: "التوصيات" } },
+]
+
+const SHELL_COPY: Record<Locale, { eyebrow: string; subtitle: string; defaultTitle: string }> = {
+  fr: {
+    eyebrow: "Gestion du Menu",
+    defaultTitle: "Menu Jannat Bloudan",
+    subtitle: "Carte, prix, images, variantes et recommandations — synchronisés en direct sur tous les canaux.",
+  },
+  en: {
+    eyebrow: "Menu Management",
+    defaultTitle: "Jannat Bloudan Menu",
+    subtitle: "Menu items, prices, images, variants and recommendations — live across QR, Web, POS and Waiter.",
+  },
+  de: {
+    eyebrow: "Menüverwaltung",
+    defaultTitle: "Jannat Bloudan Menü",
+    subtitle: "Speisekarte, Preise, Bilder, Varianten und Empfehlungen — live auf allen Kanälen.",
+  },
+  ar: {
+    eyebrow: "إدارة القائمة",
+    defaultTitle: "قائمة جنة بلودان",
+    subtitle: "الأصناف، الأسعار، الصور، الأحجام والتوصيات — متزامنة لحظياً في قائمة QR والموقع والكاشير.",
+  },
+}
 
 export function MenuAdminShell({ children, title }: { children: React.ReactNode; title?: string }) {
   const pathname = usePathname()
+  const { locale } = useI18n()
+  const copy = SHELL_COPY[locale] ?? SHELL_COPY.fr
 
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-widest text-amber-700/70">Menu Management</p>
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-white">{title ?? "Jannat Bloudan Menu"}</h1>
-        <p className="mt-1 text-sm text-slate-500">
-          Speisekarte, Preise, Bilder, Varianten und Empfehlungen — live im QR-Menü.
-        </p>
+        <p className="text-xs font-semibold uppercase tracking-widest text-amber-700/70">{copy.eyebrow}</p>
+        <h1 className="text-2xl font-bold text-slate-900 dark:text-white">{title ?? copy.defaultTitle}</h1>
+        <p className="mt-1 text-sm text-slate-500">{copy.subtitle}</p>
       </div>
 
       <nav className="flex gap-2 overflow-x-auto pb-1">
@@ -41,7 +66,7 @@ export function MenuAdminShell({ children, title }: { children: React.ReactNode;
               )}
             >
               <span>{tab.icon}</span>
-              {tab.label}
+              {tab.labels[locale] ?? tab.labels.fr}
             </Link>
           )
         })}

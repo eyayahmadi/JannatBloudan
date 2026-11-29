@@ -93,10 +93,18 @@ type SidebarItem = {
   id: AccountSectionId
   label: string
   icon: LucideIcon
+  group: "main" | "order" | "history" | "account"
   badge?: "nouveau" | "important"
   authOnly?: boolean
   danger?: boolean
 }
+
+const ACCOUNT_NAV_GROUPS: Array<{ id: SidebarItem["group"]; label: string }> = [
+  { id: "main", label: "Principal" },
+  { id: "order", label: "Commander & Réserver" },
+  { id: "history", label: "Activité & Historique" },
+  { id: "account", label: "Mon compte" },
+]
 
 function navBadgeLabel(b: NonNullable<SidebarItem["badge"]>): string {
   if (b === "nouveau") return "Nouveau"
@@ -105,31 +113,31 @@ function navBadgeLabel(b: NonNullable<SidebarItem["badge"]>): string {
 
 function navBadgeClass(b: NonNullable<SidebarItem["badge"]>): string {
   if (b === "nouveau") {
-    return "border border-[color:var(--lux-gold)]/40 bg-[color:var(--lux-gold)]/15 text-[color:var(--lux-bordeaux)]"
+    return "border border-[color:var(--lux-gold)]/40 bg-[color:var(--lux-gold)]/15 text-[color:var(--lux-bordeaux)] dark:text-[color:var(--lux-gold-bright)]"
   }
-  return "border border-[color:var(--lux-bordeaux)]/30 bg-[color:var(--lux-bordeaux)]/10 text-[color:var(--lux-bordeaux)]"
+  return "border border-[color:var(--lux-bordeaux)]/30 bg-[color:var(--lux-bordeaux)]/10 text-[color:var(--lux-bordeaux)] dark:border-amber-300/30 dark:bg-amber-300/10 dark:text-amber-200"
 }
 
 const SIDEBAR_ITEMS: SidebarItem[] = [
-  { id: "overview", label: "Vue d'ensemble", icon: LayoutDashboard },
-  { id: "order", label: "Commander maintenant", icon: ShoppingCart },
-  { id: "menu", label: "Voir le menu", icon: BookOpen },
-  { id: "reorder", label: "Recommander dernière commande", icon: RotateCcw },
-  { id: "recommendations", label: "Mes recommandations", icon: Sparkles, badge: "nouveau" },
-  { id: "promotions", label: "Promotions & réductions", icon: Tag, badge: "important" },
-  { id: "scan-table", label: "Scanner table (QR)", icon: QrCode },
-  { id: "reserve-table", label: "Réserver une table", icon: CalendarDays },
-  { id: "reserve-event", label: "Réserver un événement", icon: PartyPopper, badge: "nouveau" },
-  { id: "orders", label: "Voir mes commandes", icon: Package },
-  { id: "reservations", label: "Voir mes réservations", icon: CalendarCheck },
-  { id: "tickets", label: "Voir mes tickets événements", icon: Ticket, badge: "nouveau" },
-  { id: "invoices", label: "Voir mes factures", icon: FileText, badge: "important" },
-  { id: "addresses", label: "Gérer mes adresses", icon: MapPin },
-  { id: "profile", label: "Modifier mon profil", icon: UserRoundPen },
-  { id: "favorites", label: "Mes favoris", icon: Heart },
-  { id: "loyalty", label: "Mes points fidélité", icon: Gift },
-  { id: "notifications", label: "Mes notifications", icon: Bell, badge: "important" },
-  { id: "logout", label: "Se déconnecter", icon: LogOut, danger: true, authOnly: true },
+  { id: "overview", label: "Vue d'ensemble", icon: LayoutDashboard, group: "main" },
+  { id: "recommendations", label: "Mes recommandations", icon: Sparkles, group: "main", badge: "nouveau" },
+  { id: "promotions", label: "Promotions & réductions", icon: Tag, group: "main", badge: "important" },
+  { id: "order", label: "Commander maintenant", icon: ShoppingCart, group: "order" },
+  { id: "menu", label: "Voir le menu", icon: BookOpen, group: "order" },
+  { id: "reorder", label: "Recommander dernière commande", icon: RotateCcw, group: "order" },
+  { id: "scan-table", label: "Scanner table (QR)", icon: QrCode, group: "order" },
+  { id: "reserve-table", label: "Réserver une table", icon: CalendarDays, group: "order" },
+  { id: "reserve-event", label: "Réserver un événement", icon: PartyPopper, group: "order", badge: "nouveau" },
+  { id: "orders", label: "Voir mes commandes", icon: Package, group: "history" },
+  { id: "reservations", label: "Voir mes réservations", icon: CalendarCheck, group: "history" },
+  { id: "tickets", label: "Voir mes tickets événements", icon: Ticket, group: "history", badge: "nouveau" },
+  { id: "invoices", label: "Voir mes factures", icon: FileText, group: "history", badge: "important" },
+  { id: "loyalty", label: "Mes points fidélité", icon: Gift, group: "account" },
+  { id: "favorites", label: "Mes favoris", icon: Heart, group: "account" },
+  { id: "addresses", label: "Gérer mes adresses", icon: MapPin, group: "account" },
+  { id: "profile", label: "Modifier mon profil", icon: UserRoundPen, group: "account" },
+  { id: "notifications", label: "Mes notifications", icon: Bell, group: "account", badge: "important" },
+  { id: "logout", label: "Se déconnecter", icon: LogOut, group: "account", danger: true, authOnly: true },
 ]
 
 export default function AccountPage() {
@@ -208,50 +216,61 @@ export default function AccountPage() {
   }
 
   const renderSidebarNav = (className?: string) => (
-    <nav className={cn("flex flex-col gap-0.5 p-2", className)} aria-label="Sections du compte client">
-      {visibleNav.map((item) => {
-        const Icon = item.icon
-        const active = activeSection === item.id
-        const badge = item.badge
+    <nav className={cn("flex flex-col gap-3 p-2.5", className)} aria-label="Sections du compte client">
+      {ACCOUNT_NAV_GROUPS.map((group) => {
+        const groupItems = visibleNav.filter((i) => i.group === group.id)
+        if (groupItems.length === 0) return null
         return (
-          <button
-            key={item.id}
-            type="button"
-            onClick={() => selectNav(item.id)}
-            className={cn(
-              "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm transition duration-200",
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--lux-gold)]/45",
-              item.danger
-                ? "text-red-700 hover:bg-red-50/90"
-                : active
-                  ? "bg-[color:var(--lux-bordeaux)]/12 font-semibold text-[color:var(--lux-bordeaux)] shadow-[inset_3px_0_0_0_var(--lux-gold)]"
-                  : "text-amber-950/90 hover:bg-[color:var(--lux-bordeaux)]/[0.06]",
-            )}
-          >
-            <span
-              className={cn(
-                "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg",
-                active && !item.danger
-                  ? "bg-[color:var(--lux-gold)]/25 text-[color:var(--lux-bordeaux)]"
-                  : item.danger
-                    ? "bg-red-100/80 text-red-700"
-                    : "bg-[color:var(--lux-gold)]/15 text-[color:var(--lux-bordeaux)]",
-              )}
-            >
-              <Icon className="h-[1.05rem] w-[1.05rem]" strokeWidth={1.75} />
-            </span>
-            <span className="min-w-0 flex-1 leading-snug">{item.label}</span>
-            {badge ? (
-              <span
-                className={cn(
-                  "shrink-0 rounded-full px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide",
-                  navBadgeClass(badge),
-                )}
-              >
-                {navBadgeLabel(badge)}
-              </span>
-            ) : null}
-          </button>
+          <div key={group.id} className="space-y-0.5">
+            <p className="px-3 pb-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-amber-900/45 dark:text-amber-200/45">
+              {group.label}
+            </p>
+            {groupItems.map((item) => {
+              const Icon = item.icon
+              const active = activeSection === item.id
+              const badge = item.badge
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => selectNav(item.id)}
+                  className={cn(
+                    "flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-sm transition-all duration-150",
+                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--lux-gold)]/45",
+                    item.danger
+                      ? "text-red-700 hover:bg-red-50/90 dark:text-red-400 dark:hover:bg-red-950/30"
+                      : active
+                        ? "bg-[color:var(--suite-sidebar-active)] font-semibold text-[#FFF9F0] shadow-xs"
+                        : "text-amber-950/85 hover:bg-amber-900/[0.06] dark:text-amber-100/80 dark:hover:bg-white/[0.05]",
+                  )}
+                >
+                  <span
+                    className={cn(
+                      "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg",
+                      active && !item.danger
+                        ? "bg-white/15 text-[#F8E2B0]"
+                        : item.danger
+                          ? "bg-red-100/80 text-red-700 dark:bg-red-950/50 dark:text-red-400"
+                          : "bg-[color:var(--lux-gold)]/15 text-[color:var(--lux-bordeaux)] dark:bg-amber-200/10 dark:text-amber-200",
+                    )}
+                  >
+                    <Icon className="h-4 w-4" strokeWidth={1.75} />
+                  </span>
+                  <span className="min-w-0 flex-1 truncate leading-snug">{item.label}</span>
+                  {badge ? (
+                    <span
+                      className={cn(
+                        "shrink-0 rounded-full px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide",
+                        active ? "bg-white/20 text-[#FFF9F0]" : navBadgeClass(badge),
+                      )}
+                    >
+                      {navBadgeLabel(badge)}
+                    </span>
+                  ) : null}
+                </button>
+              )
+            })}
+          </div>
         )
       })}
     </nav>
@@ -645,19 +664,19 @@ export default function AccountPage() {
             {/* Desktop sidebar — Outlook-style folder pane */}
             <aside
               className={cn(
-                "hidden lg:flex lg:w-[272px] lg:shrink-0 lg:flex-col",
-                "sticky top-24 max-h-[calc(100vh-7rem)] rounded-2xl border border-[color:var(--lux-bordeaux)]/10",
-                "bg-gradient-to-b from-[color:var(--lux-cream)]/95 via-white to-[color:var(--lux-sand)]/25",
+                "hidden lg:flex lg:w-[292px] lg:shrink-0 lg:flex-col overflow-hidden",
+                "sticky top-24 max-h-[calc(100vh-7rem)] rounded-2xl border border-[color:var(--lux-bordeaux)]/10 dark:border-amber-200/10",
+                "bg-gradient-to-b from-[color:var(--lux-cream)]/95 via-white to-[color:var(--lux-sand)]/25 dark:from-card dark:via-card dark:to-card",
                 "shadow-[var(--lux-shadow-soft)]",
               )}
             >
-              <div className="border-b border-amber-900/10 px-4 py-4">
-                <p className="font-display text-sm font-semibold text-[color:var(--lux-bordeaux)]">Portail client</p>
-                <p className="mt-0.5 text-xs text-amber-900/55">Jannat Bloudan</p>
+              <div className="border-b border-amber-900/10 px-4 py-4 dark:border-amber-200/10">
+                <p className="font-display text-sm font-semibold text-[color:var(--lux-bordeaux)] dark:text-[color:var(--lux-gold-bright)]">Portail client</p>
+                <p className="mt-0.5 text-xs text-amber-900/55 dark:text-amber-200/55">Jannat Bloudan</p>
               </div>
-              <ScrollArea className="flex-1">
+              <div className="flex-1 overflow-y-auto overflow-x-hidden">
                 {renderSidebarNav()}
-              </ScrollArea>
+              </div>
             </aside>
 
             {/* Main column */}

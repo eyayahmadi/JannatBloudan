@@ -17,6 +17,18 @@ function slugify(s: string) {
 function buildProductRow(body: Record<string, unknown>, name: string, slug?: string) {
   const tags = normalizeProductTags(body.tags)
   const legacy = syncLegacyFieldsFromTags(tags)
+  const isAvailable = body.is_available !== false
+  const rawStock = body.stock_quantity
+  const parsedStock =
+    rawStock !== undefined && rawStock !== null && String(rawStock).trim() !== ""
+      ? Number(rawStock)
+      : NaN
+  const stockQuantity =
+    Number.isFinite(parsedStock) && parsedStock > 0
+      ? Math.floor(parsedStock)
+      : isAvailable
+        ? 100
+        : 0
   return {
     name,
     slug: slug ?? slugify(name) + "-" + Date.now().toString(36),
@@ -25,8 +37,8 @@ function buildProductRow(body: Record<string, unknown>, name: string, slug?: str
     price: Number(body.price) || 0,
     category_id: body.category_id ?? null,
     image_url: body.image_url ?? null,
-    stock_quantity: Number(body.stock_quantity) || 0,
-    is_available: body.is_available !== false,
+    stock_quantity: stockQuantity,
+    is_available: isAvailable,
     is_archived: !!body.is_archived,
     display_order: Number(body.display_order) || 0,
     name_ar: body.name_ar ?? null,

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server"
 import { createClient } from "@/lib/supabase/server"
 import { hasServerSupabaseEnv, getSupabaseProjectRef } from "@/lib/supabase/config"
 import { getLiveMenuCatalog } from "@/lib/menu/menu-catalog-service"
+import { isApiGatewayEnabled, apiGatewayBaseUrl } from "@/lib/microservices/gateway"
 
 export const dynamic = "force-dynamic"
 
@@ -18,7 +19,8 @@ export async function GET() {
     {
       ok: !error,
       error,
-      menu_source: "live-catalog",
+      menu_source: isApiGatewayEnabled() ? "menu-service-via-gateway" : "live-catalog",
+      api_gateway: isApiGatewayEnabled() ? apiGatewayBaseUrl() : null,
       supabase_project: getSupabaseProjectRef(),
       deploy_commit: process.env.VERCEL_GIT_COMMIT_SHA ?? null,
       category_count: categories.length,

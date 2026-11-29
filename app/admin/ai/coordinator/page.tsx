@@ -1,341 +1,481 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useCallback, useEffect, useMemo, useState } from "react"
 import Link from "next/link"
 import {
-  Brain,
   Activity,
-  ArrowRight,
-  Play,
-  Pause,
-  CheckCircle2,
   AlertTriangle,
-  RefreshCw,
-  Zap,
-  Network,
-  Clock,
-  Shield,
+  ArrowRight,
   BarChart3,
+  Bot,
+  Brain,
+  CheckCircle2,
+  Clock,
+  MessageCircle,
+  Network,
+  Package,
+  Play,
+  RefreshCw,
+  Shield,
+  Sparkles,
+  Zap,
   type LucideIcon,
 } from "lucide-react"
 import { RequireAuth } from "@/components/auth/RequireAuth"
-import { PageShell } from "@/components/site/PageShell"
-import { SiteHeader } from "@/components/site/SiteHeader"
-import { SiteFooter } from "@/components/site/SiteFooter"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { cn } from "@/lib/utils"
 
-type AgentNode = {
+type AgentDomain = "client" | "operations" | "finance" | "orchestration"
+
+type CoordinatedAgent = {
   id: string
   name: string
   shortName: string
+  domain: AgentDomain
+  maturity: "live" | "poc"
   status: "active" | "idle" | "warning"
-  health: number
   lastRun: string
   metric: string
-  href: string
-  icon: LucideIcon
+  health: number
+  endpoint: string
+  page: string | null
+  executions: number
+  avgLatencyMs: number | null
 }
 
-type CommEvent = {
+type CoordinatorEvent = {
   id: string
   timestamp: string
   from: string
   to: string
   type: "alert" | "sync" | "trigger" | "query" | "prediction"
   message: string
+  live: boolean
 }
 
-type DependencyLink = {
-  from: string
-  to: string
-  label: string
-  color: string
+type Finding = {
+  severity: "info" | "warning" | "success"
+  agent: string
+  summary: string
+  href: string
 }
 
-const AGENTS: AgentNode[] = [
-  { id: "recommendation", name: "Agent Recommandation", shortName: "Recommandation", status: "active", health: 97, lastRun: "il y a 30s", metric: "847 reco.", href: "/admin/ai/recommendations", icon: Brain },
-  { id: "chatbot", name: "Agent Chatbot", shortName: "Chatbot", status: "active", health: 99, lastRun: "il y a 5s", metric: "1 204 conv.", href: "/admin/ai", icon: Zap },
-  { id: "stock", name: "Agent Stock Predictif", shortName: "Stock", status: "active", health: 78, lastRun: "il y a 2m", metric: "3 alertes", href: "/admin/ai/stock", icon: AlertTriangle },
-  { id: "pricing", name: "Agent Pricing Dynamique", shortName: "Pricing", status: "active", health: 92, lastRun: "il y a 1m", metric: "+12% rev.", href: "/admin/ai/pricing", icon: Zap },
-  { id: "anomalies", name: "Agent Detection Anomalies", shortName: "Anomalies", status: "active", health: 88, lastRun: "il y a 45s", metric: "12 alertes", href: "/admin/ai/anomalies", icon: Shield },
-  { id: "kitchen", name: "Agent Optimisation Cuisine", shortName: "Cuisine", status: "active", health: 95, lastRun: "il y a 1m", metric: "18% + rapide", href: "/admin/ai/kitchen", icon: Clock },
-  { id: "analytics", name: "Agent Analytics & BI", shortName: "Analytics", status: "active", health: 94, lastRun: "il y a 90s", metric: "12 insights", href: "/admin/ai/analytics", icon: BarChart3 },
-  { id: "marketing", name: "Agent Marketing Intelligent", shortName: "Marketing", status: "active", health: 91, lastRun: "il y a 3m", metric: "5 campagnes", href: "/admin/ai/marketing", icon: Zap },
-  { id: "loyalty", name: "Agent Fidelite", shortName: "Fidelite", status: "active", health: 94, lastRun: "il y a 2m", metric: "2 340 membres", href: "/admin/ai/loyalty", icon: Zap },
-  { id: "sentiment", name: "Agent Analyse Sentiment", shortName: "Sentiment", status: "active", health: 96, lastRun: "il y a 1m", metric: "94% positifs", href: "/admin/ai/sentiment", icon: Zap },
-  { id: "forecast", name: "Agent Prevision Business", shortName: "Forecast", status: "active", health: 89, lastRun: "il y a 4m", metric: "Prev. 30j", href: "/admin/ai/forecast", icon: Activity },
-  { id: "vision", name: "Agent Vision IA", shortName: "Vision", status: "active", health: 93, lastRun: "il y a 2m", metric: "156 scans", href: "/admin/ai/vision", icon: Zap },
-  { id: "quality", name: "Agent Qualite", shortName: "Qualite", status: "active", health: 90, lastRun: "il y a 3m", metric: "98% conforme", href: "/admin/ai/quality", icon: CheckCircle2 },
-  { id: "reservation", name: "Agent Reservation", shortName: "Reservation", status: "active", health: 87, lastRun: "il y a 1m", metric: "45 reserv.", href: "/admin/ai/reservation", icon: Clock },
+type CoordinatorPayload = {
+  agents: CoordinatedAgent[]
+  recentEvents: CoordinatorEvent[]
+  systemHealth: {
+    overall: number
+    activeAgents: number
+    liveAgents: number
+    totalAgents: number
+    eventsLast24h: number
+    alertsPending: number
+    ordersToday: number
+    revenueToday: number
+    lowStockCount: number
+    upcomingReservations: number
+    llmConfigured: boolean
+    rushLevel: string
+    loadIndex: number
+    source: string
+  }
+  generatedAt: string
+  latencyMs?: number
+  findings?: Finding[]
+}
+
+const DOMAIN_FILTERS: Array<{ id: "all" | AgentDomain; label: string }> = [
+  { id: "all", label: "Tous les domaines" },
+  { id: "orchestration", label: "Orchestration & Audit" },
+  { id: "client", label: "Relation Client" },
+  { id: "operations", label: "Opérations & Stock" },
+  { id: "finance", label: "Finance & BI" },
 ]
 
-const COMM_LOG: CommEvent[] = [
-  { id: "1", timestamp: "14:32:05", from: "Stock", to: "Pricing", type: "alert", message: "Rupture prevue sur Pistaches — ajuster prix des plats concernes" },
-  { id: "2", timestamp: "14:31:42", from: "Sentiment", to: "Marketing", type: "trigger", message: "Score sentiment en baisse sur Pizza — lancer campagne corrective" },
-  { id: "3", timestamp: "14:30:18", from: "Anomalies", to: "Coordinator", type: "alert", message: "Pic de commandes detecte — alerter Cuisine" },
-  { id: "4", timestamp: "14:29:55", from: "Forecast", to: "Stock", type: "prediction", message: "Prevision forte demande Shawarma ce weekend" },
-  { id: "4b", timestamp: "14:29:20", from: "Analytics", to: "Marketing", type: "sync", message: "Rapport NLG: creneau dessert sous-performant → ajuster campagne push" },
-  { id: "5", timestamp: "14:28:30", from: "Recommandation", to: "Fidelite", type: "sync", message: "Mise a jour profils clients — 234 preferences synchronisees" },
-  { id: "6", timestamp: "14:27:10", from: "Cuisine", to: "Anomalies", type: "query", message: "Temps preparation moyen depasse seuil — investigation en cours" },
-  { id: "7", timestamp: "14:25:45", from: "Marketing", to: "Recommandation", type: "sync", message: "Nouvelle campagne Baklava — ajuster recommendations" },
-  { id: "8", timestamp: "14:24:20", from: "Vision", to: "Qualite", type: "trigger", message: "Image plat non conforme detectee — verification qualite lancee" },
-  { id: "9", timestamp: "14:23:00", from: "Reservation", to: "Cuisine", type: "prediction", message: "32 couverts prevus ce soir — preparer stations supplementaires" },
-  { id: "10", timestamp: "14:21:30", from: "Qualite", to: "Anomalies", type: "alert", message: "Temperature chambre froide hors norme — alerte declenchee" },
+const DEPENDENCY_LINKS = [
+  { from: "Stock", to: "Achats & Pricing", label: "Alertes seuil → réapprovisionnement" },
+  { from: "Chatbot", to: "Recommandation & RAG", label: "Intentions client → plats live" },
+  { from: "Analytics", to: "Copilot & Coordinator", label: "Agrégats CA & commandes 7j" },
+  { from: "Réservation", to: "Cuisine", label: "Charge couverts & événements" },
+  { from: "Anomalies", to: "Audit Logs", label: "Contrôle opérations financières" },
+  { from: "Forecast", to: "Stock", label: "Projection demande 30 jours" },
 ]
 
-const DEPENDENCY_LINKS: DependencyLink[] = [
-  { from: "Stock", to: "Pricing", label: "Ajustement prix sur rupture", color: "bg-amber-100 border-amber-300 text-amber-800 dark:bg-amber-900/30 dark:border-amber-700 dark:text-amber-300" },
-  { from: "Sentiment", to: "Marketing", label: "Campagnes correctives", color: "bg-pink-100 border-pink-300 text-pink-800 dark:bg-pink-900/30 dark:border-pink-700 dark:text-pink-300" },
-  { from: "Forecast", to: "Stock", label: "Previsions demande", color: "bg-cyan-100 border-cyan-300 text-cyan-800 dark:bg-cyan-900/30 dark:border-cyan-700 dark:text-cyan-300" },
-  { from: "Analytics", to: "Marketing", label: "Insights → campagnes", color: "bg-sky-100 border-sky-300 text-sky-800 dark:bg-sky-900/30 dark:border-sky-700 dark:text-sky-300" },
-  { from: "Anomalies", to: "Cuisine", label: "Alertes preparation", color: "bg-red-100 border-red-300 text-red-800 dark:bg-red-900/30 dark:border-red-700 dark:text-red-300" },
-  { from: "Recommandation", to: "Fidelite", label: "Profils synchronises", color: "bg-violet-100 border-violet-300 text-violet-800 dark:bg-violet-900/30 dark:border-violet-700 dark:text-violet-300" },
-  { from: "Marketing", to: "Recommandation", label: "Campagnes actives", color: "bg-rose-100 border-rose-300 text-rose-800 dark:bg-rose-900/30 dark:border-rose-700 dark:text-rose-300" },
-  { from: "Vision", to: "Qualite", label: "Verification visuelle", color: "bg-indigo-100 border-indigo-300 text-indigo-800 dark:bg-indigo-900/30 dark:border-indigo-700 dark:text-indigo-300" },
-  { from: "Reservation", to: "Cuisine", label: "Previsions couverts", color: "bg-emerald-100 border-emerald-300 text-emerald-800 dark:bg-emerald-900/30 dark:border-emerald-700 dark:text-emerald-300" },
-  { from: "Qualite", to: "Anomalies", label: "Alertes conformite", color: "bg-orange-100 border-orange-300 text-orange-800 dark:bg-orange-900/30 dark:border-orange-700 dark:text-orange-300" },
-  { from: "Chatbot", to: "Recommandation", label: "Requetes clients", color: "bg-blue-100 border-blue-300 text-blue-800 dark:bg-blue-900/30 dark:border-blue-700 dark:text-blue-300" },
-]
-
-const EVENT_STYLES: Record<CommEvent["type"], { bg: string; text: string; label: string }> = {
-  alert: { bg: "bg-red-100 dark:bg-red-900/40", text: "text-red-700 dark:text-red-300", label: "Alerte" },
-  sync: { bg: "bg-blue-100 dark:bg-blue-900/40", text: "text-blue-700 dark:text-blue-300", label: "Sync" },
-  trigger: { bg: "bg-purple-100 dark:bg-purple-900/40", text: "text-purple-700 dark:text-purple-300", label: "Trigger" },
-  query: { bg: "bg-slate-100 dark:bg-slate-700/40", text: "text-slate-700 dark:text-slate-300", label: "Query" },
-  prediction: { bg: "bg-emerald-100 dark:bg-emerald-900/40", text: "text-emerald-700 dark:text-emerald-300", label: "Prediction" },
+const AGENT_ICONS: Record<string, LucideIcon> = {
+  coordinator: Network,
+  chatbot: MessageCircle,
+  stock: Package,
+  analytics: BarChart3,
+  anomaly: Shield,
+  reservation: Clock,
+  recommendation: Brain,
+  memory: Sparkles,
+  kitchen: Activity,
+  pricing: Zap,
 }
 
-function getHealthColor(h: number) {
-  if (h >= 90) return "bg-emerald-500"
-  if (h >= 75) return "bg-amber-500"
-  return "bg-red-500"
+const EVENT_BADGE: Record<CoordinatorEvent["type"], { label: string; variant: "destructive" | "info" | "gold" | "secondary" | "success" }> = {
+  alert: { label: "Alerte", variant: "destructive" },
+  sync: { label: "Sync", variant: "info" },
+  trigger: { label: "Trigger", variant: "gold" },
+  query: { label: "Contrôle", variant: "secondary" },
+  prediction: { label: "Prévision", variant: "success" },
 }
 
-function getHealthTrack(h: number) {
-  if (h >= 90) return "bg-emerald-100 dark:bg-emerald-900/30"
-  if (h >= 75) return "bg-amber-100 dark:bg-amber-900/30"
-  return "bg-red-100 dark:bg-red-900/30"
+function formatClock(iso: string): string {
+  try {
+    return new Date(iso).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", second: "2-digit" })
+  } catch {
+    return ""
+  }
 }
 
 export default function CoordinatorPage() {
-  const [loading, setLoading] = useState(false)
-  const [runSuccess, setRunSuccess] = useState(false)
-  const [paused, setPaused] = useState(false)
-  const [data, setData] = useState<any>(null)
+  const [data, setData] = useState<CoordinatorPayload | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [runningAgent, setRunningAgent] = useState<string | null>(null)
+  const [lastRunLatency, setLastRunLatency] = useState<number | null>(null)
+  const [findings, setFindings] = useState<Finding[]>([])
+  const [domainFilter, setDomainFilter] = useState<"all" | AgentDomain>("all")
 
-  useEffect(() => {
-    fetch("/api/ai/coordinator")
-      .then((r) => r.ok ? r.json() : null)
-      .then(setData)
-      .catch(() => null)
+  const loadCoordinator = useCallback(async () => {
+    try {
+      const res = await fetch("/api/ai/coordinator")
+      if (res.ok) {
+        const json = (await res.json()) as CoordinatorPayload
+        setData(json)
+      }
+    } finally {
+      setLoading(false)
+    }
   }, [])
 
-  const activeCount = AGENTS.filter((a) => a.status === "active").length
-  const avgHealth = Math.round(AGENTS.reduce((s, a) => s + a.health, 0) / AGENTS.length)
+  useEffect(() => {
+    void loadCoordinator()
+  }, [loadCoordinator])
 
-  const handleRunAll = async () => {
-    setLoading(true)
-    await new Promise((r) => setTimeout(r, 2200))
-    setLoading(false)
-    setRunSuccess(true)
-    setTimeout(() => setRunSuccess(false), 3000)
+  const runOrchestration = async (agentId?: string) => {
+    const key = agentId ?? "all"
+    setRunningAgent(key)
+    try {
+      const res = await fetch("/api/ai/coordinator", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ agentId: key }),
+      })
+      if (res.ok) {
+        const json = (await res.json()) as CoordinatorPayload
+        setData(json)
+        setLastRunLatency(json.latencyMs ?? null)
+        setFindings(json.findings ?? [])
+      }
+    } finally {
+      setRunningAgent(null)
+    }
   }
+
+  const filteredAgents = useMemo(() => {
+    const list = data?.agents ?? []
+    if (domainFilter === "all") return list
+    return list.filter((a) => a.domain === domainFilter)
+  }, [data, domainFilter])
+
+  const health = data?.systemHealth
 
   return (
     <RequireAuth roles={["ADMIN"]}>
-      <PageShell className="bg-slate-50 dark:bg-slate-950">
-        <SiteHeader backHref="/admin/ai" backLabel="AI Hub" hideMainNav />
+      <div className="space-y-6">
+        {/* Executive Command Header */}
+        <Card className="overflow-hidden border-0 bg-[linear-gradient(135deg,#1E1612_0%,#3B281C_55%,#744E36_100%)] text-[#FFF9F0] shadow-[var(--elevation-md)]">
+          <CardContent className="p-6 sm:p-8">
+            <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+              <div className="flex items-start gap-4">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-[#D9B76A]/45">
+                  <Network className="h-6 w-6 text-[#F8E2B0]" />
+                </div>
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h1 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+                      Orchestrateur Multi-Agents IA
+                    </h1>
+                    <Badge variant="gold" className="border-[#D9B76A]/45 bg-[#D9B76A]/20 text-[#F8E2B0]">
+                      {health?.source === "supabase" ? "Connecté Live" : "Mode local"}
+                    </Badge>
+                  </div>
+                  <p className="mt-1 text-sm text-[#E5D6C3]">
+                    Supervision temps réel de la flotte d&apos;agents spécialistes, diagnostics croisés et traçabilité d&apos;exécution.
+                  </p>
+                </div>
+              </div>
 
-        <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
-          {/* Page Header */}
-          <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-600 to-purple-700 shadow-lg shadow-violet-500/30">
-                <Network className="h-6 w-6 text-white" />
+              <div className="flex flex-wrap items-center gap-2.5">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  asChild
+                  className="border-white/20 bg-white/10 text-[#FFF9F0] hover:bg-white/20"
+                >
+                  <Link href="/admin/copilot">
+                    <Bot className="h-4 w-4" />
+                    Ouvrir Copilot
+                  </Link>
+                </Button>
+                <Button
+                  size="sm"
+                  variant="gold"
+                  loading={runningAgent === "all"}
+                  onClick={() => void runOrchestration()}
+                >
+                  <Play className="h-4 w-4" />
+                  Exécuter cycle multi-agents
+                </Button>
+              </div>
+            </div>
+
+            {/* Live Health Telemetry Row */}
+            <div className="mt-6 grid grid-cols-2 gap-4 border-t border-white/12 pt-6 sm:grid-cols-3 lg:grid-cols-5">
+              <div>
+                <p className="text-xs font-medium text-[#D6C3AE]">Santé globale</p>
+                <p className="mt-1 font-display text-3xl font-bold">
+                  {health ? health.overall : "—"}
+                  <span className="text-base font-normal text-[#D6C3AE]">/100</span>
+                </p>
               </div>
               <div>
-                <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-                  Agent Coordinator
-                </h1>
-                <p className="text-sm text-slate-500 dark:text-slate-400">
-                  Cerveau central — orchestration de tous les agents IA
+                <p className="text-xs font-medium text-[#D6C3AE]">Agents Live / Total</p>
+                <p className="mt-1 font-display text-3xl font-bold">
+                  {health ? health.liveAgents : "—"}
+                  <span className="text-base font-normal text-[#D6C3AE]">/{health ? health.totalAgents : "—"}</span>
+                </p>
+              </div>
+              <div>
+                <p className="text-xs font-medium text-[#D6C3AE]">Commandes aujourd&apos;hui</p>
+                <p className="mt-1 font-display text-3xl font-bold">
+                  {health ? health.ordersToday : "—"}
+                </p>
+              </div>
+              <div>
+                <p className="text-xs font-medium text-[#D6C3AE]">CA du jour</p>
+                <p className="mt-1 font-display text-3xl font-bold text-[#F8E2B0]">
+                  {health ? `${health.revenueToday.toFixed(0)} €` : "—"}
+                </p>
+              </div>
+              <div>
+                <p className="text-xs font-medium text-[#D6C3AE]">Alertes en attente</p>
+                <p className="mt-1 font-display text-3xl font-bold text-amber-300">
+                  {health ? health.alertsPending : "—"}
                 </p>
               </div>
             </div>
-            <div className="flex items-center gap-3">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setPaused(!paused)}
-                className={paused ? "border-red-300 text-red-600" : ""}
-              >
-                {paused ? <Play className="mr-2 h-4 w-4" /> : <Pause className="mr-2 h-4 w-4" />}
-                {paused ? "Reprendre" : "Pause systeme"}
-              </Button>
-              <Button
-                size="sm"
-                onClick={handleRunAll}
-                disabled={loading}
-                className="bg-gradient-to-r from-violet-600 to-purple-600 text-white shadow-lg shadow-violet-500/25 hover:from-violet-700 hover:to-purple-700"
-              >
-                {loading ? (
-                  <RefreshCw className="mr-2 h-4 w-4 animate-spin" />
-                ) : runSuccess ? (
-                  <CheckCircle2 className="mr-2 h-4 w-4" />
-                ) : (
-                  <Play className="mr-2 h-4 w-4" />
-                )}
-                {loading ? "Execution..." : runSuccess ? "Succes!" : "Executer tous les agents"}
-              </Button>
-            </div>
-          </div>
+          </CardContent>
+        </Card>
 
-          {/* Health Overview */}
-          <Card className="mb-8 overflow-hidden border-0 bg-gradient-to-br from-violet-600 via-purple-600 to-indigo-700 text-white shadow-xl shadow-violet-500/20">
-            <CardContent className="p-8">
-              <div className="grid grid-cols-2 gap-6 sm:grid-cols-4 lg:grid-cols-5">
-                <div className="col-span-2 sm:col-span-1">
-                  <p className="mb-1 text-sm font-medium text-violet-200">Sante globale</p>
-                  <p className="text-5xl font-black tracking-tight">{avgHealth}<span className="text-2xl font-bold text-violet-300">/100</span></p>
-                </div>
-                <div>
-                  <p className="mb-1 text-sm font-medium text-violet-200">Agents actifs</p>
-                  <p className="text-4xl font-bold">{activeCount}<span className="text-lg text-violet-300">/{AGENTS.length}</span></p>
-                </div>
-                <div>
-                  <p className="mb-1 text-sm font-medium text-violet-200">Evenements 24h</p>
-                  <p className="text-4xl font-bold">1 847</p>
-                </div>
-                <div>
-                  <p className="mb-1 text-sm font-medium text-violet-200">Alertes resolues</p>
-                  <p className="text-4xl font-bold text-emerald-300">38</p>
-                </div>
-                <div>
-                  <p className="mb-1 text-sm font-medium text-violet-200">Alertes en attente</p>
-                  <p className="text-4xl font-bold text-amber-300">3</p>
-                </div>
+        {/* Live Cycle Findings (shown after real POST orchestration run) */}
+        {findings.length > 0 ? (
+          <Card className="border-[color:var(--lux-gold)]/40 bg-[#FAF6F0]/80 dark:bg-card">
+            <CardHeader className="pb-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <CardTitle className="flex items-center gap-2 text-base">
+                  <CheckCircle2 className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
+                  Résultat du cycle d&apos;orchestration
+                </CardTitle>
+                {lastRunLatency !== null ? (
+                  <Badge variant="success">Exécuté en {lastRunLatency} ms · journalisé</Badge>
+                ) : null}
               </div>
+            </CardHeader>
+            <CardContent className="grid grid-cols-1 gap-3 md:grid-cols-2">
+              {findings.map((f, idx) => (
+                <Link
+                  key={idx}
+                  href={f.href}
+                  className="group flex items-start justify-between gap-3 rounded-xl border border-amber-900/10 bg-white p-3.5 transition hover:border-[color:var(--lux-gold)]/55 dark:border-amber-200/10 dark:bg-white/[0.03]"
+                >
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      <Badge
+                        variant={
+                          f.severity === "warning"
+                            ? "warning"
+                            : f.severity === "success"
+                              ? "success"
+                              : "info"
+                        }
+                      >
+                        {f.agent}
+                      </Badge>
+                    </div>
+                    <p className="mt-1.5 text-sm text-amber-950 dark:text-amber-50">{f.summary}</p>
+                  </div>
+                  <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+                </Link>
+              ))}
+            </CardContent>
+          </Card>
+        ) : null}
+
+        {/* Domain Filter Pills */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap gap-1.5">
+            {DOMAIN_FILTERS.map((f) => (
+              <button
+                key={f.id}
+                type="button"
+                onClick={() => setDomainFilter(f.id)}
+                className={cn(
+                  "rounded-full px-3.5 py-1.5 text-xs font-semibold transition",
+                  domainFilter === f.id
+                    ? "bg-[color:var(--suite-sidebar-active)] text-[#FFF9F0] shadow-xs"
+                    : "border border-amber-900/12 bg-white text-amber-950/75 hover:border-[color:var(--lux-gold)]/50 dark:border-amber-200/12 dark:bg-card dark:text-amber-100/80",
+                )}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
+          <Button variant="outline" size="sm" onClick={() => void loadCoordinator()} disabled={loading}>
+            <RefreshCw className={cn("h-4 w-4", loading && "animate-spin")} />
+            Actualiser
+          </Button>
+        </div>
+
+        {/* Agent Fleet Grid */}
+        {loading ? (
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <div key={i} className="skeleton-warm h-44 rounded-2xl" />
+            ))}
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {filteredAgents.map((agent) => {
+              const Icon = AGENT_ICONS[agent.id] ?? Sparkles
+              return (
+                <Card key={agent.id} className="flex flex-col justify-between p-5">
+                  <div>
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-center gap-3">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[color:var(--lux-gold)]/15 text-[color:var(--lux-gold-deep)] dark:text-[color:var(--lux-gold-bright)]">
+                          <Icon className="h-5 w-5" />
+                        </span>
+                        <div className="min-w-0">
+                          <p className="truncate font-semibold text-amber-950 dark:text-amber-50">
+                            {agent.name}
+                          </p>
+                          <p className="text-xs text-muted-foreground">{agent.lastRun}</p>
+                        </div>
+                      </div>
+                      <Badge variant={agent.maturity === "live" ? "success" : "secondary"}>
+                        {agent.maturity === "live" ? "Live" : "POC"}
+                      </Badge>
+                    </div>
+
+                    <div className="mt-4 flex items-center justify-between text-xs">
+                      <span className="font-medium text-amber-950/85 dark:text-amber-100/85">
+                        {agent.metric}
+                      </span>
+                      <span className="font-semibold text-muted-foreground">{agent.health}%</span>
+                    </div>
+                    <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[#EFE7DB] dark:bg-white/10">
+                      <div
+                        className={cn(
+                          "h-full rounded-full transition-all duration-300",
+                          agent.status === "warning"
+                            ? "bg-amber-500"
+                            : "bg-gradient-to-r from-[#744E36] to-[#D9B76A]",
+                        )}
+                        style={{ width: `${agent.health}%` }}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="mt-4 flex items-center justify-between gap-2 border-t border-amber-900/8 pt-3 dark:border-amber-200/8">
+                    <button
+                      type="button"
+                      disabled={runningAgent !== null}
+                      onClick={() => void runOrchestration(agent.id)}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[color:var(--lux-bordeaux)] transition hover:underline disabled:opacity-50 dark:text-[color:var(--lux-gold-bright)]"
+                    >
+                      <Play className="h-3.5 w-3.5" />
+                      {runningAgent === agent.id ? "Exécution…" : "Lancer diagnostic"}
+                    </button>
+                    {agent.page ? (
+                      <Link
+                        href={agent.page}
+                        className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground transition hover:text-foreground"
+                      >
+                        Ouvrir
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
+                    ) : null}
+                  </div>
+                </Card>
+              )
+            })}
+          </div>
+        )}
+
+        {/* Bottom 2-Column: Inter-Agent Bus + Dependency Map */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <Card className="lg:col-span-2">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2 text-base">
+                <Activity className="h-4 w-4 text-[color:var(--lux-gold-deep)] dark:text-[color:var(--lux-gold-bright)]" />
+                Flux inter-agents en direct
+              </CardTitle>
+              <CardDescription>
+                Événements générés dynamiquement depuis l&apos;état opérationnel réel du restaurant.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-2.5">
+              {(data?.recentEvents ?? []).map((ev) => {
+                const badge = EVENT_BADGE[ev.type]
+                return (
+                  <div
+                    key={ev.id}
+                    className="flex flex-col gap-2 rounded-xl border border-amber-900/8 bg-[#FAF6F0]/75 p-3.5 dark:border-amber-200/8 dark:bg-white/[0.03] sm:flex-row sm:items-center sm:justify-between"
+                  >
+                    <div className="min-w-0 space-y-1">
+                      <div className="flex flex-wrap items-center gap-2 text-xs">
+                        <Badge variant={badge.variant}>{badge.label}</Badge>
+                        <span className="font-semibold text-amber-950 dark:text-amber-50">
+                          {ev.from} → {ev.to}
+                        </span>
+                      </div>
+                      <p className="text-sm text-amber-950/85 dark:text-amber-100/85">{ev.message}</p>
+                    </div>
+                    <span className="shrink-0 font-mono text-[11px] text-muted-foreground">
+                      {formatClock(ev.timestamp)}
+                    </span>
+                  </div>
+                )
+              })}
             </CardContent>
           </Card>
 
-          {/* Agent Grid */}
-          <div className="mb-8">
-            <h2 className="mb-4 flex items-center gap-2 text-lg font-semibold text-slate-900 dark:text-white">
-              <Activity className="h-5 w-5 text-violet-600" />
-              Agents ({AGENTS.length})
-            </h2>
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {AGENTS.map((agent) => (
-                <Link key={agent.id} href={agent.href}>
-                  <Card className="group relative overflow-hidden border-white/60 bg-gradient-to-br from-white via-slate-50 to-violet-50/30 transition-all hover:shadow-lg hover:-translate-y-0.5 dark:border-slate-800 dark:from-slate-900 dark:via-slate-900 dark:to-violet-950/20">
-                    <CardContent className="p-4">
-                      <div className="mb-3 flex items-center justify-between">
-                        <span className="text-sm font-semibold text-slate-900 dark:text-white">{agent.shortName}</span>
-                        <Badge variant="outline" className="border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
-                          <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                          Actif
-                        </Badge>
-                      </div>
-                      <div className="mb-2">
-                        <div className="mb-1 flex items-center justify-between text-xs">
-                          <span className="text-slate-500 dark:text-slate-400">Sante</span>
-                          <span className="font-semibold text-slate-700 dark:text-slate-300">{agent.health}%</span>
-                        </div>
-                        <div className={`h-2 w-full overflow-hidden rounded-full ${getHealthTrack(agent.health)}`}>
-                          <div
-                            className={`h-full rounded-full ${getHealthColor(agent.health)} transition-all duration-700`}
-                            style={{ width: `${agent.health}%` }}
-                          />
-                        </div>
-                      </div>
-                      <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-                        <span>{agent.lastRun}</span>
-                        <span className="font-medium text-slate-700 dark:text-slate-300">{agent.metric}</span>
-                      </div>
-                    </CardContent>
-                    <div className="absolute inset-x-0 bottom-0 h-0.5 bg-gradient-to-r from-violet-400 via-purple-400 to-indigo-500 opacity-0 transition-opacity group-hover:opacity-100" />
-                  </Card>
-                </Link>
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-base">Chaînes de collaboration</CardTitle>
+              <CardDescription>Interactions principales entre agents spécialistes</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-2.5">
+              {DEPENDENCY_LINKS.map((link) => (
+                <div
+                  key={`${link.from}-${link.to}`}
+                  className="rounded-xl border border-amber-900/10 bg-[#FAF6F0]/70 p-3 dark:border-amber-200/10 dark:bg-white/[0.03]"
+                >
+                  <p className="text-xs font-semibold text-amber-950 dark:text-amber-50">
+                    {link.from} <span className="text-[color:var(--lux-gold-deep)] dark:text-[color:var(--lux-gold-bright)]">→</span> {link.to}
+                  </p>
+                  <p className="mt-0.5 text-xs text-muted-foreground">{link.label}</p>
+                </div>
               ))}
-            </div>
-          </div>
-
-          {/* Communication Log + Dependency Graph */}
-          <div className="mb-8 grid gap-6 lg:grid-cols-5">
-            {/* Communication Log */}
-            <Card className="lg:col-span-3 border-white/60 bg-white/80 backdrop-blur dark:border-slate-800 dark:bg-slate-900/80">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-base">
-                  <Zap className="h-4 w-4 text-violet-600" />
-                  Communication inter-agents
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-3 max-h-[480px] overflow-y-auto pr-1">
-                  {COMM_LOG.map((evt) => {
-                    const style = EVENT_STYLES[evt.type]
-                    return (
-                      <div key={evt.id} className="flex items-start gap-3 rounded-lg border border-slate-100 bg-slate-50/50 p-3 dark:border-slate-800 dark:bg-slate-800/30">
-                        <span className="mt-0.5 shrink-0 text-xs font-mono text-slate-400 dark:text-slate-500 w-16">{evt.timestamp}</span>
-                        <div className="min-w-0 flex-1">
-                          <div className="mb-1 flex flex-wrap items-center gap-1.5">
-                            <span className="font-semibold text-sm text-slate-800 dark:text-slate-200">{evt.from}</span>
-                            <ArrowRight className="h-3.5 w-3.5 text-slate-400 shrink-0" />
-                            <span className="font-semibold text-sm text-slate-800 dark:text-slate-200">{evt.to}</span>
-                            <Badge className={`ml-1 text-[10px] px-1.5 py-0 ${style.bg} ${style.text} border-0`}>
-                              {style.label}
-                            </Badge>
-                          </div>
-                          <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{evt.message}</p>
-                        </div>
-                      </div>
-                    )
-                  })}
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Dependency Graph */}
-            <Card className="lg:col-span-2 border-white/60 bg-white/80 backdrop-blur dark:border-slate-800 dark:bg-slate-900/80">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-base">
-                  <Network className="h-4 w-4 text-purple-600" />
-                  Graphe de dependances
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-2 max-h-[480px] overflow-y-auto pr-1">
-                  {DEPENDENCY_LINKS.map((link, i) => (
-                    <div
-                      key={i}
-                      className={`flex items-center gap-2 rounded-lg border p-2.5 text-xs font-medium ${link.color}`}
-                    >
-                      <span className="font-bold">{link.from}</span>
-                      <ArrowRight className="h-3 w-3 shrink-0 opacity-60" />
-                      <span className="font-bold">{link.to}</span>
-                      <span className="ml-auto text-[10px] opacity-75">{link.label}</span>
-                    </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Success Toast */}
-          {runSuccess && (
-            <div className="fixed bottom-6 right-6 z-50 animate-in slide-in-from-bottom-4 fade-in duration-300">
-              <div className="flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-medium text-white shadow-lg shadow-emerald-500/30">
-                <CheckCircle2 className="h-4 w-4" />
-                Tous les agents ont ete executes avec succes
-              </div>
-            </div>
-          )}
-        </main>
-
-        <SiteFooter />
-      </PageShell>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
     </RequireAuth>
   )
 }

@@ -1,0 +1,22 @@
+name: Docker microservices
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+    paths:
+      - "services/**"
+      - "docker-compose.yml"
+      - "docker-compose.prod.yml"
+
+jobs:
+  build-images:
+    name: docker compose build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create env for build
+        run: cp .env.microservices.build .env.microservices.ci
+      - name: Build stack
+        run: docker compose --env-file .env.microservices.ci build

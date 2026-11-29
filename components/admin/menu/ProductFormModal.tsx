@@ -13,6 +13,8 @@ import { ProductFormRecipePanel } from "@/components/admin/menu/ProductFormRecip
 import { ProductMenuImageUpload } from "@/components/admin/ProductMenuImageUpload"
 import type { ProductMenuStatus } from "@/lib/menu/product-availability-status"
 import { cn } from "@/lib/utils"
+import { useI18n } from "@/lib/i18n/context"
+import type { Locale } from "@/lib/i18n/config"
 
 export type ProductFormState = {
   name: string
@@ -50,16 +52,111 @@ type ProductFormModalProps = {
   onSave: () => void
 }
 
-const TABS = [
-  { id: "general", label: "Allgemein" },
-  { id: "attributes", label: "Attribute" },
-  { id: "variants", label: "Varianten" },
-  { id: "extras", label: "Extras" },
-  { id: "recipe", label: "Rezeptur" },
-  { id: "recommendations", label: "Empfehlungen" },
-] as const
+const TABS: Array<{ id: "general" | "attributes" | "variants" | "extras" | "recipe" | "recommendations"; labels: Record<Locale, string> }> = [
+  { id: "general", labels: { fr: "Général", en: "General", de: "Allgemein", ar: "عام" } },
+  { id: "attributes", labels: { fr: "Attributs", en: "Attributes", de: "Attribute", ar: "الخصائص" } },
+  { id: "variants", labels: { fr: "Variantes", en: "Variants", de: "Varianten", ar: "الأحجام" } },
+  { id: "extras", labels: { fr: "Extras", en: "Extras", de: "Extras", ar: "الإضافات" } },
+  { id: "recipe", labels: { fr: "Recette", en: "Recipe", de: "Rezeptur", ar: "الوصفة" } },
+  { id: "recommendations", labels: { fr: "Recommandations", en: "Recommendations", de: "Empfehlungen", ar: "التوصيات" } },
+]
 
 type TabId = (typeof TABS)[number]["id"]
+
+const FORM_COPY: Record<
+  Locale,
+  {
+    editTitle: string
+    createTitle: string
+    saving: string
+    save: string
+    nameDe: string
+    nameAr: string
+    descDe: string
+    descAr: string
+    price: string
+    stock: string
+    order: string
+    station: string
+    category: string
+    image: string
+    recosLabel: string
+    recosHint: string
+  }
+> = {
+  fr: {
+    editTitle: "Modifier le produit",
+    createTitle: "Nouveau produit",
+    saving: "Enregistrement…",
+    save: "Enregistrer",
+    nameDe: "Nom (DE / principal)",
+    nameAr: "Nom (AR)",
+    descDe: "Description (DE / principale)",
+    descAr: "Description (AR)",
+    price: "Prix (€)",
+    stock: "Stock",
+    order: "Ordre d'affichage",
+    station: "Station",
+    category: "Catégorie",
+    image: "Image du produit",
+    recosLabel: "Produits recommandés (Accompagnements)",
+    recosHint: "Ctrl/Cmd + clic pour sélection multiple",
+  },
+  en: {
+    editTitle: "Edit product",
+    createTitle: "New product",
+    saving: "Saving…",
+    save: "Save",
+    nameDe: "Name (DE / primary)",
+    nameAr: "Name (AR)",
+    descDe: "Description (DE / primary)",
+    descAr: "Description (AR)",
+    price: "Price (€)",
+    stock: "Stock",
+    order: "Display order",
+    station: "Station",
+    category: "Category",
+    image: "Product image",
+    recosLabel: "Recommended products (Pairs well with)",
+    recosHint: "Ctrl/Cmd + click for multi-select",
+  },
+  de: {
+    editTitle: "Produkt bearbeiten",
+    createTitle: "Neues Produkt",
+    saving: "Speichern…",
+    save: "Speichern",
+    nameDe: "Name (DE)",
+    nameAr: "Name (AR)",
+    descDe: "Beschreibung (DE)",
+    descAr: "Beschreibung (AR)",
+    price: "Preis (€)",
+    stock: "Bestand",
+    order: "Sortierung",
+    station: "Station",
+    category: "Kategorie",
+    image: "Produktbild",
+    recosLabel: "Empfohlene Produkte (Passt dazu)",
+    recosHint: "Strg/Cmd + Klick für Mehrfachauswahl",
+  },
+  ar: {
+    editTitle: "تعديل المنتج",
+    createTitle: "منتج جديد",
+    saving: "جارٍ الحفظ…",
+    save: "حفظ",
+    nameDe: "الاسم (الألماني / الرئيسي)",
+    nameAr: "الاسم (بالعربية)",
+    descDe: "الوصف (الألماني / الرئيسي)",
+    descAr: "الوصف (بالعربية)",
+    price: "السعر (€)",
+    stock: "المخزون",
+    order: "الترتيب",
+    station: "المحطة",
+    category: "الفئة",
+    image: "صورة المنتج",
+    recosLabel: "المنتجات الموصى بها",
+    recosHint: "اضغط Ctrl/Cmd للاختيار المتعدد",
+  },
+}
 
 function serializeForm(form: ProductFormState): string {
   return JSON.stringify({
@@ -83,6 +180,8 @@ export function ProductFormModal({
   onChange,
   onSave,
 }: ProductFormModalProps) {
+  const { locale } = useI18n()
+  const copy = FORM_COPY[locale] ?? FORM_COPY.fr
   const [tab, setTab] = useState<TabId>("general")
   const nameInputRef = useRef<HTMLInputElement>(null)
   const initialSnapshotRef = useRef("")
@@ -112,7 +211,7 @@ export function ProductFormModal({
     <AdminFormModalShell
       open={open}
       onClose={onClose}
-      title={editingId ? "Produkt bearbeiten" : "Neues Produkt"}
+      title={editingId ? copy.editTitle : copy.createTitle}
       titleId="product-form-title"
       subtitle={editingName}
       size="xl"
@@ -129,14 +228,14 @@ export function ProductFormModal({
                 tab === t.id ? "bg-amber-600 text-white" : "text-slate-600 hover:bg-slate-100 dark:text-slate-300",
               )}
             >
-              {t.label}
+              {t.labels[locale] ?? t.labels.fr}
             </button>
           ))}
         </div>
       }
       footer={
         <Button type="button" className="w-full" disabled={saving || !form.name.trim()} onClick={onSave}>
-          {saving ? "Speichern…" : "Speichern"}
+          {saving ? copy.saving : copy.save}
         </Button>
       }
     >
@@ -145,20 +244,20 @@ export function ProductFormModal({
           <>
             <div className="grid gap-6 sm:grid-cols-2">
               <div className="space-y-2">
-                <Label>Name (DE)</Label>
+                <Label>{copy.nameDe}</Label>
                 <Input ref={nameInputRef} value={form.name} onChange={(e) => onChange({ name: e.target.value })} />
               </div>
               <div className="space-y-2">
-                <Label>Name (AR)</Label>
+                <Label>{copy.nameAr}</Label>
                 <Input value={form.name_ar} onChange={(e) => onChange({ name_ar: e.target.value })} dir="rtl" />
               </div>
             </div>
             <div className="space-y-2">
-              <Label>Beschreibung (DE)</Label>
+              <Label>{copy.descDe}</Label>
               <Textarea value={form.description} onChange={(e) => onChange({ description: e.target.value })} rows={3} />
             </div>
             <div className="space-y-2">
-              <Label>Beschreibung (AR)</Label>
+              <Label>{copy.descAr}</Label>
               <Textarea
                 value={form.description_ar}
                 onChange={(e) => onChange({ description_ar: e.target.value })}
@@ -166,17 +265,26 @@ export function ProductFormModal({
                 dir="rtl"
               />
             </div>
-            <div className="grid gap-6 sm:grid-cols-3">
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               <div className="space-y-2">
-                <Label>Preis (€)</Label>
+                <Label>{copy.price}</Label>
                 <Input type="number" step="0.01" value={form.price} onChange={(e) => onChange({ price: e.target.value })} />
               </div>
               <div className="space-y-2">
-                <Label>Sortierung</Label>
+                <Label>{copy.stock}</Label>
+                <Input
+                  type="number"
+                  min="0"
+                  value={form.stock_quantity}
+                  onChange={(e) => onChange({ stock_quantity: e.target.value })}
+                />
+              </div>
+              <div className="space-y-2">
+                <Label>{copy.order}</Label>
                 <Input type="number" value={form.display_order} onChange={(e) => onChange({ display_order: e.target.value })} />
               </div>
               <div className="space-y-2">
-                <Label>Station</Label>
+                <Label>{copy.station}</Label>
                 <select
                   className="w-full rounded-md border px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-800"
                   value={form.station}
@@ -189,7 +297,7 @@ export function ProductFormModal({
               </div>
             </div>
             <div className="space-y-2">
-              <Label>Kategorie</Label>
+              <Label>{copy.category}</Label>
               <select
                 className="w-full rounded-md border px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-800"
                 value={form.category_id}
@@ -204,7 +312,7 @@ export function ProductFormModal({
               </select>
             </div>
             <div className="space-y-2">
-              <Label>Produktbild</Label>
+              <Label>{copy.image}</Label>
               <ProductMenuImageUpload compact value={form.image_url} onChange={(url) => onChange({ image_url: url })} />
             </div>
           </>
@@ -227,7 +335,7 @@ export function ProductFormModal({
 
         {tab === "recommendations" ? (
           <div className="space-y-2">
-            <Label>Empfohlene Produkte (Passt dazu)</Label>
+            <Label>{copy.recosLabel}</Label>
             <select
               multiple
               className="h-48 w-full rounded-md border px-2 py-1 text-sm dark:border-slate-600 dark:bg-slate-800"
@@ -242,7 +350,7 @@ export function ProductFormModal({
                 </option>
               ))}
             </select>
-            <p className="text-xs text-slate-500">Strg/Cmd + Klick für Mehrfachauswahl</p>
+            <p className="text-xs text-slate-500">{copy.recosHint}</p>
           </div>
         ) : null}
       </div>

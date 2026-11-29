@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server"
 import { createClient } from "@/lib/supabase/server"
 import { hasServerSupabaseEnv } from "@/lib/supabase/config"
+import { requireAdmin, requireRoles } from "@/lib/auth/admin-api"
 
 const MOCK_SETTINGS: Record<string, unknown> = {
-  "restaurant.name": "Joseph Bechara",
+  "restaurant.name": "Jannat Bloudan",
   "restaurant.currency": "EUR",
   "restaurant.tva_rate": 0.19,
   "ai.chatbot_enabled": true,
@@ -11,6 +12,9 @@ const MOCK_SETTINGS: Record<string, unknown> = {
 }
 
 export async function GET(request: Request) {
+  const guard = await requireRoles(["ADMIN", "CASHIER"])
+  if (!guard.ok) return guard.response
+
   const { searchParams } = new URL(request.url)
   const category = searchParams.get("category")
   const key = searchParams.get("key")
@@ -46,6 +50,9 @@ export async function GET(request: Request) {
 }
 
 export async function PATCH(request: Request) {
+  const guard = await requireAdmin()
+  if (!guard.ok) return guard.response
+
   try {
     const body = await request.json()
     const updates: Array<{ key: string; value: unknown; description?: string; category?: string }> =

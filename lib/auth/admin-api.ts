@@ -47,8 +47,9 @@ export async function getCurrentSessionUser() {
       },
     },
   })
-  const { data } = await supabase.auth.getSession()
-  return data.session?.user ?? null
+  const { data, error } = await supabase.auth.getUser()
+  if (error) return null
+  return data.user ?? null
 }
 
 /**

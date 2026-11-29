@@ -1,0 +1,5 @@
+# Cron VPS (crontab -e) — exemples DataOps (adapter chemins)
+# Ingestion RAG nocturne légère (limite pour éviter coût OpenAI)
+# 0 3 * * * cd /opt/jannat/pfe-main && node --env-file=.env.production.local scripts/ingest-embeddings.mjs --limit 50 >> /var/log/jannat-rag.log 2>&1
+# Rapport agents hebdomadaire
+# 0 8 * * 1 cd /opt/jannat/pfe-main && node --env-file=.env.production.local scripts/dataops/agent-ops-report.mjs

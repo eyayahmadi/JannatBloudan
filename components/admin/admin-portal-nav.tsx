@@ -63,6 +63,7 @@ export type AdminPortalNavItem = {
 export type AdminPortalNavGroup = {
   id: string
   label: string
+  icon: LucideIcon
   items: AdminPortalNavItem[]
 }
 
@@ -70,6 +71,7 @@ export const ADMIN_PORTAL_NAV: AdminPortalNavGroup[] = [
   {
     id: "overview",
     label: "Vue d'ensemble",
+    icon: LayoutDashboard,
     items: [
       { id: "dash", label: "Dashboard principal", href: "/admin", icon: LayoutDashboard },
       { id: "alerts", label: "Alertes intelligentes", href: "/admin#portal-alerts", icon: AlertTriangle },
@@ -79,6 +81,7 @@ export const ADMIN_PORTAL_NAV: AdminPortalNavGroup[] = [
   {
     id: "catalog",
     label: "Catalogue & achats",
+    icon: UtensilsCrossed,
     items: [
       { id: "menu", label: "Menu", href: "/admin/menu", icon: UtensilsCrossed, matchPrefix: true },
       { id: "menu-products", label: "Produits", href: "/admin/menu/products", icon: Package, matchPrefix: true },
@@ -98,6 +101,7 @@ export const ADMIN_PORTAL_NAV: AdminPortalNavGroup[] = [
   {
     id: "ops",
     label: "Commandes & opérations",
+    icon: ClipboardList,
     items: [
       { id: "orders", label: "Commandes (POS)", href: "/pos", icon: ClipboardList, matchPrefix: true },
       { id: "qr", label: "Tables QR", href: "/admin/tables-qr", icon: QrCode, matchPrefix: true },
@@ -111,6 +115,7 @@ export const ADMIN_PORTAL_NAV: AdminPortalNavGroup[] = [
   {
     id: "finance",
     label: "Caisse & finance",
+    icon: Wallet,
     items: [
       { id: "caisse", label: "Caisse", href: "/caisse", icon: Wallet, matchPrefix: true },
       { id: "payments", label: "Paiements", href: "/admin/finance", icon: CreditCard, matchPrefix: true },
@@ -125,6 +130,7 @@ export const ADMIN_PORTAL_NAV: AdminPortalNavGroup[] = [
   {
     id: "events",
     label: "Réservations & événements",
+    icon: CalendarDays,
     items: [
       { id: "res-ai", label: "Réservations", href: "/admin/ai/reservation", icon: CalendarDays, matchPrefix: true },
       { id: "cal", label: "Calendrier", href: "/admin/events/calendar", icon: CalendarRange, matchPrefix: true },
@@ -138,6 +144,7 @@ export const ADMIN_PORTAL_NAV: AdminPortalNavGroup[] = [
   {
     id: "hr",
     label: "Personnel",
+    icon: Users,
     items: [
       { id: "staff", label: "Employés", href: "/admin/staff", icon: Users, matchPrefix: true },
       { id: "roles", label: "Rôles & permissions", href: "/admin/users", icon: UserCog, matchPrefix: true },
@@ -149,6 +156,7 @@ export const ADMIN_PORTAL_NAV: AdminPortalNavGroup[] = [
   {
     id: "crm",
     label: "Clients & CRM",
+    icon: HeartHandshake,
     items: [
       { id: "clients", label: "Clients", href: "/admin/users", icon: HeartHandshake, matchPrefix: true },
       { id: "loyalty", label: "Fidélité", href: "/admin/ai/loyalty", icon: Gift, matchPrefix: true },
@@ -160,7 +168,10 @@ export const ADMIN_PORTAL_NAV: AdminPortalNavGroup[] = [
   {
     id: "intel",
     label: "Intelligence & analytics",
+    icon: Sparkles,
     items: [
+      { id: "bi-studio", label: "Studio BI & Décisions", href: "/admin/bi", icon: BarChart3, badge: "new", matchPrefix: true },
+      { id: "ops-hub", label: "DevOps · DataOps · MLOps", href: "/admin/ops-hub", icon: Activity, badge: "new", matchPrefix: true },
       { id: "insights", label: "Insights ops", href: "/admin/insights", icon: Lightbulb, matchPrefix: true },
       { id: "menu-eng", label: "Menu engineering", href: "/admin/ai/menu-engineering", icon: UtensilsCrossed, matchPrefix: true },
       { id: "stock-ai", label: "Prévision stock", href: "/admin/ai/stock", icon: Package, matchPrefix: true },
@@ -187,6 +198,7 @@ export const ADMIN_PORTAL_NAV: AdminPortalNavGroup[] = [
   {
     id: "settings",
     label: "Paramètres",
+    icon: Settings,
     items: [
       { id: "sys", label: "Paramètres système", href: "/admin/settings", icon: Settings, matchPrefix: true },
       { id: "rest-conf", label: "Configuration restaurant", href: "/admin/settings", icon: Wrench },
@@ -212,4 +224,23 @@ export function isAdminNavItemActive(pathname: string, item: AdminPortalNavItem,
     return pathname === item.href || pathname.startsWith(`${item.href}/`)
   }
   return pathname === item.href
+}
+
+export function findActiveAdminContext(
+  pathname: string,
+  locationHash: string = "",
+): { group: AdminPortalNavGroup | null; item: AdminPortalNavItem | null } {
+  // Prefer most specific (longest href) match first
+  let best: { group: AdminPortalNavGroup; item: AdminPortalNavItem; score: number } | null = null
+  for (const group of ADMIN_PORTAL_NAV) {
+    for (const item of group.items) {
+      if (isAdminNavItemActive(pathname, item, locationHash)) {
+        const score = item.href.length
+        if (!best || score > best.score) {
+          best = { group, item, score }
+        }
+      }
+    }
+  }
+  return best ? { group: best.group, item: best.item } : { group: null, item: null }
 }

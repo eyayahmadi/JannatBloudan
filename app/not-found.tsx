@@ -40,15 +40,15 @@ export default function NotFoundPage() {
             <span className="aurora-ring" aria-hidden />
           </div>
 
-          <p className="text-xs font-semibold uppercase tracking-[0.32em] text-amber-800/70 animate-fade-up">
+          <p className="text-xs font-semibold uppercase tracking-[0.32em] text-amber-800/70 dark:text-amber-200/70 animate-fade-up">
             Erreur 404
           </p>
 
-          <h1 className="mt-4 font-display text-5xl font-semibold tracking-tight text-amber-950 sm:text-6xl md:text-7xl animate-fade-up [animation-delay:80ms]">
+          <h1 className="mt-4 font-display text-5xl font-semibold tracking-tight text-amber-950 dark:text-amber-50 sm:text-6xl md:text-7xl animate-fade-up [animation-delay:80ms]">
             <span className="text-gold">Page</span> introuvable
           </h1>
 
-          <p className="mx-auto mt-5 max-w-xl text-base text-amber-900/80 sm:text-lg animate-fade-up [animation-delay:160ms]">
+          <p className="mx-auto mt-5 max-w-xl text-base text-amber-900/80 dark:text-amber-100/75 sm:text-lg animate-fade-up [animation-delay:160ms]">
             La page que vous cherchez n&apos;existe pas, a été déplacée ou n&apos;est plus
             disponible. Laissez-vous guider vers nos saveurs de Damas.
           </p>

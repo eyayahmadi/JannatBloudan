@@ -2,6 +2,8 @@ import { NextResponse } from "next/server"
 import { createServiceRoleClient, requireAdmin } from "@/lib/auth/admin-api"
 import { hasServerSupabaseEnv } from "@/lib/supabase/config"
 import { invalidateMenuCache } from "@/lib/menu/menu-catalog-service"
+import { proxyBusinessApi } from "@/lib/microservices/bff-proxy"
+import { isMicroservicesPrimary } from "@/lib/microservices/primary-mode"
 
 function slugify(s: string) {
   return s
@@ -24,6 +26,18 @@ export async function POST(request: Request) {
   const name = String(body.name ?? "").trim()
   if (!name) return NextResponse.json({ error: "name requis" }, { status: 400 })
   const slug = body.slug ? String(body.slug) : slugify(name) + "-" + Date.now().toString(36)
+
+  if (isMicroservicesPrimary()) {
+    const proxied = await proxyBusinessApi("/api/categories", {
+      method: "POST",
+      body: { name, slug, section: body.section ?? "food", ...body },
+    })
+    if (proxied) {
+      invalidateMenuCache()
+      return proxied
+    }
+    return NextResponse.json({ error: "Gateway requis en mode MICROSERVICES_PRIMARY" }, { status: 503 })
+  }
   const section = (body.section ?? "food") as string
   const supabase = createServiceRoleClient()
   const { data, error } = await supabase

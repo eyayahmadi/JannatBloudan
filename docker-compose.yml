@@ -1,0 +1,125 @@
+name: jannat-microservices
+
+networks:
+  jannat_net:
+    driver: bridge
+
+services:
+  rabbitmq:
+    networks: [jannat_net]
+    restart: unless-stopped
+    image: rabbitmq:3.13-management-alpine
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    healthcheck:
+      test: rabbitmq-diagnostics -q ping
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+
+  auth-service:
+    build: ./services/auth-service
+    networks: [jannat_net]
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      PORT: "3001"
+      SUPABASE_URL: ${SUPABASE_URL:-}
+      SUPABASE_JWT_SECRET: ${SUPABASE_JWT_SECRET:-}
+      DATABASE_URL: ${AUTH_DATABASE_URL:-}
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3001/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  menu-service:
+    build: ./services/menu-service
+    networks: [jannat_net]
+    restart: unless-stopped
+    ports:
+      - "3002:3002"
+    environment:
+      PORT: "3002"
+      DATABASE_URL: ${MENU_DATABASE_URL:?Set MENU_DATABASE_URL in .env.microservices}
+      INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:-dev-internal-token}
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3002/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  order-service:
+    build: ./services/order-service
+    networks: [jannat_net]
+    restart: unless-stopped
+    ports:
+      - "3003:3003"
+    depends_on:
+      menu-service:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    environment:
+      PORT: "3003"
+      DATABASE_URL: ${ORDER_DATABASE_URL:?Set ORDER_DATABASE_URL}
+      MENU_SERVICE_URL: http://menu-service:3002
+      INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:-dev-internal-token}
+      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3003/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  reservation-service:
+    build: ./services/reservation-service
+    networks: [jannat_net]
+    restart: unless-stopped
+    ports:
+      - "3004:3004"
+    environment:
+      PORT: "3004"
+      DATABASE_URL: ${RESERVATION_DATABASE_URL:?Set RESERVATION_DATABASE_URL}
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3004/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  api-gateway:
+    build: ./services/api-gateway
+    networks: [jannat_net]
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    depends_on:
+      menu-service:
+        condition: service_healthy
+      auth-service:
+        condition: service_started
+      order-service:
+        condition: service_started
+      reservation-service:
+        condition: service_started
+    environment:
+      PORT: "8080"
+      AUTH_SERVICE_URL: http://auth-service:3001
+      MENU_SERVICE_URL: http://menu-service:3002
+      ORDER_SERVICE_URL: http://order-service:3003
+      RESERVATION_SERVICE_URL: http://reservation-service:3004
+      CORS_ORIGIN: ${CORS_ORIGIN:-*}
+      BFF_SERVICE_TOKEN: ${BFF_SERVICE_TOKEN:-${INTERNAL_SERVICE_TOKEN:-dev-internal-token}}
+      INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:-dev-internal-token}
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  rabbitmq_data:

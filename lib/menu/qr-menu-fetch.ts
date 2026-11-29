@@ -1,7 +1,11 @@
 /** Client fetch for canonical live menu — never cached by browser/CDN. */
-export async function fetchLiveMenuCatalog(includeUnavailable = true): Promise<Response> {
+export async function fetchLiveMenuCatalog(
+  includeUnavailable = true,
+  locale?: string,
+): Promise<Response> {
   const qs = new URLSearchParams()
   if (includeUnavailable) qs.set("include_unavailable", "1")
+  if (locale) qs.set("locale", locale)
   qs.set("_", String(Date.now()))
   return fetch(`/api/menu?${qs.toString()}`, {
     cache: "no-store",

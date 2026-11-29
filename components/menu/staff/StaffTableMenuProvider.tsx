@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from "react"
 import { useParams, useRouter } from "next/navigation"
+import { useI18n } from "@/lib/i18n/context"
 import { useMenuCatalog } from "@/lib/hooks/useMenuCatalog"
 import { useResolvedRestaurantTable } from "@/lib/hooks/useResolvedRestaurantTable"
 import { useFloorPlanTables } from "@/lib/hooks/useFloorPlanTables"
@@ -75,9 +76,10 @@ export function useStaffTableMenu() {
 export function StaffTableMenuProvider({ children }: { children: ReactNode }) {
   const { tableId } = useParams<{ tableId: string }>()
   const router = useRouter()
+  const { locale } = useI18n()
   const { effectiveNumber, displayLabel } = useResolvedRestaurantTable(tableId)
   const { tables } = useFloorPlanTables()
-  const { catalog, data: menuData, loading } = useMenuCatalog({ pollMs: 15_000 })
+  const { catalog, data: menuData, loading } = useMenuCatalog({ locale, pollMs: 15_000 })
   const { addOrder } = useRealtimeOrders()
   const { add: addNotification } = useNotifications()
 
@@ -127,15 +129,15 @@ export function StaffTableMenuProvider({ children }: { children: ReactNode }) {
   }, [cart, cartStorageKey])
 
   const menuItems = useMemo(
-    () => catalog.map((p) => mapApiToQrMenuItem(p, menuData?.station_availability ?? [])),
-    [catalog, menuData?.station_availability],
+    () => catalog.map((p) => mapApiToQrMenuItem(p, menuData?.station_availability ?? [], locale)),
+    [catalog, menuData?.station_availability, locale],
   )
 
   const categoryRows = menuData?.categories ?? []
 
   const categoryNavItems = useMemo(
-    () => buildQrCategoryNavItems(categoryRows),
-    [categoryRows],
+    () => buildQrCategoryNavItems(categoryRows, menuItems),
+    [categoryRows, menuItems],
   )
 
   const detailItem = useMemo(

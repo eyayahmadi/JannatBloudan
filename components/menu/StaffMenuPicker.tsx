@@ -11,15 +11,15 @@ import { formatMenuPriceLabel } from "@/lib/menu/menu-display"
 import {
   filterStaffMenu,
   isProductOrderable,
-  staffMenuCategories,
   stationBadgeForProduct,
 } from "@/lib/menu/station-order-block"
 import type { StationAvailability } from "@/lib/stations/availability"
 import type { StaffMenuAddPayload } from "@/lib/menu/staff-cart"
+import { useI18n } from "@/lib/i18n/context"
 
 type StaffMenuPickerProps = {
   catalog: DigitalMenuProduct[]
-  categories: Array<{ name: string; slug: string; section?: string; display_order?: number }>
+  categories: Array<{ name: string; name_ar?: string | null; slug: string; section?: string; display_order?: number }>
   stationAvailability?: StationAvailability[]
   loading?: boolean
   onAdd: (payload: StaffMenuAddPayload) => void
@@ -34,14 +34,72 @@ export function StaffMenuPicker({
   onAdd,
   className,
 }: StaffMenuPickerProps) {
+  const { locale, t } = useI18n()
   const [search, setSearch] = useState("")
-  const [category, setCategory] = useState("Tout")
+  const [categorySlug, setCategorySlug] = useState("all")
   const [customizeProduct, setCustomizeProduct] = useState<DigitalMenuProduct | null>(null)
 
-  const catList = useMemo(() => staffMenuCategories(catalog, categories), [catalog, categories])
+  const allLabel =
+    locale === "de" ? "Alle" : locale === "en" ? "All" : locale === "ar" ? "الكل" : "Tout"
+  const loadingLabel =
+    locale === "de"
+      ? "Menü wird geladen…"
+      : locale === "en"
+        ? "Loading menu…"
+        : locale === "ar"
+          ? "جارٍ تحميل القائمة…"
+          : "Chargement du menu…"
+  const searchPlaceholder =
+    locale === "de"
+      ? "Suchen…"
+      : locale === "en"
+        ? "Search…"
+        : locale === "ar"
+          ? "بحث…"
+          : "Rechercher…"
+  const addLabel =
+    locale === "de"
+      ? "Hinzufügen"
+      : locale === "en"
+        ? "Add"
+        : locale === "ar"
+          ? "إضافة"
+          : t("menu.add", "Ajouter")
+
+  const catOptions = useMemo(() => {
+    const base = [{ slug: "all", label: allLabel }]
+    if (categories.length > 0) {
+      const sorted = [...categories].sort(
+        (a, b) => (a.display_order ?? 0) - (b.display_order ?? 0) || a.name.localeCompare(b.name),
+      )
+      return [
+        ...base,
+        ...sorted.map((c) => ({
+          slug: c.slug,
+          label: locale === "ar" && c.name_ar?.trim() ? c.name_ar.trim() : c.name,
+        })),
+      ]
+    }
+    const slugOrder = new Map<string, { order: number; label: string }>()
+    for (const p of catalog) {
+      if (!slugOrder.has(p.category)) {
+        slugOrder.set(p.category, {
+          order: p.category_display_order ?? 0,
+          label: p.categoryName || p.category,
+        })
+      }
+    }
+    return [
+      ...base,
+      ...Array.from(slugOrder.entries())
+        .sort((a, b) => a[1].order - b[1].order || a[1].label.localeCompare(b[1].label))
+        .map(([slug, meta]) => ({ slug, label: meta.label })),
+    ]
+  }, [catalog, categories, allLabel, locale])
+
   const filtered = useMemo(
-    () => filterStaffMenu(catalog, category, search),
-    [catalog, category, search],
+    () => filterStaffMenu(catalog, categorySlug === "all" ? "Tout" : categorySlug, search),
+    [catalog, categorySlug, search],
   )
 
   const handlePick = (product: DigitalMenuProduct) => {
@@ -59,7 +117,7 @@ export function StaffMenuPicker({
   }
 
   if (loading && catalog.length === 0) {
-    return <p className="text-sm text-slate-500">Menu wird geladen…</p>
+    return <p className="text-sm text-slate-500">{loadingLabel}</p>
   }
 
   return (
@@ -69,25 +127,25 @@ export function StaffMenuPicker({
         <Input
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Suchen…"
+          placeholder={searchPlaceholder}
           className="pl-9"
         />
       </div>
 
       <div className="flex gap-1 overflow-x-auto pb-1">
-        {catList.map((c) => (
+        {catOptions.map((c) => (
           <button
-            key={c}
+            key={c.slug}
             type="button"
-            onClick={() => setCategory(c)}
+            onClick={() => setCategorySlug(c.slug)}
             className={cn(
               "shrink-0 rounded-full px-3 py-1 text-xs font-medium transition",
-              category === c
+              categorySlug === c.slug
                 ? "bg-amber-600 text-white"
                 : "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200",
             )}
           >
-            {c}
+            {c.label}
           </button>
         ))}
       </div>
@@ -95,7 +153,7 @@ export function StaffMenuPicker({
       <div className="grid max-h-[50vh] gap-2 overflow-y-auto sm:grid-cols-2">
         {filtered.map((p) => {
           const orderable = isProductOrderable(p)
-          const badge = stationBadgeForProduct(p, stationAvailability)
+          const badge = stationBadgeForProduct(p, stationAvailability, locale)
           const priceLabel = formatMenuPriceLabel({
             price: p.price,
             hasVariants: p.has_variants,
@@ -169,7 +227,7 @@ export function StaffMenuPicker({
             : null
         }
         onClose={() => setCustomizeProduct(null)}
-        addLabel="Ajouter"
+        addLabel={addLabel}
         onConfirm={(payload) => {
           if (!customizeProduct) return
           onAdd({

@@ -18,7 +18,7 @@ export type AgentExecutionLog = {
   latencyMs?: number
   tokensUsed?: number
   costUsd?: number
-  status?: "success" | "error" | "timeout"
+  status?: "success" | "error" | "timeout" | "blocked"
   errorMessage?: string | null
   userId?: string | null
   modelVersionId?: string | null

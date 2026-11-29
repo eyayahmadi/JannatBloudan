@@ -29,6 +29,7 @@ import {
   audienceForStationsFromItems,
 } from "@/lib/notifications/audience"
 import { useMenuCatalog } from "@/lib/hooks/useMenuCatalog"
+import { useI18n } from "@/lib/i18n/context"
 import { StaffMenuPicker } from "@/components/menu/StaffMenuPicker"
 import {
   mergeStaffCartLine,
@@ -50,9 +51,10 @@ const CHANNEL_LABEL: Record<Channel, string> = {
 }
 
 export default function ServerWalkInPage() {
+  const { locale } = useI18n()
   const { addOrder } = useRealtimeOrders()
   const { add: addNotification } = useNotifications()
-  const { catalog, data: menuData, loading: menuLoading } = useMenuCatalog({ pollMs: 15_000 })
+  const { catalog, data: menuData, loading: menuLoading } = useMenuCatalog({ locale, pollMs: 15_000 })
 
   const [channel, setChannel] = useState<Channel>("takeaway")
   const [customerName, setCustomerName] = useState("")

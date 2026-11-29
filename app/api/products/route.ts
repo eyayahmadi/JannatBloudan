@@ -1,7 +1,8 @@
 import { createClient } from "@/lib/supabase/server"
 import { type NextRequest, NextResponse } from "next/server"
 import { compareMenuCardOrder } from "@/lib/menu/menu-order"
-import { getActiveProducts } from "@/lib/menu/menu-catalog-service"
+import { getActiveProducts, invalidateMenuCache } from "@/lib/menu/menu-catalog-service"
+import { createServiceRoleClient, requireAdmin } from "@/lib/auth/admin-api"
 
 export const dynamic = "force-dynamic"
 
@@ -105,8 +106,10 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+  const guard = await requireAdmin()
+  if (!guard.ok) return guard.response
   try {
-    const supabase = await createClient()
+    const supabase = createServiceRoleClient()
     const body = await request.json()
 
     const { data, error } = await supabase.from("products").insert([body]).select().single()
@@ -115,6 +118,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: error.message }, { status: 500 })
     }
 
+    invalidateMenuCache()
     return NextResponse.json({ product: data }, { status: 201 })
   } catch (error) {
     return NextResponse.json({ error: "Erreur serveur" }, { status: 500 })

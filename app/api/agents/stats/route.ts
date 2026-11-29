@@ -1,8 +1,12 @@
 import { NextResponse } from "next/server"
 import { createClient } from "@/lib/supabase/server"
 import { hasServerSupabaseEnv } from "@/lib/supabase/config"
+import { requireAdmin } from "@/lib/auth/admin-api"
 
 export async function GET(request: Request) {
+  const guard = await requireAdmin()
+  if (!guard.ok) return guard.response
+
   const { searchParams } = new URL(request.url)
   const days = Number(searchParams.get("days") || 30)
 

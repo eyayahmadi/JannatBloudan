@@ -1,4 +1,5 @@
 ﻿import { createClient } from "@/lib/supabase/server"
+import { requireAdmin } from "@/lib/auth/admin-api"
 import { NextResponse } from "next/server"
 
 type StaffRow = {
@@ -117,6 +118,9 @@ const ensureRoleId = async (supabase: any, roleName: string) => {
 }
 
 export async function GET() {
+  const guard = await requireAdmin()
+  if (!guard.ok) return guard.response
+
   try {
     const supabase = await createClient()
     const errors: string[] = []
@@ -202,6 +206,9 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const guard = await requireAdmin()
+  if (!guard.ok) return guard.response
+
   try {
     const payload = await request.json().catch(() => null)
     if (!payload || typeof payload !== "object") {

@@ -1,8 +1,13 @@
 import { NextResponse } from "next/server"
 import { createClient } from "@/lib/supabase/server"
 import { hasServerSupabaseEnv } from "@/lib/supabase/config"
+import { requireAdmin } from "@/lib/auth/admin-api"
+import { invalidateMenuCache } from "@/lib/menu/menu-catalog-service"
 
 export async function POST(request: Request) {
+  const guard = await requireAdmin()
+  if (!guard.ok) return guard.response
+
   try {
     const body = await request.json()
     const ingredientId: string | undefined = body.ingredientId ?? body.productId
@@ -11,7 +16,7 @@ export async function POST(request: Request) {
     const movementType: string =
       body.movementType ?? (adjustment >= 0 ? "in" : "out")
     const unitCost: number | null = body.unitCost ?? null
-    const performedBy: string | null = body.performedBy ?? null
+    const performedBy: string | null = body.performedBy ?? guard.user.email ?? guard.user.id
 
     if (!ingredientId || Number.isNaN(adjustment)) {
       return NextResponse.json(
@@ -76,6 +81,8 @@ export async function POST(request: Request) {
       console.error("[stock/adjust] update ingredient error", updErr)
       return NextResponse.json({ error: updErr.message }, { status: 500 })
     }
+
+    invalidateMenuCache()
 
     return NextResponse.json({
       success: true,

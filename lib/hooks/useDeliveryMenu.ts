@@ -2,13 +2,15 @@
 
 import { useCallback, useEffect, useState } from "react"
 import { onRealtimeRefresh, scopeMatches } from "@/lib/realtime/bus"
+import { useI18n } from "@/lib/i18n/context"
 import {
   buildDeliveryCategories,
   mapApiToDeliveryMenuItem,
   type DeliveryMenuItem,
 } from "@/lib/menu/delivery-menu-item"
 
-export function useDeliveryMenu(pollMs = 20_000) {
+export function useDeliveryMenu(pollMs = 15_000) {
+  const { locale } = useI18n()
   const [items, setItems] = useState<DeliveryMenuItem[]>([])
   const [categories, setCategories] = useState(buildDeliveryCategories([]))
   const [loading, setLoading] = useState(true)
@@ -16,7 +18,18 @@ export function useDeliveryMenu(pollMs = 20_000) {
 
   const load = useCallback(async () => {
     try {
-      const res = await fetch("/api/menu?include_unavailable=1&locale=fr", { cache: "no-store" })
+      const qs = new URLSearchParams({
+        include_unavailable: "1",
+        locale,
+        _: String(Date.now()),
+      })
+      const res = await fetch(`/api/menu?${qs.toString()}`, {
+        cache: "no-store",
+        headers: {
+          "Cache-Control": "no-cache",
+          Pragma: "no-cache",
+        },
+      })
       const json = await res.json()
       if (!res.ok) {
         setError(typeof json.error === "string" ? json.error : "Erreur menu")
@@ -30,7 +43,7 @@ export function useDeliveryMenu(pollMs = 20_000) {
     } finally {
       setLoading(false)
     }
-  }, [])
+  }, [locale])
 
   useEffect(() => {
     void load()
@@ -38,9 +51,14 @@ export function useDeliveryMenu(pollMs = 20_000) {
     const unsub = onRealtimeRefresh((scope) => {
       if (scopeMatches("menu", scope)) void load()
     })
+    const onVisibility = () => {
+      if (document.visibilityState === "visible") void load()
+    }
+    document.addEventListener("visibilitychange", onVisibility)
     return () => {
       window.clearInterval(id)
       unsub()
+      document.removeEventListener("visibilitychange", onVisibility)
     }
   }, [load, pollMs])
 

@@ -122,7 +122,7 @@ export function useQrTableMenu() {
 export function QrTableMenuProvider({ children }: { children: ReactNode }) {
   const { tableId } = useParams<{ tableId: string }>()
   const router = useRouter()
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
   const { addOrder, orders } = useRealtimeOrders()
   const { effectiveNumber, displayLabel } = useResolvedRestaurantTable(tableId)
 
@@ -143,6 +143,7 @@ export function QrTableMenuProvider({ children }: { children: ReactNode }) {
 
   const menuItemsRef = useRef<QrMenuItem[]>([])
   const categoryRowsRef = useRef<QrMenuCategoryRow[]>([])
+  const extraFingerprintRef = useRef<string>("")
   const detailItemIdRef = useRef<string | null>(null)
   const cartOpenRef = useRef(false)
   const activeOrderFrozenRef = useRef<{ order_number: string; status: OrderStatus } | null>(null)
@@ -178,7 +179,7 @@ export function QrTableMenuProvider({ children }: { children: ReactNode }) {
     setLoadError(false)
     setOffline(!navigator.onLine)
 
-    fetchLiveMenuCatalog(true)
+    fetchLiveMenuCatalog(true, locale)
       .then((res) => {
         if (!res.ok) throw new Error("menu fetch failed")
         return res.json()
@@ -196,25 +197,36 @@ export function QrTableMenuProvider({ children }: { children: ReactNode }) {
         const rows = (data.categories ?? []) as QrMenuCategoryRow[]
         const stations = (data.station_availability as StationAvailability[]) ?? []
         const products = (data.items ?? []).map((p: Record<string, unknown>) =>
-          mapApiToQrMenuItem(p, stations),
+          mapApiToQrMenuItem(p, stations, locale),
         )
+        const nextOften = (data.often_ordered_with as Record<string, string[]>) ?? {}
+        const nextHomepage = {
+          ...emptyHomepageSectionsMap(),
+          ...((data.homepage_sections as MenuHomepageSectionsMap) ?? {}),
+        }
+        const nextExtraFingerprint = JSON.stringify([locale, nextHomepage, nextOften])
 
         if (
           silent &&
           menuItemsRef.current.length > 0 &&
-          isStableQrMenuPayload(menuItemsRef.current, products, categoryRowsRef.current, rows)
+          isStableQrMenuPayload(
+            menuItemsRef.current,
+            products,
+            categoryRowsRef.current,
+            rows,
+            extraFingerprintRef.current,
+            nextExtraFingerprint,
+          )
         ) {
           return
         }
 
         if (silent) captureScrollForSilentRefresh()
 
+        extraFingerprintRef.current = nextExtraFingerprint
         setCategoryRows(rows)
-        setOftenOrderedWith((data.often_ordered_with as Record<string, string[]>) ?? {})
-        setHomepageSections({
-          ...emptyHomepageSectionsMap(),
-          ...((data.homepage_sections as MenuHomepageSectionsMap) ?? {}),
-        })
+        setOftenOrderedWith(nextOften)
+        setHomepageSections(nextHomepage)
         setMenuItems(products)
       })
       .catch(() => {
@@ -224,17 +236,22 @@ export function QrTableMenuProvider({ children }: { children: ReactNode }) {
       .finally(() => {
         if (!silent) setLoading(false)
       })
-  }, [captureScrollForSilentRefresh])
+  }, [captureScrollForSilentRefresh, locale])
 
   useEffect(() => {
     loadMenu()
-    const id = window.setInterval(() => loadMenu({ silent: true }), 20_000)
+    const id = window.setInterval(() => loadMenu({ silent: true }), 15_000)
     const unsub = onRealtimeRefresh((scope) => {
       if (scopeMatches("menu", scope)) loadMenu({ silent: true })
     })
+    const onVisibility = () => {
+      if (document.visibilityState === "visible") loadMenu({ silent: true })
+    }
+    document.addEventListener("visibilitychange", onVisibility)
     return () => {
       window.clearInterval(id)
       unsub()
+      document.removeEventListener("visibilitychange", onVisibility)
     }
   }, [loadMenu])
 

@@ -26,7 +26,7 @@ import type { Locale } from "@/lib/i18n/config"
 import { translatePage } from "@/lib/client/translate-page"
 import { getSeedDictionary } from "@/lib/i18n/seed-dictionary"
 
-const CACHE_PREFIX = "i18n_mt_ui_v2"
+const CACHE_PREFIX = "i18n_mt_ui_v3"
 const CACHE_MAX = 2500
 const BATCH_MAX = 120
 const DEBOUNCE_MS = 140
@@ -280,7 +280,9 @@ export function AutoTranslateDom() {
           if (localeRef.current !== currentLocale) return
           batch.forEach((src, idx) => {
             const out = res.translations[idx]
-            if (typeof out === "string" && out.length > 0) cache[src] = out
+            if (typeof out === "string" && out.length > 0 && out.trim() !== src.trim()) {
+              cache[src] = out
+            }
           })
         }
         persistCache(currentLocale, cache)

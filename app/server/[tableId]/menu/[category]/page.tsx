@@ -14,6 +14,8 @@ import {
   isQrDrinkSectionId,
   resolveQrNavCategorySlug,
 } from "@/lib/menu/qr-printed-menu"
+import { resolveQrCategoryLabel } from "@/lib/menu/qr-category-i18n"
+import { useI18n } from "@/lib/i18n/context"
 import { StationStatusBanner } from "@/components/stations/StationStatusBanner"
 import { Button } from "@/components/ui/button"
 import { toast } from "sonner"
@@ -21,6 +23,7 @@ import { toast } from "sonner"
 export default function StaffTableMenuCategoryPage() {
   const { category, tableId } = useParams<{ category: string; tableId: string }>()
   const router = useRouter()
+  const { t, locale } = useI18n()
   const {
     displayLabel,
     menuItems,
@@ -45,6 +48,10 @@ export default function StaffTableMenuCategoryPage() {
   const valid = resolvedSlug != null
   const navMeta = valid ? categoryNavItems.find((n) => n.slug === resolvedSlug) : undefined
   const block = valid ? getCategoryBlock(resolvedSlug!) : null
+  const categoryLabels =
+    valid && navMeta
+      ? resolveQrCategoryLabel(resolvedSlug!, locale, t, navMeta.labelDe, navMeta.labelAr)
+      : null
 
   const blockFrozenRef = useRef(block)
   if (!detailItemId) {
@@ -88,11 +95,13 @@ export default function StaffTableMenuCategoryPage() {
           </Link>
           <div className="min-w-0 text-center">
             <p className="truncate font-display text-base font-bold text-amber-950 dark:text-white">
-              {navMeta?.labelDe ?? "Kategorie"}
+              {categoryLabels?.primary ?? navMeta?.labelDe ?? t("menu.categoryFallback", "Catégorie")}
             </p>
-            <p className="truncate text-xs text-amber-800/60 dark:text-amber-300/60" dir="rtl">
-              {navMeta?.labelAr}
-            </p>
+            {categoryLabels?.secondary ? (
+              <p className="truncate text-xs text-amber-800/60 dark:text-amber-300/60" dir="rtl">
+                {categoryLabels.secondary}
+              </p>
+            ) : null}
           </div>
           <div className="flex items-center gap-2">
             {cartCount > 0 ? (

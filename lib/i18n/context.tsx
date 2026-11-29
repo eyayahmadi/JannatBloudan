@@ -173,12 +173,20 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 
   const t = useCallback(
     (path: string, defaultValue?: string): string => {
+      // 1. Toujours privilégier le dictionnaire statique dédié à la locale active
+      //    (évite qu'un cache autoMap dégradé ou partiel n'écrase EN / DE / AR en FR).
+      const direct = resolveMessagePath(messages, path)
+      if (direct !== undefined) return direct
+
+      // 2. Complément dynamique pour les clés absentes du pack statique de la locale
       if (locale !== "fr" && I18N_AUTO_ENABLED && autoMap) {
         const auto = autoMap[path]
         if (auto) return auto
       }
-      const chain: Messages[] = [messages, MESSAGES.en, MESSAGES[DEFAULT_LOCALE]]
-      for (const pack of chain) {
+
+      // 3. Repli EN puis FR puis valeur par défaut
+      const fallbackChain: Messages[] = [MESSAGES.en, MESSAGES[DEFAULT_LOCALE]]
+      for (const pack of fallbackChain) {
         const val = resolveMessagePath(pack, path)
         if (val !== undefined) return val
       }

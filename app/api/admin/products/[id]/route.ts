@@ -60,6 +60,13 @@ export async function PATCH(request: Request, ctx: Ctx) {
   for (const k of ALLOWED) {
     if (body[k] !== undefined && k !== "tags") update[k] = body[k]
   }
+  if (
+    update.is_available === true &&
+    (update.stock_quantity === undefined || Number(update.stock_quantity) <= 0) &&
+    (Number((before as { stock_quantity?: number | null }).stock_quantity) || 0) <= 0
+  ) {
+    update.stock_quantity = 100
+  }
   if (Object.keys(update).length === 0) {
     return NextResponse.json({ error: "Rien à mettre à jour" }, { status: 400 })
   }

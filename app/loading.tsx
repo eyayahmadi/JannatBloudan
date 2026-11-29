@@ -3,7 +3,7 @@ import { SITE } from "@/lib/site-config"
 
 export default function GlobalLoading() {
   return (
-    <div className="relative flex min-h-screen items-center justify-center mesh-page-bg overflow-hidden">
+    <div className="relative flex min-h-screen min-h-dvh items-center justify-center mesh-page-bg overflow-hidden">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 opacity-60"
@@ -26,10 +26,10 @@ export default function GlobalLoading() {
         </div>
 
         <div className="text-center">
-          <p className="font-display text-xl font-semibold text-amber-950">
+          <p className="font-display text-xl font-semibold text-amber-950 dark:text-amber-50">
             {SITE.name}
           </p>
-          <p className="mt-1 text-xs font-medium uppercase tracking-[0.3em] text-amber-800/70">
+          <p className="mt-1 text-xs font-medium uppercase tracking-[0.3em] text-amber-800/70 dark:text-amber-200/70">
             Chargement…
           </p>
         </div>

@@ -52,12 +52,26 @@ type CategorySlice = {
   id: string
   slug: string
   name: string
+  name_ar?: string | null
+  section?: string | null
   display_order?: number
   icon_emoji?: string | null
+  nav_group?: string | null
+  card_gradient?: string | null
 }
 
 function categoryFingerprint(cat: CategorySlice): string {
-  return [cat.id, cat.slug, cat.name, cat.display_order ?? 0, cat.icon_emoji ?? ""].join("\u001f")
+  return [
+    cat.id,
+    cat.slug,
+    cat.name,
+    cat.name_ar ?? "",
+    cat.section ?? "",
+    cat.display_order ?? 0,
+    cat.icon_emoji ?? "",
+    cat.nav_group ?? "",
+    cat.card_gradient ?? "",
+  ].join("\u001f")
 }
 
 /** True when silent poll can skip setState — compares live data, not object identity. */
@@ -66,7 +80,12 @@ export function isStableQrMenuPayload(
   nextItems: QrMenuItem[],
   prevCats: CategorySlice[],
   nextCats: CategorySlice[],
+  prevExtraFingerprint?: string,
+  nextExtraFingerprint?: string,
 ): boolean {
+  if (prevExtraFingerprint !== undefined && prevExtraFingerprint !== nextExtraFingerprint) {
+    return false
+  }
   if (nextItems.length !== prevItems.length) return false
   for (let i = 0; i < nextItems.length; i++) {
     if (qrMenuItemFingerprint(nextItems[i]) !== qrMenuItemFingerprint(prevItems[i])) return false

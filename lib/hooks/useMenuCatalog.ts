@@ -8,7 +8,17 @@ import type { StationAvailability } from "@/lib/stations/availability"
 
 export type MenuCatalogData = {
   catalog: DigitalMenuProduct[]
-  categories: Array<{ id: string; name: string; slug: string; section?: string; display_order?: number; icon_emoji?: string | null }>
+  categories: Array<{
+    id: string
+    name: string
+    name_ar?: string | null
+    slug: string
+    section?: string
+    display_order?: number
+    icon_emoji?: string | null
+    nav_group?: string | null
+    card_gradient?: string | null
+  }>
   station_availability: StationAvailability[]
   often_ordered_with: Record<string, string[]>
 }
@@ -21,7 +31,7 @@ type UseMenuCatalogOptions = {
 }
 
 export function useMenuCatalog(options: UseMenuCatalogOptions = {}) {
-  const { includeUnavailable = true, locale = "de", pollMs = 20_000 } = options
+  const { includeUnavailable = true, locale = "fr", pollMs = 15_000 } = options
   const [data, setData] = useState<MenuCatalogData | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -33,19 +43,26 @@ export function useMenuCatalog(options: UseMenuCatalogOptions = {}) {
       const qs = new URLSearchParams()
       if (includeUnavailable) qs.set("include_unavailable", "1")
       qs.set("locale", locale)
-      const res = await fetch(`/api/menu?${qs.toString()}`, { cache: "no-store" })
+      qs.set("_", String(Date.now()))
+      const res = await fetch(`/api/menu?${qs.toString()}`, {
+        cache: "no-store",
+        headers: {
+          "Cache-Control": "no-cache",
+          Pragma: "no-cache",
+        },
+      })
       const json = await res.json()
       if (!res.ok) {
         setError(typeof json.error === "string" ? json.error : "Erreur menu")
         logMenuTelemetry("menu_fetch_failed", { status: res.status, silent: options?.silent === true })
         return
       }
-      setData((prev) => ({
+      setData({
         catalog: (json.items ?? []) as DigitalMenuProduct[],
         categories: json.categories ?? [],
         station_availability: json.station_availability ?? [],
         often_ordered_with: json.often_ordered_with ?? {},
-      }))
+      })
       setError(null)
     } catch {
       setError("Réseau indisponible")
@@ -57,14 +74,18 @@ export function useMenuCatalog(options: UseMenuCatalogOptions = {}) {
 
   useEffect(() => {
     void load()
-    if (pollMs <= 0) return
-    const id = window.setInterval(() => void load({ silent: true }), pollMs)
     const unsub = onRealtimeRefresh((scope) => {
       if (scopeMatches("menu", scope)) void load({ silent: true })
     })
+    const onVisibility = () => {
+      if (document.visibilityState === "visible") void load({ silent: true })
+    }
+    document.addEventListener("visibilitychange", onVisibility)
+    const id = pollMs > 0 ? window.setInterval(() => void load({ silent: true }), pollMs) : null
     return () => {
-      window.clearInterval(id)
+      if (id != null) window.clearInterval(id)
       unsub()
+      document.removeEventListener("visibilitychange", onVisibility)
     }
   }, [load, pollMs])
 

@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Card, CardContent } from "@/components/ui/card"
+import { invalidateMenuCacheClient } from "@/lib/menu/invalidate-menu-cache-client"
 
 type Modifier = {
   id: string
@@ -78,6 +79,7 @@ export default function AdminMenuExtrasPage() {
       }),
     })
     setForm({ product_id: form.product_id, name_de: "", name_ar: "", price: "" })
+    invalidateMenuCacheClient()
     await load()
   }
 
@@ -87,12 +89,14 @@ export default function AdminMenuExtrasPage() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
     })
+    invalidateMenuCacheClient()
     await load()
   }
 
   const remove = async (id: string) => {
     if (!confirm("Extra löschen?")) return
     await fetch(`/api/admin/modifiers/${id}`, { method: "DELETE" })
+    invalidateMenuCacheClient()
     await load()
   }
 

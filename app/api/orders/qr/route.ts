@@ -4,6 +4,7 @@ import { hasServerSupabaseEnv } from "@/lib/supabase/config"
 import { resolveRestaurantTableFromRef } from "@/lib/restaurant/resolve-table"
 import { createTableOrder } from "@/lib/orders/create-table-order"
 import { tableGuestCustomerName } from "@/lib/orders/customer-display"
+import { postQrOrderViaGateway, shouldUseOrderGateway } from "@/lib/microservices/order-gateway"
 
 type QrOrderInput = {
   id?: string
@@ -46,6 +47,19 @@ export async function POST(request: Request) {
       productIds: items.map((it) => it.productId),
       slugs: items.map((it) => (it as { slug?: string }).slug),
     })
+
+    if (shouldUseOrderGateway() && hasServerSupabaseEnv()) {
+      const { response, data } = await postQrOrderViaGateway({
+        tableRef: ref,
+        tableId: body.tableId,
+        items,
+        total: body.total,
+        orderNumber: body.orderNumber,
+        customerName: body.customerName,
+        notes: body.notes,
+      })
+      return NextResponse.json(data, { status: response.status })
+    }
 
     let tableRowId = Number(body.tableId)
     let tableNumberForOrder = Number.isFinite(tableRowId) ? tableRowId : 0

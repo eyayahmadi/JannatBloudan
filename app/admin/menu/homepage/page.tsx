@@ -7,6 +7,7 @@ import { AdminPageFrame } from "@/components/site/AdminPageFrame"
 import { MenuAdminShell } from "@/components/admin/menu/MenuAdminShell"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
+import { invalidateMenuCacheClient } from "@/lib/menu/invalidate-menu-cache-client"
 
 type Product = {
   id: string
@@ -147,6 +148,7 @@ export default function AdminMenuHomepagePage() {
         alert(data.error ?? "Speichern fehlgeschlagen")
         return
       }
+      invalidateMenuCacheClient()
       await load()
     } finally {
       setSaving(false)

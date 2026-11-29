@@ -1,11 +1,16 @@
 import { NextResponse, type NextRequest } from "next/server"
 import { createClient } from "@/lib/supabase/server"
+import { createServiceRoleClient } from "@/lib/auth/admin-api"
 import { hasServerSupabaseEnv } from "@/lib/supabase/config"
 import { computeMaxServings, productTags } from "@/lib/menu/availability"
 import { buildOftenOrderedWith } from "@/lib/menu/build-pairs"
 import { MENU_POPULAR_ORDER_MIN } from "@/lib/menu/menu-constants"
 import { DEFAULT_LOCALE, isLocale, type Locale } from "@/lib/i18n/config"
 import { translateStrings } from "@/lib/server/translation-service"
+import {
+  defaultMenuDescription,
+  resolveKnownMenuCategoryName,
+} from "@/lib/menu/menu-i18n"
 import type { MenuSortId, DigitalMenuProduct, ProductModifier, ProductVariant } from "@/lib/menu/digital-menu-product"
 import { sortMenuProducts } from "@/lib/menu/filter-menu-client"
 import { sortByMenuCardOrder } from "@/lib/menu/menu-order"
@@ -192,6 +197,7 @@ function enrich(
   categoryOrderBySlug: Map<string, number>,
   modifiersByProductId: Map<string, ProductModifier[]>,
   variantsByProductId: Map<string, ProductVariant[]>,
+  locale: Locale,
 ) {
   const stock = Number(p.stock_quantity) || 0
   const recipe = p.product_ingredients
@@ -210,20 +216,22 @@ function enrich(
   const basePrice = Number(p.price) || 0
   const displayPrice =
     variants.length > 0 ? Math.min(...variants.map((v) => v.price)) : basePrice
+  const rawDesc = p.description && String(p.description).trim() ? String(p.description).trim() : ""
+  const hasCustomDesc = rawDesc.length > 0
+  const rawDescAr =
+    (p as { description_ar?: string | null }).description_ar &&
+    String((p as { description_ar?: string | null }).description_ar).trim()
+      ? String((p as { description_ar?: string | null }).description_ar).trim()
+      : null
   return {
     id: p.id,
     slug: String((p as { slug?: string }).slug ?? ""),
     name: p.name,
     name_ar: p.name_ar ?? null,
-    description:
-      p.description && String(p.description).trim()
-        ? String(p.description)
-        : `Découvrez notre ${p.name} — préparé sur place avec des ingrédients sélectionnés.`,
-    description_ar:
-      (p as { description_ar?: string | null }).description_ar &&
-      String((p as { description_ar?: string | null }).description_ar).trim()
-        ? String((p as { description_ar?: string | null }).description_ar)
-        : null,
+    description: hasCustomDesc
+      ? rawDesc
+      : defaultMenuDescription(p.name, p.name_ar ?? null, locale),
+    description_ar: rawDescAr,
     category: catSlug,
     categoryName: p.categories?.name ?? "",
     category_display_order: categoryOrderBySlug.get(catSlug) ?? 0,
@@ -255,32 +263,89 @@ function enrich(
     has_variants: variants.length > 0 || tags.includes("has_variants"),
     is_customizable:
       modifiers.length > 0 || variants.length > 0 || tags.includes("customizable"),
+    _hasCustomDesc: hasCustomDesc,
+    _categoryNameAr: p.categories?.name_ar ?? null,
   }
 }
 
-type EnrichedProduct = ReturnType<typeof enrich>
+type EnrichedWithMeta = ReturnType<typeof enrich>
+type EnrichedProduct = Omit<EnrichedWithMeta, "_hasCustomDesc" | "_categoryNameAr">
 
-async function localizeProducts(
-  items: EnrichedProduct[],
+async function localizeProductsAndCategories(
+  items: EnrichedWithMeta[],
+  categories: Array<{ id: string; slug: string; name: string; name_ar?: string | null; [k: string]: unknown }>,
   locale: Locale,
-): Promise<EnrichedProduct[]> {
-  // Official product names (DE + name_ar) are never machine-translated.
-  // Only descriptions and category labels (UI) are localized.
-  if (locale === "de") return items
-  const texts: string[] = []
-  for (const it of items) {
-    texts.push(it.description)
-    texts.push(it.categoryName)
+): Promise<{ items: EnrichedProduct[]; categoryLabelBySlug: Map<string, string> }> {
+  const categoryLabelBySlug = new Map<string, string>()
+  const toTranslateSet = new Set<string>()
+  const unresolvedCatSlugs = new Map<string, string>()
+
+  for (const c of categories) {
+    const res = resolveKnownMenuCategoryName(c, locale)
+    categoryLabelBySlug.set(c.slug, res.label)
+    if (!res.resolved && res.label && locale !== "de") {
+      unresolvedCatSlugs.set(c.slug, res.label)
+      toTranslateSet.add(res.label)
+    }
   }
-  const translated = await translateStrings(texts, locale, "de")
-  return items.map((it, idx) => {
-    const base = idx * 2
+
+  for (const it of items) {
+    if (!categoryLabelBySlug.has(it.category)) {
+      const res = resolveKnownMenuCategoryName(
+        { slug: it.category, name: it.categoryName, name_ar: it._categoryNameAr },
+        locale,
+      )
+      categoryLabelBySlug.set(it.category, res.label)
+      if (!res.resolved && res.label && locale !== "de") {
+        unresolvedCatSlugs.set(it.category, res.label)
+        toTranslateSet.add(res.label)
+      }
+    }
+    if (locale !== "de" && it._hasCustomDesc) {
+      if (!(locale === "ar" && it.description_ar)) {
+        toTranslateSet.add(it.description)
+      }
+    }
+  }
+
+  const translatedMap = new Map<string, string>()
+  const uniqueTexts = [...toTranslateSet]
+  if (uniqueTexts.length > 0 && locale !== "de") {
+    try {
+      const translated = await translateStrings(uniqueTexts, locale, "de")
+      uniqueTexts.forEach((src, i) => {
+        const out = translated[i]
+        if (typeof out === "string" && out.trim()) {
+          translatedMap.set(src, out)
+        }
+      })
+    } catch {
+      /* keep resolved/source text on provider failure */
+    }
+  }
+
+  for (const [slug, origLabel] of unresolvedCatSlugs.entries()) {
+    const tr = translatedMap.get(origLabel)
+    if (tr) categoryLabelBySlug.set(slug, tr)
+  }
+
+  const localizedItems: EnrichedProduct[] = items.map((raw) => {
+    const { _hasCustomDesc, _categoryNameAr, ...it } = raw
+    const catLabel = categoryLabelBySlug.get(it.category) ?? it.categoryName
+    let description = it.description
+    if (locale === "ar" && it.description_ar) {
+      description = it.description_ar
+    } else if (locale !== "de" && _hasCustomDesc) {
+      description = translatedMap.get(it.description) ?? it.description
+    }
     return {
       ...it,
-      description: translated[base] ?? it.description,
-      categoryName: translated[base + 1] ?? it.categoryName,
+      description,
+      categoryName: catLabel,
     }
   })
+
+  return { items: localizedItems, categoryLabelBySlug }
 }
 
 function parseBool(v: string | null): boolean {
@@ -393,9 +458,9 @@ function mergeOrderStats(items: EnrichedProduct[], sold: Map<string, number>): E
   })
 }
 
-/** True si au moins un filtre métier serveur est passé (hors locale / include_unavailable). */
+/** True si au moins un filtre métier serveur est passé (hors locale / include_unavailable / cache-buster). */
 function hasServerFilters(sp: URLSearchParams): boolean {
-  const ignore = new Set(["locale", "include_unavailable"])
+  const ignore = new Set(["locale", "include_unavailable", "_", "debug"])
   for (const k of sp.keys()) {
     if (ignore.has(k)) continue
     const v = sp.get(k)
@@ -418,7 +483,11 @@ export async function GET(request: NextRequest) {
     rawLocale && isLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE
 
   try {
-    const supabase = await createClient()
+    // Service role quand disponible : même visibilité canonique que l'Admin (aucune divergence RLS
+    // entre Admin, Client, QR, Serveur et Caisse ; getLiveMenuCatalog filtre déjà is_active / !is_archived / !deleted_at).
+    const supabase = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim()
+      ? createServiceRoleClient()
+      : await createClient()
 
     const { categories: categoryRows, products: productRowsRaw, error: catalogErr } =
       await getLiveMenuCatalog(supabase)
@@ -475,7 +544,14 @@ export async function GET(request: NextRequest) {
     }
 
     const enrichedRows = productRows.map((r) => {
-      const base = enrich(r, sectionByCategoryId, categoryOrderBySlug, modifiersByProductId, variantsByProductId)
+      const base = enrich(
+        r,
+        sectionByCategoryId,
+        categoryOrderBySlug,
+        modifiersByProductId,
+        variantsByProductId,
+        locale,
+      )
       const stationKey = (base.station as Station) ?? "KITCHEN"
       const avail = stationAvailMap.get(stationKey)
       const meta = avail ? AVAILABILITY_META[avail.status] : null
@@ -490,8 +566,11 @@ export async function GET(request: NextRequest) {
       }
     })
 
-    const localized =
-      locale === "fr" ? enrichedRows : await localizeProducts(enrichedRows, locale)
+    const { items: localized, categoryLabelBySlug } = await localizeProductsAndCategories(
+      enrichedRows,
+      categoryRows,
+      locale,
+    )
 
     const sold = new Map<string, number>()
     for (const r of oi ?? []) {
@@ -560,7 +639,11 @@ export async function GET(request: NextRequest) {
     const categoriesForClient = filterCategoriesWithListedProducts(
       categoryRows,
       items.map((p) => p.category),
-    )
+    ).map((c) => ({
+      ...c,
+      name_de: c.name,
+      name: categoryLabelBySlug.get(c.slug) ?? c.name,
+    }))
 
     if (searchParams.get("debug") === "1") {
       console.info("[menu] live catalog", {

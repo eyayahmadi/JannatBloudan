@@ -35,15 +35,15 @@ export default function ForbiddenPage() {
             <span className="aurora-ring" aria-hidden />
           </div>
 
-          <p className="text-xs font-semibold uppercase tracking-[0.32em] text-amber-800/70 animate-fade-up [animation-delay:80ms]">
+          <p className="text-xs font-semibold uppercase tracking-[0.32em] text-amber-800/70 dark:text-amber-200/70 animate-fade-up [animation-delay:80ms]">
             Erreur 403
           </p>
 
-          <h1 className="mt-4 font-display text-4xl font-semibold tracking-tight text-amber-950 sm:text-5xl md:text-6xl animate-fade-up [animation-delay:160ms]">
+          <h1 className="mt-4 font-display text-4xl font-semibold tracking-tight text-amber-950 dark:text-amber-50 sm:text-5xl md:text-6xl animate-fade-up [animation-delay:160ms]">
             Accès <span className="text-gold">refusé</span>
           </h1>
 
-          <p className="mx-auto mt-5 max-w-lg text-base text-amber-900/80 sm:text-lg animate-fade-up [animation-delay:240ms]">
+          <p className="mx-auto mt-5 max-w-lg text-base text-amber-900/80 dark:text-amber-100/75 sm:text-lg animate-fade-up [animation-delay:240ms]">
             Vous n&apos;avez pas les droits nécessaires pour accéder à cette page. Si vous
             pensez qu&apos;il s&apos;agit d&apos;une erreur, contactez votre administrateur ou
             connectez-vous avec un autre compte.

@@ -301,6 +301,12 @@ export default function ReportsPage() {
           >
             30 jours
           </Button>
+          <Button asChild variant="outline" size="sm" className="rounded-full gap-2 border-amber-500/50 bg-amber-50/70 text-amber-950 hover:bg-amber-100 dark:bg-amber-950/30 dark:text-amber-100">
+            <Link href="/admin/bi">
+              <PieChart className="h-4 w-4 text-amber-600" />
+              Studio BI Interactif
+            </Link>
+          </Button>
           <Button size="pillSm" className="gap-2" onClick={handleExportPDF}>
             <Download className="h-4 w-4" />
             PDF
