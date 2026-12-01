@@ -1,0 +1,20 @@
+@startuml
+title Cas d'utilisation — Commande omnicanale (QR, Serveur et Comptoir)
+left to right direction
+actor "Client / Invité QR" as vis
+actor "Serveur / Caissier" as srv
+rectangle "Jannat Bloudan End-to-End — Commande Omnicanale" {
+  usecase "Scanner le QR Code de table\n& résoudre la session active" as u1
+  usecase "Composer un panier\n(quantités, variantes, suppléments)" as u2
+  usecase "Suivre l'avancement de préparation\nde sa commande en direct" as u3
+  usecase "Saisir une commande table\nou comptoir à emporter" as u4
+  usecase "Valider prix, stock\n& persister la commande" as u5
+}
+vis -- u1
+vis -- u2
+vis -- u3
+srv -- u4
+srv -- u3
+u2 ..> u5 : «include»
+u4 ..> u5 : «include»
+@enduml

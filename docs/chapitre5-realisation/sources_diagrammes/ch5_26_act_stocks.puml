@@ -1,0 +1,12 @@
+@startuml
+title Cycle opérationnel — Ventes, stocks, détection de seuils et réapprovisionnement
+start
+:Vente enregistrée ou entrée facture fournisseur validée;
+:Mettre à jour stock_quantity & journaliser stock_movements;
+:Évaluer seuils SQL (threshold_low & threshold_critical);
+:Stock sain (aucune action) coût matière à jour;
+:Générer alerte & suggestion reorder_requests (statut pending);
+:Revue par l'administrateur (validation humaine obligatoire);
+:Passer commande fournisseur (ordered -> received) & MAJ finance;
+stop
+@enduml

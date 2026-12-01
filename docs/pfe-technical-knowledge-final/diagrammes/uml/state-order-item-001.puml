@@ -1,0 +1,24 @@
+@startuml STM-ITEM-001
+title STM-ITEM-001 — États article commande (station_status)
+
+[*] --> new
+new --> accepted : accept API
+accepted --> preparing : advance
+preparing --> ready : advance
+ready --> served : advance
+new --> refused : refuse
+accepted --> replacement_requested : replace flow
+replacement_requested --> replaced
+new --> cancelled
+refused --> [*]
+cancelled --> [*]
+served --> [*]
+
+note right of preparing
+  NEXT_ITEM_STATUS dans
+  lib/stations/config.ts
+  Transitions arrière bloquées
+  (kds-sync.ts)
+end note
+
+@enduml

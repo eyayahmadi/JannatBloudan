@@ -6,6 +6,7 @@ import {
   aggregateOrdersToDailySeries,
   buildOfflineBenchmarkDailySeries,
   trainAndForecastSales,
+  type ForecastDataOrigin,
 } from "@/lib/ml/sales-forecast-model"
 
 export const dynamic = "force-dynamic"
@@ -21,7 +22,7 @@ export async function GET(request: NextRequest) {
 
     let liveDailyCount = 0
     let series = [] as ReturnType<typeof aggregateOrdersToDailySeries>
-    let dataOrigin: "live_supabase" | "benchmark_insufficient_live_history" = "live_supabase"
+    let dataOrigin: ForecastDataOrigin = "live_supabase_orders"
     let dataOriginNote = "Série chronologique réelle extraite de la table Supabase orders (90 derniers jours)."
 
     const supabase = hasServerSupabaseEnv() ? createServiceRoleClient() : null
@@ -37,23 +38,22 @@ export async function GET(request: NextRequest) {
         series = aggregateOrdersToDailySeries(orders)
         liveDailyCount = series.length
       } else if (error) {
-        dataOriginNote = `Base Supabase indisponible localement (${error.message}). Évaluation sur jeu de benchmark déterministe étiqueté.`
+        dataOriginNote = `Base Supabase indisponible localement (${error.message}). Évaluation exécutée sur jeu de benchmark synthétique déterministe (90 jours).`
       }
     } else {
-      dataOriginNote = "Client Supabase admin non configuré localement. Évaluation sur jeu de benchmark déterministe étiqueté."
+      dataOriginNote = "Client Supabase admin non configuré localement. Évaluation exécutée sur jeu de benchmark synthétique déterministe (90 jours)."
     }
 
-    if (series.length < 14) {
-      dataOrigin = "benchmark_insufficient_live_history"
+    if (series.length < 28) {
+      dataOrigin = "synthetic_benchmark_90d"
       if (liveDailyCount > 0) {
-        dataOriginNote = `Historique Supabase insuffisant (${liveDailyCount} jour(s) < 14 jours requis pour un split chronologique 80/20). Démonstration calibrée sur jeu de benchmark déterministe étiqueté.`
+        dataOriginNote = `Historique Supabase insuffisant (${liveDailyCount} jour(s) < 28 jours requis pour le split 3-way Train/Val/Test et la validation glissante). Démonstration calibrée sur jeu de benchmark synthétique déterministe (90 jours).`
       }
       series = buildOfflineBenchmarkDailySeries(90)
     }
 
     const artifact = trainAndForecastSales(series, {
       horizonDays,
-      trainRatio: 0.8,
       ridgeLambda: 2.0,
       dataOrigin,
       dataOriginNote,
@@ -69,8 +69,9 @@ export async function GET(request: NextRequest) {
       input: { horizonDays, liveDailyCount, dataOrigin },
       output: {
         champion: artifact.selectedChampion,
-        maeEur: artifact.evaluation.seasonalOls.maeEur,
-        wapePct: artifact.evaluation.seasonalOls.wapePct,
+        testMaeEur: artifact.evaluation.seasonalOls.maeEur,
+        testWapePct: artifact.evaluation.seasonalOls.wapePct,
+        rollingMeanMaeEur: artifact.rollingOriginCv.aggregate.meanOlsMaeEur,
         drift: artifact.drift.status,
       },
       latencyMs: Date.now() - startedAt,
@@ -81,7 +82,6 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({
       success: true,
       mlops: artifact,
-      // Backward-compatible summary fields for existing UI widgets
       historical: artifact.historical.map((d) => ({
         date: d.date,
         revenue: d.revenueEur,
@@ -106,6 +106,8 @@ export async function GET(request: NextRequest) {
         rmseEur: artifact.evaluation.seasonalOls.rmseEur,
         wapePct: artifact.evaluation.seasonalOls.wapePct,
         maeImprovementVsBaselinePct: artifact.evaluation.maeImprovementVsBaselinePct,
+        rollingCvMeanMaeEur: artifact.rollingOriginCv.aggregate.meanOlsMaeEur,
+        rollingCvWinRatePct: artifact.rollingOriginCv.aggregate.olsWinRatePct,
         driftStatus: artifact.drift.status,
         dataOrigin: artifact.dataOrigin,
         dataOriginNote: artifact.dataOriginNote,

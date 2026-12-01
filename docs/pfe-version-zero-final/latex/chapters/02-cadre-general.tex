@@ -1,0 +1,34 @@
+\label{ch:cadre}
+
+\section{Organisme d'accueil}
+Le restaurant Jannat Bloudan propose une restauration d'inspiration levantine, avec service salle, bar, chicha, livraison et événements. L'établissement est situé en Allemagne ; l'application intègre TVA et préparation conformité caisse (sans TSE intégrée). \confiance{C} métadonnées site ; effectifs et historique : \confiance{à confirmer étudiante}.
+
+\section{Présentation du projet}
+Le projet dépasse un site vitrine : il matérialise un \textbf{ERP restaurant} (8 rôles applicatifs) et une couche décisionnelle. Tableau~\ref{tab:perimetre} résume le périmètre mesuré.
+
+\begin{table}[H]
+  \centering
+  \caption{Périmètre technique vérifiable dans le dépôt}
+  \label{tab:perimetre}
+  \begin{tabular}{@{}lr@{}}
+    \toprule
+    \textbf{Élément} & \textbf{Quantité} \\
+    \midrule
+    Pages App Router & 108 \\
+    Routes API & 167 \\
+    Entrées inventaire fonctionnel & 234 \\
+    Tests Node documentés & 76 \\
+    Scénarios E2E documentés & 80 \\
+    Microservices optionnels & 5 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Étude de l'existant}
+\textit{Hypothèse AS-IS} (confirmation terrain requise) : commandes fragmentées, consolidation Excel/WhatsApp, décision tardive. BPMN AS-IS dans \fichier{docs/pfe-version-zero-final/diagrammes/bpmn-asis-hypothese.mmd}.
+
+\section{Solution proposée}
+Flux numérique unique : QR / serveur / POS $\rightarrow$ stations $\rightarrow$ caisse $\rightarrow$ BI. BPMN TO-BE : \fichier{bpmn-tobe-commande.mmd}.
+
+\section{Méthodologie de travail}
+L'historique Git montre une progression \textbf{itératif-incrémentale} (QR, mobile, migrations menu, microservices, campagne validation). Aucune preuve de Scrum formel (backlog Jira) : ne pas revendiquer Kanban/Scrum sans artefact, sauf si l'étudiante documente une méthode réelle \confiance{externe}.

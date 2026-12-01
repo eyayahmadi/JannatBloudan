@@ -1,0 +1,12 @@
+@startuml
+title Diagramme d'activité — Calcul fiscal, réconciliation caisse et synthèse financière
+start
+:Plafonner remise ≤ TTC brut & convertir en centimes entiers;
+:Calculer HT = round(TTC / (1+r)) et TVA = TTC - HT (invariant exact);
+:Rejet 400 : somme paiements hors tolérance 0,03 EUR;
+:Assainir métadonnées & calculer empreinte SHA-256 par événement;
+:Clôture Z : comparer espèces attendues vs comptées (variance);
+:Consolider recettes, dépenses, avances & crédits (/admin/finance);
+:Exposer matrice préparation DE (TSE cible = null, aperçu DSFinV-K);
+stop
+@enduml

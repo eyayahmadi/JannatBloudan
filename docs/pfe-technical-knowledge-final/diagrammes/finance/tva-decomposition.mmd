@@ -1,0 +1,5 @@
+flowchart LR
+  TTC[Prix TTC euros] --> TC[centimes Tc = round 100*T]
+  TC --> Hc[Ht Hc = round Tc / 1+tau/100]
+  Hc --> Vc[VAT Vc = Tc - Hc]
+  Vc --> INV[Hc + Vc = Tc invariant]

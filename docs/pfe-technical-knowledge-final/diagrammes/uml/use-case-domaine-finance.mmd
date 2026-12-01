@@ -1,0 +1,8 @@
+flowchart LR
+  CASHIER((Caissier)) --> U1[Encaisser table]
+  CASHIER --> U2[Clôturer journée]
+  CASHIER --> U3[Crédit client]
+  ADMIN((Admin)) --> U4[Rapports caisse]
+  ADMIN --> U5[Export]
+  CLIENT((Client)) --> U6[Payer Stripe]
+  U1 & U2 & U3 & U4 & U5 & U6 --> API[/api/caisse/* /api/payments/stripe]

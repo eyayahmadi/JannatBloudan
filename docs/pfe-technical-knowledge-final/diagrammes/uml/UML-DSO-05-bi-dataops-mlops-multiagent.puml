@@ -1,0 +1,47 @@
+@startuml UML-DSO-05-bi-dataops-mlops-multiagent
+title Diagramme de Séquence Objet (DSO) — Chaîne Décisionnelle (DataOps -> BI -> MLOps -> Multi-Agents/AgentOps)
+actor "Utilisateur (Client / Admin)" as USR
+participant "API Chatbot / Coordinator
+(/api/chatbot, /api/ai/coordinator)" as API
+participant "AgentOps v2.2
+(lib/ai/agentops.ts)" as GUARD
+participant "DataOps & BI
+(lineage.ts, bi-engine.ts)" as DOPS
+participant "MLOps Forecast v2.1
+(sales-forecast-model.ts)" as ML
+participant "Mémoire RAG & Redis
+(pgvector + chat-session)" as RAG
+participant "OpenAI LLM / Fallback" as LLM
+participant "PostgreSQL
+(agent_executions)" as DB
+
+USR -> API : Message / Requête décisionnelle
+opt role === "admin" ou route /api/ai/coordinator
+  API -> API : requireAdmin() -> 401/403 si non ADMIN
+end
+
+API -> GUARD : guardAgentInput(message, role) + authorizeAgentTool(toolId, userRole)
+alt Prompt injection / SQL destructeur / Secret / Rôle interdit
+  GUARD --> API : allowed=false (riskLevel: high|critical)
+  API -> DB : logAgentExecution(status='blocked')
+  API --> USR : Refus sécurisé (intent: guardrail_blocked)
+else Requête autorisée
+  par Collecte contexte en lecture seule
+    API -> DOPS : Réconciliation ±0.02€ + Qualité 4D + KPI BI
+  else
+    API -> ML : Prévision 14j (Split 3-way, Rolling CV 4 plis, Drift)
+  else
+    API -> RAG : loadChatHistory(Redis) + getClientMemory(pgvector/Pinecone)
+  end
+  API -> GUARD : sanitizeUntrustedContextData(avis / RAG) -> <untrusted_data>
+  alt OpenAI configuré
+    API -> LLM : chatCompletion(PROMPT_REGISTRY v2.2.0 + contexte assaini)
+    LLM --> API : Réponse brute
+  else Fallback déterministe
+    API -> API : buildFallbackReply() sur données réelles
+  end
+  API -> GUARD : validateAgentOutput() (masquage sk-/JWT + maxOutputChars)
+  API -> DB : logAgentExecution(status='success', latency_ms, prompt_version)
+  API --> USR : Réponse validée + QuickActions + promptVersion
+end
+@enduml

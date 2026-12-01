@@ -1,0 +1,12 @@
+@startuml
+title Diagramme d'états-transitions — Cycle de vie d'une table physique
+rectangle "free" as f
+rectangle "occupied" as o
+rectangle "billing" as b
+rectangle "needs_cleaning" as c
+f --> o : scan QR / accueil
+o --> b : demande addition
+b --> c : paiement validé
+c --> f : POST /mark-table-cleaned
+o --> o : transfert / fusion
+@enduml

@@ -1,0 +1,47 @@
+\label{ch:realisation}
+
+\section{Stack frontend}
+
+React 19, Next.js App Router, Tailwind CSS 4, Radix UI, Recharts pour la BI. Cent huit pages couvrent l'espace public, le QR table, les postes staff et quarante-cinq écrans d'administration. La rédaction du mémoire privilégie une lecture par \textbf{processus métier} (commande, production, encaissement) plutôt qu'une liste alphabétique de routes.
+
+\subsection{Internationalisation}
+
+Quatre locales (FR, EN, DE, AR) avec prise en charge RTL. L'invalidation de cache menu (\texttt{invalidateMenuCache}, BroadcastChannel) garantit la cohérence entre vitrine, QR et POS --- mécanisme transversal critique pour l'intégrité ERP.
+
+\subsection{Temps réel KDS}
+
+Le hook \texttt{useRealtimeOrders} s'appuie sur \texttt{useSyncExternalStore} et un snapshot SSR stable. Cuisine, bar, chicha et serveur partagent le même store --- décision d'architecture pour limiter les resynchronisations coûteuses.
+
+\begin{figure}[H]
+  \centering
+  \fbox{\parbox{0.85\textwidth}{\centering\vspace{2cm}
+  \textbf{[FIGURE 6.1]} Capture KDS multi-station --- à insérer depuis \fichier{35-SECTIONS-REALISATION}\vspace{2cm}}}
+  \caption{Écran KDS (placeholder)}
+\end{figure}
+
+\section{Backend et API}
+
+Chaque capacité HTTP est un route handler \texttt{route.ts} ; la logique métier vit dans \texttt{lib/}. \textbf{167 routes} sont indexées par domaine (tableau~\ref{tab:api-domaines}).
+
+\subsection{Autorisation}
+
+\texttt{requireAdmin()} protège les routes sensibles. Les tests RBAC documentés couvrent un échantillon représentatif admin/BI/prévision.
+
+\subsection{Persistance et intégrité SQL}
+
+Au-delà du CRUD, PostgreSQL assure :
+\begin{itemize}[nosep]
+  \item \texttt{insert\_table\_order\_with\_items} pour le QR transactionnel ;
+  \item triggers \texttt{sync\_order\_from\_items}, \texttt{auto\_dispatch\_station} ;
+  \item \texttt{recompute\_invoice\_credit\_state} pour le crédit client.
+\end{itemize}
+
+Ces mécanismes distinguent le projet d'une application générée sans règles métier centralisées.
+
+\subsection{Microservices optionnels}
+
+Cinq services (gateway, menu, order, etc.) isolent catalogue et commandes. RabbitMQ apparaît dans \texttt{order-service} ; le jury distribué peut s'appuyer sur \fichier{rabbitmq-flux.mmd}.
+
+\section{Modules transverses}
+
+Auth JWT côté gateway, tokens internes service-à-service, Ops Hub pour qualité données et readiness fiscale, campagne de validation finale documentée hors code production.

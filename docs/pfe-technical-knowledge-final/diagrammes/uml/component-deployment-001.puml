@@ -1,0 +1,25 @@
+@startuml CMP-DEP-001
+title CMP-DEP-001 — Déploiement (production vs local option)
+
+node "Vercel" {
+  [Next.js App + BFF API]
+}
+
+cloud "Supabase" {
+  database "PostgreSQL" as PG
+  [Auth]
+  [Realtime]
+  [Storage]
+}
+
+node "Docker local [CONFIG]" {
+  [api-gateway :8080]
+  [auth/menu/order/reservation]
+  [RabbitMQ]
+}
+
+[Next.js App + BFF API] --> PG
+[Next.js App + BFF API] --> [Auth]
+[api-gateway :8080] ..> [auth/menu/order/reservation] : proxy
+
+@enduml

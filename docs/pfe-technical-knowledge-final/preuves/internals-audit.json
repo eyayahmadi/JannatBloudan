@@ -1,0 +1,1085 @@
+{
+  "aiAudit": [
+    {
+      "url": "/api/ai/analytics",
+      "file": "app/api/ai/analytics/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireRoles([\"ADMIN\", \"STAFF\"])",
+      "callsLlm": false,
+      "usesPinecone": false,
+      "usesPgvector": false,
+      "usesRedis": false,
+      "logsExec": false,
+      "hasFallbackOrPoc": true,
+      "tables": [
+        "orders"
+      ],
+      "lines": 165
+    },
+    {
+      "url": "/api/ai/anomalies",
+      "file": "app/api/ai/anomalies/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "auth": "NONE (PUBLIC/UNPROTECTED)",
+      "callsLlm": false,
+      "usesPinecone": false,
+      "usesPgvector": false,
+      "usesRedis": false,
+      "logsExec": false,
+      "hasFallbackOrPoc": false,
+      "tables": [],
+      "lines": 102
+    },
+    {
+      "url": "/api/ai/auto-decisions",
+      "file": "app/api/ai/auto-decisions/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "auth": "NONE (PUBLIC/UNPROTECTED)",
+      "callsLlm": false,
+      "usesPinecone": false,
+      "usesPgvector": false,
+      "usesRedis": false,
+      "logsExec": false,
+      "hasFallbackOrPoc": false,
+      "tables": [],
+      "lines": 77
+    },
+    {
+      "url": "/api/ai/coordinator",
+      "file": "app/api/ai/coordinator/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "auth": "requireAdmin()",
+      "callsLlm": false,
+      "usesPinecone": false,
+      "usesPgvector": false,
+      "usesRedis": false,
+      "logsExec": true,
+      "hasFallbackOrPoc": true,
+      "tables": [
+        "orders",
+        "products",
+        "ingredients",
+        "table_reservations",
+        "events",
+        "audit_logs",
+        "agent_executions"
+      ],
+      "lines": 591
+    },
+    {
+      "url": "/api/ai/customer-journey",
+      "file": "app/api/ai/customer-journey/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "auth": "NONE (PUBLIC/UNPROTECTED)",
+      "callsLlm": false,
+      "usesPinecone": false,
+      "usesPgvector": false,
+      "usesRedis": false,
+      "logsExec": false,
+      "hasFallbackOrPoc": false,
+      "tables": [],
+      "lines": 82
+    },
+    {
+      "url": "/api/ai/event-planner",
+      "file": "app/api/ai/event-planner/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "auth": "NONE (PUBLIC/UNPROTECTED)",
+      "callsLlm": true,
+      "usesPinecone": false,
+      "usesPgvector": false,
+      "usesRedis": false,
+      "logsExec": false,
+      "hasFallbackOrPoc": false,
+      "tables": [],
+      "lines": 277
+    },
+    {
+      "url": "/api/ai/forecast",
+      "file": "app/api/ai/forecast/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "auth": "requireRoles([\"ADMIN\", \"STAFF\"])",
+      "callsLlm": false,
+      "usesPinecone": false,
+      "usesPgvector": false,
+      "usesRedis": false,
+      "logsExec": true,
+      "hasFallbackOrPoc": false,
+      "tables": [
+        "orders"
+      ],
+      "lines": 124
+    },
+    {
+      "url": "/api/ai/kitchen",
+      "file": "app/api/ai/kitchen/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "auth": "NONE (PUBLIC/UNPROTECTED)",
+      "callsLlm": false,
+      "usesPinecone": false,
+      "usesPgvector": false,
+      "usesRedis": false,
+      "logsExec": false,
+      "hasFallbackOrPoc": true,
+      "tables": [],
+      "lines": 63
+    },
+    {
+      "url": "/api/ai/learning",
+      "file": "app/api/ai/learning/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "auth": "NONE (PUBLIC/UNPROTECTED)",
+      "callsLlm": false,
+      "usesPinecone": false,
+      "usesPgvector": false,
+      "usesRedis": false,
+      "logsExec": false,
+      "hasFallbackOrPoc": true,
+      "tables": [],
+      "lines": 52
+    },
+    {
+      "url": "/api/ai/loyalty",
+      "file": "app/api/ai/loyalty/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "auth": "NONE (PUBLIC/UNPROTECTED)",
+      "callsLlm": false,
+      "usesPinecone": false,
+      "usesPgvector": false,
+      "usesRedis": false,
+      "logsExec": false,
+      "hasFallbackOrPoc": false,
+      "tables": [],
+      "lines": 71
+    },
+    {
+      "url": "/api/ai/marketing",
+      "file": "app/api/ai/marketing/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "auth": "NONE (PUBLIC/UNPROTECTED)",
+      "callsLlm": false,
+      "usesPinecone": false,
+      "usesPgvector": false,
+      "usesRedis": false,
+      "logsExec": false,
+      "hasFallbackOrPoc": false,
+      "tables": [],
+      "lines": 110
+    },
+    {
+      "url": "/api/ai/memory",
+      "file": "app/api/ai/memory/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "auth": "NONE (PUBLIC/UNPROTECTED)",
+      "callsLlm": false,
+      "usesPinecone": true,
+      "usesPgvector": false,
+      "usesRedis": false,
+      "logsExec": false,
+      "hasFallbackOrPoc": false,
+      "tables": [],
+      "lines": 37
+    },
+    {
+      "url": "/api/ai/menu-engineering",
+      "file": "app/api/ai/menu-engineering/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "auth": "NONE (PUBLIC/UNPROTECTED)",
+      "callsLlm": false,
+      "usesPinecone": false,
+      "usesPgvector": false,
+      "usesRedis": false,
+      "logsExec": false,
+      "hasFallbackOrPoc": false,
+      "tables": [],
+      "lines": 104
+    },
+    {
+      "url": "/api/ai/next-gen",
+      "file": "app/api/ai/next-gen/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "auth": "NONE (PUBLIC/UNPROTECTED)",
+      "callsLlm": false,
+      "usesPinecone": true,
+      "usesPgvector": false,
+      "usesRedis": true,
+      "logsExec": false,
+      "hasFallbackOrPoc": false,
+      "tables": [],
+      "lines": 78
+    },
+    {
+      "url": "/api/ai/pricing",
+      "file": "app/api/ai/pricing/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "auth": "NONE (PUBLIC/UNPROTECTED)",
+      "callsLlm": false,
+      "usesPinecone": false,
+      "usesPgvector": false,
+      "usesRedis": false,
+      "logsExec": false,
+      "hasFallbackOrPoc": false,
+      "tables": [],
+      "lines": 80
+    },
+    {
+      "url": "/api/ai/quality",
+      "file": "app/api/ai/quality/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "auth": "NONE (PUBLIC/UNPROTECTED)",
+      "callsLlm": false,
+      "usesPinecone": false,
+      "usesPgvector": false,
+      "usesRedis": false,
+      "logsExec": false,
+      "hasFallbackOrPoc": false,
+      "tables": [],
+      "lines": 48
+    },
+    {
+      "url": "/api/ai/realtime-ops",
+      "file": "app/api/ai/realtime-ops/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "auth": "NONE (PUBLIC/UNPROTECTED)",
+      "callsLlm": false,
+      "usesPinecone": false,
+      "usesPgvector": false,
+      "usesRedis": false,
+      "logsExec": false,
+      "hasFallbackOrPoc": false,
+      "tables": [],
+      "lines": 70
+    },
+    {
+      "url": "/api/ai/recommendations",
+      "file": "app/api/ai/recommendations/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "auth": "NONE (PUBLIC/UNPROTECTED)",
+      "callsLlm": false,
+      "usesPinecone": false,
+      "usesPgvector": false,
+      "usesRedis": false,
+      "logsExec": false,
+      "hasFallbackOrPoc": false,
+      "tables": [],
+      "lines": 195
+    },
+    {
+      "url": "/api/ai/reservation",
+      "file": "app/api/ai/reservation/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "auth": "NONE (PUBLIC/UNPROTECTED)",
+      "callsLlm": false,
+      "usesPinecone": false,
+      "usesPgvector": false,
+      "usesRedis": false,
+      "logsExec": false,
+      "hasFallbackOrPoc": true,
+      "tables": [],
+      "lines": 56
+    },
+    {
+      "url": "/api/ai/sentiment",
+      "file": "app/api/ai/sentiment/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "auth": "NONE (PUBLIC/UNPROTECTED)",
+      "callsLlm": false,
+      "usesPinecone": false,
+      "usesPgvector": false,
+      "usesRedis": false,
+      "logsExec": false,
+      "hasFallbackOrPoc": true,
+      "tables": [],
+      "lines": 94
+    },
+    {
+      "url": "/api/ai/stock",
+      "file": "app/api/ai/stock/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "auth": "NONE (PUBLIC/UNPROTECTED)",
+      "callsLlm": false,
+      "usesPinecone": false,
+      "usesPgvector": false,
+      "usesRedis": false,
+      "logsExec": false,
+      "hasFallbackOrPoc": true,
+      "tables": [],
+      "lines": 53
+    },
+    {
+      "url": "/api/ai/upsell",
+      "file": "app/api/ai/upsell/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "auth": "NONE (PUBLIC/UNPROTECTED)",
+      "callsLlm": false,
+      "usesPinecone": false,
+      "usesPgvector": false,
+      "usesRedis": false,
+      "logsExec": false,
+      "hasFallbackOrPoc": false,
+      "tables": [],
+      "lines": 64
+    },
+    {
+      "url": "/api/ai/vision",
+      "file": "app/api/ai/vision/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "auth": "NONE (PUBLIC/UNPROTECTED)",
+      "callsLlm": false,
+      "usesPinecone": false,
+      "usesPgvector": false,
+      "usesRedis": false,
+      "logsExec": false,
+      "hasFallbackOrPoc": false,
+      "tables": [],
+      "lines": 39
+    },
+    {
+      "url": "/api/chatbot",
+      "file": "app/api/chatbot/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "auth": "requireAdmin()",
+      "callsLlm": true,
+      "usesPinecone": true,
+      "usesPgvector": false,
+      "usesRedis": true,
+      "logsExec": true,
+      "hasFallbackOrPoc": true,
+      "tables": [
+        "products",
+        "orders",
+        "ingredients",
+        "table_reservations",
+        "events",
+        "audit_logs"
+      ],
+      "lines": 709
+    }
+  ],
+  "guardStats": {
+    "requireAdmin": 49,
+    "requireRoles": 9,
+    "getUser": 0,
+    "cronOrWebhook": 1,
+    "publicOrUnguarded": 108
+  },
+  "roleMentionsInRequireRoles": {
+    "[\"ADMIN\", \"STAFF\"]": 9,
+    "[\"ADMIN\"]": 1,
+    "[\"ADMIN\", \"CASHIER\"]": 5
+  },
+  "unguardedSensitiveRoutes": [
+    "/api/admin/private-events/[id]/preparation-items/[itemId]",
+    "/api/admin/private-events/[id]/preparation-items",
+    "/api/admin/private-events/[id]",
+    "/api/admin/private-events",
+    "/api/admin/private-events/upcoming",
+    "/api/admin/promotions-analytics",
+    "/api/admin/purchases/notifications",
+    "/api/admin/restaurant-tables/[id]",
+    "/api/admin/restaurant-tables",
+    "/api/ai/anomalies",
+    "/api/ai/auto-decisions",
+    "/api/ai/customer-journey",
+    "/api/ai/event-planner",
+    "/api/ai/kitchen",
+    "/api/ai/learning",
+    "/api/ai/loyalty",
+    "/api/ai/marketing",
+    "/api/ai/memory",
+    "/api/ai/menu-engineering",
+    "/api/ai/next-gen",
+    "/api/ai/pricing",
+    "/api/ai/quality",
+    "/api/ai/realtime-ops",
+    "/api/ai/recommendations",
+    "/api/ai/reservation",
+    "/api/ai/sentiment",
+    "/api/ai/stock",
+    "/api/ai/upsell",
+    "/api/ai/vision",
+    "/api/caisse/batch-pay",
+    "/api/caisse/cancel-invoice",
+    "/api/caisse/close-table",
+    "/api/caisse/closing",
+    "/api/caisse/credit/clients",
+    "/api/caisse/credit/invoice",
+    "/api/caisse/credit/payment",
+    "/api/caisse/credit/remind",
+    "/api/caisse/dashboard",
+    "/api/caisse/employee-advance",
+    "/api/caisse/export",
+    "/api/caisse/external-income",
+    "/api/caisse/guest-sessions",
+    "/api/caisse/invoice-apply-offer",
+    "/api/caisse/invoice-hospitality",
+    "/api/caisse/invoice-items/cancel",
+    "/api/caisse/invoices",
+    "/api/caisse/mark-table-cleaned",
+    "/api/caisse/merge-tables",
+    "/api/caisse/movement-attachment",
+    "/api/caisse/payment",
+    "/api/caisse/reports",
+    "/api/caisse/request-payment",
+    "/api/caisse/revenue/daily",
+    "/api/caisse/session-financials",
+    "/api/caisse/staff-list",
+    "/api/caisse/tables-overview",
+    "/api/caisse/transfer-table",
+    "/api/caisse/urgent-purchases",
+    "/api/caisse/verify-online-payment",
+    "/api/staff/cash-register-movements",
+    "/api/stations/[station]/refuse-bulk",
+    "/api/stations/[station]",
+    "/api/stations/availability/[station]",
+    "/api/stations/availability",
+    "/api/stations/items/[id]/accept",
+    "/api/stations/items/[id]/advance",
+    "/api/stations/items/[id]/refuse",
+    "/api/stations/items/[id]/replace",
+    "/api/stations/print-ticket"
+  ],
+  "rootMiddlewareFiles": [],
+  "msDetails": [
+    {
+      "svc": "api-gateway",
+      "files": [
+        {
+          "file": "services/api-gateway/src/auth-hook.ts",
+          "lines": 40,
+          "routes": [],
+          "exchanges": [],
+          "queues": [],
+          "routingKeys": []
+        },
+        {
+          "file": "services/api-gateway/src/proxy.ts",
+          "lines": 57,
+          "routes": [],
+          "exchanges": [],
+          "queues": [],
+          "routingKeys": []
+        },
+        {
+          "file": "services/api-gateway/src/server.ts",
+          "lines": 138,
+          "routes": [
+            "GET /health",
+            "GET /ready",
+            "ALL ${publicPrefix}/*",
+            "ALL /api/admin/catalog",
+            "ALL /api/admin/catalog/*",
+            "ALL ${publicPrefix}/*",
+            "ALL /api/reservations",
+            "ALL /api/reservations/*",
+            "ALL ${publicPrefix}/*"
+          ],
+          "exchanges": [],
+          "queues": [],
+          "routingKeys": []
+        }
+      ]
+    },
+    {
+      "svc": "auth-service",
+      "files": [
+        {
+          "file": "services/auth-service/src/middleware/jwt.ts",
+          "lines": 41,
+          "routes": [],
+          "exchanges": [],
+          "queues": [],
+          "routingKeys": []
+        },
+        {
+          "file": "services/auth-service/src/server.ts",
+          "lines": 76,
+          "routes": [
+            "GET /health",
+            "GET /ready",
+            "GET /roles",
+            "GET /users/me",
+            "POST /auth/verify"
+          ],
+          "exchanges": [],
+          "queues": [],
+          "routingKeys": []
+        }
+      ]
+    },
+    {
+      "svc": "menu-service",
+      "files": [
+        {
+          "file": "services/menu-service/src/config/env.ts",
+          "lines": 15,
+          "routes": [],
+          "exchanges": [],
+          "queues": [],
+          "routingKeys": []
+        },
+        {
+          "file": "services/menu-service/src/db/pool.ts",
+          "lines": 26,
+          "routes": [],
+          "exchanges": [],
+          "queues": [],
+          "routingKeys": []
+        },
+        {
+          "file": "services/menu-service/src/middleware/internal.ts",
+          "lines": 10,
+          "routes": [],
+          "exchanges": [],
+          "queues": [],
+          "routingKeys": []
+        },
+        {
+          "file": "services/menu-service/src/repositories/catalog.ts",
+          "lines": 102,
+          "routes": [],
+          "exchanges": [],
+          "queues": [],
+          "routingKeys": []
+        },
+        {
+          "file": "services/menu-service/src/repositories/menu-extras.ts",
+          "lines": 28,
+          "routes": [],
+          "exchanges": [],
+          "queues": [],
+          "routingKeys": []
+        },
+        {
+          "file": "services/menu-service/src/routes/health.ts",
+          "lines": 23,
+          "routes": [
+            "GET /health",
+            "GET /ready"
+          ],
+          "exchanges": [],
+          "queues": [],
+          "routingKeys": []
+        },
+        {
+          "file": "services/menu-service/src/routes/menu.ts",
+          "lines": 259,
+          "routes": [
+            "GET /menu",
+            "GET /admin/catalog",
+            "GET /categories",
+            "GET /products"
+          ],
+          "exchanges": [],
+          "queues": [],
+          "routingKeys": []
+        },
+        {
+          "file": "services/menu-service/src/server.ts",
+          "lines": 47,
+          "routes": [],
+          "exchanges": [],
+          "queues": [],
+          "routingKeys": []
+        }
+      ]
+    },
+    {
+      "svc": "order-service",
+      "files": [
+        {
+          "file": "services/order-service/src/clients/menu-client.ts",
+          "lines": 31,
+          "routes": [],
+          "exchanges": [],
+          "queues": [],
+          "routingKeys": []
+        },
+        {
+          "file": "services/order-service/src/config/env.ts",
+          "lines": 14,
+          "routes": [],
+          "exchanges": [],
+          "queues": [],
+          "routingKeys": []
+        },
+        {
+          "file": "services/order-service/src/db/pool.ts",
+          "lines": 21,
+          "routes": [],
+          "exchanges": [],
+          "queues": [],
+          "routingKeys": []
+        },
+        {
+          "file": "services/order-service/src/events/consumer.ts",
+          "lines": 32,
+          "routes": [],
+          "exchanges": [],
+          "queues": [],
+          "routingKeys": []
+        },
+        {
+          "file": "services/order-service/src/events/rabbitmq.ts",
+          "lines": 32,
+          "routes": [],
+          "exchanges": [],
+          "queues": [
+            "order.events",
+            "order.events.dlq"
+          ],
+          "routingKeys": []
+        },
+        {
+          "file": "services/order-service/src/repositories/tables.ts",
+          "lines": 57,
+          "routes": [],
+          "exchanges": [],
+          "queues": [],
+          "routingKeys": []
+        },
+        {
+          "file": "services/order-service/src/routes/health.ts",
+          "lines": 18,
+          "routes": [
+            "GET /health",
+            "GET /ready"
+          ],
+          "exchanges": [],
+          "queues": [],
+          "routingKeys": []
+        },
+        {
+          "file": "services/order-service/src/routes/orders.ts",
+          "lines": 189,
+          "routes": [
+            "GET /orders",
+            "GET /tables"
+          ],
+          "exchanges": [],
+          "queues": [],
+          "routingKeys": []
+        },
+        {
+          "file": "services/order-service/src/server.ts",
+          "lines": 32,
+          "routes": [],
+          "exchanges": [],
+          "queues": [],
+          "routingKeys": []
+        },
+        {
+          "file": "services/order-service/src/services/create-qr-order.ts",
+          "lines": 119,
+          "routes": [],
+          "exchanges": [],
+          "queues": [],
+          "routingKeys": []
+        }
+      ]
+    },
+    {
+      "svc": "reservation-service",
+      "files": [
+        {
+          "file": "services/reservation-service/src/server.ts",
+          "lines": 142,
+          "routes": [
+            "GET /health",
+            "GET /ready",
+            "GET /reservations",
+            "GET /reservations/availability"
+          ],
+          "exchanges": [],
+          "queues": [],
+          "routingKeys": []
+        }
+      ]
+    }
+  ],
+  "libSubdirsCount": 53,
+  "libSubdirs": {
+    "account": [
+      "lib/account/concierge-insights.ts",
+      "lib/account/dashboard-nav.ts"
+    ],
+    "admin": [
+      "lib/admin/image-upload-scope.ts",
+      "lib/admin/jannat-tables-data.ts",
+      "lib/admin/restaurant-tables.ts"
+    ],
+    "agent-context": [
+      "lib/agent-context/context.ts"
+    ],
+    "agent-memory": [
+      "lib/agent-memory/pinecone.ts",
+      "lib/agent-memory/store.ts",
+      "lib/agent-memory/tag-extract.ts",
+      "lib/agent-memory/types.ts"
+    ],
+    "ai": [
+      "lib/ai/agentops.ts",
+      "lib/ai/observability.ts"
+    ],
+    "audit": [
+      "lib/audit/audit-display.ts",
+      "lib/audit/log.ts"
+    ],
+    "auth": [
+      "lib/auth/admin-api.ts",
+      "lib/auth/roles.ts",
+      "lib/auth/staff-nav.ts"
+    ],
+    "bi": [
+      "lib/bi/bi-engine.ts"
+    ],
+    "caisse": [
+      "lib/caisse/audit.ts",
+      "lib/caisse/cash-movements.ts",
+      "lib/caisse/friendly-payment-error.ts",
+      "lib/caisse/invoice-remaining.ts",
+      "lib/caisse/offer-math.ts",
+      "lib/caisse/process-payment.ts",
+      "lib/caisse/recalc-invoice.ts",
+      "lib/caisse/resolve-staff-user-id.ts",
+      "lib/caisse/sanitize-payment-refs.ts",
+      "lib/caisse/session-financials.ts",
+      "lib/caisse/split-vat.ts",
+      "lib/caisse/sync-order-invoice.ts",
+      "lib/caisse/vat.ts"
+    ],
+    "client": [
+      "lib/client/compress-product-image.ts",
+      "lib/client/translate-page.ts"
+    ],
+    "compliance": [
+      "lib/compliance/de-fiscal-readiness.ts"
+    ],
+    "config": [
+      "lib/config/api.config.ts",
+      "lib/config/maps.config.ts",
+      "lib/config/portal-demo.ts"
+    ],
+    "context": [
+      "lib/context/AuthContext.tsx"
+    ],
+    "credit": [
+      "lib/credit/process-credit.ts",
+      "lib/credit/types.ts"
+    ],
+    "dataops": [
+      "lib/dataops/lineage.ts"
+    ],
+    "delivery": [
+      "lib/delivery/types.ts"
+    ],
+    "events": [
+      "lib/events/event-availability.ts",
+      "lib/events/event-pricing.ts",
+      "lib/events/event-queries.ts",
+      "lib/events/private-event-filters.ts",
+      "lib/events/tickets-store.ts",
+      "lib/events/waitlist-service.ts"
+    ],
+    "hooks": [
+      "lib/hooks/useBodyScrollLock.ts",
+      "lib/hooks/useCreditNotifications.ts",
+      "lib/hooks/useDeliveryMenu.ts",
+      "lib/hooks/useDeliveryTracking.ts",
+      "lib/hooks/useDriverGeolocation.ts",
+      "lib/hooks/useElapsedTicker.ts",
+      "lib/hooks/useFloorPlanTables.ts",
+      "lib/hooks/useMenuCatalog.ts",
+      "lib/hooks/useMenuModalLifecycle.ts",
+      "lib/hooks/useMergeGroups.ts",
+      "lib/hooks/useNotifications.ts",
+      "lib/hooks/usePageView.ts",
+      "lib/hooks/useProductSheetLock.ts",
+      "lib/hooks/usePurchaseNotifications.ts",
+      "lib/hooks/useQrCartSheetLock.ts",
+      "lib/hooks/useRealtimeOrders.ts",
+      "lib/hooks/useRecommendations.ts",
+      "lib/hooks/useResolvedRestaurantTable.ts",
+      "lib/hooks/useScrollReveal.ts",
+      "lib/hooks/useStationAvailability.ts",
+      "lib/hooks/useSupabaseRealtime.ts",
+      "lib/hooks/useTableAlerts.ts",
+      "lib/hooks/useTrack.ts",
+      "lib/hooks/useWorkflowNotifications.ts"
+    ],
+    "i18n": [
+      "lib/i18n/auto-translate-dom.tsx",
+      "lib/i18n/config.ts",
+      "lib/i18n/context.tsx",
+      "lib/i18n/flatten-messages.ts",
+      "lib/i18n/format-message.ts",
+      "lib/i18n/localized-name.ts",
+      "lib/i18n/machine-translate.tsx",
+      "lib/i18n/messages/admin/ar.ts",
+      "lib/i18n/messages/admin/de.ts",
+      "lib/i18n/messages/admin/en.ts",
+      "lib/i18n/messages/admin/fr.ts",
+      "lib/i18n/messages/admin/index.ts",
+      "lib/i18n/messages/ar.ts",
+      "lib/i18n/messages/caisse/ar.ts",
+      "lib/i18n/messages/caisse/de.ts",
+      "lib/i18n/messages/caisse/en.ts",
+      "lib/i18n/messages/caisse/fr.ts",
+      "lib/i18n/messages/caisse/index.ts",
+      "lib/i18n/messages/de.ts",
+      "lib/i18n/messages/en.ts",
+      "lib/i18n/messages/fr.ts",
+      "lib/i18n/messages/landing/landing.ar.ts",
+      "lib/i18n/messages/landing/landing.de.ts",
+      "lib/i18n/messages/landing/landing.en.ts",
+      "lib/i18n/messages/landing/landing.fr.ts",
+      "lib/i18n/messages/workspace/ar.ts",
+      "lib/i18n/messages/workspace/de.ts",
+      "lib/i18n/messages/workspace/en.ts",
+      "lib/i18n/messages/workspace/fr.ts",
+      "lib/i18n/messages/workspace/index.ts",
+      "lib/i18n/seed-dictionary.ts",
+      "lib/i18n/source-version.ts"
+    ],
+    "insights": [
+      "lib/insights/ops-rules.ts"
+    ],
+    "llm": [
+      "lib/llm/chat.ts"
+    ],
+    "menu": [
+      "lib/menu/availability.ts",
+      "lib/menu/build-pairs.ts",
+      "lib/menu/build-qr-nav-from-db.ts",
+      "lib/menu/cart-line.ts",
+      "lib/menu/category-display-icon.ts",
+      "lib/menu/delivery-menu-item.ts",
+      "lib/menu/digital-menu-product.ts",
+      "lib/menu/filter-menu-client.ts",
+      "lib/menu/invalidate-menu-cache-client.ts",
+      "lib/menu/menu-catalog-service.ts",
+      "lib/menu/menu-catalog-types.ts",
+      "lib/menu/menu-category-groups.ts",
+      "lib/menu/menu-constants.ts",
+      "lib/menu/menu-display.ts",
+      "lib/menu/menu-homepage-sections.ts",
+      "lib/menu/menu-i18n.ts",
+      "lib/menu/menu-modal-guard.ts",
+      "lib/menu/menu-order.ts",
+      "lib/menu/menu-poll-stable.ts",
+      "lib/menu/menu-telemetry.ts",
+      "lib/menu/menu-visibility.ts",
+      "lib/menu/product-attributes.ts",
+      "lib/menu/product-availability-status.ts",
+      "lib/menu/product-sheet-scroll.ts",
+      "lib/menu/qr-category-i18n.ts",
+      "lib/menu/qr-guest-prefs.ts",
+      "lib/menu/qr-menu-fetch.ts",
+      "lib/menu/qr-menu-helpers.ts",
+      "lib/menu/qr-menu-types.ts",
+      "lib/menu/qr-order-eta.ts",
+      "lib/menu/qr-printed-menu.ts",
+      "lib/menu/qr-recommendations.ts",
+      "lib/menu/qr-table-category-chips.ts",
+      "lib/menu/resolve-product-image.ts",
+      "lib/menu/staff-cart-bridge.ts",
+      "lib/menu/staff-cart.ts",
+      "lib/menu/station-order-block.ts",
+      "lib/menu/use-menu-scroll-preservation.ts"
+    ],
+    "microservices": [
+      "lib/microservices/bff-proxy.ts",
+      "lib/microservices/catalog-gateway.ts",
+      "lib/microservices/gateway.ts",
+      "lib/microservices/order-gateway.ts",
+      "lib/microservices/primary-mode.ts"
+    ],
+    "ml": [
+      "lib/ml/sales-forecast-model.ts"
+    ],
+    "mlops": [
+      "lib/mlops/load-artifact.ts",
+      "lib/mlops/mlflow-compatible.ts",
+      "lib/mlops/registry.ts",
+      "lib/mlops/trace.ts"
+    ],
+    "mobile": [
+      "lib/mobile/body-scroll-lock.ts"
+    ],
+    "nav": [
+      "lib/nav/role-workspace-nav.ts"
+    ],
+    "notifications": [
+      "lib/notifications/audience.ts",
+      "lib/notifications/event-waitlist-notify.ts",
+      "lib/notifications/notifications-store.ts"
+    ],
+    "ops": [
+      "lib/ops/devops-dataops-mlops.ts"
+    ],
+    "orders": [
+      "lib/orders/create-table-order.ts",
+      "lib/orders/create-walk-in-order.ts",
+      "lib/orders/customer-display.ts",
+      "lib/orders/guest-tracking.ts",
+      "lib/orders/kds-board-groups.ts",
+      "lib/orders/kds-sync.ts",
+      "lib/orders/live-order-mapper.ts",
+      "lib/orders/order-item-fields.ts",
+      "lib/orders/order-item-options.ts",
+      "lib/orders/order-product-name.ts",
+      "lib/orders/realtime-orders-store.ts",
+      "lib/orders/sanitize-display-text.ts",
+      "lib/orders/validate-order-items.ts"
+    ],
+    "payments": [
+      "lib/payments/online-provider.ts"
+    ],
+    "print": [
+      "lib/print/kitchen-ticket.ts",
+      "lib/print/ticket-notes.ts"
+    ],
+    "promotions": [
+      "lib/promotions/admin-payload.ts",
+      "lib/promotions/filter-active.ts",
+      "lib/promotions/serialize.ts",
+      "lib/promotions/site-hour.ts",
+      "lib/promotions/types.ts"
+    ],
+    "purchases": [
+      "lib/purchases/rules.ts",
+      "lib/purchases/types.ts"
+    ],
+    "realtime": [
+      "lib/realtime/bus.ts"
+    ],
+    "redis": [
+      "lib/redis/chat-session.ts",
+      "lib/redis/client.ts"
+    ],
+    "restaurant": [
+      "lib/restaurant/resolve-table.ts"
+    ],
+    "revenue": [
+      "lib/revenue/daily-breakdown.ts"
+    ],
+    "security": [
+      "lib/security/hardening.ts"
+    ],
+    "server": [
+      "lib/server/admin-public-image-upload.ts",
+      "lib/server/deepl-node-translate.ts",
+      "lib/server/env-providers.ts",
+      "lib/server/mymemory-translate.ts",
+      "lib/server/translate-page-batch.ts",
+      "lib/server/translation-guards.ts",
+      "lib/server/translation-service.ts"
+    ],
+    "services": [
+      "lib/services/axios.config.ts",
+      "lib/services/websocket.service.ts"
+    ],
+    "site": [
+      "lib/site/public-url.ts"
+    ],
+    "_root": [
+      "lib/site-config.ts",
+      "lib/site-layout.ts",
+      "lib/stripe.ts",
+      "lib/table-lifecycle.ts",
+      "lib/table-status.ts",
+      "lib/utils.ts"
+    ],
+    "stations": [
+      "lib/stations/availability.ts",
+      "lib/stations/config.ts",
+      "lib/stations/inference.ts",
+      "lib/stations/refusal-reasons.ts"
+    ],
+    "stock": [
+      "lib/stock/validate-order.ts"
+    ],
+    "supabase": [
+      "lib/supabase/client.ts",
+      "lib/supabase/config.ts",
+      "lib/supabase/server.ts"
+    ],
+    "supplier-invoices": [
+      "lib/supplier-invoices/extract.ts",
+      "lib/supplier-invoices/match.ts",
+      "lib/supplier-invoices/spec-lines.ts",
+      "lib/supplier-invoices/types.ts"
+    ],
+    "table": [
+      "lib/table/guest-service-alerts.ts",
+      "lib/table/service-requests.ts"
+    ],
+    "table-sessions": [
+      "lib/table-sessions/ensure-session.ts"
+    ],
+    "table-status": [
+      "lib/table-status/unified.ts"
+    ],
+    "tax": [
+      "lib/tax/calculate-tax.test.ts",
+      "lib/tax/calculate-tax.ts"
+    ],
+    "types": [
+      "lib/types/common.ts"
+    ],
+    "ui": [
+      "lib/ui/motion.ts"
+    ]
+  }
+}

@@ -1,14 +1,18 @@
-# Checklist d'Acceptation Finale — Jannat Bloudan
+# Checklist d'Acceptation & Matrice de Maturité Finale — Jannat Bloudan
 
-| Critère d'acceptation | Statut | Preuve vérifiable |
-|---|---|---|
-| **Préservation du SI existant** (aucune reconstruction, aucune migration destructive, aucune donnée réelle altérée) | **VALIDÉ** | 202 routes Next.js et 5 microservices compilent et passent sans régression |
-| **Pas de push GitHub ni déploiement Vercel automatique** | **VALIDÉ** | Travail strictement local dans `c:\Users\MSI\Downloads\pfe-main\pfe-main` |
-| **Chaîne DevOps reproductible** (`Jenkinsfile` + `.github/workflows/ci-cd.yml` + Docker Compose) | **VALIDÉ** | `Jenkinsfile` créé (8 stages), `ci-cd.yml` enrichi, scripts `package.json` unifiés |
-| **DataOps formalisé** (catalogue v2.0.0, graphe de lignage, déduplication, nettoyage, réconciliation financière) | **VALIDÉ** | `lib/dataops/lineage.ts`, `pipeline.config.json` v2.0.0, `npm run test:dataops` (**6/6 PASS**) |
-| **MLOps réel et évaluable** (split chronologique 80/20 anti-fuite, Seasonal OLS vs Naive J-7, MAE/RMSE/WAPE, rollback champion, drift, RBAC) | **VALIDÉ** | `lib/ml/sales-forecast-model.ts`, `app/api/ai/forecast/route.ts`, `npm run test:mlops` (**5/5 PASS**, -23,8 % MAE vs baseline), `GET /api/ai/forecast` → `401` sans session |
-| **AgentOps / LLMOps gouverné** (registre prompts versionnés, guardrails anti-injection/SQL/secrets/escalade, validation sorties anti-fuite) | **VALIDÉ** | `lib/ai/agentops.ts`, `app/api/chatbot/route.ts`, `npm run test:agentops` (**4/4 PASS**, 12/12 scénarios), probe HTTP live → `guardrail_blocked` |
-| **DevSecOps renforcé** (scan statique secrets, HSTS + 4 headers, 100 % RBAC routes sensibles, audit `npm audit --omit=dev`) | **VALIDÉ** | `scripts/devsecops-scan.mjs` (**5/5 PASS**), `test:security` (**15/15 PASS**), audit dépendances documenté en toute transparence |
-| **Qualité logicielle & Compilation** (`tsc --noEmit`, `next build`, tests unitaires/intégration/fault-isolation/E2E) | **VALIDÉ** | `tsc` **0 erreur**, `test:all` **67/67 PASS**, `next build` **202/202 routes PASS**, Playwright Chromium/Mobile Chrome **100 % PASS (83/83 sur moteurs installés)** |
-| **Transparence scientifique** (aucune métrique inventée, limites locales DNS Supabase et WebKit explicitement signalées) | **VALIDÉ** | Indiqué clairement dans `AUDIT-INITIAL.md`, `AI-EVALUATION-REPORT.md`, `TEST-RESULTS.md` et `MANUAL-ACTIONS.md` |
-| **Livrables académiques complets** (14 documents originaux en français dans `docs/final-validation/`) | **VALIDÉ** | 14/14 fichiers présents et vérifiés dans `pfe-main/docs/final-validation/` |
+Cette matrice distingue explicitement ce qui est **Implémenté**, **Exécuté localement**, **Validé** et **Déployé en production**.
+
+| Domaine / Composant | Implémenté | Exécuté localement | Validé | Déployé prod *(hors périmètre local)* | Preuve concrète |
+|---|---|---|---|---|---|
+| **Sécurité framework & dépendances (`Next.js 16.4.6`, `axios 1.21.1`, `zod 4.6.7`)** | **Oui** | **Oui** | **Oui** | Non *(à pusher/déployer)* | `npm audit --omit=dev` : **20 → 4** (**0 critical, 0 high**), `next build` 202/202 PASS |
+| **Sécurité RBAC, DevSecOps & Microservices** | **Oui** | **Oui** | **Oui** | Non *(local)* | `test:devsecops` (5/5), `test:security` (15/15), allowlist SQL, anti-IDOR, E2E HTTP 401 |
+| **ERP / Menu Source Unique & i18n 4 langues (RTL)** | **Oui** | **Oui** | **Oui** | Existant Vercel *(non redéployé)* | `test:menu-i18n` (7/7), Playwright Chromium/Mobile Chrome 100 % |
+| **DataOps (Lignage v2.1, Intégrité, Réconciliation cumulée)** | **Oui** | **Oui** *(fixture isolée)* | **Oui** *(logique)* / **En attente** *(DB live)* | Non | `test:dataops` (7/7), `dataops-execution-report.json`, couverture V8 96,60 % |
+| **Connectivité Supabase locale** | **Oui** | **Oui** *(diagnostic)* | **Bloqué externe (`NXDOMAIN`)** | N/A | Preuve DNS Windows + Supavisor `tenant not found` sur `cddqfgiffgaztgkrcyep` |
+| **MLOps (Split 3-way, Rolling CV 4 plis, Persistance JSON, Drift)** | **Oui** | **Oui** *(benchmark 90 j)* | **Oui** *(méthodologie)* / **En attente** *(DB live)* | Non | `test:mlops` (5/5), Test MAE -49,17 %, Rolling CV -22,65 %, V8 99,49 %, `data/ml-artifacts/` |
+| **AgentOps / LLMOps (Outils RBAC `read_only`, Anti-injection directe & indirecte, Orchestration)** | **Oui** | **Oui** | **Oui** | Non | `test:agentops` (6/6), 12/12 directs, indirect neutralisé, probe HTTP live `guardrail_blocked`, V8 97,67 % |
+| **Microservices (5 services Fastify + Fault Isolation)** | **Oui** | **Oui** | **Oui** | Non *(local)* | 5/5 `tsc` PASS + `test:microservices:fault` live PASS (1,60 s) |
+| **DevOps (`Jenkinsfile`, GitHub Actions, Docker Compose)** | **Oui** | **Partiel** *(stages 1–7 exécutés ; Jenkins/Docker absents localement)* | **Oui** *(stages applicatifs)* / **En attente** *(host Docker/Jenkins)* | Non | `Jenkinsfile` aligné sur `ci-cd.yml` ; non présenté comme exécuté sur serveur Jenkins |
+| **Tests E2E multi-navigateurs (Chromium + Mobile Chrome + WebKit)** | **Oui** | **Oui** | **Oui** *(80/80 sur `next dev`)* | N/A | `PLAYWRIGHT-E2E-LATEST.md` — WebKit 26.4 installé, projet `webkit` ajouté |
+| **Tests de charge locaux contrôlés (`Next.js 16.4.6`)** | **Oui** | **Oui** *(127.0.0.1:3099 uniquement)* | **Oui** | Jamais contre prod | `LOAD-TEST-LATEST.md` — **12 stages · 0 % erreur** |
+| **Documentation académique (`docs/final-validation/`)** | **Oui** | **Oui** | **Oui** | Local | `CLOSURE-CAMPAIGN-LATEST.md` + rapports `*-LATEST.md` du 29/11/2026 |

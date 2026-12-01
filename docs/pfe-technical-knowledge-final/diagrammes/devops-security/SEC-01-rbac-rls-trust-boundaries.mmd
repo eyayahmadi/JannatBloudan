@@ -1,0 +1,13 @@
+flowchart TB
+  AN["Anonyme / Client QR"]
+  CL["CLIENT (alias CUSTOMER)"]
+  ST["Staff : SERVER (alias STAFF), KITCHEN, BAR, SHISHA, CASHIER, DELIVERY"]
+  AD["ADMIN"]
+  subgraph Controls["Contrôles Serveur & Base"]
+    C1["UI / Staff Nav (Ergonomie uniquement — NON sécurité)"]
+    C2["API Guards : requireAdmin (49) · requireRoles (70)"]
+    C3["PostgreSQL RLS : 35 tables · 60 politiques + Trigger anti-élévation"]
+    C4["AgentOps : AGENT_TOOL_REGISTRY (8 outils read_only)"]
+  end
+  AN & CL & ST & AD --> C1 -.-> C2 --> C3
+  AN & CL & ST & AD --> C4

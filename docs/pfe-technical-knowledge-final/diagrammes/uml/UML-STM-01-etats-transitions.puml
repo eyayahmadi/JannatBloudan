@@ -1,0 +1,50 @@
+@startuml UML-STM-01-etats-transitions
+title Diagrammes d'États-Transitions Réels — Entités Clés (Extraits SQL CHECK & Code TypeScript)
+
+state "Order (public.orders.status)" as S_ORD {
+  [*] --> pending
+  pending --> confirmed : validation
+  pending --> preparing : prise en charge KDS
+  confirmed --> preparing : début production
+  preparing --> ready : tous items prêts
+  ready --> served : remise salle
+  ready --> delivered : remise livreur
+  pending --> cancelled : annulation
+  confirmed --> cancelled : annulation
+  served --> [*]
+  delivered --> [*]
+  cancelled --> [*]
+}
+
+state "OrderItem KDS (order_items.station_status)" as S_ITEM {
+  [*] --> new : trigger auto_dispatch_station
+  new --> accepted : POST /stations/items/[id]/accept
+  accepted --> preparing : POST /advance
+  preparing --> ready : POST /advance
+  ready --> served : remise client
+  new --> refused : POST /refuse ou /refuse-bulk
+  accepted --> refused : rupture cuisine
+  served --> [*]
+  refused --> [*]
+}
+
+state "RestaurantTable & TableSession" as S_TBL {
+  [*] --> free
+  free --> occupied : ouverture session QR / Serveur
+  occupied --> billing : demande addition
+  billing --> needs_cleaning : toutes factures paid
+(transitionSessionToNeedsCleaning)
+  occupied --> needs_cleaning : paiement direct total
+  needs_cleaning --> free : POST /api/caisse/mark-table-cleaned
+}
+
+state "Invoice (public.invoices.status)" as S_INV {
+  [*] --> open : syncOrderInvoice()
+  open --> paid : processInvoicePayment() (idempotent)
+  open --> cancelled : POST /api/caisse/cancel-invoice
+  paid --> refunded : remboursement
+  paid --> [*]
+  cancelled --> [*]
+  refunded --> [*]
+}
+@enduml

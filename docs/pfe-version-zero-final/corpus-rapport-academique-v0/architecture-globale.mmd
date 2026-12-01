@@ -1,0 +1,39 @@
+flowchart LR
+  subgraph Channels["Canaux FR EN DE AR"]
+    WEB["Site & Menu"]
+    QR["QR Table"]
+    STAFF["POS Serveur KDS Caisse"]
+    ADMIN["Admin BI Ops Hub"]
+  end
+
+  subgraph Core["Next.js 16"]
+    API["API Routes RBAC"]
+    BI["bi-engine.ts"]
+    OPS["DataOps MLOps Ops"]
+    ML["sales-forecast-model"]
+    AGT["AgentOps chatbot coordinator"]
+  end
+
+  subgraph Data["Données"]
+    PG[("PostgreSQL Supabase")]
+    VEC[("pgvector RAG")]
+    RT["Realtime KDS store"]
+  end
+
+  subgraph MS["Microservices optionnels"]
+    GW["API Gateway"]
+    AUTH["auth-service"]
+    MENU["menu-service"]
+    ORD["order-service"]
+    RES["reservation-service"]
+    RMQ[("RabbitMQ")]
+  end
+
+  WEB & QR & STAFF & ADMIN --> API
+  API --> BI & OPS & ML & AGT
+  API --> PG
+  AGT --> VEC
+  API --> RT
+  API -.-> GW
+  GW --> AUTH & MENU & ORD & RES
+  ORD --> RMQ

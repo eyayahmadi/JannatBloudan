@@ -1,0 +1,16 @@
+@startuml
+title Diagramme de séquence — Billetterie événementielle, liste d'attente et scan QR
+participant "Participant" as g
+participant "/api/events/*" as api
+participant "PostgreSQL" as db
+participant "Staff Check-in" as adm
+g -> api : 1. POST /api/events/tickets (adultes, enfants, mode paiement)
+api -> db : 2. getAvailabilityForEvent() + calcul tarif (event-pricing.ts)
+db --> g : 3a. 201 Created : billet généré avec code QR unique
+api -> db : 3b. Inscription dans event_waitlist (file FIFO)
+db --> g : 4. Notification liste d'attente (promotion auto sur annulation)
+adm -> api : 5. Scanner code QR sur /admin/events/[id]/scan
+api -> db : 6. Vérifier statut ticket & marquer checked_in_at
+db --> adm : 7a. 200 OK : entrée validée
+db --> adm : 7b. 409 Conflict : billet déjà scanné
+@enduml

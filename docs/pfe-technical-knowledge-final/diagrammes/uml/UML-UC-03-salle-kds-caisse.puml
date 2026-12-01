@@ -1,0 +1,57 @@
+@startuml UML-UC-03-salle-kds-caisse
+title Cas d'Utilisation Détaillé — Exploitation Salle, KDS 3 Stations, Caisse & Livraison
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Serveur (SERVER)" as SRV
+actor "Préparateur
+(KITCHEN / BAR / SHISHA)" as KDS
+actor "Caissier (CASHIER)" as CAI
+actor "Livreur (DELIVERY)" as DEL
+actor "Administrateur (ADMIN)" as ADM
+
+ADM --|> SRV
+ADM --|> CAI
+
+rectangle "Domaine Exploitation & Finance Opérationnelle" {
+  usecase "S'authentifier (RBAC)" as UC_AUTH
+  usecase "Ouvrir / consulter plan de salle & sessions" as UC_PLAN
+  usecase "Prendre commande table ou comptoir (walk-in)" as UC_ORD
+  usecase "Fusionner ou transférer tables" as UC_MERGE
+  usecase "Marquer table nettoyée (needs_cleaning -> free)" as UC_CLEAN
+  usecase "Visualiser file station (v_station_queue)" as UC_QUEUE
+  usecase "Accepter / avancer / refuser / remplacer article" as UC_ADV
+  usecase "Imprimer ticket thermique bilingue FR/AR sans prix" as UC_PRINT
+  usecase "Basculer disponibilité globale d'une station" as UC_AVAIL
+  usecase "Encaisser facture (simple, split, batch, hospitalité)" as UC_PAY
+  usecase "Appliquer offre / remise plafonnée & TVA 19%/7%" as UC_TAX
+  usecase "Gérer crédits clients (ouverture, règlement, relance)" as UC_CRED
+  usecase "Enregistrer sortie espèces / avance employé / revenu externe" as UC_MOV
+  usecase "Clôturer caisse journalière & exporter" as UC_CLOSE
+  usecase "Prendre livraison & envoyer coordonnées GPS" as UC_GPS
+}
+
+SRV --> UC_PLAN
+SRV --> UC_ORD
+SRV --> UC_MERGE
+SRV --> UC_CLEAN
+KDS --> UC_QUEUE
+KDS --> UC_ADV
+KDS --> UC_PRINT
+KDS --> UC_AVAIL
+CAI --> UC_PAY
+CAI --> UC_TAX
+CAI --> UC_CRED
+CAI --> UC_MOV
+CAI --> UC_CLOSE
+CAI --> UC_MERGE
+CAI --> UC_CLEAN
+DEL --> UC_GPS
+
+UC_ORD ..> UC_AUTH : <<include>>
+UC_ADV ..> UC_AUTH : <<include>>
+UC_PAY ..> UC_AUTH : <<include>>
+UC_PAY ..> UC_TAX : <<include>>
+UC_CLOSE ..> UC_AUTH : <<include>>
+UC_GPS ..> UC_AUTH : <<include>>
+@enduml

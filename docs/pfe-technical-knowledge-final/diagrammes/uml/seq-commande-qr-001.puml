@@ -1,0 +1,21 @@
+@startuml SEQ-QR-001
+title SEQ-QR-001 — Commande QR table (preuve : app/api/orders/qr, RPC SQL)
+
+actor Client
+participant "Next.js UI\ntable/[id]/order" as UI
+participant "POST /api/orders/qr" as API
+participant "lib/orders/*" as Lib
+database "Supabase PG\nRPC insert_table_order..." as DB
+participant "Realtime / KDS store" as RT
+
+Client -> UI : Sélection articles
+UI -> API : POST payload lignes + table_id
+API -> Lib : validation, TVA, stock menu
+Lib -> DB : RPC transactionnelle
+DB --> Lib : order_id, items
+Lib --> API : 201 + corps JSON
+API --> UI : confirmation
+DB -> RT : changement orders / items
+RT -> Station : useRealtimeOrders snapshot
+
+@enduml

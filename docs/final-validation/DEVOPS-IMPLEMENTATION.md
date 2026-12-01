@@ -1,51 +1,51 @@
-# Implémentation DevOps & CI/CD — Jannat Bloudan
+# Implémentation DevOps, CI/CD & Preuves d'Exécution — Jannat Bloudan
 
-## 1. Objectif d'ingénierie
+## 1. État réel des outils sur le poste local Windows (transparence)
 
-Garantir une chaîne d'intégration et de validation continue reproductible localement et en CI, couvrant à la fois le monolithe modulaire Next.js 16, les 5 microservices Fastify, les contrôles DataOps/MLOps/AgentOps/DevSecOps et la validation des manifestes Docker Compose.
+Audit réel des binaires présents dans le `PATH` du poste local le 29/11/2026 :
+- **Disponibles et exécutés** : `node` (`v22`), `npm`, `git`, `java`, `Playwright` (`Chromium`, `Mobile Chrome`, `WebKit 26.4`).
+- **Absents du poste local** : `jenkins` (`NOT_FOUND`), `docker` (`NOT_FOUND`), `k6` (`NOT_FOUND`).
 
----
-
-## 2. Composants DevOps en place et améliorés
-
-| Artefact | Rôle | Statut vérifié |
-|---|---|---|
-| [`Jenkinsfile`](file:///c:/Users/MSI/Downloads/pfe-main/pfe-main/Jenkinsfile) | Pipeline déclaratif Jenkins en 8 étapes aligné sur GitHub Actions (compatible Linux `sh` et Windows `bat`) | Créé et aligné sur les scripts `package.json` |
-| [`.github/workflows/ci-cd.yml`](file:///c:/Users/MSI/Downloads/pfe-main/pfe-main/.github/workflows/ci-cd.yml) | Workflow CI principal en 3 jobs (`frontend-quality-and-build`, `microservices-build-and-resilience`, `docker-compose-validation`) | Enrichi avec `test:devsecops`, `test:dataops`, `test:mlops`, `test:agentops` et `npm audit` |
-| [`.github/workflows/dataops.yml`](file:///c:/Users/MSI/Downloads/pfe-main/pfe-main/.github/workflows/dataops.yml) | Validation manuelle du catalogue DataOps JSON et de l'environnement RAG `pgvector` | Préservé et compatible avec `pipeline.config.json` v2.0.0 |
-| [`Dockerfile`](file:///c:/Users/MSI/Downloads/pfe-main/pfe-main/Dockerfile) & 5 `services/*/Dockerfile` | Conteneurisation multi-étapes Next.js standalone (`DOCKER_BUILD=1`) et microservices Node 22 | Préservés et cohérents |
-| [`docker-compose.yml`](file:///c:/Users/MSI/Downloads/pfe-main/pfe-main/docker-compose.yml) & [`docker-compose.prod.yml`](file:///c:/Users/MSI/Downloads/pfe-main/pfe-main/docker-compose.prod.yml) | Orchestration locale et production (API Gateway, 4 microservices, RabbitMQ, healthchecks) | Vérifiés |
-| [`render.yaml`](file:///c:/Users/MSI/Downloads/pfe-main/pfe-main/render.yaml) | Blueprint Infrastructure-as-Code pour déploiement des microservices | Préservé |
-| [`infrastructure/scripts/healthcheck-all.ps1`](file:///c:/Users/MSI/Downloads/pfe-main/pfe-main/infrastructure/scripts/healthcheck-all.ps1) | Sonde de disponibilité multi-services sous Windows | Préservé |
-| [`app/admin/ops-hub/page.tsx`](file:///c:/Users/MSI/Downloads/pfe-main/pfe-main/app/admin/ops-hub/page.tsx) | Tableau de bord unifié DevOps · DataOps · MLOps côté administration | Opérationnel et protégé RBAC |
+> [!IMPORTANT]
+> Par rigueur académique, **Jenkins** et **Docker Compose** ne sont **pas présentés comme exécutés localement** sur ce poste Windows dépourvu de daemon Docker et d'instance Jenkins. Leur code déclaratif (`Jenkinsfile`, `docker-compose.yml`, `docker-compose.prod.yml`) est implémenté, aligné avec `.github/workflows/ci-cd.yml` et prêt à être exécuté sur un serveur Jenkins / Docker ou runner GitHub Actions. En revanche, **toutes les étapes applicatives sous-jacentes** (stages 2 à 7 : `npm ci`, `typecheck`, `test:devsecops`, `test:security`, `test:all`, `next build`, build des 5 microservices et `test:microservices:fault`) ont été **réellement exécutées et validées localement**.
 
 ---
 
-## 3. Étapes du pipeline unifié (`Jenkinsfile` & `ci-cd.yml`)
+## 2. Matrice d'alignement des 8 stages (`Jenkinsfile` ↔ `.github/workflows/ci-cd.yml`)
 
-1. **Checkout & Vérification environnement** : contrôle des versions Node.js (`>= 20.9.0`, cible CI Node 22) et npm.
-2. **Installation reproductible** : `npm ci --prefer-offline --no-audit` garantissant le respect strict de `package-lock.json`.
-3. **Analyse statique TypeScript** : `npm run typecheck` (`tsc --noEmit`, tolérance zéro erreur).
-4. **Porte DevSecOps & RBAC** : `npm run test:devsecops` (5 contrôles statiques/config) + `npm run test:security` (15 tests RBAC/isolation).
-5. **Suite complète de tests automatisés** :
-   - Métier fiscalité, facturation & tickets cuisine (`test:tax`, `test:invoice-remaining`, `test:prep-ticket`).
-   - Cohérence menu temps réel & i18n 4 langues (`test:menu-i18n`).
-   - Moteur BI & Ops Hub (`test:bi`, `test:ops`).
-   - DataOps, MLOps & AgentOps (`test:dataops`, `test:mlops`, `test:agentops`).
-6. **Build production Next.js** : `npm run build` compilant l'ensemble des **202 routes** (statiques et dynamiques) via Turbopack.
-7. **Microservices & Résilience** : compilation TypeScript des 5 microservices (`api-gateway`, `auth-service`, `menu-service`, `order-service`, `reservation-service`) suivie du test d'isolation de panne en conditions réelles (`npm run test:microservices:fault`).
-8. **Validation Infrastructure** : vérification syntaxique de `docker-compose.yml` et `docker-compose.prod.yml` (`docker compose config`) + archivage des rapports dans Jenkins.
+| Stage | Commande exacte | Statut Implémentation | Exécuté localement ? | Résultat vérifié |
+|---|---|---|---|---|
+| **1. Checkout & Env** | `node -v && npm -v` | Implémenté (`Jenkinsfile` + `ci-cd.yml`) | **Oui** | PASS (Node 22) |
+| **2. Dépendances reproductibles** | `npm ci --prefer-offline --no-audit` | Implémenté | **Oui** (`npm audit fix` + lockfile synchronisé) | PASS (`0 critical`, `0 high`) |
+| **3. Analyse statique TS** | `npm run typecheck` | Implémenté | **Oui** | **0 erreur (PASS)** |
+| **4. DevSecOps & RBAC** | `npm run test:devsecops` & `npm run test:security` | Implémenté | **Oui** | **20 / 20 PASS** |
+| **5. Métier, i18n, BI, DataOps, MLOps, AgentOps** | `test:tax` … `test:agentops` | Implémenté | **Oui** | **49 / 49 PASS** |
+| **6. Build Production Next.js** | `npm run build` (`Next.js 16.4.6`) | Implémenté | **Oui** | **202 / 202 routes PASS** |
+| **7. Build 5 Microservices & Fault Isolation** | `tsc` × 5 + `npm run test:microservices:fault` | Implémenté | **Oui** | **5/5 builds + 1/1 live PASS (1,60 s)** |
+| **8. Validation Docker Compose** | `docker compose config` (dev & prod) | Implémenté | **Non** (`docker` absent localement) | À exécuter sur hôte Docker / GitHub Actions |
 
 ---
 
-## 4. Reproductibilité locale des commandes clés
+## 3. Commandes exactes de reproduction locale
 
 ```powershell
-# Vérification complète sans déployer
-npm.cmd run typecheck
-npm.cmd run test:all
-npm.cmd run build
-```
+Set-Location "c:\Users\MSI\Downloads\pfe-main\pfe-main"
 
-> [!NOTE]
-> Conformément aux règles de sécurité du projet, aucun secret de production n'est codé dans `Jenkinsfile` ni dans `.github/workflows/*.yml`. Les variables sensibles passent par les *Credentials Jenkins* ou *GitHub Actions Secrets*.
+# 1. Sécurité & Qualité statique
+$env:NODE_OPTIONS="--use-system-ca"
+npm.cmd audit --omit=dev
+npm.cmd run typecheck
+
+# 2. Suite complète (70 tests : DevSecOps, métier, RBAC, Menu/i18n, BI, Ops, DataOps, MLOps, AgentOps, Microservices live)
+npm.cmd run test:all
+
+# 3. Couverture de code V8 réelle sur les modules cœur
+node --experimental-test-coverage --test scripts/devsecops-scan.mjs scripts/test-tax.mjs scripts/test-invoice-remaining.mjs scripts/test-prep-ticket.mjs scripts/test-rbac-and-guards.mjs scripts/test-menu-sync-and-i18n.mjs scripts/test-bi-engine.mjs scripts/test-ops-hub.mjs scripts/test-dataops-pipeline.mjs scripts/test-mlops-forecast.mjs scripts/test-agentops-eval.mjs
+
+# 4. Build production Next.js 16.4.6 + 5 microservices
+npm.cmd run build
+
+# 5. Rapport d'exécution DataOps & Test de charge local (sur 127.0.0.1 uniquement)
+npm.cmd run dataops:audit
+node scripts/load-test.mjs --base http://127.0.0.1:3000 --endpoints /,/menu,/table/1/menu,/login --vus 10,50,100 --duration-ms 3000
+```

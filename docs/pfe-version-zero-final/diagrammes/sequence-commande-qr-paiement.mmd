@@ -1,0 +1,25 @@
+sequenceDiagram
+  autonumber
+  actor Client
+  participant UI as QrTableMenuProvider
+  participant API as POST /api/orders/qr
+  participant Lib as validate-order-items / create-table-order
+  participant PG as PostgreSQL Supabase
+  participant RPC as insert_table_order_with_items
+  participant Store as realtime-orders-store
+  participant KDS as StationBoard
+  actor Staff as Cuisine/Bar/Chicha
+  participant Caisse as POST /api/caisse/payment
+  participant Tax as calculateTaxFromTtc
+
+  Client->>UI: Composer panier
+  UI->>API: Soumettre commande
+  API->>Lib: Valider lignes stations
+  Lib->>RPC: Transaction atomique
+  RPC->>PG: orders + order_items
+  PG-->>Store: Sync polling/live
+  Store-->>KDS: useSyncExternalStore
+  Staff->>KDS: Accepter / préparer / refuser
+  Client->>Caisse: Demande paiement
+  Caisse->>Tax: Split TTC HT/TVA
+  Caisse->>PG: invoices + payments + audit

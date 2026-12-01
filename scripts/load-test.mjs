@@ -9,6 +9,7 @@
  */
 import fs from "node:fs"
 import path from "node:path"
+import { fileURLToPath } from "node:url"
 
 function argValue(flag, fallback) {
   const idx = process.argv.indexOf(flag)
@@ -25,6 +26,15 @@ const ENDPOINTS = argValue("--endpoints", "/,/menu,/table/1/menu,/login")
   .map((s) => s.trim())
   .filter(Boolean)
 const OUT_JSON = argValue("--out", "")
+
+async function probeBase(base) {
+  try {
+    const res = await fetch(`${base}/`, { signal: AbortSignal.timeout(5000) })
+    return res.status > 0
+  } catch {
+    return false
+  }
+}
 
 function percentile(sorted, p) {
   if (!sorted.length) return 0
@@ -89,6 +99,36 @@ async function runStage(endpoint, vus, durationMs) {
   }
 }
 
+const reportMd = path.join(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "..",
+  "docs/final-validation/LOAD-TEST-LATEST.md",
+)
+
+const alive = await probeBase(BASE)
+if (!alive) {
+  const msg = [
+    `# Charge HTTP — ${new Date().toISOString()}`,
+    "",
+    `**SKIP** : aucun serveur joignable sur \`${BASE}\`.`,
+    "",
+    "Reproduction :",
+    "",
+    "```powershell",
+    "$env:PORT=3099; npm run build; npm run start",
+    "# autre terminal :",
+    "node scripts/load-test.mjs --base http://127.0.0.1:3099",
+    "```",
+    "",
+    "Ne jamais viser la production Vercel.",
+    "",
+  ].join("\n")
+  fs.mkdirSync(path.dirname(reportMd), { recursive: true })
+  fs.writeFileSync(reportMd, msg)
+  console.error(`[load-test] SKIP: ${BASE} unreachable — start Next locally first.`)
+  process.exit(2)
+}
+
 const results = []
 console.log(`\n[load-test] Target=${BASE} | VUs=${VUS_LIST.join(",")} | StageDuration=${DURATION_MS}ms`)
 for (const ep of ENDPOINTS) {
@@ -109,3 +149,19 @@ if (OUT_JSON) {
     "utf8",
   )
 }
+
+const md = [
+  `# Charge HTTP locale — ${new Date().toISOString()}`,
+  "",
+  `Cible : \`${BASE}\` · VUs : ${VUS_LIST.join(", ")} · Durée stage : ${DURATION_MS} ms`,
+  "",
+  "| Endpoint | VU | Req | RPS | avg | p95 | err% |",
+  "|----------|----|-----|-----|-----|-----|------|",
+  ...results.map(
+    (r) =>
+      `| ${r.endpoint} | ${r.vus} | ${r.totalRequests} | ${r.rps} | ${r.avgMs}ms | ${r.p95Ms}ms | ${r.errorRatePct}% |`,
+  ),
+  "",
+].join("\n")
+fs.mkdirSync(path.dirname(reportMd), { recursive: true })
+fs.writeFileSync(reportMd, md)

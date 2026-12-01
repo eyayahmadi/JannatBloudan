@@ -1,0 +1,15 @@
+flowchart TB
+  L1["Couche Présentation
+108 Pages Next.js 16 · 12 Layouts · 198 Composants · Tailwind/Radix · Recharts · Leaflet"]
+  L2["Couche Contrôleurs & API
+167 Route Handlers Next.js (227 méthodes) + API Gateway Fastify (:8080)"]
+  L3["Couche Sécurité & Gouvernance
+requireAdmin() · requireRoles() · hardening.ts · AgentOps v2.2 · 7 Headers HTTP"]
+  L4["Couche Services Métier (lib/ — 225 fichiers, 53 dossiers)
+Menu Sync · Orders · Tax/Caisse · Credit · OCR · BI · DataOps · MLOps · AI"]
+  L5["Couche Messagerie & Services Découplés
+5 Microservices Fastify (:8080, :3001-:3004) + RabbitMQ (:5672 jannat.orders + DLQ)"]
+  L6["Couche Persistance & Intégrations
+PostgreSQL/Supabase (114 tables, 27 RPC, 50 triggers, 60 RLS, pgvector) · Storage · Stripe · OpenAI · DeepL"]
+  L1 --> L2 --> L3 --> L4 --> L5 & L6
+  L5 --> L6

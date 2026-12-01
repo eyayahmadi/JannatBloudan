@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="1080" viewBox="0 0 1520 1080">
+  <defs>
+    <marker id="arr" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto">
+      <polyline points="1,1 10,6 1,11" fill="none" stroke="#1f2937" stroke-width="1.8"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto">
+      <polyline points="1,1 10,6 1,11" fill="none" stroke="#9b1c26" stroke-width="1.8"/>
+    </marker>
+  </defs>
+  <rect width="1520" height="1080" fill="#ffffff"/>
+  <text x="760" y="34" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-size="21" font-weight="700" fill="#111827">
+    Diagramme d'Activité 1 — Processus Opérationnel : Commande QR, Routage KDS Parallèle &amp; Encaissement
+  </text>
+  <line x1="180" y1="47" x2="1340" y2="47" stroke="#9b1c26" stroke-width="2.2"/>
+
+  <!-- Swimlanes -->
+  
+    <rect x="40" y="68" width="340" height="975" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="40" y="68" width="340" height="38" fill="#1f2937"/>
+    <text x="210" y="92" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Client (QR Table)</text>
+    <rect x="380" y="68" width="380" height="975" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="380" y="68" width="380" height="38" fill="#1f2937"/>
+    <text x="570" y="92" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Système Jannat Bloudan (API / PostgreSQL)</text>
+    <rect x="760" y="68" width="380" height="975" fill="#fffbeb" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="760" y="68" width="380" height="38" fill="#1f2937"/>
+    <text x="950" y="92" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Stations KDS (Cuisine / Bar / Chicha)</text>
+    <rect x="1140" y="68" width="340" height="975" fill="#fef2f2" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="1140" y="68" width="340" height="38" fill="#1f2937"/>
+    <text x="1310" y="92" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Caissier (CASHIER)</text>
+
+  <!-- Start Node -->
+  <circle cx="210" cy="135" r="11" fill="#111827"/>
+  <line x1="210" y1="146" x2="210" y2="176" stroke="#1f2937" stroke-width="1.7" marker-end="url(#arr)"/>
+
+  <!-- Client activities -->
+  
+  <g>
+    <rect x="80" y="180" width="260" height="50" rx="14" fill="#ffffff" stroke="#1f2937" stroke-width="1.7"/>
+    <text x="210" y="201.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#111827">Scanner QR Code de la table</text><text x="210" y="216.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#111827">et choisir langue (FR/EN/DE/AR)</text>
+  </g>
+  <line x1="210" y1="230" x2="210" y2="264" stroke="#1f2937" stroke-width="1.7" marker-end="url(#arr)"/>
+
+  
+  <g>
+    <rect x="80" y="267" width="260" height="50" rx="14" fill="#ffffff" stroke="#1f2937" stroke-width="1.7"/>
+    <text x="210" y="288.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#111827">Sélectionner plats, variantes</text><text x="210" y="303.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#111827">et soumettre panier (/api/orders/qr)</text>
+  </g>
+  <line x1="340" y1="292" x2="430" y2="292" stroke="#1f2937" stroke-width="1.7" marker-end="url(#arr)"/>
+
+  <!-- System validation -->
+  
+  <g>
+    <rect x="430" y="267" width="280" height="50" rx="14" fill="#ffffff" stroke="#1f2937" stroke-width="1.7"/>
+    <text x="570" y="288.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#111827">Recalculer prix serveur &</text><text x="570" y="303.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#111827">vérifier disponibilité / stock</text>
+  </g>
+  <line x1="570" y1="317" x2="570" y2="352" stroke="#1f2937" stroke-width="1.7" marker-end="url(#arr)"/>
+  <polygon points="570,354 598,376 570,398 542,376" fill="#fffbeb" stroke="#92400e" stroke-width="1.8"/>
+
+  <!-- Branch [Rupture] back to client -->
+  <path d="M 542 376 L 210 376 L 210 319" fill="none" stroke="#9b1c26" stroke-width="1.6" marker-end="url(#arrRed)"/>
+  <text x="395" y="368" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#9b1c26">[Rupture / Indisponible]</text>
+
+  <!-- Branch [Valide] -->
+  <line x1="570" y1="398" x2="570" y2="438" stroke="#1f2937" stroke-width="1.7" marker-end="url(#arr)"/>
+  <text x="618" y="422" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#065f46">[Panier valide]</text>
+
+  
+  <g>
+    <rect x="420" y="441" width="300" height="54" rx="14" fill="#fef2f2" stroke="#9b1c26" stroke-width="1.7"/>
+    <text x="570" y="464.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#111827">RPC insert_table_order_with_items</text><text x="570" y="479.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#111827">+ Triggers routage KDS & stock</text>
+  </g>
+  <line x1="720" y1="468" x2="795" y2="468" stroke="#1f2937" stroke-width="1.7" marker-end="url(#arr)"/>
+
+  <!-- Parallel FORK bar in KDS lane -->
+  <rect x="795" y="464" width="310" height="8" rx="2" fill="#111827"/>
+  <line x1="840" y1="472" x2="840" y2="516" stroke="#1f2937" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="950" y1="472" x2="950" y2="516" stroke="#1f2937" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="1060" y1="472" x2="1060" y2="516" stroke="#1f2937" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  
+  <g>
+    <rect x="789" y="520" width="102" height="56" rx="14" fill="#ffffff" stroke="#1f2937" stroke-width="1.7"/>
+    <text x="840" y="544.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#111827">KDS</text><text x="840" y="559.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#111827">CUISINE</text>
+  </g>
+  
+  <g>
+    <rect x="899" y="520" width="102" height="56" rx="14" fill="#ffffff" stroke="#1f2937" stroke-width="1.7"/>
+    <text x="950" y="544.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#111827">KDS</text><text x="950" y="559.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#111827">BAR</text>
+  </g>
+  
+  <g>
+    <rect x="1009" y="520" width="102" height="56" rx="14" fill="#ffffff" stroke="#1f2937" stroke-width="1.7"/>
+    <text x="1060" y="544.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#111827">KDS</text><text x="1060" y="559.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#111827">CHICHA</text>
+  </g>
+
+  <line x1="840" y1="576" x2="840" y2="616" stroke="#1f2937" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="950" y1="576" x2="950" y2="616" stroke="#1f2937" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="1060" y1="576" x2="1060" y2="616" stroke="#1f2937" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- Parallel JOIN bar -->
+  <rect x="795" y="618" width="310" height="8" rx="2" fill="#111827"/>
+  <line x1="950" y1="626" x2="950" y2="660" stroke="#1f2937" stroke-width="1.7" marker-end="url(#arr)"/>
+
+  
+  <g>
+    <rect x="800" y="665" width="300" height="54" rx="14" fill="#ffffff" stroke="#1f2937" stroke-width="1.7"/>
+    <text x="950" y="688.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#111827">Imprimer ticket thermique FR/AR</text><text x="950" y="703.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#111827">(sans prix) & marquer Prêt / Servi</text>
+  </g>
+
+  <!-- Client requests bill -> Cashier -->
+  <path d="M 800 692 L 210 692 L 210 748" fill="none" stroke="#1f2937" stroke-width="1.6" marker-end="url(#arr)"/>
+  
+  <g>
+    <rect x="85" y="753" width="250" height="50" rx="14" fill="#ffffff" stroke="#1f2937" stroke-width="1.7"/>
+    <text x="210" y="774.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#111827">Consommer & demander</text><text x="210" y="789.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#111827">l'addition à la table</text>
+  </g>
+  <path d="M 335 778 L 1150 778 L 1150 692 L 1174 692" fill="none" stroke="#1f2937" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- Cashier payment -->
+  
+  <g>
+    <rect x="1175" y="665" width="270" height="54" rx="14" fill="#fef2f2" stroke="#9b1c26" stroke-width="1.7"/>
+    <text x="1310" y="688.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#111827">Saisir paiement simple ou</text><text x="1310" y="703.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#111827">fractionné (/api/caisse/payment)</text>
+  </g>
+  <line x1="1310" y1="719" x2="1310" y2="824" stroke="#1f2937" stroke-width="1.7" marker-end="url(#arr)"/>
+  <polygon points="1310,826 1338,848 1310,870 1282,848" fill="#fffbeb" stroke="#92400e" stroke-width="1.8"/>
+
+  <!-- Branch [Déjà payée] -> Idempotent return -->
+  <path d="M 1282 848 L 720 848" fill="none" stroke="#1f2937" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="1030" y="838" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#065f46">[Somme valide & Facture ouverte]</text>
+
+  
+  <g>
+    <rect x="420" y="819" width="300" height="58" rx="14" fill="#ecfdf5" stroke="#065f46" stroke-width="1.7"/>
+    <text x="570" y="844.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#111827">Calcul TVA centimes (19%/7%) +</text><text x="570" y="859.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#111827">Insert payments + Audit SHA-256</text>
+  </g>
+  <line x1="570" y1="877" x2="570" y2="918" stroke="#1f2937" stroke-width="1.7" marker-end="url(#arr)"/>
+
+  
+  <g>
+    <rect x="420" y="922" width="300" height="52" rx="14" fill="#ffffff" stroke="#1f2937" stroke-width="1.7"/>
+    <text x="570" y="944.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#111827">Clôturer table_session (paid=true)</text><text x="570" y="959.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#111827">& passer table à needs_cleaning</text>
+  </g>
+  <line x1="720" y1="948" x2="1292" y2="948" stroke="#1f2937" stroke-width="1.7" marker-end="url(#arr)"/>
+
+  <!-- Already paid shortcut down to end -->
+  <line x1="1310" y1="870" x2="1310" y2="930" stroke="#92400e" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arr)"/>
+  <text x="1372" y="902" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#92400e">[Déjà paid :</text>
+  <text x="1372" y="915" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#92400e">idempotent]</text>
+
+  <!-- Bullseye End Node -->
+  <circle cx="1310" cy="948" r="14" fill="#ffffff" stroke="#111827" stroke-width="2.2"/>
+  <circle cx="1310" cy="948" r="8.5" fill="#111827"/>
+</svg>

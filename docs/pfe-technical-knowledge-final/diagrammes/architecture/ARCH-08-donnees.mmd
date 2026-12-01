@@ -1,0 +1,25 @@
+flowchart TB
+  subgraph Sources["Sources de Données Opérationnelles"]
+    S1["114 Tables PostgreSQL (96 scripts SQL)
+212 Clés étrangères · 194 Index · 18 Vues · 50 Triggers"]
+    S2["Supabase Storage
+(menu-product-images, justificatifs caisse, factures OCR)"]
+    S3["Embeddings Vectoriels
+(client_memory_embeddings pgvector 1536d + Pinecone opt.)"]
+    S4["Cache Session Chat
+(Redis 4.7.0 optionnel, fallback mémoire)"]
+  end
+  subgraph Transfo["Couche Transformation DataOps (À la demande / Lecture seule)"]
+    T1["Déduplication ID & Nettoyage (cleanAndValidateOrders)"]
+    T2["Intégrité Référentielle FK (checkReferentialIntegrity)"]
+    T3["Réconciliation ±0,02€ + Plafond Dérive Cumulée"]
+    T4["Scoring Qualité 4D & Feature Store en mémoire"]
+  end
+  subgraph Consommateurs["Consommateurs Analytiques & IA"]
+    C1["BI Studio (/api/admin/bi)"]
+    C2["MLOps Forecast v2.1 (/api/ai/forecast -> data/ml-artifacts/*.json)"]
+    C3["Multi-Agents & Copilote (/api/ai/coordinator, /api/chatbot)"]
+  end
+  S1 --> T1 --> T2 --> T3 --> T4
+  T4 --> C1 & C2 & C3
+  S3 & S4 --> C3

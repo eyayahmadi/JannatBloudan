@@ -1,0 +1,11 @@
+stateDiagram-v2
+  [*] --> received: Ligne commandée
+  received --> preparing: Accept station
+  preparing --> ready: Advance
+  ready --> completed: Servi / payé
+  received --> cancelled: Annulation
+  preparing --> refused: Refuse + motif
+  refused --> replacement: Replace item
+  replacement --> received: Nouvelle ligne
+  cancelled --> [*]
+  completed --> [*]

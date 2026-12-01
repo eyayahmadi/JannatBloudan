@@ -130,7 +130,12 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="fr" className={`${outfit.variable} ${playfair.variable}`} suppressHydrationWarning>
+    <html
+      lang="fr"
+      className={`${outfit.variable} ${playfair.variable}`}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <body className="font-sans antialiased min-h-screen min-h-dvh overflow-x-clip safe-area-x">
         <a
           href="#main-content"

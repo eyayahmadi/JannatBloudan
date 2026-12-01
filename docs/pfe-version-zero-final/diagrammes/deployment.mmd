@@ -1,0 +1,43 @@
+flowchart TB
+  subgraph Clients
+    B[Navigateur staff/client]
+    M[Mobile QR]
+  end
+
+  subgraph Vercel["Vercel — Next.js 16"]
+    FE[SSR + API Routes]
+  end
+
+  subgraph Supabase
+    AUTH[Auth JWT/cookies]
+    PG[(PostgreSQL RLS)]
+    ST[Storage images]
+    RT[Realtime]
+    VEC[pgvector]
+  end
+
+  subgraph Optional["Docker local — optionnel"]
+    GW[API Gateway :4000]
+    MS[5 microservices]
+    RMQ[RabbitMQ]
+    MS --> PG
+    GW --> MS
+    MS --> RMQ
+  end
+
+  subgraph External
+    STRIPE[Stripe]
+    OAI[OpenAI]
+    TR[Traduction APIs]
+  end
+
+  B & M --> FE
+  FE --> AUTH
+  FE --> PG
+  FE --> ST
+  FE --> RT
+  FE --> VEC
+  FE --> STRIPE
+  FE --> OAI
+  FE --> TR
+  FE -.-> GW

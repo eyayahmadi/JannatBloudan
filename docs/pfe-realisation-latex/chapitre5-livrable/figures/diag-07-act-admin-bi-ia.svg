@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="645" viewBox="0 0 1220 645">
+  <defs>
+    <marker id="arr-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+    </marker>
+    <marker id="arr-crimson" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9B1C26"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="arr-open" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="8.5" markerHeight="8.5" orient="auto">
+      <path d="M 1 1 L 10 5 L 1 9" fill="none" stroke="#475569" stroke-width="1.6"/>
+    </marker>
+    <marker id="arr-inherit" viewBox="0 0 14 12" refX="12" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1 L 12 6 L 1 11 z" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.6"/>
+    </marker>
+    <marker id="arr-diamond-fill" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 7 1 L 13 5 L 7 9 z" fill="#1E293B"/>
+    </marker>
+    <filter id="soft-shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Pure White Academic Canvas -->
+  <rect x="0" y="0" width="1220" height="645" fill="#FFFFFF"/>
+  <rect x="8" y="8" width="1204" height="629" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+
+  <!-- Unified Header Band -->
+  <path d="M 8 16 Q 8 8 16 8 L 1204 8 Q 1212 8 1212 16 L 1212 64 L 8 64 Z" fill="#F8FAFC"/>
+  <rect x="8" y="8" width="6" height="56" rx="2" fill="#9B1C26"/>
+  <line x1="8" y1="64" x2="1212" y2="64" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <text x="28" y="33" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Diagramme d'activité — Chaîne Décisionnelle DataOps → MLOps → BI &amp; AgentOps</text>
+  <text x="28" y="53" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">Pipeline bout-en-bout : assainissement DataOps, validation MLOps anti-fuite, visualisation BI et garde-fous AgentOps</text>
+
+  <!-- Unified Category Badge -->
+  <rect x="984" y="20" width="212" height="28" rx="14" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.1"/>
+  <text x="1090" y="38.5" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.5" fill="#9B1C26">UML · DIAGRAMME D'ACTIVITÉ</text>
+
+  <rect x="24" y="82" width="385" height="541" fill="#FAFBFC" stroke="#CBD5E1" stroke-width="1.3"/>
+<rect x="24" y="82" width="385" height="34" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="216.5" y="103.5" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">DataOps v2.1 (Qualité &amp; Lignage)</text>
+<rect x="409" y="82" width="405" height="541" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+<rect x="409" y="82" width="405" height="34" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="611.5" y="103.5" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">MLOps v2.1 (Prévision Ridge)</text>
+<rect x="814" y="82" width="382" height="541" fill="#FAFBFC" stroke="#CBD5E1" stroke-width="1.3"/>
+<rect x="814" y="82" width="382" height="34" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="1005" y="103.5" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">BI Studio &amp; Multi-Agents AgentOps</text>
+<path d="M 216.5 153 L 216.5 184" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<path d="M 216.5 226 L 216.5 274" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<path d="M 216.5 316 L 216.5 364" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<path d="M 324.5 385 L 428 385 L 428 205 L 503.5 205" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<path d="M 611.5 226 L 611.5 279" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<path d="M 611.5 321 L 611.5 368" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<path d="M 611.5 410 L 611.5 458" fill="none" stroke="#9B1C26" stroke-width="1.5" marker-end="url(#arr-crimson)"/>
+<rect x="628.9" y="426" width="78.2" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="668" y="436" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#9B1C26">OLS &gt; Naive</text>
+<path d="M 637.5 390 L 785 390 L 785 552 L 719.5 552" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<rect x="697.1" y="372" width="65.80000000000001" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="730" y="382" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#475569">OLS gagne</text>
+<path d="M 611.5 502 L 611.5 530" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<path d="M 216.5 407 L 216.5 602 L 824 602 L 824 245 L 897 245" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<path d="M 1005 267 L 1005 363" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<path d="M 1005 406 L 1005 474" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<path d="M 1005 516 L 1005 561" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<circle cx="216.5" cy="142" r="10" fill="#9B1C26"/>
+<g filter="url(#soft-shadow)">
+  <rect x="109" y="183" width="215" height="44" rx="12" fill="#ECFDF5" stroke="#047857" stroke-width="1.5"/>
+  <text x="216.5" y="201.75" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Collecte lecture seule 8 tables ERP</text>
+  <text x="216.5" y="216.25" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">(ou mode démo explicitement étiqueté)</text>
+</g>
+<g filter="url(#soft-shadow)">
+  <rect x="109" y="273" width="215" height="44" rx="12" fill="#ECFDF5" stroke="#047857" stroke-width="1.5"/>
+  <text x="216.5" y="291.75" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Déduplication ID, intégrité FK</text>
+  <text x="216.5" y="306.25" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">&amp; réconciliation ±0,02 € (dérive)</text>
+</g>
+<g filter="url(#soft-shadow)">
+  <rect x="109" y="363" width="215" height="44" rx="12" fill="#ECFDF5" stroke="#047857" stroke-width="1.5"/>
+  <text x="216.5" y="381.75" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Calcul score qualité 4D (A..D)</text>
+  <text x="216.5" y="396.25" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">&amp; Feature Store mémoire</text>
+</g>
+<g filter="url(#soft-shadow)">
+  <rect x="504" y="183" width="215" height="44" rx="12" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+  <text x="611.5" y="201.75" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Split chronologique 3-way (58/14/18 j)</text>
+  <text x="611.5" y="216.25" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">&amp; Rolling-Origin CV (4 plis × 7 j)</text>
+</g>
+<g filter="url(#soft-shadow)">
+  <rect x="504" y="278" width="215" height="44" rx="12" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+  <text x="611.5" y="296.75" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Entraînement Seasonal OLS Ridge</text>
+  <text x="611.5" y="311.25" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">(λ=2.0, shrinkage p=0.5) vs Naive J-7</text>
+</g>
+<polygon points="611.5,370 637.5,390 611.5,410 585.5,390" fill="#FFFBEB" stroke="#B45309" stroke-width="1.8"/>
+<text x="611.5" y="393.5" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#0F172A">MAE?</text>
+<g filter="url(#soft-shadow)">
+  <rect x="504" y="458" width="215" height="44" rx="12" fill="#FFFBEB" stroke="#B45309" stroke-width="1.5"/>
+  <text x="611.5" y="476.75" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Rollback automatique</text>
+  <text x="611.5" y="491.25" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">seasonal-naive-j7-v1.0</text>
+</g>
+<g filter="url(#soft-shadow)">
+  <rect x="504" y="530" width="215" height="44" rx="12" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+  <text x="611.5" y="548.75" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Publication champion + IC 90 %</text>
+  <text x="611.5" y="563.25" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">&amp; export MLflow JSON</text>
+</g>
+<g filter="url(#soft-shadow)">
+  <rect x="897.5" y="223" width="215" height="44" rx="12" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.5"/>
+  <text x="1005" y="241.75" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Rendu BI Studio : BCG, Heatmap 7×6</text>
+  <text x="1005" y="256.25" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">&amp; synthèse narrative NLG</text>
+</g>
+<g filter="url(#soft-shadow)">
+  <rect x="897.5" y="363" width="215" height="44" rx="12" fill="#FFFBEB" stroke="#B45309" stroke-width="1.5"/>
+  <text x="1005" y="381.75" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">AgentOps v2.2 : guardAgentInput,</text>
+  <text x="1005" y="396.25" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">8 outils read_only &amp; anti-injection</text>
+</g>
+<g filter="url(#soft-shadow)">
+  <rect x="897.5" y="473" width="215" height="44" rx="12" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.5"/>
+  <text x="1005" y="491.75" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Réponse filtrée &amp; auditée</text>
+  <text x="1005" y="506.25" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">dans public.agent_executions</text>
+</g>
+<circle cx="1005" cy="575" r="12" fill="#FFFFFF" stroke="#9B1C26" stroke-width="2"/>
+<circle cx="1005" cy="575" r="7" fill="#9B1C26"/>
+
+</svg>

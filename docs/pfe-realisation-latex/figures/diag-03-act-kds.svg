@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="610" viewBox="0 0 1220 610">
+  <defs>
+    <marker id="arr-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+    </marker>
+    <marker id="arr-crimson" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9B1C26"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="arr-open" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="8.5" markerHeight="8.5" orient="auto">
+      <path d="M 1 1 L 10 5 L 1 9" fill="none" stroke="#475569" stroke-width="1.6"/>
+    </marker>
+    <marker id="arr-inherit" viewBox="0 0 14 12" refX="12" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1 L 12 6 L 1 11 z" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.6"/>
+    </marker>
+    <marker id="arr-diamond-fill" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 7 1 L 13 5 L 7 9 z" fill="#1E293B"/>
+    </marker>
+    <filter id="soft-shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Pure White Academic Canvas -->
+  <rect x="0" y="0" width="1220" height="610" fill="#FFFFFF"/>
+  <rect x="8" y="8" width="1204" height="594" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+
+  <!-- Unified Header Band -->
+  <path d="M 8 16 Q 8 8 16 8 L 1204 8 Q 1212 8 1212 16 L 1212 64 L 8 64 Z" fill="#F8FAFC"/>
+  <rect x="8" y="8" width="6" height="56" rx="2" fill="#9B1C26"/>
+  <line x1="8" y1="64" x2="1212" y2="64" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <text x="28" y="33" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Diagramme d'activité — Routage Parallèle KDS &amp; Impression Bilingue</text>
+  <text x="28" y="53" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">Ventilation simultanée (Fork/Join) vers Cuisine, Bar et Chicha, gestion des refus et synchronisation salle</text>
+
+  <!-- Unified Category Badge -->
+  <rect x="984" y="20" width="212" height="28" rx="14" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.1"/>
+  <text x="1090" y="38.5" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.5" fill="#9B1C26">UML · DIAGRAMME D'ACTIVITÉ</text>
+
+  <rect x="24" y="82" width="340" height="506" fill="#FAFBFC" stroke="#CBD5E1" stroke-width="1.3"/>
+<rect x="24" y="82" width="340" height="34" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="194" y="103.5" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Routeur SQL &amp; Bus KDS</text>
+<rect x="364" y="82" width="490" height="506" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+<rect x="364" y="82" width="490" height="34" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="609" y="103.5" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Stations (Cuisine / Bar / Chicha)</text>
+<rect x="854" y="82" width="342" height="506" fill="#FAFBFC" stroke="#CBD5E1" stroke-width="1.3"/>
+<rect x="854" y="82" width="342" height="34" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="1025" y="103.5" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Salle &amp; Client Temps Réel</text>
+<path d="M 194 153 L 194 184" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<path d="M 302 205 L 414 205" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<path d="M 462 209 L 462 254" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<path d="M 609 209 L 609 254" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<path d="M 754 209 L 754 254" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<path d="M 462 302 L 462 326 L 609 326 L 609 345" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<path d="M 609 302 L 609 345" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<path d="M 754 302 L 754 326 L 609 326 L 609 345" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<path d="M 583 365 L 302 365" fill="none" stroke="#9B1C26" stroke-width="1.5" marker-end="url(#arr-crimson)"/>
+<rect x="405.3" y="346" width="53.4" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="432" y="356" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#9B1C26">Rupture</text>
+<path d="M 609 385 L 609 423" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<rect x="631.1" y="395" width="127.8" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="695" y="405" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#475569">Accepté → Preparing</text>
+<path d="M 609 467 L 609 511" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<path d="M 769 515 L 917 515" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<path d="M 1025 536 L 1025 561" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<circle cx="194" cy="142" r="10" fill="#9B1C26"/>
+<g filter="url(#soft-shadow)">
+  <rect x="86.5" y="183" width="215" height="44" rx="12" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.5"/>
+  <text x="194" y="201.75" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Nouvelle commande persistée</text>
+  <text x="194" y="216.25" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">(triggers routage par station)</text>
+</g>
+<rect x="414" y="201.5" width="390" height="7" rx="2" fill="#1E293B"/>
+<g filter="url(#soft-shadow)">
+  <rect x="396" y="254" width="132" height="48" rx="12" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.5"/>
+  <text x="462" y="274.75" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">KITCHEN</text>
+  <text x="462" y="289.25" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Plats &amp; grillades</text>
+</g>
+<g filter="url(#soft-shadow)">
+  <rect x="545" y="254" width="128" height="48" rx="12" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+  <text x="609" y="274.75" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">BAR</text>
+  <text x="609" y="289.25" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Boissons</text>
+</g>
+<g filter="url(#soft-shadow)">
+  <rect x="690" y="254" width="128" height="48" rx="12" fill="#FFFBEB" stroke="#B45309" stroke-width="1.5"/>
+  <text x="754" y="274.75" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">SHISHA</text>
+  <text x="754" y="289.25" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Chicha</text>
+</g>
+<polygon points="609,345 635,365 609,385 583,365" fill="#FFFBEB" stroke="#B45309" stroke-width="1.8"/>
+<text x="609" y="368.5" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#0F172A">Dispo?</text>
+<g filter="url(#soft-shadow)">
+  <rect x="86.5" y="343" width="215" height="44" rx="12" fill="#FFFBEB" stroke="#B45309" stroke-width="1.5"/>
+  <text x="194" y="361.75" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Refus unitaire/lot &amp;</text>
+  <text x="194" y="376.25" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">remplacement proposé</text>
+</g>
+<g filter="url(#soft-shadow)">
+  <rect x="501.5" y="423" width="215" height="44" rx="12" fill="#ECFDF5" stroke="#047857" stroke-width="1.5"/>
+  <text x="609" y="441.75" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Impression ticket thermique 80 mm</text>
+  <text x="609" y="456.25" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">bilingue FR/AR (sans prix, anti-XSS)</text>
+</g>
+<rect x="449" y="511.5" width="320" height="7" rx="2" fill="#1E293B"/>
+<g filter="url(#soft-shadow)">
+  <rect x="917.5" y="493" width="215" height="44" rx="12" fill="#ECFDF5" stroke="#047857" stroke-width="1.5"/>
+  <text x="1025" y="511.75" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Statut prêt synchronisé</text>
+  <text x="1025" y="526.25" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">vers serveur &amp; client QR</text>
+</g>
+<circle cx="1025" cy="575" r="12" fill="#FFFFFF" stroke="#9B1C26" stroke-width="2"/>
+<circle cx="1025" cy="575" r="7" fill="#9B1C26"/>
+
+</svg>

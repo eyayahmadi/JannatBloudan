@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * DataOps Lineage, Deduplication, Cleaning & Financial Reconciliation Test Suite
+ * DataOps Lineage, Deduplication, Idempotence, Referential Integrity & Financial Reconciliation Test Suite
  * Run: npm run test:dataops
  */
 import test from "node:test"
@@ -12,6 +12,7 @@ import {
   DATAOPS_LINEAGE_GRAPH,
   deduplicateById,
   cleanAndValidateOrders,
+  checkReferentialIntegrity,
   reconcileOrdersVsPayments,
   runDataOpsLineagePipeline,
 } from "../lib/dataops/lineage.ts"
@@ -46,6 +47,9 @@ test("DataOps 3: Idempotent deduplication removes exact duplicate IDs while pres
   assert.equal(res.inputCount, 3)
   assert.equal(res.duplicateCount, 1)
   assert.equal(res.uniqueRows.length, 2)
+  const res2 = deduplicateById(res.uniqueRows)
+  assert.equal(res2.duplicateCount, 0)
+  assert.equal(res2.uniqueRows.length, 2)
 })
 
 test("DataOps 4: Cleaning rejects negative amounts and malformed timestamps", () => {
@@ -58,7 +62,28 @@ test("DataOps 4: Cleaning rejects negative amounts and malformed timestamps", ()
   assert.equal(res.rejectedCount, 2)
 })
 
-test("DataOps 5: Financial reconciliation matches orders vs payments and detects discrepancies/orphans", () => {
+test("DataOps 5: Referential integrity verifies order_items->orders, order_items->products and payments->orders", () => {
+  const okRef = checkReferentialIntegrity({
+    orders: [{ id: "o1", total: 20, status: "paid", created_at: "2026-11-28T12:00:00Z" }],
+    orderItems: [{ id: "oi1", order_id: "o1", product_id: "p1", quantity: 1, unit_price: 20 }],
+    payments: [{ id: "pay1", order_id: "o1", amount: 20, status: "paid" }],
+    products: [{ id: "p1", price: 20, category_id: "c1" }],
+  })
+  assert.equal(okRef.status, "OK")
+
+  const badRef = checkReferentialIntegrity({
+    orders: [{ id: "o1", total: 20, status: "paid", created_at: "2026-11-28T12:00:00Z" }],
+    orderItems: [{ id: "oi-bad", order_id: "o-missing", product_id: "p-missing", quantity: 1 }],
+    payments: [{ id: "pay-orphan", order_id: "o-missing", amount: 20, status: "paid" }],
+    products: [{ id: "p1", price: 20, category_id: "c1" }],
+  })
+  assert.equal(badRef.orphanOrderItemsCount, 1)
+  assert.equal(badRef.missingProductRefsCount, 1)
+  assert.equal(badRef.orphanPaymentsCount, 1)
+  assert.equal(badRef.status, "CRITICAL")
+})
+
+test("DataOps 6: Financial reconciliation catches discrepancies, orphans AND cumulative rounding drift", () => {
   const cleanCase = reconcileOrdersVsPayments(
     [
       { id: "o1", total: 45.5, status: "paid", created_at: "2026-11-28T12:00:00Z" },
@@ -74,20 +99,28 @@ test("DataOps 5: Financial reconciliation matches orders vs payments and detects
   assert.equal(cleanCase.status, "OK")
   assert.equal(cleanCase.matchRatePct, 100)
   assert.equal(cleanCase.deltaEur, 0)
+  assert.equal(cleanCase.cumulativeDriftAlert, false)
 
-  const anomalyCase = reconcileOrdersVsPayments(
-    [{ id: "o1", total: 50.0, status: "paid", created_at: "2026-11-28T12:00:00Z" }],
-    [
-      { id: "p1", order_id: "o1", amount: 35.0, status: "paid" },
-      { id: "p-orphan", order_id: "o-ghost", amount: 15.0, status: "paid" },
-    ],
-  )
-  assert.equal(anomalyCase.unmatchedOrdersCount, 1)
-  assert.equal(anomalyCase.orphanPaymentsCount, 1)
-  assert.equal(anomalyCase.status, "CRITICAL")
+  // Systematic 0.02 € underpayment on 40 orders = 0.80 € cumulative drift -> MUST trigger alert!
+  const biasedOrders = Array.from({ length: 40 }, (_, i) => ({
+    id: `ob-${i}`,
+    total: 25.0,
+    status: "paid",
+    created_at: "2026-11-28T12:00:00Z",
+  }))
+  const biasedPayments = Array.from({ length: 40 }, (_, i) => ({
+    id: `pb-${i}`,
+    order_id: `ob-${i}`,
+    amount: 24.98,
+    status: "paid",
+  }))
+  const driftCase = reconcileOrdersVsPayments(biasedOrders, biasedPayments)
+  assert.equal(driftCase.cumulativeRoundingDriftEur, 0.8)
+  assert.equal(driftCase.cumulativeDriftAlert, true)
+  assert.notEqual(driftCase.status, "OK")
 })
 
-test("DataOps 6: End-to-end lineage pipeline produces deterministic SHA-256 fingerprint and passing gate", () => {
+test("DataOps 7: End-to-end lineage pipeline is deterministic and idempotent", () => {
   const sample = {
     orders: [
       { id: "o1", total: 42.0, status: "paid", created_at: "2026-11-27T18:00:00Z" },

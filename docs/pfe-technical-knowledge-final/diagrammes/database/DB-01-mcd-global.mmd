@@ -1,0 +1,17 @@
+erDiagram
+  USERS ||--o{ ORDERS : passe
+  USERS ||--o{ RESERVATIONS : reserve
+  USERS ||--o{ AUDIT_LOGS : declenche
+  CATEGORIES ||--o{ PRODUCTS : contient
+  PRODUCTS ||--o{ ORDER_ITEMS : reference
+  RESTAURANT_TABLES ||--o{ TABLE_SESSIONS : ouvre
+  TABLE_SESSIONS ||--o{ ORDERS : regroupe
+  ORDERS ||--|{ ORDER_ITEMS : comporte
+  ORDERS ||--o| DELIVERIES : expedie
+  ORDERS ||--o{ INVOICES : genere
+  TABLE_SESSIONS ||--o{ INVOICES : consolide
+  INVOICES ||--o{ PAYMENTS : regle
+  SUPPLIERS ||--o{ SUPPLIER_INVOICES : emet
+  SUPPLIER_INVOICES ||--|{ SUPPLIER_INVOICE_ITEMS : detaille
+  INGREDIENTS ||--o{ SUPPLIER_INVOICE_ITEMS : associe
+  EVENTS ||--o{ EVENT_BOOKINGS : vend

@@ -1,0 +1,20 @@
+flowchart LR
+  DATA["Série Journalière (90j)
+synthetic_benchmark_90d ou live_supabase_orders"]
+  SPLIT["Split Chronologique 3-Way
+Train 58j (65%) | Val 14j (15%) | Test 18j (20%)
+leakageCheckPassed = true"]
+  FIT["Seasonal OLS Ridge
+β1 = Cov(t,y)/(Var(t)+2.0)
+s_d = (Σ ratio_d + 0.5)/(n_d + 0.5) ∈ [0.35, 2.2]"]
+  SEL["Sélection sur Validation uniquement
+OLS MAE 42,90€ vs Naive 73,39€ (-41,55%)
+Champion = Seasonal OLS v2.1"]
+  TEST["Évaluation Test Isolé (18j)
+OLS MAE 43,61€ · RMSE 50,70€ · WAPE 3,42%
+(-49,17% vs Naive 85,79€)"]
+  CV["Rolling-Origin CV (4 plis × 7j)
+Mean MAE 57,71€ vs Naive 74,61€ (-22,65%)"]
+  OUT["Artefact JSON + MLflow Export (mlflow-run-export-v1) + Drift Monitor"]
+  DATA --> SPLIT --> FIT --> SEL --> TEST --> OUT
+  DATA --> CV --> OUT

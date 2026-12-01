@@ -1,0 +1,884 @@
+\chapter{Réalisation}
+\label{chap:realisation}
+
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+
+Après avoir posé les besoins métier et l'architecture générale du système dans les chapitres précédents, ce chapitre expose la conception détaillée et la mise en \oe{}uvre effective de \textbf{Jannat Bloudan End-to-End}. L'objectif n'est pas de dresser un catalogue descriptif d'écrans, mais d'expliquer les choix d'ingénierie, les structures de données, les algorithmes et les garanties de fiabilité qui relient les opérations quotidiennes du restaurant à leur valorisation décisionnelle et intelligente.
+
+La progression suit un fil conducteur délibéré. Nous présentons d'abord l'environnement de réalisation et l'organisation modulaire du dépôt (section~\ref{sec:env}), puis l'ensemble des modules opérationnels du restaurant : portail client multilingue, commande omnicanale QR, service en salle, production multi-stations KDS, encaissement et gouvernance financière, livraison géolocalisée, réservations, billetterie événementielle et administration (sections~\ref{sec:client} à~\ref{sec:admin}). La seconde moitié du chapitre approfondit les contributions d'ingénierie et de Business Intelligence qui forment le c\oe{}ur de notre spécialité : gestion intelligente des stocks, numérisation automatisée des factures fournisseurs, plateforme BI Studio, gouvernance DataOps, modélisation prédictive et cycle MLOps, assistants conversationnels RAG, orchestration multi-agents et sécurité AgentOps, suivis de l'architecture microservices complémentaire, de la sécurité applicative, de la chaîne DevOps/DevSecOps et de l'hébergement cloud (sections~\ref{sec:stocks} à~\ref{sec:hebergement}). Les résultats chiffrés des campagnes de tests, benchmarks et évaluations quantitatives font l'objet du chapitre~6 (\textit{Validation et évaluation}).
+
+% ==============================================================================
+\section{Environnement de réalisation et organisation du développement}
+\label{sec:env}
+% ==============================================================================
+
+Le développement de \textbf{Jannat Bloudan End-to-End} a suivi une démarche progressive, itérative et incrémentale, inspirée des principes de flux continu de Kanban. Les priorités ont été ajustées au fil des échanges avec le responsable de l'établissement, des observations terrain en restauration (gestion des pics de service, barrière linguistique entre salle et cuisine, réconciliation de fin de journée) et des retours d'utilisation sur les premiers prototypes. Aucun découpage artificiel en sprints rigides n'a donc été imposé : chaque domaine fonctionnel a été livré, confronté à l'usage réel puis consolidé sur la branche \texttt{main}.
+
+Sur le plan structurel, le dépôt applicatif repose sur une séparation nette des responsabilités :
+\begin{itemize}
+  \item le répertoire \texttt{app/} regroupe les interfaces organisées par espace utilisateur (portail public, QR table, salle serveur, écrans KDS, caisse, livreur, back-office et pilotage BI/IA) ainsi que les gestionnaires d'API côté serveur (\texttt{app/api/}) jouant le rôle de \textit{Backend-for-Frontend} ;
+  \item le répertoire \texttt{components/} mutualise les briques d'interface réutilisables (catalogue, panier, plan de salle, cartes géographiques, tableaux décisionnels et consoles de supervision) ;
+  \item le répertoire \texttt{lib/} isole la logique métier pure et testable indépendamment du rendu web : normalisation des rôles, calcul fiscal en centimes, cycle de vie des tables, impression thermique, extraction et appariement de factures fournisseurs, moteur BI, lignage DataOps, modèle prédictif ML, garde-fous AgentOps et durcissement de sécurité ;
+  \item le répertoire \texttt{scripts/} centralise les migrations SQL versionnées de PostgreSQL et les utilitaires d'audit ou de préparation des données ;
+  \item le répertoire \texttt{services/} héberge la couche microservices complémentaire en Fastify (passerelle et quatre services métier découplés), isolée du monolithe modulaire principal.
+\end{itemize}
+
+Cette organisation autorise une exploitation cohérente sur deux environnements distincts : un poste de développement local (exécution Node.js~22, variables confinées dans \texttt{.env.local}, tests isolés des services Fastify) et un environnement de production hébergé sur \textbf{Vercel} et \textbf{Supabase Cloud}. La figure~\ref{fig:ch5-org-app} synthétise cette séparation en couches.
+
+\chCinqDiagramme{ch5_01_org_applicative.png}{Organisation applicative en couches et séparation des responsabilités dans Jannat Bloudan End-to-End.}{fig:ch5-org-app}
+
+% ==============================================================================
+\section{Réalisation du portail public et du parcours client}
+\label{sec:client}
+% ==============================================================================
+
+\subsection{Présentation du module}
+Pour un restaurant syrien implanté à Erfurt accueillant une clientèle germanophone, francophone, anglophone et arabophone, la vitrine numérique ne peut se limiter à un menu statique en format PDF. Elle doit présenter l'identité de l'établissement, afficher des prix et disponibilités synchronisés avec la salle, renseigner les allergènes et régimes alimentaires, adapter son sens de lecture à l'arabe (\textit{Right-to-Left}) et prolonger la relation client via un espace personnel regroupant commandes, fidélité et avis. Ce module concerne à la fois le \textbf{Visiteur} anonyme et le \textbf{Client} authentifié, et constitue le point d'entrée vers les commandes QR, la livraison, les réservations et les événements.
+
+\subsection{Conception détaillée}
+Le diagramme de cas d'utilisation dédié (figure~\ref{fig:ch5-uc-client}) matérialise la généralisation entre le visiteur anonyme et le client authentifié : le visiteur accède librement à la découverte du restaurant, au menu multilingue filtrable et à la création de compte, tandis que la consultation de l'historique personnel, le suivi de la fidélité et le dépôt d'avis supposent une authentification préalable sous le rôle \texttt{CLIENT}.
+
+\chCinqDiagramme{ch5_02_uc_client.png}{Diagramme de cas d'utilisation dédié au portail public et à l'espace client.}{fig:ch5-uc-client}
+
+La structure de données correspondante (figure~\ref{fig:ch5-cl-client}) relie les entités de persistance \texttt{categories}, \texttt{products}, \texttt{product\_variants} et \texttt{promotions} au profil \texttt{users}, complété par les comptes de fidélité (\texttt{loyalty\_accounts}, incluant solde de points et paliers) et les avis (\texttt{reviews}). La logique de localisation et de repli linguistique n'est pas embarquée dans les entités SQL mais isolée dans le service dédié \texttt{MenuI18nService} (\texttt{lib/menu/menu-i18n.ts}).
+
+\chCinqDiagramme{ch5_03_cl_client.png}{Diagramme de classes du catalogue multilingue, de l'espace client, de la fidélité et des avis.}{fig:ch5-cl-client}
+
+La séquence d'authentification et de chargement du catalogue (figure~\ref{fig:ch5-seq-auth}) illustre deux exigences techniques : la vérification serveur de la session via cookies sécurisés (\texttt{@supabase/ssr}) suivie d'une redirection déterministe par rôle, et le chargement du menu via \texttt{GET /api/menu} muni de l'en-tête \texttt{Cache-Control: no-store} afin d'interdire tout affichage d'un tarif périmé. Lorsque le visiteur bascule vers une langue non encore traduite en base, le pipeline de traduction sollicite le fournisseur configuré (Google Cloud Translation ou DeepL) avec repli automatique vers le dictionnaire embarqué. Le diagramme d'activité (figure~\ref{fig:ch5-act-client}) retrace ce parcours jusqu'à l'espace personnel.
+
+\chCinqDiagramme{ch5_04_seq_auth_i18n.png}{Diagramme de séquence de l'authentification SSR et de la consultation multilingue du catalogue.}{fig:ch5-seq-auth}
+
+\chCinqDiagramme{ch5_05_act_client.png}{Diagramme d'activité du parcours client sur le portail public et vers son espace personnel.}{fig:ch5-act-client}
+
+\subsection{Réalisation technique détaillée}
+La gestion multilingue constitue un point d'attention particulier de ce module. Dans \texttt{lib/menu/menu-i18n.ts}, nous avons implémenté une résolution ordonnée des libellés qui privilégie le champ natif (\texttt{name\_ar} en arabe), bascule vers la traduction dynamique par lot (\texttt{lib/server/translate-page-batch.ts} adossé à \texttt{lib/server/env-providers.ts} supportant \texttt{google}, \texttt{google\_cloud} et \texttt{deepl}), puis recourt à un dictionnaire local (\texttt{lib/i18n/seed-dictionary.ts}) et au nom source en dernier recours afin qu'aucune carte produit ne soit jamais vide. Lorsque la langue active est l'arabe, l'attribut \texttt{dir="rtl"} est appliqué sur l'arbre DOM afin d'inverser proprement les grilles, alignements et icônes de navigation.
+
+Sur le plan des variantes et allergènes, la table \texttt{products} stocke les attributs booléens alimentaires (\texttt{is\_vegetarian}, \texttt{is\_vegan}, \texttt{is\_gluten\_free}, \texttt{is\_halal}) et le tableau \texttt{allergens}, tandis que \texttt{product\_variant\_groups} et \texttt{product\_variants} autorisent la sélection d'options tarifées (\texttt{price\_delta}). Côté authentification, la route d'inscription \texttt{/signup} impose systématiquement le rôle \texttt{CLIENT}, empêchant toute auto-attribution d'un rôle interne depuis le navigateur ; la connexion (\texttt{/login}) résout ensuite la destination via \texttt{dashboardPathForRole()}.
+
+\subsection{Présentation des interfaces réalisées}
+La page d'accueil (\texttt{/}, figure~\ref{fig:ch5-cap-accueil}) introduit l'identité culinaire de l'établissement, le sélecteur de langue et les raccourcis vers le menu, les réservations et la commande. Les écrans d'authentification (\texttt{/login}, figure~\ref{fig:ch5-cap-login}) et d'espace personnel (\texttt{/account}, figure~\ref{fig:ch5-cap-account}) matérialisent la continuité entre navigation publique et compte fidélité. Les captures complémentaires du catalogue multilingue (allemand, arabe RTL), de la personnalisation d'un plat, des promotions, de l'historique, de la fidélité et des avis sont prévues ci-dessous.
+
+\chCinqCapture{ch5_cap_accueil.png}{Page d'accueil vitrine de Jannat Bloudan End-to-End (\texttt{/}).}{/}{Visiteur}{Capture vérifiée de la page d'accueil en résolution Desktop.}{fig:ch5-cap-accueil}
+
+\chCinqCapture{ch5_cap_menu_cat.png}{Catalogue interactif multilingue (\texttt{/menu}) présentant catégories, filtres allergènes et cartes produits chargées depuis la base.}{/menu}{Visiteur}{Ouvrir /menu avec des produits réels chargés (sans squelette de chargement), afficher la barre de catégories, le champ de recherche et les badges alimentaires.}{fig:ch5-cap-menu-cat}
+
+\chCinqCapture{ch5_cap_menu_de_ar.png}{Adaptation linguistique du menu en allemand et en arabe avec inversion de mise en page \texttt{dir="rtl"}.}{/menu}{Visiteur}{Basculer le sélecteur de langue sur DE puis AR et capturer le rendu arabe RTL propre sans débordement horizontal.}{fig:ch5-cap-menu-rtl}
+
+\chCinqCapture{ch5_cap_produit_detail.png}{Détail d'un produit avec sélection de variantes, options et suppléments tarifés.}{/menu}{Visiteur}{Cliquer sur un plat comportant des variantes/suppléments afin d'afficher la modale de personnalisation, les allergènes et le calcul dynamique du prix.}{fig:ch5-cap-prod-detail}
+
+\chCinqCapture{ch5_cap_login.png}{Interface de connexion unifiée (\texttt{/login}) adossée à Supabase Auth SSR.}{/login}{Visiteur}{Capture vérifiée de l'écran de connexion.}{fig:ch5-cap-login}
+
+\chCinqCapture{ch5_cap_signup.png}{Formulaire d'inscription client (\texttt{/signup}) attribuant par défaut le rôle \texttt{CLIENT}.}{/signup}{Visiteur}{Ouvrir /signup et afficher les champs d'inscription (sans données personnelles réelles).}{fig:ch5-cap-signup}
+
+\chCinqCapture{ch5_cap_account.png}{Espace personnel du client (\texttt{/account}) centralisant profil, actions rapides et suivi fidélité.}{/account}{CLIENT}{Capture vérifiée de la vue principale /account.}{fig:ch5-cap-account}
+
+\chCinqCapture{ch5_cap_historique_fidelite.png}{Historique des commandes (\texttt{/account/history}), suivi fidélité (\texttt{/account/loyalty}) et avis clients (\texttt{/account/reviews}).}{/account/history, /account/loyalty, /account/reviews}{CLIENT}{Connecté avec un compte client de démonstration, afficher la liste des commandes passées ou le solde de points / palier fidélité et les avis publiés.}{fig:ch5-cap-hist-fid}
+
+\subsection{Apport et valeur ajoutée}
+Ce module supprime la rupture habituelle entre site vitrine et logiciel de caisse : la carte consultée par le client provient de la même source de vérité que le POS, s'adapte immédiatement à quatre langues dont l'arabe RTL et amorce la collecte structurée des préférences clients.
+
+% ==============================================================================
+\section{Réalisation de la commande omnicanale et du système QR Code}
+\label{sec:commande}
+% ==============================================================================
+
+\subsection{Présentation du module}
+Durant les périodes de forte affluence, l'attente avant la prise de commande dégrade l'expérience client et sature les serveurs. Pour y répondre sans fragmenter le flux opérationnel, nous avons unifié trois canaux de prise de commande sur un même socle transactionnel : la \textbf{commande autonome via QR Code à table} (\texttt{/table/[tableId]/menu}), la \textbf{commande prise par le serveur en salle} (\texttt{/server/[tableId]/menu}) et la \textbf{commande au comptoir à emporter} (\texttt{/server/walk-in} et \texttt{/pos}). Ce module alimente directement les écrans KDS et la facturation en caisse.
+
+\subsection{Conception détaillée}
+Le diagramme de cas d'utilisation (figure~\ref{fig:ch5-uc-cmd}) montre que les différents canaux convergent vers une étape commune obligatoire : la validation côté serveur des prix, des disponibilités et de la persistance transactionnelle.
+
+\chCinqDiagramme{ch5_06_uc_commande.png}{Diagramme de cas d'utilisation de la commande omnicanale (QR, serveur et comptoir).}{fig:ch5-uc-cmd}
+
+Le diagramme de classes (figure~\ref{fig:ch5-cl-cmd}) formalise le lien entre la table physique (\texttt{RestaurantTable}), la session d'occupation (\texttt{TableSession}), les sous-sessions multi-convives (\texttt{GuestSession}), la commande (\texttt{Order}) et sa composition existentielle en lignes d'articles (\texttt{OrderItem}) rattachées au catalogue (\texttt{Product}).
+
+\chCinqDiagramme{ch5_07_cl_commande.png}{Diagramme de classes des commandes, lignes d'articles, produits et sessions de table.}{fig:ch5-cl-cmd}
+
+La séquence d'une commande QR (figure~\ref{fig:ch5-seq-qr}) met en lumière la règle de sécurité financière fondamentale de ce module : le client n'envoie que les identifiants de produits, quantités et options sélectionnées. Le serveur recalcule intégralement les montants depuis \texttt{public.products} via \texttt{validateOrderItems()}, puis exécute la procédure stockée PostgreSQL \texttt{insert\_table\_order\_with\_items} pour garantir l'atomicité entre la création de la commande, l'insertion des lignes et le décrément de stock. En cas de rupture concurrente, la branche alternative renvoie une erreur HTTP \texttt{409}. Le diagramme d'activité (figure~\ref{fig:ch5-act-cmd}) récapitule la convergence omnicanale.
+
+\chCinqDiagramme{ch5_08_seq_commande_qr.png}{Diagramme de séquence complet d'une commande QR avec validation serveur et RPC atomique.}{fig:ch5-seq-qr}
+
+\chCinqDiagramme{ch5_09_act_commande.png}{Diagramme d'activité de validation et de traitement transactionnel d'une commande omnicanale.}{fig:ch5-act-cmd}
+
+\subsection{Réalisation technique détaillée}
+Chaque table physique possède un jeton unique (\texttt{qr\_token}) généré et administré depuis \texttt{/admin/tables-qr}. Lors du scan, \texttt{GET /api/public/table-resolve} vérifie l'existence et l'état de la table, puis récupère ou ouvre la session d'occupation active afin que plusieurs convives assis à la même table puissent commander depuis leurs téléphones respectifs sans créer de doublons de sessions.
+
+Côté backend, \texttt{lib/orders/create-table-order.ts} et \texttt{lib/orders/create-walk-in-order.ts} mutualisent la validation (\texttt{lib/orders/validate-order-items.ts}) : vérification que chaque produit est actif (\texttt{is\_available = true}), contrôle de \texttt{stock\_quantity}, résolution de la station de destination (\texttt{KITCHEN}, \texttt{BAR} ou \texttt{SHISHA}) et calcul du sous-total et des suppléments. L'insertion s'appuie sur la RPC atomique afin d'éviter toute commande partiellement enregistrée en cas d'erreur réseau. Après validation, le client suit en temps réel l'évolution de sa commande sur \texttt{/table/[tableId]/order} et peut consulter son récapitulatif de note sur \texttt{/table/[tableId]/bill}.
+
+\subsection{Présentation des interfaces réalisées}
+
+\chCinqCapture{ch5_cap_qr_admin_gen.png}{Génération et gestion des QR Codes associés aux tables du restaurant (\texttt{/admin/tables-qr}).}{/admin/tables-qr}{ADMIN}{Afficher la liste des tables avec leur numéro, zone, jeton QR généré et action de téléchargement/impression du QR Code.}{fig:ch5-cap-qr-admin}
+
+\chCinqCapture[0.45\textwidth]{ch5_cap_qr_mobile_panier.png}{Menu mobile après scan d'un QR Code de table (\texttt{/table/[tableId]/menu}), panier actif et options sélectionnées.}{/table/1/menu}{Visiteur QR}{Ouvrir /table/1/menu en format mobile (375x812) avec produits réels chargés, 2 articles ajoutés au panier (dont une variante) et bouton de validation visible.}{fig:ch5-cap-qr-mobile}
+
+\chCinqCapture[0.45\textwidth]{ch5_cap_qr_suivi.png}{Confirmation de commande et suivi de préparation en temps réel depuis le smartphone client (\texttt{/table/[tableId]/order}).}{/table/1/order}{Visiteur QR}{Afficher le numéro de commande confirmé, les articles avec leur statut de préparation (reçu, en cours, prêt) et l'accès à la demande d'addition.}{fig:ch5-cap-qr-suivi}
+
+\chCinqCapture{ch5_cap_pos_commande.png}{Interface de prise de commande POS / comptoir (\texttt{/pos} ou \texttt{/server/walk-in}) et gestion d'un article indisponible.}{/pos}{SERVER / CASHIER}{Ouvrir /pos avec le catalogue à gauche, le panier en cours à droite et le sélecteur table / à emporter (idéalement avec un badge indisponible visible).}{fig:ch5-cap-pos}
+
+\subsection{Apport et valeur ajoutée}
+L'unification omnicanale réduit les erreurs de ressaisie, accélère la rotation des tables et garantit, par le recalcul serveur et l'atomicité RPC, qu'aucune manipulation côté client ne peut altérer les montants facturés.
+
+% ==============================================================================
+\section{Réalisation de l'espace Salle et Service}
+\label{sec:salle}
+% ==============================================================================
+
+\subsection{Présentation du module}
+En restauration, la confusion entre deux tablées qui se succèdent sur une même table ou le regroupement impromptu de deux tables pour une famille constituent des sources fréquentes d'erreurs d'encaissement. L'espace Salle et Service (\texttt{/server}, \texttt{/server/tables}) offre aux serveurs une représentation visuelle en temps réel du plan de salle par zone, la prise de commande rapide, le traitement des appels d'assistance, la fusion et le transfert de tables ainsi que le cycle contrôlé de nettoyage et de libération.
+
+\subsection{Conception détaillée}
+Le diagramme de cas d'utilisation (figure~\ref{fig:ch5-uc-salle}) recense les cinq responsabilités métier du serveur. Le point architectural décisif de ce module est représenté par le diagramme d'états-transitions de la table physique (figure~\ref{fig:ch5-stm-table}) : en dissociant la table physique (\texttt{restaurant\_tables}) de chaque session d'occupation (\texttt{table\_sessions}), le système empêche qu'un nouveau client scannant le QR Code ne soit rattaché à une addition précédente encore en cours de règlement. La séquence de fusion/transfert et de demande d'addition (figure~\ref{fig:ch5-seq-salle}) précise la réconciliation transactionnelle des commandes et factures rattachées.
+
+\chCinqDiagramme{ch5_10_uc_salle.png}{Diagramme de cas d'utilisation dédié à l'espace Salle et Service.}{fig:ch5-uc-salle}
+
+\chCinqDiagramme{ch5_11_stm_table.png}{Diagramme d'états-transitions du cycle de vie d'une table physique (\texttt{lib/table-lifecycle.ts}).}{fig:ch5-stm-table}
+
+\chCinqDiagramme{ch5_12_seq_salle_fusion.png}{Diagramme de séquence de fusion ou transfert de tables et de déclenchement d'addition.}{fig:ch5-seq-salle}
+
+\subsection{Réalisation technique détaillée}
+Le module \texttt{lib/table-lifecycle.ts} encadre la machine à états \texttt{free} $\rightarrow$ \texttt{occupied} $\rightarrow$ \texttt{billing} $\rightarrow$ \texttt{needs\_cleaning} $\rightarrow$ \texttt{free}. Dès que la caisse solde une session, la table ne redevient pas immédiatement libre : elle passe en état \texttt{needs\_cleaning} (avec horodatage \texttt{cleaning\_since}) jusqu'à ce qu'un serveur confirme son dressage via \texttt{POST /api/caisse/mark-table-cleaned}. Ce verrou physique élimine les chevauchements entre deux services consécutifs.
+
+Les opérations de réorganisation de salle reposent sur \texttt{POST /api/caisse/merge-tables} et \texttt{POST /api/caisse/transfer-table}, toutes deux protégées par \texttt{requireRoles(["ADMIN", "SERVER", "CASHIER"])}. Chaque opération rattache les commandes et factures ouvertes à la session cible, met à jour les statuts des deux tables et consigne un enregistrement dédié dans \texttt{table\_session\_merges} ou \texttt{table\_session\_transfers} pour l'audit. Les appels d'assistance et demandes d'addition émis depuis les smartphones clients transitent par la table \texttt{table\_alerts} et remontent sur le tableau de bord serveur.
+
+\subsection{Présentation des interfaces réalisées}
+
+\chCinqCapture{ch5_cap_salle_plan.png}{Plan de salle interactif (\texttt{/server/tables}) distinguant les zones et les statuts des tables (\texttt{free}, \texttt{occupied}, \texttt{billing}, \texttt{needs\_cleaning}).}{/server/tables}{SERVER / ADMIN}{Afficher le plan de salle avec plusieurs tables dans des états différents, les badges colorés et les indicateurs d'alertes actives.}{fig:ch5-cap-salle-plan}
+
+\chCinqCapture{ch5_cap_salle_session_fusion.png}{Détail d'une session de table (\texttt{/server/[tableId]}) avec commandes rattachées et actions de transfert, fusion ou demande d'addition.}{/server/[tableId]}{SERVER / ADMIN}{Ouvrir une table occupée pour montrer les commandes en cours, le sous-total de la session et les boutons de transfert/fusion/addition.}{fig:ch5-cap-salle-fusion}
+
+\subsection{Apport et valeur ajoutée}
+La modélisation explicite du cycle de vie table/session supprime les erreurs de facturation croisée entre convives successifs et fluidifie la coordination entre la salle, la cuisine et la caisse lors des pics d'affluence.
+
+% ==============================================================================
+\section{Réalisation du système de production multi-stations KDS}
+\label{sec:kds}
+% ==============================================================================
+
+\subsection{Présentation du module}
+Au sein de Jannat Bloudan, une même commande comporte généralement des plats chauds et grillades préparés en cuisine, des boissons servies au bar et des chichas préparées sur un poste distinct. Traiter ces trois flux sur un écran unique entraîne des oublis et des temps d'attente hétérogènes. Le système KDS (\textit{Kitchen Display System}) sépare la production en trois portails spécialisés (\texttt{/kitchen/orders}, \texttt{/bar/orders}, \texttt{/shisha/orders}), coordonnés en parallèle et complétés par l'impression de tickets thermiques bilingues français-arabe.
+
+\subsection{Conception détaillée}
+Le diagramme de cas d'utilisation (figure~\ref{fig:ch5-uc-kds}) factorise les actions communes aux trois postes derrière l'acteur abstrait \textit{Préparateur KDS}. La séquence multi-stations (figure~\ref{fig:ch5-seq-kds}) illustre le traitement parallèle (\texttt{par}) des lignes d'une même commande, la génération du bon de préparation 80~mm et la branche alternative (\texttt{alt}) de refus et remplacement en cas de rupture d'ingrédient. Le cycle d'états d'une ligne d'article est synthétisé sur la figure~\ref{fig:ch5-stm-kds}.
+
+\chCinqDiagramme{ch5_13_uc_kds.png}{Diagramme de cas d'utilisation du système de production multi-stations KDS.}{fig:ch5-uc-kds}
+
+\chCinqDiagramme{ch5_14_seq_kds_refus.png}{Diagramme de séquence du routage parallèle KDS, de l'impression bilingue et du refus/remplacement.}{fig:ch5-seq-kds}
+
+\chCinqDiagramme{ch5_15_stm_kds_item.png}{Diagramme d'états-transitions d'un article en préparation KDS et gestion des refus.}{fig:ch5-stm-kds}
+
+\subsection{Réalisation technique détaillée}
+Le routage repose sur l'attribut \texttt{station} (\texttt{KITCHEN}, \texttt{BAR} ou \texttt{SHISHA}) porté par chaque produit et recopié sur chaque \texttt{order\_item} à la commande. Les vues SQL \texttt{v\_station\_queue} et \texttt{v\_station\_stats} (\texttt{scripts/10-stations.sql}) filtrent les files en base et exposent le temps écoulé par ticket. Côté interface, \texttt{lib/orders/kds-board-groups.ts} regroupe les lignes par commande et par table pour faciliter le dressage simultané.
+
+Les mutations s'effectuent via les routes dédiées \texttt{/api/stations/items/[id]/accept}, \texttt{/advance}, \texttt{/refuse}, \texttt{/replace} et \texttt{/api/stations/[station]/refuse-bulk}. Lorsqu'un article est refusé, l'événement est historisé dans \texttt{order\_item\_refusals} et la salle reçoit immédiatement l'alerte pour proposer un plat de remplacement au client. Par ailleurs, la table \texttt{station\_availability} autorise chaque poste à basculer son état opérationnel (ouvert, surchargé ou en pause).
+
+Pour l'équipe de cuisine bilingue, \texttt{lib/print/kitchen-ticket.ts} génère un bon thermique calibré au format 80~mm affichant conjointement les libellés français et arabes, les quantités, les variantes et les notes de cuisson, \textbf{sans jamais afficher de prix} (gain de lisibilité et confidentialité interne) et en appliquant un échappement HTML strict contre toute injection XSS issue d'une note libre saisie par un client.
+
+\subsection{Présentation des interfaces réalisées}
+
+\chCinqCapture{ch5_cap_kds_cuisine.png}{Interface KDS Cuisine (\texttt{/kitchen/orders}) présentant les files \texttt{new}, \texttt{accepted}, \texttt{preparing} et \texttt{ready}.}{/kitchen/orders}{KITCHEN / ADMIN}{Afficher plusieurs commandes en cours avec le temps écoulé, les notes de préparation et les boutons d'avancement / refus.}{fig:ch5-cap-kds-cuisine}
+
+\chCinqCapture{ch5_cap_kds_bar_shisha.png}{Interfaces spécialisées Bar (\texttt{/bar/orders}) et Chicha (\texttt{/shisha/orders}) filtrées exclusivement sur leurs articles respectifs.}{/bar/orders, /shisha/orders}{BAR / SHISHA / ADMIN}{Montrer le filtrage par station et le bouton de gestion de disponibilité de la station.}{fig:ch5-cap-kds-bar}
+
+\chCinqCapture{ch5_cap_kds_refus_ticket.png}{Gestion d'un refus avec proposition de remplacement et aperçu du ticket thermique 80~mm bilingue français-arabe sans prix.}{/kitchen/orders}{KITCHEN / ADMIN}{Afficher la modale de refus/remplacement d'article ainsi que l'aperçu d'impression thermique bilingue FR/AR.}{fig:ch5-cap-kds-ticket}
+
+\subsection{Apport et valeur ajoutée}
+La ventilation automatique par station et les tickets bilingues sans prix suppriment les allers-retours papier entre la salle et la cuisine, réduisent les erreurs linguistiques en période de rush et assurent une traçabilité complète des refus.
+
+% ==============================================================================
+\section{Réalisation du système d'encaissement et de gestion de la caisse}
+\label{sec:caisse}
+% ==============================================================================
+
+\subsection{Présentation du module}
+Le module d'encaissement (\texttt{/caisse} et \texttt{/cashier/dashboard}) constitue le point névralgique de la fiabilité comptable. Il permet aux caissiers (\texttt{CASHIER}) et à l'administrateur (\texttt{ADMIN}) de récupérer instantanément les commandes et sessions en attente d'addition, de ventiler les montants hors taxes et TVA, d'encaisser par moyens simples ou fractionnés, d'appliquer des remises plafonnées, de gérer les ardoises (crédits clients), de tracer les entrées/sorties de tiroir-caisse et d'exécuter la clôture journalière interne.
+
+\subsection{Conception détaillée}
+Les figures~\ref{fig:ch5-uc-caisse} et~\ref{fig:ch5-cl-fin} formalisent respectivement les cas d'utilisation caisse/finance et le modèle de données sous-jacent (\texttt{invoices}, \texttt{payments}, \texttt{client\_credit\_payments}, \texttt{cash\_register\_closings}, \texttt{expenses} et \texttt{audit\_logs}). La séquence d'encaissement fractionné (figure~\ref{fig:ch5-seq-split}) détaille le garde-fou d'idempotence empêchant tout double règlement, tandis que le diagramme d'activité (figure~\ref{fig:ch5-act-fin}) relie le calcul fiscal exact à la clôture journalière et à la synthèse financière.
+
+\chCinqDiagramme{ch5_16_uc_caisse.png}{Diagramme de cas d'utilisation de l'encaissement, de la caisse et de la supervision financière.}{fig:ch5-uc-caisse}
+
+\chCinqDiagramme{ch5_17_cl_finance.png}{Diagramme de classes des factures, paiements, crédits clients, clôtures, dépenses et audit.}{fig:ch5-cl-fin}
+
+\chCinqDiagramme{ch5_18_seq_paiement_split.png}{Diagramme de séquence d'un encaissement fractionné idempotent avec ventilation TVA et audit SHA-256.}{fig:ch5-seq-split}
+
+\chCinqDiagramme{ch5_19_act_finance_audit.png}{Diagramme d'activité du calcul fiscal en centimes, de la réconciliation paiement et de la synthèse financière.}{fig:ch5-act-fin}
+
+\subsection{Réalisation technique détaillée : arithmétique monétaire et invariants}
+En JavaScript, les calculs en virgule flottante IEEE~754 provoquent des dérives d'arrondi incompatibles avec la comptabilité (par exemple $\text{HT} + \text{TVA} \neq \text{TTC}$ d'un centime). Pour éliminer ce défaut, nous avons implémenté \texttt{lib/tax/calculate-tax.ts} intégralement en \textbf{centimes entiers}. Pour un montant brut TTC $M_{\text{brut}} \ge 0$, une remise plafonnée $d_{\text{eff}} = \min(\max(0, d), M_{\text{brut}})$ et un taux de TVA $\tau$ (exprimé en pourcentage, par défaut $19\,\%$ avec prise en charge paramétrable du taux réduit $7\,\%$ en Allemagne), le montant net à encaisser vaut $M_{\text{TTC}} = \max(0, M_{\text{brut}} - d_{\text{eff}})$ et sa décomposition entière est :
+\begin{equation}
+  C_{\text{TTC}} = \operatorname{round}\!\bigl((M_{\text{TTC}} + \varepsilon) \times 100\bigr), \qquad
+  C_{\text{HT}} = \operatorname{round}\!\left(\frac{C_{\text{TTC}}}{1 + \tau / 100}\right), \qquad
+  C_{\text{TVA}} = C_{\text{TTC}} - C_{\text{HT}}
+\end{equation}
+où les montants restitués en euros sont $\text{HT} = C_{\text{HT}} / 100$, $\text{TVA} = C_{\text{TVA}} / 100$ et $\text{TTC} = C_{\text{TTC}} / 100$. Cette construction garantit algébriquement l'invariant exact :
+\begin{equation}
+  \text{HT} + \text{TVA} \equiv \text{TTC} \quad \text{au centime près.}
+\end{equation}
+
+\textit{Exemple illustratif :} pour une addition en salle de $M_{\text{brut}} = 50{,}00\,\text{EUR}$ avec une remise de $5{,}00\,\text{EUR}$ au taux $\tau = 19\,\%$, on obtient $M_{\text{TTC}} = 45{,}00\,\text{EUR}$ ($C_{\text{TTC}} = 4500$), puis $C_{\text{HT}} = \operatorname{round}(4500 / 1{,}19) = 3782$ et $C_{\text{TVA}} = 4500 - 3782 = 718$, soit $\text{HT} = 37{,}82\,\text{EUR}$, $\text{TVA} = 7{,}18\,\text{EUR}$ et $\text{HT} + \text{TVA} = 45{,}00\,\text{EUR}$ exactement. Au taux réduit de $7\,\%$ (vente à emporter), le même net donne $\text{HT} = 42{,}06\,\text{EUR}$ et $\text{TVA} = 2{,}94\,\text{EUR}$.
+
+Concernant l'encaissement et le paiement fractionné, le moteur \texttt{lib/caisse/process-payment.ts} et le calculateur de solde \texttt{lib/caisse/invoice-remaining.ts} appliquent le protocole suivant :
+\begin{enumerate}
+  \item \textbf{Contrôle d'accès serveur} : l'ensemble des 27 routes \texttt{/api/caisse/*} vérifie \texttt{requireRoles(["ADMIN", "CASHIER"])}.
+  \item \textbf{Idempotence stricte} : si la facture porte déjà le statut \texttt{paid}, la route renvoie un retour idempotent \texttt{200 OK} sans insérer de nouveau règlement, neutralisant les doubles clics et reprises réseau. Si elle est \texttt{cancelled} ou \texttt{refunded}, un rejet \texttt{409} est émis.
+  \item \textbf{Réconciliation du paiement fractionné} : pour une liste de règlements $\{p_1, \dots, p_k\}$ (espèces, carte, virement, crédit), la somme doit vérifier l'invariant de tolérance $\left|\sum_{i=1}^{k} p_i - \text{TTC}_{\text{restant}}\right| \leq 0{,}03\,\text{EUR}$ ; à défaut, la transaction est refusée (\texttt{400}). Le règlement par lot (\texttt{batch-pay}) et les factures d'hospitalité à $0\,\text{EUR}$ (avec motif obligatoire \texttt{hospitality\_reason}) suivent les mêmes contrôles d'audit.
+  \item \textbf{Crédits clients et mouvements de tiroir} : \texttt{lib/credit/process-credit.ts} impute une facture sur un compte ardoise, suit \texttt{credit\_paid} et \texttt{credit\_remaining}, et enregistre les remboursements ultérieurs dans \texttt{client\_credit\_payments}. Les entrées/sorties espèces et avances employés sont journalisées dans \texttt{cash\_register\_movements}, puis consolidées lors de la clôture journalière (\texttt{cash\_register\_closings}) qui compare les espèces attendues aux espèces comptées.
+\end{enumerate}
+
+\textit{Précision réglementaire :} bien que le moteur implémente la ventilation TVA à $19\,\%$ et $7\,\%$, les contrôles d'idempotence et une journalisation cryptographique par événement, la caisse développée dans ce cadre académique ne dispose pas d'un module matériel ou cloud \textbf{TSE certifié par le BSI} (\textit{KassenSichV}) et ne saurait donc être présentée comme une caisse fiscalement certifiée en Allemagne. De même, un commentaire historique dans \texttt{lib/tax/calculate-tax.ts} évoque encore le taux tunisien de $19\,\%$, ce qui n'altère pas le fonctionnement paramétrable du moteur mais reste documenté pour transparence.
+
+\subsection{Présentation des interfaces réalisées}
+
+\chCinqCapture{ch5_cap_caisse_dashboard.png}{Tableau de bord caisse (\texttt{/caisse}) listant les tables et commandes à encaisser avec statut de règlement.}{/caisse}{CASHIER / ADMIN}{Afficher la liste des factures ouvertes, les filtres de canal et la sélection d'une commande prête à encaisser.}{fig:ch5-cap-caisse-dash}
+
+\chCinqCapture{ch5_cap_caisse_split_tva.png}{Détail d'une facture avec décomposition HT/TVA/TTC, application d'une remise et ventilation d'un paiement fractionné (espèces + carte).}{/caisse}{CASHIER / ADMIN}{Ouvrir une facture active, activer le paiement fractionné sur deux moyens de paiement et montrer le calcul HT, TVA et reste à payer à 0,00 EUR.}{fig:ch5-cap-caisse-split}
+
+\chCinqCapture{ch5_cap_caisse_credits.png}{Gestion des crédits clients (ardoises), suivi des soldes restants et enregistrement d'un règlement partiel.}{/caisse}{CASHIER / ADMIN}{Ouvrir l'onglet Crédits clients sur /caisse avec au moins un compte de démonstration affichant solde dû et bouton de règlement.}{fig:ch5-cap-caisse-cred}
+
+\chCinqCapture{ch5_cap_caisse_cloture.png}{Enregistrement des mouvements de caisse et interface de clôture journalière (rapport Z interne et écart espèces).}{/caisse}{CASHIER / ADMIN}{Afficher le panneau de clôture journalière avec total espèces attendu, espèces comptées, ventilation par moyen de paiement et export.}{fig:ch5-cap-caisse-clo}
+
+\subsection{Apport et valeur ajoutée}
+L'arithmétique en centimes entiers, l'idempotence des paiements et le suivi formalisé des crédits clients remplacent les calculs manuels et carnets papier par une caisse interne fiable, auditable et cohérente avec les états de salle.
+
+% ==============================================================================
+\section{Réalisation de la gestion financière et du suivi des dépenses}
+\label{sec:finance}
+% ==============================================================================
+
+\subsection{Présentation du module}
+En complément de l'encaissement opérationnel assuré au comptoir, le responsable de l'établissement a besoin d'une vue consolidée de la santé financière du restaurant : suivi des recettes par période, saisie des dépenses courantes et achats fournisseurs, avances et sorties de caisse, rapprochement des flux, rapports périodiques et préparation à la conformité fiscale allemande. Ces fonctionnalités sont regroupées dans \texttt{/admin/finance}, \texttt{/admin/cash-sorties}, \texttt{/admin/taxes}, \texttt{/admin/reductions} et \texttt{/admin/audit-log}.
+
+\subsection{Réalisation technique détaillée}
+Les traitements financiers de direction s'appuient sur le modèle de données de la figure~\ref{fig:ch5-cl-fin} et le flux consolidé de la figure~\ref{fig:ch5-act-fin}. La synthèse rapproche les encaissements nets (\texttt{payments} hors remboursements), les sorties de caisse (\texttt{cash\_register\_movements}), les dépenses catégorisées (\texttt{expenses} et \texttt{expense\_categories}, dont les écritures générées automatiquement lors de la validation des factures fournisseurs) ainsi que les créances clients en cours.
+
+Deux dispositifs renforcent la gouvernance financière :
+\begin{itemize}
+  \item \textbf{Traçabilité cryptographique par événement} : le module \texttt{lib/caisse/audit.ts} assainit les métadonnées (\texttt{sanitizeAuditMetadata}) afin d'éviter la fuite d'informations sensibles, associe un \texttt{correlation\_id} et calcule une empreinte \textbf{SHA-256} (\texttt{computeAuditChainHash("EVENT", ...)}) stockée dans \texttt{public.audit\_logs}. Il s'agit d'un scellement par événement et non d'un chaînage cryptographique inter-lignes géré par un déclencheur de base de données, nuance importante assumée en transparence.
+  \item \textbf{Matrice de préparation fiscale allemande} : le module \texttt{lib/compliance/de-fiscal-readiness.ts} évalue en temps réel les exigences réglementaires allemandes (\textit{KassenSichV}, \textit{GoBD}, \textit{DSFinV-K}). Il expose explicitement les composants en place (ventilation TVA 19\,\%/7\,\%, journal d'audit SHA-256, aperçu structurel \texttt{DSFinV-K v0}) et les éléments restant hors périmètre (\texttt{tseSignature: null}, archivage légal 10~ans non certifié), interdisant toute simulation trompeuse.
+\end{itemize}
+
+\subsection{Présentation des interfaces réalisées}
+
+\chCinqCapture{ch5_cap_finance_dashboard.png}{Tableau de bord financier administrateur (\texttt{/admin/finance}) synthétisant recettes, dépenses, marge nette et flux périodiques.}{/admin/finance}{ADMIN}{Afficher la vue financière consolidée avec les totaux recettes/dépenses, les filtres de période et les exports disponibles.}{fig:ch5-cap-fin-dash}
+
+\chCinqCapture{ch5_cap_finance_depenses.png}{Saisie et suivi des dépenses, sorties de caisse et avances (\texttt{/admin/cash-sorties} et \texttt{/admin/taxes}).}{/admin/cash-sorties}{ADMIN}{Afficher la liste des sorties/dépenses catégorisées et le formulaire d'enregistrement d'une nouvelle charge.}{fig:ch5-cap-fin-dep}
+
+\chCinqCapture{ch5_cap_finance_audit_fiscal.png}{Journal d'audit financier (\texttt{/admin/audit-log}) et panneau de préparation fiscale allemande (\texttt{FiscalCompliancePanel}).}{/admin/audit-log, /admin/ops-hub}{ADMIN}{Afficher plusieurs traces d'audit (action, acteur, empreinte SHA-256, données personnelles masquées) ainsi que la matrice de préparation fiscale DE indiquant \texttt{tseSignature: null}.}{fig:ch5-cap-fin-audit}
+
+\subsection{Apport et valeur ajoutée}
+Ce module dote la direction d'un pilotage financier autonome et transparent, en préparant proprement l'établissement à une future certification fiscale sans jamais masquer les prérequis réglementaires restants.
+
+% ==============================================================================
+\section{Réalisation du module de livraison et de suivi géolocalisé}
+\label{sec:livraison}
+% ==============================================================================
+
+\subsection{Présentation du module}
+Pour disposer d'un canal de livraison direct sans céder des commissions élevées aux plateformes intermédiaires, nous avons réalisé un flux complet couvrant la commande client en ligne (\texttt{/delivery}, \texttt{/delivery/checkout}), le paiement sécurisé via Stripe, la gestion de tournée sur le portail livreur (\texttt{/delivery/dashboard}, \texttt{/driver}) et le suivi cartographique en direct par le client (\texttt{/delivery/track/[orderId]}).
+
+\subsection{Conception détaillée}
+Le diagramme de cas d'utilisation (figure~\ref{fig:ch5-uc-liv}) distingue le parcours client (commande, règlement en ligne optionnel, suivi GPS) du parcours livreur (acceptation de course, partage de position, confirmation de remise). La séquence technique (figure~\ref{fig:ch5-seq-liv}) détaille l'intégration sécurisée de Stripe (limitation de débit FIFO, clé d'idempotence et vérification cryptographique du webhook) ainsi que la mise à jour des coordonnées géographiques consommées par le composant cartographique.
+
+\chCinqDiagramme{ch5_20_uc_livraison.png}{Diagramme de cas d'utilisation du module de livraison et de suivi géolocalisé.}{fig:ch5-uc-liv}
+
+\chCinqDiagramme{ch5_21_seq_livraison_stripe.png}{Diagramme de séquence du paiement Stripe durci et du suivi GPS géolocalisé.}{fig:ch5-seq-liv}
+
+\subsection{Réalisation technique détaillée}
+La commande livraison enregistre l'adresse, les instructions et les frais associés dans \texttt{orders}, puis crée un suivi dans \texttt{delivery\_trackings} reliant la commande au profil livreur (\texttt{drivers}). L'exposition publique de \texttt{POST /api/payments/stripe} impose un durcissement spécifique contre le \textit{card-testing} : \texttt{checkSlidingWindowRateLimit()} (\texttt{lib/security/hardening.ts}) bloque les rafales abusives (\texttt{429 Too Many Requests}), la devise est verrouillée à \texttt{EUR} avec bornes de montant strictes, et chaque intention de paiement transmet un en-tête \texttt{Idempotency-Key}. La confirmation définitive du paiement ne repose jamais sur le retour navigateur mais exclusivement sur le webhook signé \texttt{/api/payments/stripe/webhook} (\texttt{stripe@20.1.0}).
+
+Côté cartographie, le composant \texttt{components/maps/DeliveryMap.tsx} s'appuie sur la bibliothèque frontend \textbf{Leaflet~1.9.4} exécutée dans le navigateur, qui charge les tuiles externes d'\textbf{OpenStreetMap} (\texttt{https://\{s\}.tile.openstreetmap.org}) et actualise les marqueurs du restaurant, du livreur (\texttt{driver\_lat}, \texttt{driver\_lng}) et de l'adresse de livraison au fil des transitions \texttt{assigned} $\rightarrow$ \texttt{picked} $\rightarrow$ \texttt{delivered}.
+
+\subsection{Présentation des interfaces réalisées}
+
+\chCinqCapture{ch5_cap_livraison_checkout.png}{Tunnel de commande livraison (\texttt{/delivery} et \texttt{/delivery/checkout}) avec panier, saisie d'adresse, frais et choix de paiement.}{/delivery/checkout}{CLIENT}{Afficher le récapitulatif de commande livraison, le formulaire d'adresse à Erfurt et l'option de paiement en ligne ou à la livraison.}{fig:ch5-cap-liv-chk}
+
+\chCinqCapture{ch5_cap_livraison_driver.png}{Tableau de bord livreur (\texttt{/delivery/dashboard} ou \texttt{/driver}) listant les courses assignées et les boutons de transition de statut.}{/delivery/dashboard}{DELIVERY / ADMIN}{Afficher une course assignée avec adresse de livraison, statut courant et commande de passage en route / livrée.}{fig:ch5-cap-liv-drv}
+
+\chCinqCapture{ch5_cap_livraison_carte.png}{Suivi géolocalisé de la livraison sur carte Leaflet / OpenStreetMap (\texttt{/delivery/track/[orderId]}).}{/delivery/track/[orderId]}{CLIENT / DELIVERY}{Afficher la carte centrée sur Erfurt avec le marqueur de livraison, la barre de progression des états et le temps estimé.}{fig:ch5-cap-liv-map}
+
+\subsection{Apport et valeur ajoutée}
+Ce module ouvre un canal direct à marge préservée tout en protégeant l'établissement contre la fraude au paiement en ligne et en offrant une visibilité temps réel rassurante au client.
+
+% ==============================================================================
+\section{Réalisation du système de réservation et de gestion événementielle}
+\label{sec:events}
+% ==============================================================================
+
+\subsection{Présentation du module}
+L'activité de Jannat Bloudan combine le service quotidien sur réservation, l'organisation de soirées culturelles ou musicales à billetterie et la privatisation d'espaces pour des groupes ou cérémonies. Ce module va donc bien au-delà d'un simple formulaire de contact : il gère la capacité salle, les réservations de tables (\texttt{/reservation}), la billetterie événementielle avec QR Code et liste d'attente automatique (\texttt{/events}), les demandes de privatisation sur devis et avances (\texttt{/admin/events/private}), ainsi que le contrôle d'accès à l'entrée (\texttt{/admin/events/[id]/scan}).
+
+\subsection{Conception détaillée}
+Le diagramme de cas d'utilisation (figure~\ref{fig:ch5-uc-evt}) reflète les droits effectivement vérifiés dans le dépôt : un visiteur non authentifié peut réserver une table (\texttt{POST /api/reservations}), acheter ou réserver un billet d'événement (\texttt{POST /api/events/tickets}) et soumettre une demande de privatisation, tandis que la création d'événements, l'édition des devis et le scan d'entrée exigent une authentification interne. La séquence (figure~\ref{fig:ch5-seq-evt}) modélise le contrôle de capacité, le basculement automatique en liste d'attente FIFO lorsque l'événement est complet, puis le contrôle anti-double scan à l'entrée.
+
+\chCinqDiagramme{ch5_22_uc_events.png}{Diagramme de cas d'utilisation des réservations de tables et de la gestion événementielle.}{fig:ch5-uc-evt}
+
+\chCinqDiagramme{ch5_23_seq_event_qr.png}{Diagramme de séquence de la billetterie événementielle, de la liste d'attente FIFO et du scan QR anti-double entrée.}{fig:ch5-seq-evt}
+
+\subsection{Réalisation technique détaillée}
+La logique métier événementielle est concentrée dans \texttt{lib/events/} : \texttt{event-availability.ts} calcule la capacité restante en consolidant adultes, enfants, places VIP et forfaits groupes ; \texttt{event-pricing.ts} applique la grille tarifaire correspondante ; \texttt{waitlist-service.ts} gère l'inscription en file d'attente (\texttt{event\_waitlist}) et la promotion automatique lors d'une annulation ou libération de place (\texttt{/api/events/[id]/release-seat}) ; \texttt{tickets-store.ts} génère les codes uniques des billets (\texttt{event\_tickets}). Lors du contrôle d'accès sur \texttt{/admin/events/[id]/scan}, tout billet déjà marqué \texttt{checked\_in\_at} est immédiatement rejeté (\texttt{409 Conflict}).
+
+Les événements privés disposent d'un cycle administratif complet stocké dans \texttt{event\_requests}, \texttt{event\_packages}, \texttt{event\_quotes} et \texttt{private\_event\_status\_history}, permettant d'éditer un devis, de suivre les avances perçues et de déclencher des rappels automatiques via la route planifiée \texttt{/api/cron/event-reminders} protégée par secret serveur.
+
+\subsection{Présentation des interfaces réalisées}
+
+\chCinqCapture{ch5_cap_reservation_form.png}{Interface publique de réservation de table (\texttt{/reservation}) avec choix de date, créneau, couverts et zone.}{/reservation}{Visiteur / CLIENT}{Afficher le formulaire de réservation complet et, si possible, un message de confirmation avec données de démonstration.}{fig:ch5-cap-res}
+
+\chCinqCapture{ch5_cap_events_public.png}{Portail public des événements (\texttt{/events}) présentant soirées à venir, places restantes et accès à la billetterie.}{/events}{Visiteur / CLIENT}{Afficher au moins deux événements avec date, tarif, indicateur de capacité restante et bouton de participation/réservation.}{fig:ch5-cap-evt-pub}
+
+\chCinqCapture{ch5_cap_event_ticket_scan.png}{Billet événementiel muni de son QR Code (\texttt{/events/tickets/[code]}) et interface administrative de scan d'entrée (\texttt{/admin/events/[id]/scan}).}{/events/tickets/[code], /admin/events/[id]/scan}{CLIENT / ADMIN}{Montrer un billet QR généré ainsi que l'écran de validation check-in (et l'état de refus sur double scan si disponible).}{fig:ch5-cap-evt-scan}
+
+\chCinqCapture{ch5_cap_events_private_admin.png}{Gestion administrative des réservations, calendrier (\texttt{/admin/events/calendar}) et privatisations sur devis (\texttt{/admin/events/private}).}{/admin/events/private, /admin/events/calendar}{ADMIN}{Afficher la liste des demandes de privatisation avec statut, devis/avance associés ou le calendrier événementiel.}{fig:ch5-cap-evt-priv}
+
+\subsection{Apport et valeur ajoutée}
+Ce module transforme la gestion manuelle des soirées et privatisations en un canal structuré, réduisant les surréservations grâce à la liste d'attente automatisée et sécurisant l'entrée par billets QR contrôlés.
+
+% ==============================================================================
+\section{Réalisation du back-office administratif}
+\label{sec:admin}
+% ==============================================================================
+
+\subsection{Présentation du module}
+Le back-office (\texttt{/admin/*}) fournit à l'administrateur un poste de pilotage centralisé pour maintenir le catalogue unique (catégories, produits, variantes, extras, images, traductions et promotions), configurer le plan de salle et les QR Codes, administrer les comptes internes et les huit rôles canoniques, paramétrer l'établissement et consulter le journal d'audit.
+
+\subsection{Conception détaillée et réalisation technique}
+L'ensemble des routes \texttt{/api/admin/*} impose systématiquement la garde serveur \texttt{requireAdmin()} (\texttt{lib/auth/admin-api.ts}). La figure~\ref{fig:ch5-seq-admin} illustre la chaîne complète de mise à jour du catalogue : lorsqu'un administrateur modifie un produit ou téléverse une nouvelle photo sur \texttt{/admin/menu/products}, le serveur vérifie les \textbf{octets magiques binaires} du fichier (\texttt{validateImageMagicBytes()} dans \texttt{lib/security/hardening.ts}, acceptant exclusivement PNG, JPEG et WebP et rejetant tout fichier masqué comme un SVG renommé), enregistre l'image sur Supabase Storage, met à jour PostgreSQL, trace l'opération dans \texttt{audit\_logs}, invalide le cache serveur et diffuse l'événement \texttt{menu:updated} sur \texttt{BroadcastChannel} (\texttt{lib/realtime/bus.ts}) afin d'actualiser instantanément les autres écrans ouverts.
+
+Côté gestion des habilitations (\texttt{/admin/users}, \texttt{/admin/staff}), la création de comptes employés passe exclusivement par l'API serveur mobilisant \texttt{service\_role}, permettant d'attribuer l'un des huit rôles canoniques définis dans \texttt{lib/auth/roles.ts} (\texttt{ADMIN}, \texttt{SERVER}, \texttt{KITCHEN}, \texttt{BAR}, \texttt{SHISHA}, \texttt{CASHIER}, \texttt{DELIVERY}, \texttt{CLIENT}).
+
+\chCinqDiagramme{ch5_24_seq_admin_sync.png}{Diagramme de séquence de l'administration catalogue, du contrôle magic bytes et de la synchronisation multi-canaux.}{fig:ch5-seq-admin}
+
+\subsection{Présentation des interfaces réalisées}
+
+\chCinqCapture{ch5_cap_admin_dashboard.png}{Tableau de bord administrateur (\texttt{/admin/dashboard}) centralisant les accès rapides aux modules opérationnels et décisionnels.}{/admin/dashboard}{ADMIN}{Afficher la vue d'accueil administrateur avec les indicateurs du jour et le menu latéral complet.}{fig:ch5-cap-adm-dash}
+
+\chCinqCapture{ch5_cap_admin_produits.png}{Gestion du catalogue source unique (\texttt{/admin/menu/products}) avec édition prix, station de préparation, disponibilité et variantes.}{/admin/menu/products}{ADMIN}{Afficher le tableau des produits avec colonnes prix, catégorie, station (KITCHEN/BAR/SHISHA), bascule disponibilité et édition.}{fig:ch5-cap-adm-prod}
+
+\chCinqCapture{ch5_cap_admin_categories_promos.png}{Administration des catégories (\texttt{/admin/menu/categories}), options/variantes (\texttt{/admin/menu/variants}) et promotions (\texttt{/admin/promotions}).}{/admin/menu/categories, /admin/promotions}{ADMIN}{Montrer l'ordonnancement des catégories ou la création d'une promotion active.}{fig:ch5-cap-adm-cat}
+
+\chCinqCapture{ch5_cap_admin_users_roles.png}{Gestion des utilisateurs et attribution des huit rôles canoniques (\texttt{/admin/users} et \texttt{/admin/staff}).}{/admin/users}{ADMIN}{Afficher la liste des comptes internes de démonstration (emails personnels masqués) avec sélecteur de rôle canonique et statut actif.}{fig:ch5-cap-adm-usr}
+
+\subsection{Apport et valeur ajoutée}
+La centralisation du catalogue avec diffusion temps réel garantit une cohérence permanente entre tous les points de vente, tandis que la séparation des comptes internes prépare un contrôle d'accès rigoureux sur l'ensemble du SI.
+
+% ==============================================================================
+\section{Réalisation du système intelligent de gestion des stocks et des approvisionnements}
+\label{sec:stocks}
+% ==============================================================================
+
+\subsection{Présentation du module}
+Dans un restaurant de cuisine fraîche, la maîtrise des matières premières conditionne directement la disponibilité de la carte et la marge brute : une rupture d'ingrédient non anticipée bloque les stations KDS, tandis qu'un surstockage génère des pertes sur denrées périssables. Nous avons donc conçu un système reliant le référentiel des ingrédients, les fiches recettes des plats, les mouvements de stock, les seuils d'alerte à deux niveaux, les demandes de réapprovisionnement et le suivi des fournisseurs (\texttt{/admin/inventory}, \texttt{/admin/purchases}, \texttt{/admin/supplier-intelligence} et \texttt{/admin/ai/stock}).
+
+\subsection{Conception détaillée}
+Le diagramme de classes dédié (figure~\ref{fig:ch5-cl-stocks}) modélise fidèlement les tables réellement présentes dans les migrations SQL : \texttt{products} est associé à \texttt{ingredients} via la table de recette \texttt{product\_ingredients} (\texttt{product\_id}, \texttt{ingredient\_id}, \texttt{quantity}), tandis que chaque ingrédient porte ses deux seuils opérationnels (\texttt{threshold\_low}, \texttt{threshold\_critical}), son coût unitaire (\texttt{cost\_per\_unit}), son historique de mouvements (\texttt{stock\_movements}) et ses demandes de réapprovisionnement (\texttt{reorder\_requests}) projetées par la vue SQL \texttt{v\_low\_stock\_ingredients}. Le cycle d'exploitation complet, incluant la validation humaine obligatoire des commandes fournisseurs, est détaillé sur la figure~\ref{fig:ch5-act-stocks}.
+
+\chCinqDiagramme{ch5_25_cl_stocks.png}{Diagramme de classes du système de gestion des stocks : produits, recettes, ingrédients, mouvements et fournisseurs.}{fig:ch5-cl-stocks}
+
+\chCinqDiagramme{ch5_26_act_stocks.png}{Diagramme d'activité de la chaîne ventes, consommation, détection de seuils critiques et réapprovisionnement.}{fig:ch5-act-stocks}
+
+\subsection{Réalisation technique détaillée et distinction de maturité}
+Le fonctionnement du module repose sur deux niveaux complémentaires qu'il convient de distinguer rigoureusement :
+\begin{itemize}
+  \item \textbf{Socle opérationnel adossé à PostgreSQL} : lors des ventes, la procédure stockée SQL (\texttt{scripts/03-create-rpc-functions.sql}) décrémente atomiquement \texttt{products.stock\_quantity}. Au niveau matières premières (\texttt{scripts/06-commercial-ready.sql}), les recettes (\texttt{product\_ingredients}), les mouvements d'entrée/sortie/ajustement (\texttt{stock\_movements}), les seuils \texttt{threshold\_low} et \texttt{threshold\_critical} ainsi que la vue \texttt{v\_low\_stock\_ingredients} identifient en temps réel les ingrédients en alerte faible ou critique selon :
+  \begin{equation}
+    \text{alerte}(i) =
+    \begin{cases}
+      \texttt{critical} & \text{si } q_i \leq \theta^{\text{crit}}_i \\
+      \texttt{low} & \text{si } \theta^{\text{crit}}_i < q_i \leq \theta^{\text{low}}_i \\
+      \texttt{ok} & \text{sinon.}
+    \end{cases}
+  \end{equation}
+  Les propositions d'achat générées sont enregistrées dans \texttt{reorder\_requests} au statut \texttt{pending} et ne deviennent commandes fournisseur (\texttt{ordered} $\rightarrow$ \texttt{received}) qu'après validation humaine explicite de l'administrateur, alimentant alors les coûts matières et les écritures de dépenses.
+  \item \textbf{Heuristique de couverture de l'agent Stock (\texttt{/api/ai/stock})} : par souci d'honnêteté technique, nous précisons que l'endpoint dédié \texttt{app/api/ai/stock/route.ts} calcule actuellement le nombre de jours avant rupture ($J_i = q_i / \bar{c}_i$) et une quantité de réapprovisionnement hebdomadaire ($Q^{\text{reappro}}_i = \operatorname{round}(7\,\bar{c}_i)$, étiquetée \texttt{moving\_average\_forecast\_v1}) sur un jeu de 12 produits de démonstration (\texttt{MOCK\_PRODUCTS}). Il s'agit donc d'une règle de couverture de niveau prototype et non d'un modèle prédictif entraîné sur l'historique réel. De même, le modèle prédictif de chiffre d'affaires présenté en section~\ref{sec:ml} n'est pas encore couplé mathématiquement à la décomposition par recette des besoins futurs en ingrédients : ce couplage est identifié comme évolution naturelle du système.
+\end{itemize}
+
+\subsection{Présentation des interfaces réalisées}
+
+\chCinqCapture{ch5_cap_stock_dashboard.png}{Tableau de bord des stocks (\texttt{/admin/inventory}) affichant les ingrédients, unités, quantités disponibles et alertes faible/critique.}{/admin/inventory}{ADMIN}{Afficher la liste des ingrédients avec au moins un élément sous seuil faible et un élément sous seuil critique, ainsi que les boutons d'ajustement.}{fig:ch5-cap-stk-dash}
+
+\chCinqCapture{ch5_cap_stock_recette_mvt.png}{Association produit--ingrédients (recette) et historique des mouvements de stock (entrées, sorties, ajustements).}{/admin/inventory, /admin/purchases}{ADMIN}{Montrer la composition d'une recette produit ou l'historique daté des mouvements de stock avec motifs et coûts unitaires.}{fig:ch5-cap-stk-rec}
+
+\chCinqCapture{ch5_cap_stock_agent_fournisseurs.png}{Interface de l'agent Stock (\texttt{/admin/ai/stock}) et gestion des fournisseurs / demandes de réapprovisionnement (\texttt{/admin/purchases}).}{/admin/ai/stock, /admin/purchases}{ADMIN}{Afficher les recommandations de réapprovisionnement par urgence ainsi que la liste des fournisseurs et achats en attente de validation.}{fig:ch5-cap-stk-agt}
+
+\subsection{Apport et valeur ajoutée}
+La structuration du lien Produit--Recette--Ingrédient--Fournisseur pose les fondations indispensables à la maîtrise du coût matière et à la prévention des ruptures, tout en maintenant l'administrateur décisionnaire final des achats.
+
+% ==============================================================================
+\section{Réalisation de la numérisation intelligente des factures fournisseurs}
+\label{sec:ocr}
+% ==============================================================================
+
+\subsection{Présentation du module}
+La saisie manuelle des factures papier d'approvisionnement (souvent longues, hétérogènes et rédigées en allemand ou français) est chronophage et source d'erreurs de prix unitaires qui faussent ensuite les marges calculées par la BI. Nous avons donc développé une chaîne complète de numérisation intelligente (\texttt{/admin/supplier-invoices}) combinant import sécurisé d'images ou PDF, extraction structurée par intelligence artificielle, appariement textuel automatique avec le référentiel d'ingrédients, correction humaine et mise à jour transactionnelle des stocks et coûts matières.
+
+\subsection{Conception détaillée et réalisation technique}
+La séquence de bout en bout (figure~\ref{fig:ch5-seq-ocr}) fait intervenir quatre composants métier situés dans \texttt{lib/supplier-invoices/} :
+\begin{enumerate}
+  \item \textbf{Contrôle et stockage du document} : le fichier importé est contrôlé côté serveur, stocké sur Supabase Storage et rattaché à un enregistrement \texttt{supplier\_invoices} traçant le fichier original, le mode d'entrée et l'auteur.
+  \item \textbf{Extraction structurée JSON (\texttt{extract.ts})} : via \texttt{resolveOcrRuntime()} (\texttt{lib/server/env-providers.ts}), le service transmet la facture au modèle \textbf{OpenAI Vision} (\texttt{gpt-4o-mini}) contraint à produire un objet JSON structuré contenant le fournisseur brut, le numéro et la date de facture, chaque ligne (libellé brut \texttt{raw\_name}, quantité, unité, prix unitaire, taux de TVA, total ligne), les totaux HT/TVA/TTC et un score global \texttt{extraction\_confidence}.
+  \item \textbf{Appariement automatique des ingrédients (\texttt{match.ts})} : pour rapprocher chaque libellé brut $a$ extrait de la facture d'un ingrédient connu $b \in \mathcal{I}$, nous avons implémenté une normalisation Unicode NFD supprimant diacritiques et ponctuation, suivie d'un score hybride :
+  \begin{equation}
+    s(a, b) =
+    \begin{cases}
+      1{,}0 & \text{si } \tilde{a} = \tilde{b} \\
+      \max\!\left(0{,}65,\;\dfrac{\min(|\tilde{a}|,|\tilde{b}|)}{\max(|\tilde{a}|,|\tilde{b}|)}\right) & \text{si } \tilde{a} \subset \tilde{b} \text{ ou } \tilde{b} \subset \tilde{a} \\
+      \dfrac{2\,|T(\tilde{a}) \cap T(\tilde{b})|}{|T(\tilde{a})| + |T(\tilde{b})|} & \text{sinon (coefficient de Dice sur les jetons).}
+    \end{cases}
+  \end{equation}
+  Un appariement n'est proposé automatiquement que si le meilleur score atteint le seuil $s_{\max} \geq 0{,}45$ ; en deçà, la ligne est marquée comme non reconnue pour affectation manuelle.
+  \item \textbf{Validation humaine obligatoire (\texttt{pending\_review})} : aucune écriture comptable ni mise à jour de stock n'est appliquée automatiquement à l'issue de l'OCR. L'administrateur vérifie les quantités, corrige les lignes ambiguës puis valide explicitement la facture : le système incrémente alors \texttt{ingredients.stock\_quantity}, actualise \texttt{cost\_per\_unit}, crée les mouvements de stock correspondants et génère la dépense associée dans \texttt{expenses}.
+\end{enumerate}
+
+\chCinqDiagramme{ch5_27_seq_ocr.png}{Diagramme de séquence de la numérisation intelligente OCR des factures fournisseurs et de l'appariement.}{fig:ch5-seq-ocr}
+
+\subsection{Présentation des interfaces réalisées}
+
+\chCinqCapture{ch5_cap_ocr_liste_upload.png}{Liste des factures fournisseurs et interface de téléversement (\texttt{/admin/supplier-invoices}).}{/admin/supplier-invoices}{ADMIN}{Afficher la liste des factures avec statuts (\texttt{pending\_review} / validée), scores de confiance et zone d'import d'une nouvelle facture anonymisée.}{fig:ch5-cap-ocr-list}
+
+\chCinqCapture{ch5_cap_ocr_extraction_match.png}{Résultat structuré d'une facture extraite par OCR : lignes reconnues, ingrédients appariés, lignes incertaines et correction manuelle.}{/admin/supplier-invoices}{ADMIN}{Ouvrir une facture en revue montrant les totaux HT/TVA/TTC extraits, le score de confiance, les lignes appariées aux ingrédients et le bouton de validation finale.}{fig:ch5-cap-ocr-match}
+
+\subsection{Apport et valeur ajoutée}
+Ce module supprime la saisie répétitive des factures fournisseurs tout en préservant l'exactitude comptable grâce au verrou de validation humaine, fiabilisant directement les coûts matières utilisés par BI Studio.
+
+% ==============================================================================
+\section{Réalisation de la plateforme décisionnelle BI Studio}
+\label{sec:bi}
+% ==============================================================================
+
+\subsection{Présentation du module}
+Pour un restaurateur indépendant, déployer une infrastructure décisionnelle lourde (entrepôt de données physique séparé, serveur OLAP et licences Power~BI) représente un coût disproportionné. Nous avons donc conçu et intégré \textbf{BI Studio} (\texttt{/admin/bi}), une plateforme analytique temps réel embarquée qui interroge en lecture seule les tables opérationnelles de l'ERP et offre à l'administrateur une exploration dynamique multi-axes, un moteur de recommandation graphique, une matrice de \textit{Menu Engineering}, une carte thermique d'affluence et une narration exécutive automatique (NLG).
+
+\subsection{Conception détaillée}
+L'architecture du moteur décisionnel (figure~\ref{fig:ch5-arch-bi}) sépare trois étapes : la collecte en lecture seule sur huit tables ERP (avec bascule transparente explicitement étiquetée \texttt{demo-fallback} en cas d'indisponibilité base), le calcul des indicateurs et segmentations dans \texttt{lib/bi/bi-engine.ts}, puis la restitution interactive sous \textbf{Recharts~2.15.4}. Le diagramme d'activité de la figure~\ref{fig:ch5-act-bcg} détaille le processus de classification \textit{Menu Engineering} et la recommandation de graphique.
+
+\chCinqDiagramme{ch5_28_arch_bi.png}{Architecture du moteur décisionnel BI Studio : collecte ERP, agrégations, recommandation graphique et NLG.}{fig:ch5-arch-bi}
+
+\chCinqDiagramme{ch5_29_act_menu_eng.png}{Diagramme d'activité de la segmentation Menu Engineering et de la sélection heuristique des graphiques.}{fig:ch5-act-bcg}
+
+\subsection{Réalisation technique détaillée : KPI, dimensions, visualisations et algorithmes}
+L'inspection directe de \texttt{lib/bi/bi-engine.ts} confirme l'inventaire exact des \textbf{5~KPI}, \textbf{8~dimensions}, \textbf{10~types de visualisations} et \textbf{6~préréglages métier} exposés par BI Studio, récapitulés dans le tableau~\ref{tab:ch5-bi-inv}.
+
+\begin{table}[H]
+  \centering
+  \caption{Inventaire exact vérifié des métriques, dimensions et visualisations de BI Studio (\texttt{lib/bi/bi-engine.ts}).}
+  \label{tab:ch5-bi-inv}
+  \renewcommand{\arraystretch}{1.2}
+  \small
+  \begin{tabularx}{\textwidth}{l X}
+    \toprule
+    \textbf{Composant BI} & \textbf{Éléments effectivement implémentés} \\
+    \midrule
+    \textbf{5 KPI (\texttt{BI\_METRICS})} & Chiffre d'affaires (\texttt{revenue}, EUR), Volume de commandes (\texttt{orders}), Panier moyen (\texttt{avgBasket}, EUR), Quantités vendues (\texttt{quantity}), Marge estimée (\texttt{estimatedMargin}, EUR) --- avec comparaison période $N$ vs $N-1$ sur 4 fenêtres (\texttt{today}, \texttt{7d}, \texttt{30d}, \texttt{90d}). \\
+    \textbf{8 Dimensions (\texttt{BI\_DIMENSIONS})} & Temporelles : \texttt{day}, \texttt{hour} (0h--23h), \texttt{weekday} (Lun--Dim) ; Catalogue : \texttt{category}, \texttt{product} ; Opérations : \texttt{channel} (QR/POS/Serveur/Livraison), \texttt{station} (Cuisine/Bar/Chicha) ; Finance : \texttt{paymentMethod}. \\
+    \textbf{10 Visualisations (\texttt{BI\_CHARTS})} & \texttt{area}, \texttt{line}, \texttt{bar}, \texttt{horizontalBar}, \texttt{donut}, \texttt{composed} (CA barres + volume courbe), \texttt{scatter} (matrice Menu Engineering), \texttt{radar}, \texttt{heatmap} (7 jours $\times$ 6 tranches), \texttt{table} (audit chiffré et export CSV). \\
+    \textbf{6 Préréglages (\texttt{BI\_PRESETS})} & Tendance CA \& Trafic, Mix Canaux ERP, Heatmap Affluence, Menu Engineering, Top Catégories, Charge Stations. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Pour chaque période filtrée $\mathcal{P}$ (excluant les commandes annulées ou remboursées), les indicateurs sont calculés avec protection systématique contre la division par zéro :
+\begin{equation}
+  \text{CA}(\mathcal{P}) = \sum_{o \in \mathcal{P}} \text{total}_o, \qquad
+  \text{PanierMoyen}(\mathcal{P}) =
+  \begin{cases}
+    \dfrac{\text{CA}(\mathcal{P})}{|\mathcal{P}|} & \text{si } |\mathcal{P}| > 0 \\
+    0 & \text{sinon,}
+  \end{cases} \qquad
+  \Delta_{\%}(N, N{-}1) = \frac{\text{KPI}_N - \text{KPI}_{N-1}}{\max(10^{-9},\,|\text{KPI}_{N-1}|)} \times 100.
+\end{equation}
+
+L'analyse de \textbf{Menu Engineering} croise, pour chaque produit actif $i$ vendu sur la période, son volume vendu $Q_i$ et sa contribution estimée $M_i$, comparés aux moyennes globales $\bar{Q}$ et $\bar{M}$ : un plat est classé \textbf{Star} si $Q_i \ge \bar{Q}$ et $M_i \ge \bar{M}$, \textbf{Plowhorse} si $Q_i \ge \bar{Q}$ et $M_i < \bar{M}$, \textbf{Puzzle} si $Q_i < \bar{Q}$ et $M_i \ge \bar{M}$, et \textbf{Dog} si $Q_i < \bar{Q}$ et $M_i < \bar{M}$. En complément, la fonction \texttt{recommendChartType(dimension, metric)} applique une table de décision déterministe (par exemple : \texttt{day} $\times$ \texttt{revenue} $\rightarrow$ \texttt{composed}, \texttt{day} $\times$ \texttt{avgBasket} $\rightarrow$ \texttt{line}, \texttt{product} $\times$ \texttt{revenue} $\rightarrow$ \texttt{scatter}, \texttt{channel}/\texttt{paymentMethod} $\rightarrow$ \texttt{donut}, \texttt{hour} $\rightarrow$ \texttt{area}/\texttt{heatmap}) accompagnée d'une justification textuelle. Enfin, \texttt{generateBiDecisions()} et \texttt{buildExecutiveNarrative()} génèrent des recommandations priorisées et une synthèse narrative déterministe (NLG) garantissant une fidélité stricte aux chiffres agrégés.
+
+\subsection{Présentation des interfaces réalisées}
+
+\chCinqCapture{ch5_cap_bi_vue_generale.png}{Vue générale de BI Studio (\texttt{/admin/bi}) : cartes KPI comparées, sélecteurs de métriques, dimensions et filtres de période.}{/admin/bi}{ADMIN}{Afficher la partie haute de /admin/bi montrant les 5 cartes KPI, les sélecteurs KPI/Dimension/Période et le bandeau de recommandation automatique de graphique.}{fig:ch5-cap-bi-gen}
+
+\chCinqCapture{ch5_cap_bi_graphiques.png}{Exemples de visualisations interactives Recharts : évolution combinée CA/commandes, mix canaux (donut) et classement catégories.}{/admin/bi}{ADMIN}{Capturer la zone graphique principale en mode Combiné (CA + Volume) ou Donut par canal / Barres horizontales par catégorie.}{fig:ch5-cap-bi-graph}
+
+\chCinqCapture{ch5_cap_bi_menu_eng_heatmap.png}{Matrice de Menu Engineering (Stars, Plowhorses, Puzzles, Dogs) et carte thermique d'affluence 7$\times$6.}{/admin/bi}{ADMIN}{Afficher le nuage de points Menu Engineering et la heatmap Jour $\times$ Tranche horaire mettant en relief les pics de service.}{fig:ch5-cap-bi-bcg}
+
+\chCinqCapture{ch5_cap_bi_nlg_export.png}{Synthèse narrative automatique (NLG), recommandations managériales priorisées et tableau analytique avec export CSV.}{/admin/bi}{ADMIN}{Afficher le bloc de synthèse textuelle NLG, les décisions recommandées et le tableau analytique muni du bouton d'export CSV.}{fig:ch5-cap-bi-nlg}
+
+\subsection{Apport et valeur ajoutée}
+BI Studio dote la direction d'un véritable outil d'aide à la décision intégré au c\oe{}ur de l'ERP, transformant instantanément l'activité quotidienne en choix concrets sur la carte, les prix et le planning des équipes.
+
+% ==============================================================================
+\section{Réalisation de la gouvernance des données et du DataOps}
+\label{sec:dataops}
+% ==============================================================================
+
+\subsection{Présentation du module}
+Une plateforme BI ou un modèle prédictif perdent toute crédibilité si les données en entrée comportent des doublons, des clés étrangères cassées ou des écarts silencieux entre commandes et paiements. Pour prévenir ce risque, nous avons conçu une couche \textbf{DataOps} en lecture seule (\texttt{lib/dataops/lineage.ts} v2.1 et \texttt{lib/ops/devops-dataops-mlops.ts}), supervisée depuis la console \textbf{Ops Hub} (\texttt{/admin/ops-hub}).
+
+\subsection{Conception détaillée et réalisation technique}
+Le graphe de lignage vérifié dans \texttt{DATAOPS\_LINEAGE\_GRAPH} (figure~\ref{fig:ch5-arch-dataops}) cartographie \textbf{14~n\oe{}uds} répartis sur quatre couches (8~sources ERP, 2~transformations DataOps, 2~stores analytiques, 2~consommateurs ML/Agents) reliés par \textbf{13~flux documentés}. Chaque n\oe{}ud embarque sa classification de sensibilité des données personnelles (\texttt{pii}: \texttt{none}, \texttt{low}, \texttt{medium} ou \texttt{high}), sa politique d'accès, son responsable et son objectif de fraîcheur (SLA).
+
+\chCinqDiagramme{ch5_30_arch_dataops.png}{Architecture DataOps et graphe de lignage complet (14 n\oe{}uds, 13 flux, qualité 4D et Feature Store).}{fig:ch5-arch-dataops}
+
+Le pipeline de contrôle s'exécute sans jamais modifier les tables opérationnelles et enchaîne quatre vérifications :
+\begin{enumerate}
+  \item \textbf{Déduplication et nettoyage} : \texttt{deduplicateById()} élimine les doublons d'identifiants et \texttt{cleanAndValidateOrders()} écarte les montants négatifs ou horodatages invalides.
+  \item \textbf{Intégrité référentielle} : \texttt{checkReferentialIntegrity()} détecte les lignes \texttt{order\_items} ou \texttt{payments} orphelines vis-à-vis de \texttt{orders}.
+  \item \textbf{Réconciliation financière anti-masquage} : \texttt{reconcileOrdersVsPayments()} confronte chaque commande encaissée à la somme de ses paiements avec une tolérance unitaire de $\pm 0{,}02\,\text{EUR}$, complétée par un \textbf{garde-fou de dérive cumulée} afin qu'une accumulation de micro-écarts inférieurs au seuil individuel ne puisse pas passer inaperçue.
+  \item \textbf{Score de qualité 4D et Feature Store mémoire} : la qualité globale est synthétisée par un score pondéré sur quatre dimensions normalisées dans $[0, 100]$ :
+  \begin{equation}
+    Q_{\text{4D}} = 0{,}28\,C_{\text{complétude}} + 0{,}24\,V_{\text{validité}} + 0{,}28\,H_{\text{cohérence}} + 0{,}20\,F_{\text{fraîcheur}},
+  \end{equation}
+  traduit en grade lisible (\texttt{A} à \texttt{D}). En sortie, \texttt{buildAiFeatureStore()} assemble les variables agrégées (revenus glissants, intensité horaire, tension stock) \textbf{en mémoire à la demande}, sans nécessiter de serveur Feast externe.
+\end{enumerate}
+
+\subsection{Présentation des interfaces réalisées}
+
+\chCinqCapture{ch5_cap_dataops_opshub.png}{Console Ops Hub (\texttt{/admin/ops-hub}) affichant le score global de qualité 4D, le grade (\texttt{A..D}) et le détail des quatre dimensions.}{/admin/ops-hub}{ADMIN}{Afficher la vue principale d'Ops Hub avec le score qualité 4D, les 4 jauges (Complétude, Validité, Cohérence, Fraîcheur) et l'état des services.}{fig:ch5-cap-ops-q4d}
+
+\chCinqCapture{ch5_cap_dataops_lignage_reconc.png}{Vue du lignage DataOps (14 n\oe{}uds, classification PII et SLA) et résultats de réconciliation commandes/paiements.}{/admin/ops-hub}{ADMIN}{Afficher le tableau ou graphe de lignage DataOps ainsi que le bloc de réconciliation financière et les caractéristiques du Feature Store mémoire.}{fig:ch5-cap-ops-lin}
+
+\subsection{Apport et valeur ajoutée}
+Cette couche instaure une discipline d'ingénierie des données mesurable en amont de la BI et de l'IA, garantissant que toute anomalie d'intégrité ou de réconciliation est détectée avant d'alimenter une décision.
+
+% ==============================================================================
+\section{Réalisation du modèle prédictif de Machine Learning}
+\label{sec:ml}
+% ==============================================================================
+
+\subsection{Présentation du module}
+Anticiper le chiffre d'affaires et le volume de commandes sur un horizon de 7 à 30~jours aide le responsable à ajuster le planning du personnel et les préparations en cuisine, en particulier entre les journées calmes de début de semaine et les pics du vendredi et du samedi. Nous avons conçu un moteur prédictif léger, interprétable et entièrement reproductible dans \texttt{lib/ml/sales-forecast-model.ts} (exposé sur \texttt{/admin/ai/forecast} et \texttt{/api/ai/forecast}), dont les résultats numériques d'évaluation sont approfondis au chapitre~6.
+
+\subsection{Conception détaillée et formulation mathématique}
+Le pipeline prédictif (figure~\ref{fig:ch5-arch-ml}) construit d'abord la série temporelle journalière du chiffre d'affaires $y_t \in \mathbb{R}_+$ ($t = 0, \dots, n-1$) via \texttt{aggregateOrdersToDailySeries()}, en excluant les commandes annulées ou remboursées et en comblant explicitement les jours calendaires sans commande par $y_t = 0$ pour préserver la régularité temporelle. Un historique minimal de 28~jours est requis ; l'origine des données est toujours marquée par l'attribut \texttt{dataOrigin} (\texttt{live\_supabase\_orders} pour les ventes réelles de production ou \texttt{synthetic\_benchmark\_90d} pour le jeu synthétique déterministe utilisé en démonstration hors-ligne, jamais confondu avec des ventes réelles).
+
+\chCinqDiagramme{ch5_31_arch_ml.png}{Pipeline Machine Learning : préparation temporelle, modèle Seasonal OLS Ridge v2.1 et protocole anti-fuite.}{fig:ch5-arch-ml}
+
+Afin de capter conjointement la dérive progressive d'activité et la forte saisonnalité hebdomadaire d'un restaurant sans sur-ajuster des séries courtes, nous avons retenu une \textbf{décomposition tendance Ridge + saisonnalité hebdomadaire bayésienne} :
+\begin{enumerate}
+  \item \textbf{Estimation régularisée de la tendance linéaire} ($\lambda = 2{,}0$ par défaut) :
+  \begin{equation}
+    \hat{\beta}_1 = \frac{\sum_{t=0}^{n_{\text{tr}}-1}(t - \bar{t})(y_t - \bar{y})}{\sum_{t=0}^{n_{\text{tr}}-1}(t - \bar{t})^2 + \lambda}, \qquad
+    \hat{\beta}_0 = \bar{y} - \hat{\beta}_1 \bar{t},
+  \end{equation}
+  où $\bar{t}$ et $\bar{y}$ désignent les moyennes empiriques sur la fenêtre d'entraînement. La pénalité $\lambda$ amortit la sensibilité de la pente aux valeurs extrêmes en début ou fin de fenêtre.
+  \item \textbf{Estimation des facteurs saisonniers par jour de semaine} ($d \in \{0, \dots, 6\}$) avec rétrécissement bayésien (\textit{shrinkage}, force \textit{a priori} $p = 0{,}5$ vers le facteur neutre $1{,}0$) et bornage robuste dans $[0{,}35;\; 2{,}20]$ :
+  \begin{equation}
+    \hat{s}_d = \operatorname{clip}_{[0{,}35,\,2{,}20]}\!\left(
+      \frac{\displaystyle\sum_{t \in \mathcal{T}_{\text{tr}} :\, \operatorname{dow}(t)=d} \frac{y_t}{\max\!\bigl(1,\; \hat{\beta}_0 + \hat{\beta}_1 t\bigr)} + p \cdot 1{,}0}{N_d + p}
+    \right),
+  \end{equation}
+  où $N_d$ est le nombre d'observations du jour $d$ dans l'échantillon d'entraînement.
+  \item \textbf{Prévision ponctuelle et intervalle de prévision à 90\,\%} : pour tout horizon futur $h \in \{1, \dots, H\}$ ($H \le 30$) correspondant à l'indice $T + h$, la prévision du chiffre d'affaires est :
+  \begin{equation}
+    \hat{y}_{T+h} = \max\!\Bigl(0,\; \bigl(\hat{\beta}_0 + \hat{\beta}_1 (T+h)\bigr) \cdot \hat{s}_{\operatorname{dow}(T+h)}\Bigr),
+  \end{equation}
+  et le volume estimé de commandes est dérivé via le ticket moyen d'entraînement $\hat{n}_{T+h} = \operatorname{round}(\hat{y}_{T+h} / \bar{m}_{\text{ticket}})$. À partir de l'écart-type empirique $\hat{\sigma}_{\text{test}}$ des résidus mesurés sur le jeu de test isolé, le moteur calcule un \textbf{intervalle de prévision à 90\,\%} (et non un simple intervalle de confiance sur la moyenne) s'élargissant linéairement avec l'horizon ($z_{0{,}95} = 1{,}645$) :
+  \begin{equation}
+    \text{IP}_{90\%}(T+h) = \Bigl[\max\!\bigl(0,\; \hat{y}_{T+h} - m_h\bigr),\;\; \hat{y}_{T+h} + m_h\Bigr], \qquad
+    m_h = 1{,}645 \cdot \hat{\sigma}_{\text{test}} \cdot (1 + 0{,}02\,h).
+  \end{equation}
+\end{enumerate}
+
+Pour garantir l'absence totale de fuite temporelle (\textit{Data Leakage}), le protocole découpe la série chronologiquement en trois ensembles strictement disjoints --- \textbf{Train ($\approx 65\,\%$)}, \textbf{Validation ($\approx 15\,\%$)} et \textbf{Test isolé ($\approx 20\,\%$)} --- vérifiés par l'assertion \texttt{leakageCheckPassed} ($\max(\text{Train}) < \min(\text{Val}) < \min(\text{Test})$), et complète ce découpage par une \textbf{validation croisée à origine glissante (\textit{Rolling-Origin CV})} sur 4~plis croissants d'horizon 7~jours, comparant systématiquement le modèle Ridge à la référence saisonnière \textbf{Naive J-7} ($\hat{y}^{\text{naive}}_t = y_{t-7}$).
+
+\subsection{Présentation des interfaces réalisées}
+
+\chCinqCapture{ch5_cap_ml_forecast_courbe.png}{Interface de prévision des ventes (\texttt{/admin/ai/forecast}) affichant l'historique, le badge \texttt{dataOrigin}, la courbe prévisionnelle et les intervalles de prévision à 90\,\%.}{/admin/ai/forecast}{ADMIN}{Afficher la courbe historique + prévision à 14 jours avec bande d'incertitude 90\,\%, sélecteur d'horizon et badge indiquant clairement l'origine des données.}{fig:ch5-cap-ml-courbe}
+
+\chCinqCapture{ch5_cap_ml_params_compare.png}{Affichage des paramètres estimés du modèle (pente Ridge, facteurs saisonniers des 7 jours) et comparaison visuelle face au modèle de référence Naive~J-7.}{/admin/ai/forecast}{ADMIN}{Montrer le détail des paramètres appris (facteurs Lundi--Dimanche, $\lambda = 2{,}0$) et le comparatif visuel OLS Ridge vs Naive J-7.}{fig:ch5-cap-ml-param}
+
+\subsection{Apport et valeur ajoutée}
+Ce modèle privilégie l'interprétabilité métier, la stabilité sur historiques courts et la rigueur méthodologique anti-fuite plutôt qu'une boîte noire sur-paramétrée inadaptée au volume d'un restaurant unique.
+
+% ==============================================================================
+\section{Réalisation du cycle MLOps et de la supervision des modèles}
+\label{sec:mlops}
+% ==============================================================================
+
+\subsection{Présentation du module}
+Développer un algorithme prédictif ne suffit pas : il faut encore pouvoir tracer la provenance exacte de chaque entraînement, arbitrer automatiquement entre le modèle candidat et une solution de repli sûre, surveiller l'apparition de dérives de comportement et exporter les métadonnées dans un format standardisé. Cette couche MLOps repose sur les tables SQL \texttt{model\_registry} et \texttt{model\_versions}, sur les artefacts versionnés dans \texttt{data/ml-artifacts/sales-forecast-latest.json} et sur le module \texttt{lib/mlops/mlflow-compatible.ts}.
+
+\subsection{Conception détaillée et réalisation technique}
+Le workflow MLOps complet (figure~\ref{fig:ch5-act-mlops}) met en \oe{}uvre cinq mécanismes complémentaires :
+\begin{enumerate}
+  \item \textbf{Reproductibilité et empreinte des données} : chaque exécution calcule une empreinte cryptographique \texttt{datasetHash} (SHA-256 tronqué sur 16 caractères hexadécimaux) sur les couples ordonnés $(\text{date}, \text{CA}, \text{commandes})$, consignée avec \texttt{modelVersion}, \texttt{dataOrigin} et les hyperparamètres dans l'artefact JSON.
+  \item \textbf{Sélection Champion / Rollback sur jeu de validation} : l'arbitrage entre \texttt{sales-forecast-seasonal-ols-v2.1} et le modèle de secours \texttt{seasonal-naive-j7-v1.0} s'effectue exclusivement sur la fenêtre de validation selon la règle $\text{MAE}_{\text{val}}(\text{OLS}) \le \text{MAE}_{\text{val}}(\text{Naive})$. En cas de régression du modèle paramétrique, le basculement (\textit{rollback}) vers la référence saisonnière est immédiat et transparent.
+  \item \textbf{Surveillance continue de dérive (\textit{Drift Monitor})} : le moteur compare la moyenne des sept derniers jours $\bar{y}_{7\text{j}}$ à la moyenne de référence d'entraînement $\bar{y}_{\text{train}}$ :
+  \begin{equation}
+    \Delta_{\text{drift}} = \frac{\bar{y}_{7\text{j}} - \bar{y}_{\text{train}}}{\bar{y}_{\text{train}}} \times 100.
+  \end{equation}
+  Trois états en découlent : \texttt{stable} ($|\Delta_{\text{drift}}| < 12\,\%$), \texttt{watch} ($12\,\% \le |\Delta_{\text{drift}}| < 25\,\%$) et \texttt{drift\_detected} ($|\Delta_{\text{drift}}| \ge 25\,\%$), signalant la nécessité d'un ré-entraînement ou d'une inspection métier (événement exceptionnel, congés, travaux).
+  \item \textbf{Export compatible MLflow sans serveur MLflow déployé} : la fonction \texttt{toMlflowCompatibleRun()} (\texttt{lib/mlops/mlflow-compatible.ts}) sérialise l'expérience au format standardisé \texttt{mlflow-run-export-v1} (paramètres, métriques, tags, identifiant d'exécution). Par transparence, nous précisons qu'aucun serveur MLflow dédié n'est déployé en production : le projet fournit l'export structuré prêt à être ingéré dans un serveur MLflow ultérieur.
+\end{enumerate}
+
+\chCinqDiagramme{ch5_32_act_mlops.png}{Diagramme d'activité du cycle MLOps : sélection Champion/Rollback, surveillance de dérive et export MLflow.}{fig:ch5-act-mlops}
+
+\subsection{Présentation des interfaces réalisées}
+
+\chCinqCapture{ch5_cap_mlops_supervision.png}{Supervision MLOps sur \texttt{/admin/ai/forecast} : version active du champion, empreinte \texttt{datasetHash}, statut de dérive et tableau Rolling CV.}{/admin/ai/forecast}{ADMIN}{Afficher les métadonnées d'expérience (champion sélectionné, version, hash dataset), l'indicateur de dérive et le bouton d'export JSON compatible MLflow.}{fig:ch5-cap-mlops-sup}
+
+\subsection{Apport et valeur ajoutée}
+L'intégration d'un mécanisme de sélection/rollback automatique, d'une surveillance de dérive explicite et d'artefacts versionnés confère à la prévision des ventes une robustesse opérationnelle d'ingénierie MLOps.
+
+% ==============================================================================
+\section{Réalisation des assistants intelligents et du système RAG}
+\label{sec:rag}
+% ==============================================================================
+
+\subsection{Présentation du module}
+Afin de répondre aussi bien aux questions multilingues des clients (menu, allergènes, halal, horaires, réservations) qu'aux interrogations rapides du responsable sur l'activité du jour, nous avons développé un point d'entrée conversationnel dual (\texttt{app/api/chatbot/route.ts}) desservant deux assistants volontairement distincts : l'\textbf{assistant client public} (intégré en widget sur le site) et le \textbf{Copilot exécutif administrateur} (\texttt{/admin/copilot}).
+
+\subsection{Conception détaillée et réalisation technique différenciée}
+L'inspection du code source montre que les deux assistants ne partagent \textbf{ni les mêmes autorisations, ni les mêmes mécanismes RAG}, comme l'illustre la figure~\ref{fig:ch5-arch-rag} :
+
+\begin{itemize}
+  \item \textbf{Assistant Client (\texttt{role = "client"}, accès public)} : il détecte automatiquement la langue (\texttt{fr}, \texttt{en}, \texttt{de}, \texttt{ar} via la plage Unicode arabe et des marqueurs lexicaux), identifie parmi 9 intentions métier (\texttt{demande\_menu}, \texttt{recommandation\_plat}, \texttt{allergenes\_halal}, \texttt{reservation}, etc.) et évalue le sentiment du message. Il mobilise ensuite un véritable \textbf{pipeline RAG} via \texttt{lib/agent-memory/store.ts} adossé à \textbf{PostgreSQL \texttt{pgvector}} (vecteurs d'embeddings à 1\,536 dimensions dans \texttt{client\_memory\_embeddings}, avec adaptateur optionnel Pinecone dans \texttt{lib/agent-memory/pinecone.ts}) pour rappeler les préférences de la session, complété par l'historique conversationnel \textbf{Redis} optionnel (\texttt{lib/redis/chat-session.ts}), la liste live des produits disponibles (\texttt{fetchLiveProducts()}) et le contexte opérationnel temps réel (\texttt{rushLevel}, créneau horaire via \texttt{lib/agent-context/context.ts}).
+  \item \textbf{Copilot Administrateur (\texttt{role = "admin"}, verrouillé par \texttt{requireAdmin()})} : il \textbf{n'interroge pas} la mémoire RAG client. Après vérification de l'outil \texttt{read\_admin\_kpi\_snapshot} dans le registre AgentOps, il charge un instantané structuré en temps réel (\texttt{fetchAdminLiveSnapshot()} : commandes et CA du jour et sur 7~jours, alertes de stock, réservations et événements à venir, traces d'audit récentes) puis l'injecte dans le prompt exécutif versionné \texttt{PROMPT\_REGISTRY.admin\_copilot}.
+  \item \textbf{Repli déterministe sans dépendance critique au LLM} : pour les deux modes, si \texttt{isLlmConfigured()} indique l'absence de clé OpenAI ou une indisponibilité externe, le routeur bascule sans erreur vers \texttt{buildClientFallbackReply()} ou \texttt{buildAdminFallbackReply()}, générant des réponses structurées directement ancrées sur les données réelles de la base et accompagnées de boutons d'action rapides.
+\end{itemize}
+
+\chCinqDiagramme{ch5_33_arch_rag.png}{Architecture différenciée des assistants intelligents : Chatbot Client (RAG pgvector) vs Copilot Administrateur.}{fig:ch5-arch-rag}
+
+\subsection{Présentation des interfaces réalisées}
+
+\chCinqCapture{ch5_cap_rag_chatbot_client.png}{Widget assistant client multilingue répondant sur le menu, les allergènes/halal ou une réservation avec actions rapides contextuelles.}{/, /menu}{Visiteur / CLIENT}{Ouvrir le widget chatbot sur /menu et afficher un échange réaliste (ex. recommandation de plat ou question en arabe/allemand) avec boutons d'action rapide.}{fig:ch5-cap-rag-cli}
+
+\chCinqCapture{ch5_cap_rag_copilot_admin.png}{Interface du Copilot exécutif administrateur (\texttt{/admin/copilot}) répondant à une interrogation décisionnelle sur les ventes et les stocks.}{/admin/copilot}{ADMIN}{Poser une question sur l'activité du jour ou les stocks critiques et afficher la réponse structurée accompagnée des liens rapides vers BI/Inventaire.}{fig:ch5-cap-rag-adm}
+
+\subsection{Apport et valeur ajoutée}
+La stricte séparation des sources (RAG client isolé par session vs instantané KPI réservé à l'administrateur) et le repli déterministe assurent une assistance utile, multilingue et résiliente sans risque de fuite d'informations internes.
+
+% ==============================================================================
+\section{Réalisation du système multi-agents et de l'orchestration intelligente}
+\label{sec:multiagent}
+% ==============================================================================
+
+\subsection{Présentation du module}
+Plutôt qu'un agent monolithique chargé de tout analyser simultanément, nous avons structuré l'intelligence décisionnelle autour d'un \textbf{Coordinateur central} (\texttt{/api/ai/coordinator}, \texttt{/admin/ai/coordinator}) supervisant \textbf{14~agents spécialisés} par domaine (stock, finance/analytics, anomalies, réservations, recommandations, mémoire RAG, prévision, cuisine, tarification, sentiment, menu engineering et vision).
+
+\subsection{Conception détaillée et niveau de maturité vérifié}
+La figure~\ref{fig:ch5-arch-multi} met en évidence le modèle d'orchestration réellement implémenté dans \texttt{app/api/ai/coordinator/route.ts} : il s'agit d'une \textbf{orchestration centralisée en lecture seule} (les agents ne communiquent pas de façon autonome en pair-à-pair et n'effectuent aucune modification directe en base de données). Le code classe explicitement chaque agent selon sa maturité réelle (\texttt{live} vs \texttt{poc}), synthétisée dans le tableau~\ref{tab:ch5-agents}.
+
+\chCinqDiagramme{ch5_34_arch_multiagent.png}{Architecture du système multi-agents et orchestration centralisée des 14 agents (8 live et 6 PoC).}{fig:ch5-arch-multi}
+
+\begin{table}[H]
+  \centering
+  \caption{Inventaire vérifié des 14 agents enregistrés dans \texttt{app/api/ai/coordinator/route.ts}.}
+  \label{tab:ch5-agents}
+  \renewcommand{\arraystretch}{1.16}
+  \scriptsize
+  \begin{tabularx}{\textwidth}{l l X l l l}
+    \toprule
+    \textbf{Agent} & \textbf{Domaine} & \textbf{Responsabilité principale} & \textbf{Données} & \textbf{Sortie} & \textbf{Maturité} \\
+    \midrule
+    \texttt{coordinator} & Orchestration & Agrégation des signaux et synthèse exécutive & 7 tables ERP & Plan priorisé & \textbf{live} \\
+    \texttt{chatbot} & Client/Admin & Dialogue multilingue + Copilot direction & Catalogue, RAG, KPI & Réponse + actions & \textbf{live} \\
+    \texttt{stock} & Opérations & Surveillance seuils ingrédients (et heuristique \texttt{/ai/stock}) & \texttt{ingredients} & Alertes rupture & \textbf{live*} \\
+    \texttt{analytics} & Finance & Agrégats ventes et volume 7~j / 30~j & \texttt{orders}, \texttt{payments} & Indicateurs CA & \textbf{live} \\
+    \texttt{anomaly} & Audit & Surveillance \texttt{audit\_logs} et anomalies caisse & \texttt{audit\_logs}, \texttt{orders} & Alertes risque & \textbf{live} \\
+    \texttt{reservation} & Opérations & Suivi charge réservations et événements & \texttt{reservations}, \texttt{events} & Charge créneaux & \textbf{live} \\
+    \texttt{recommendation} & Client & Recommandation de plats par popularité & \texttt{products}, \texttt{order\_items} & Suggestions plats & \textbf{live} \\
+    \texttt{memory} & Client & Recherche sémantique et mémoire RAG & \texttt{client\_memory\_embeddings} & Bloc contexte RAG & \textbf{live} \\
+    \texttt{kitchen} & Opérations & Heuristiques charge et temps d'attente KDS & File stations & Recommandations & \textit{poc} \\
+    \texttt{pricing} & Finance & Propositions tarifaires selon demande/marge & Catalogue/ventes & Suggestions prix & \textit{poc} \\
+    \texttt{forecast} & Finance & Prévision ventes (moteur MLOps v2.1 réel, étiquette \texttt{poc}) & Série journalière & Prévisions + IP 90\,\% & \textit{poc**} \\
+    \texttt{sentiment} & Client & Analyse lexicale des avis clients & \texttt{reviews} & Score sentiment & \textit{poc} \\
+    \texttt{menuEng} & Finance & Segmentation plats (alignée \texttt{bi-engine.ts}) & Ventes produits & Quadrants menu & \textit{poc} \\
+    \texttt{vision} & Opérations & Prototype contrôle visuel (distinct de l'OCR prod) & Images test & Diagnostic visuel & \textit{poc} \\
+    \bottomrule
+  \end{tabularx}
+  \vspace{2pt}
+  {\scriptsize *Dans \texttt{coordinator}, les signaux stock lisent la base ERP ; la route dédiée \texttt{/api/ai/stock} reste un prototype sur données mockées. **L'agent \texttt{forecast} conserve l'étiquette \texttt{poc} dans le registre du coordinateur bien que son moteur \texttt{lib/ml/sales-forecast-model.ts} v2.1 soit achevé.}
+\end{table}
+
+En complément de ces 14~agents supervisés, le dépôt comporte dix routes expérimentales spécialisées (\texttt{/api/ai/auto-decisions}, \texttt{customer-journey}, \texttt{event-planner}, \texttt{learning}, \texttt{loyalty}, \texttt{marketing}, \texttt{next-gen}, \texttt{quality}, \texttt{realtime-ops}, \texttt{upsell}) fondées sur des règles heuristiques en lecture seule, clairement classées hors périmètre d'autonomie décisionnelle.
+
+\subsection{Présentation des interfaces réalisées}
+
+\chCinqCapture{ch5_cap_agents_coordinator.png}{Console du Coordinateur Multi-Agents (\texttt{/admin/ai/coordinator}) affichant l'inventaire des 14 agents et leurs badges \texttt{live} / \texttt{poc}.}{/admin/ai/coordinator}{ADMIN}{Afficher la grille des 14 agents avec distinction visuelle des agents opérationnels (\texttt{live}) et des prototypes (\texttt{poc}) ainsi que la synthèse d'orchestration.}{fig:ch5-cap-agt-coord}
+
+\chCinqCapture{ch5_cap_agents_details.png}{Vues dédiées des agents spécialisés (Anomalies \texttt{/admin/ai/anomalies}, Recommandations \texttt{/admin/ai/recommendations} ou Mémoire \texttt{/admin/ai/memory}).}{/admin/ai/anomalies, /admin/ai/recommendations}{ADMIN}{Montrer les signaux concrets remontés par un ou deux agents spécialisés opérationnels.}{fig:ch5-cap-agt-det}
+
+\subsection{Apport et valeur ajoutée}
+La structuration modulaire sous coordinateur centralisé prépare l'évolutivité future des services intelligents tout en maintenant une frontière honnête et vérifiable entre services connectés aux données réelles et preuves de concept.
+
+% ==============================================================================
+\section{Réalisation de la gouvernance AgentOps et de la sécurité de l'IA}
+\label{sec:agentops}
+% ==============================================================================
+
+\subsection{Présentation du module}
+Exposer des assistants LLM connectés aux données d'une entreprise introduit des risques spécifiques (OWASP LLM Top~10) : injection directe de prompt, injection indirecte dissimulée dans un avis client, exfiltration de secrets ou escalade de privilèges vers les données financières. Nous avons conçu le socle \textbf{AgentOps~v2.2} (\texttt{lib/ai/agentops.ts} et \texttt{lib/ai/observability.ts}) afin d'encadrer chaque requête avant, pendant et après l'appel au modèle.
+
+\subsection{Conception détaillée et réalisation technique}
+La séquence de gouvernance (figure~\ref{fig:ch5-seq-agentops}) articule cinq barrières successives :
+\begin{enumerate}
+  \item \textbf{Registre versionné des prompts (\texttt{PROMPT\_REGISTRY})} : les trois prompts système (\texttt{admin\_copilot} v2.2.0, \texttt{client\_assistant} v2.2.0, \texttt{multi\_agent\_coordinator} v2.1.0) sont versionnés, bornés en longueur de sortie et signés par empreinte SHA-256 tronquée (\texttt{sha12}).
+  \item \textbf{Garde d'entrée (\texttt{guardAgentInput})} : rejette les requêtes vides ou dépassant 2\,000 caractères et bloque quatre catégories d'attaques (\texttt{secret\_exfiltration}, \texttt{sql\_injection\_pattern}, \texttt{prompt\_injection}, \texttt{unauthorized\_action}) en renvoyant un refus sûr et en enregistrant un événement \texttt{status = "blocked"}.
+  \item \textbf{Tool Registry en lecture seule (\texttt{AGENT\_TOOL\_REGISTRY})} : applique une politique stricte \textit{deny-by-default} via \texttt{authorizeAgentTool(toolId, userRole)}. Les huit outils réellement exposés, tous strictement \texttt{read\_only}, sont récapitulés au tableau~\ref{tab:ch5-tools}.
+  \item \textbf{Défense contre l'injection indirecte (\texttt{sanitizeUntrustedContextData})} : neutralise les motifs instructionnels potentiellement cachés dans les avis clients, notes libres ou mémoires RAG et les encapsule dans des balises \texttt{<untrusted\_data>}.
+  \item \textbf{Validation de sortie et traçabilité} : \texttt{validateAgentOutput()} détecte et masque toute fuite potentielle de clé OpenAI, clé Stripe, jeton JWT ou clé PEM (\texttt{[DONNÉE PROTÉGÉE]}), puis \texttt{logAgentExecution()} persiste chaque appel (agent, statut \texttt{success|blocked|error}, latence en ms, utilisateur) dans \texttt{public.agent\_executions}.
+\end{enumerate}
+
+\chCinqDiagramme{ch5_35_seq_agentops.png}{Diagramme de séquence de la gouvernance AgentOps v2.2 : filtrage d'entrée, Tool Registry et audit.}{fig:ch5-seq-agentops}
+
+\begin{table}[H]
+  \centering
+  \caption{Registre vérifié des 8 outils exposés aux agents dans \texttt{AGENT\_TOOL\_REGISTRY} (\texttt{lib/ai/agentops.ts}).}
+  \label{tab:ch5-tools}
+  \renewcommand{\arraystretch}{1.18}
+  \scriptsize
+  \begin{tabularx}{\textwidth}{l l X l l}
+    \toprule
+    \textbf{Outil (\texttt{id})} & \textbf{Mode} & \textbf{Rôle fonctionnel} & \textbf{Sources de données} & \textbf{Rôles autorisés} \\
+    \midrule
+    \texttt{read\_public\_menu} & \texttt{read\_only} & Catalogue public disponible & \texttt{products}, \texttt{categories} & Tous les rôles \\
+    \texttt{read\_operational\_context} & \texttt{read\_only} & Créneau horaire et charge salle & Contexte runtime & Tous les rôles \\
+    \texttt{read\_client\_rag\_memory} & \texttt{read\_only} & Mémoire client isolée par session & \texttt{client\_memory\_embeddings} & \texttt{CLIENT}, \texttt{ADMIN} \\
+    \texttt{read\_admin\_kpi\_snapshot} & \texttt{read\_only} & KPI CA, commandes, alertes stock & \texttt{orders}, \texttt{products}, \texttt{reservations} & \texttt{ADMIN}, \texttt{MANAGER*} \\
+    \texttt{read\_bi\_analytics} & \texttt{read\_only} & Agrégats BI et Menu Engineering & \texttt{lib/bi/bi-engine.ts} & \texttt{ADMIN}, \texttt{MANAGER*}, \texttt{STAFF*} \\
+    \texttt{read\_ml\_sales\_forecast} & \texttt{read\_only} & Prévisions MLOps et dérive & \texttt{lib/ml/sales-forecast-model.ts} & \texttt{ADMIN}, \texttt{MANAGER*}, \texttt{STAFF*} \\
+    \texttt{read\_dataops\_quality} & \texttt{read\_only} & Scores qualité 4D et réconciliation & \texttt{lib/dataops/lineage.ts} & \texttt{ADMIN}, \texttt{MANAGER*}, \texttt{STAFF*} \\
+    \texttt{read\_audit\_anomalies} & \texttt{read\_only} & Traces d'audit et anomalies caisse & \texttt{public.audit\_logs} & \texttt{ADMIN} uniquement \\
+    \bottomrule
+  \end{tabularx}
+  \vspace{2pt}
+  {\scriptsize *Dans le typage interne d'\texttt{agentops.ts}, \texttt{MANAGER} et \texttt{STAFF} figurent comme étiquettes de compatibilité ; le socle RBAC applicatif repose sur les 8 rôles canoniques de \texttt{lib/auth/roles.ts}.}
+\end{table}
+
+\subsection{Présentation des interfaces réalisées}
+
+\chCinqCapture{ch5_cap_agentops_console.png}{Supervision des exécutions d'agents (\texttt{/admin/agents} ou \texttt{/admin/ai/coordinator}) montrant statuts \texttt{success}/\texttt{blocked}, latences et contrôles AgentOps.}{/admin/agents, /admin/copilot}{ADMIN}{Afficher l'historique des exécutions d'agents et/ou une démonstration sur /admin/copilot du refus propre d'une tentative d'injection de prompt.}{fig:ch5-cap-aops}
+
+\subsection{Apport et valeur ajoutée}
+AgentOps v2.2 garantit qu'aucun agent ne peut exécuter de mutation financière ni divulguer de secret, plaçant la sécurité et le contrôle humain au c\oe{}ur de l'exploitation de l'IA générative. Les résultats quantitatifs des scénarios d'attaque sont présentés au chapitre~6.
+
+% ==============================================================================
+\section{Réalisation de l'architecture microservices hybride}
+\label{sec:microservices}
+% ==============================================================================
+
+\subsection{Présentation du module}
+Le c\oe{}ur de production de \textbf{Jannat Bloudan End-to-End} demeure un monolithe modulaire Next.js déployé sur Vercel, choix pragmatique adapté à la taille d'un restaurant unique. En complément, afin de démontrer la découplabilité des domaines les plus sollicités et l'isolation des pannes, nous avons conçu et validé localement une \textbf{couche microservices complémentaire} en \textbf{Fastify~5.2.1} et TypeScript strict, articulée autour d'une passerelle d'API et d'un courtier de messages \textbf{RabbitMQ~3.13}.
+
+\subsection{Conception détaillée et réalisation technique}
+L'activation du routage vers la passerelle depuis Next.js est contrôlée par la variable \texttt{USE\_API\_GATEWAY=1} (\texttt{lib/microservices/gateway.ts}). La séquence de la figure~\ref{fig:ch5-seq-ms} illustre la double communication : appels synchrones HTTP transitant par \texttt{api-gateway:8080} avec en-tête de confiance interne \texttt{x-internal-token}, et publication asynchrone persistante sur l'échange AMQP \texttt{jannat.orders} (\texttt{RabbitMQ :5672}) adossé à une file de lettres mortes (\textit{Dead Letter Queue}) \texttt{order.events.dlq} pour les messages non traitables. En cas d'indisponibilité d'un service amont, la passerelle renvoie une réponse \texttt{503 UPSTREAM\_UNAVAILABLE} isolée sans perturber les autres services. Le tableau~\ref{tab:ch5-ms} détaille les cinq services et le courtier tels que définis dans \texttt{docker-compose.yml}.
+
+\chCinqDiagramme{ch5_36_seq_microservices.png}{Diagramme de séquence de la couche microservices complémentaire : API Gateway, RabbitMQ, DLQ et isolation 503.}{fig:ch5-seq-ms}
+
+\begin{table}[H]
+  \centering
+  \caption{Inventaire des composants de l'architecture microservices complémentaire (\texttt{docker-compose.yml}).}
+  \label{tab:ch5-ms}
+  \renewcommand{\arraystretch}{1.18}
+  \small
+  \begin{tabularx}{\textwidth}{l l X l}
+    \toprule
+    \textbf{Composant} & \textbf{Port} & \textbf{Responsabilités et protections implémentées} & \textbf{Statut réel} \\
+    \midrule
+    \texttt{api-gateway} & \texttt{:8080} & Reverse proxy Fastify, timeouts, \texttt{x-internal-token}, isolation \texttt{503}, sonde \texttt{/health} & Testé localement \\
+    \texttt{auth-service} & \texttt{:3001} & Vérification JWT \texttt{verifyBearer} et contrôle anti-IDOR sur profils & Testé localement \\
+    \texttt{menu-service} & \texttt{:3002} & Catalogue produit et mise à jour avec \textit{allowlist} SQL stricte & Testé localement \\
+    \texttt{order-service} & \texttt{:3003} & Création commandes, appel \texttt{menu-service} et publication AMQP & Testé localement \\
+    \texttt{reservation-service} & \texttt{:3004} & Gestion des réservations de tables et disponibilités & Testé localement \\
+    \texttt{rabbitmq} & \texttt{:5672 / :15672} & Broker AMQP 3.13 (réseau \texttt{jannat\_net}), \texttt{jannat.orders} et DLQ & Configuré Docker \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Présentation des illustrations et captures}
+
+\chCinqCapture{ch5_cap_microservices_health.png}{Exécution locale des services Fastify, réponse de santé \texttt{/health} de \texttt{api-gateway:8080} et/ou interface de gestion RabbitMQ (:15672).}{http://localhost:8080/health}{Développeur / SRE}{Capturer la réponse JSON /health des services locaux (ou la vue des files jannat.orders et order.events.dlq si RabbitMQ est démarré sous Docker).}{fig:ch5-cap-ms}
+
+\subsection{Apport et valeur ajoutée}
+Cette architecture hybride démontre la capacité du système à évoluer vers un déploiement distribué tolérant aux pannes sans alourdir prématurément l'exploitation quotidienne actuelle.
+
+% ==============================================================================
+\section{Réalisation de la sécurité applicative et du contrôle d'accès}
+\label{sec:securite}
+% ==============================================================================
+
+\subsection{Présentation du module}
+La sécurité de \textbf{Jannat Bloudan End-to-End} ne repose pas sur le simple masquage de boutons côté navigateur : elle est appliquée en profondeur du transport HTTP jusqu'aux lignes de la base de données, comme illustré par la figure~\ref{fig:ch5-arch-sec}.
+
+\chCinqDiagramme{ch5_37_arch_security.png}{Architecture de sécurité applicative en profondeur : transport HTTP, Auth SSR, RBAC, hardening et RLS.}{fig:ch5-arch-sec}
+
+\subsection{Réalisation technique détaillée}
+Le contrôle d'accès s'articule autour de quatre piliers vérifiés dans le dépôt :
+\begin{itemize}
+  \item \textbf{Authentification SSR et 8 rôles canoniques} : \texttt{lib/auth/roles.ts} définit les huit rôles officiels (\texttt{ADMIN}, \texttt{SERVER}, \texttt{KITCHEN}, \texttt{BAR}, \texttt{SHISHA}, \texttt{CASHIER}, \texttt{DELIVERY}, \texttt{CLIENT}) et normalise deux alias historiques (\texttt{STAFF} $\rightarrow$ \texttt{SERVER}, \texttt{CUSTOMER} $\rightarrow$ \texttt{CLIENT}). Les routes API protégées invoquent \texttt{requireAdmin()} ou \texttt{requireRoles()} (\texttt{lib/auth/admin-api.ts}) après vérification serveur \texttt{getUser()}. Le tableau~\ref{tab:ch5-rbac} résume la matrice des habilitations.
+  \item \textbf{Cloisonnement PostgreSQL (RLS)} : 60 politiques \textit{Row Level Security} réparties sur 35 tables verrouillent l'accès aux données au niveau moteur SQL, la clé \texttt{service\_role} demeurant strictement confinée côté serveur.
+  \item \textbf{Durcissement applicatif et fichiers} : \texttt{next.config.mjs} applique sept en-têtes HTTP de sécurité (incluant HSTS, CSP et \texttt{Permissions-Policy}) ; \texttt{lib/security/hardening.ts} impose la validation par octets magiques binaires sur les uploads d'images, le rate-limiting FIFO sur Stripe, l'assainissement des métadonnées d'audit et l'échappement XSS sur les tickets thermiques.
+  \item \textbf{Transparence sur les axes de durcissement résiduels} : l'inspection du code met en évidence deux points à finaliser avant toute exposition directe : vingt routes expérimentales \texttt{/api/ai/*} secondaires et deux routes de lecture \texttt{GET /api/stations/*} ne portent pas encore de garde \texttt{requireRoles} explicite, et la normalisation \texttt{STAFF} $\rightarrow$ \texttt{SERVER} restreint de fait à \texttt{ADMIN} les neuf routes déclarant \texttt{requireRoles(["ADMIN", "STAFF"])}.
+\end{itemize}
+
+\begin{table}[H]
+  \centering
+  \caption{Matrice synthétique des 8 rôles canoniques et de leur périmètre d'accès serveur (\texttt{lib/auth/roles.ts}).}
+  \label{tab:ch5-rbac}
+  \renewcommand{\arraystretch}{1.16}
+  \scriptsize
+  \begin{tabularx}{\textwidth}{l l X l}
+    \toprule
+    \textbf{Rôle canonique} & \textbf{Portail d'entrée} & \textbf{Périmètre fonctionnel autorisé} & \textbf{Garde API principale} \\
+    \midrule
+    \texttt{CLIENT} & \texttt{/account} & Profil, historique, fidélité, avis, livraison, assistant client & Session Auth + RLS \\
+    \texttt{SERVER} & \texttt{/server/tables} & Plan de salle, commandes table/walk-in, fusion/transfert, addition & \texttt{requireRoles} \\
+    \texttt{KITCHEN} & \texttt{/kitchen/orders} & File KDS Cuisine, avancement, refus/remplacement, tickets FR/AR & \texttt{requireRoles} (mutations) \\
+    \texttt{BAR} & \texttt{/bar/orders} & File KDS Bar, disponibilité station et tickets & \texttt{requireRoles} (mutations) \\
+    \texttt{SHISHA} & \texttt{/shisha/orders} & File KDS Chicha, disponibilité station et tickets & \texttt{requireRoles} (mutations) \\
+    \texttt{CASHIER} & \texttt{/caisse} & Encaissement simple/fractionné, remises, crédits, mouvements, clôture & \texttt{requireRoles} (100\,\%) \\
+    \texttt{DELIVERY} & \texttt{/delivery/dashboard} & Courses livraison assignées, mise à jour GPS et remise client & \texttt{requireRoles} \\
+    \texttt{ADMIN} & \texttt{/admin/dashboard} & Exploitation complète, stocks, OCR, finance, BI, DataOps, MLOps, IA & \texttt{requireAdmin()} (100\,\%) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Présentation des interfaces réalisées}
+
+\chCinqCapture{ch5_cap_acces_refuse.png}{Écran de refus d'accès (\texttt{/403}) présenté lorsqu'un utilisateur tente d'accéder à un espace hors de ses habilitations.}{/403}{CLIENT}{Capture vérifiée de la page de refus d'accès RBAC.}{fig:ch5-cap-403}
+
+\chCinqCapture{ch5_cap_sec_rls_audit.png}{Vue des politiques RLS dans Supabase et/ou journal d'audit applicatif (\texttt{/admin/audit-log}) illustrant la traçabilité des actions sensibles.}{/admin/audit-log}{ADMIN}{Afficher des entrées d'audit récentes (sans données personnelles ni secrets visibles) et/ou la configuration RLS sur une table critique.}{fig:ch5-cap-sec-aud}
+
+% ==============================================================================
+\section{Réalisation de la chaîne DevOps et DevSecOps}
+\label{sec:devops}
+% ==============================================================================
+
+\subsection{Présentation et mise en \oe{}uvre}
+Pour industrialiser la vérification continue du dépôt, nous avons défini une chaîne DevOps/DevSecOps versionnée (figure~\ref{fig:ch5-arch-devops}) combinant gestion de sources Git/GitHub, veille automatique des dépendances (\texttt{.github/dependabot.yml}), workflow \textbf{GitHub Actions} (\texttt{.github/workflows/ci-cd.yml} en 3~jobs), pipeline \textbf{Jenkins} (\texttt{Jenkinsfile} en 8~étapes), génération d'une nomenclature logicielle \textbf{SBOM CycloneDX~1.5} (\texttt{scripts/generate-sbom.mjs}) et conteneurisation \textbf{Docker / Docker Compose}.
+
+\chCinqDiagramme{ch5_38_arch_devops.png}{Chaîne DevOps/DevSecOps et distinction entre vérifications locales, configurations CI et production active.}{fig:ch5-arch-devops}
+
+Les étapes définies couvrent l'installation reproductible (\texttt{npm ci}), l'analyse statique TypeScript stricte (\texttt{tsc --noEmit} sur Next.js et les cinq services Fastify), les portes DevSecOps (audit de vulnérabilités des dépendances de production, génération SBOM, suites de sécurité), les suites métier/BI/DataOps/MLOps/AgentOps, le build de production, la vérification d'isolation de panne microservices et la validation de syntaxe Docker Compose avec \textit{healthchecks} HTTP/AMQP.
+
+\textit{Distinction d'exécution :} les portes TypeScript, tests automatisés, génération SBOM, audit de dépendances, build de production et isolation de panne microservices ont été exécutées localement en Node.js~22 ; en revanche, le poste Windows utilisé ne disposant ni d'un serveur Jenkins ni d'un démon Docker, l'exécution sur runner externe des fichiers \texttt{Jenkinsfile}, \texttt{ci-cd.yml} et \texttt{docker compose} constitue une configuration préparée et non une exécution prouvée en production. Les bilans numériques complets (tests, couverture V8, audit de dépendances et charge) sont détaillés au chapitre~6.
+
+\subsection{Présentation des captures et artefacts}
+
+\chCinqCapture{ch5_cap_devops_github_ci.png}{Organisation du dépôt GitHub, workflow \texttt{.github/workflows/ci-cd.yml}, \texttt{Jenkinsfile} et configuration Dependabot.}{GitHub / VS Code}{Développeur}{Capturer la vue du dépôt GitHub (arborescence propre) ou le fichier workflow CI/CD et l'extrait SBOM CycloneDX sans aucun secret.}{fig:ch5-cap-devops}
+
+% ==============================================================================
+\section{Réalisation du déploiement et de l'hébergement cloud}
+\label{sec:hebergement}
+% ==============================================================================
+
+\subsection{Mise en \oe{}uvre de l'hébergement et gestion de la configuration}
+Le diagramme général de déploiement ayant déjà été établi au chapitre~4, nous précisons ici les modalités concrètes de configuration et d'exploitation des environnements :
+\begin{itemize}
+  \item \textbf{Application principale sur Vercel (production active)} : le dépôt GitHub est relié à Vercel pour déployer la branche \texttt{main} sur \texttt{https://jannat-bloudan.vercel.app}. Le fichier \texttt{next.config.mjs} active conditionnellement \texttt{output: "standalone"} uniquement lorsque \texttt{DOCKER\_BUILD=1}, préservant ainsi la compatibilité native Turbopack sur Vercel tout en autorisant un packaging conteneurisé léger.
+  \item \textbf{Base de données, authentification et stockage sur Supabase Cloud} : PostgreSQL (avec extension \texttt{pgvector}), Supabase Auth SSR, Storage (images catalogue et factures fournisseurs) et Realtime sont managés sur Supabase Cloud. Le diagnostic local indique un hôte pooler configuré sur \texttt{aws-1-eu-west-1.pooler.supabase.com} ; la région effective exacte du projet doit toutefois être confirmée directement dans le tableau de bord Supabase.
+  \item \textbf{Services externes et séparation des secrets} : les intégrations \textbf{Stripe} (paiement EUR et webhook signé), \textbf{OpenAI} (OCR et LLM), \textbf{Google Cloud Translation} et \textbf{DeepL} (traduction) sont pilotées exclusivement par variables d'environnement côté serveur (\texttt{lib/server/env-providers.ts}), aucune clé secrète n'étant versionnée ni exposée au bundle navigateur. La bibliothèque frontend \textbf{Leaflet~1.9.4} consomme directement les tuiles cartographiques d'\textbf{OpenStreetMap}.
+  \item \textbf{Configurations conteneurisées prêtes (Docker \& Render)} : les fichiers \texttt{docker-compose.yml} et \texttt{render.yaml} décrivent le déploiement des cinq services Fastify (et de RabbitMQ sous Docker) avec variables injectées et sondes \texttt{/health}, à titre de configuration prête non déployée en production à ce stade.
+\end{itemize}
+
+\subsection{Présentation des captures d'hébergement}
+
+\chCinqCapture{ch5_cap_cloud_vercel.png}{Tableau de bord du projet sur Vercel affichant le déploiement actif de la branche \texttt{main} et l'URL de production (variables secrètes masquées).}{https://vercel.com}{ADMIN / Développeur}{Capturer la page Overview du projet Vercel montrant le statut Ready, la branche main et le domaine de production.}{fig:ch5-cap-vercel}
+
+\chCinqCapture{ch5_cap_cloud_supabase.png}{Tableau de bord Supabase Cloud présentant les tables PostgreSQL, les compartiments Storage et la configuration Auth (clés masquées).}{https://supabase.com/dashboard}{ADMIN / Développeur}{Capturer la vue Table Editor ou Project Overview sur Supabase (en masquant toute clé API ou chaîne de connexion).}{fig:ch5-cap-supa}
+
+% ==============================================================================
+\section*{Conclusion}
+\addcontentsline{toc}{section}{Conclusion}
+% ==============================================================================
+
+Ce chapitre a présenté la conception détaillée et la réalisation complète de \textbf{Jannat Bloudan End-to-End}, depuis le portail client multilingue jusqu'aux briques avancées de Business Intelligence et d'intelligence artificielle gouvernée. Sur le plan opérationnel, la plateforme unifie désormais la commande omnicanale QR/salle/comptoir, le cycle de vie des tables, la production parallèle KDS sur trois stations avec tickets bilingues, l'encaissement exact en centimes avec gestion des crédits et traçabilité SHA-256, la livraison géolocalisée sous Stripe durci ainsi que la gestion événementielle à billets QR.
+
+Sur le plan de l'ingénierie des données et du décisionnel, nous avons bâti une chaîne cohérente reliant la gestion des stocks et l'OCR des factures fournisseurs à la plateforme analytique \textbf{BI Studio}, à la gouvernance \textbf{DataOps} (lignage, qualité 4D et réconciliation anti-dérive), au modèle prédictif \textbf{Seasonal OLS Ridge} et son cycle \textbf{MLOps}, au système \textbf{RAG} différencié et à l'orchestration multi-agents encadrée par \textbf{AgentOps~v2.2}. L'ensemble s'appuie sur une sécurité applicative en profondeur, une architecture microservices complémentaire testée localement et une chaîne DevOps/DevSecOps préparée. Le chapitre suivant (\textbf{Chapitre~6 : Validation et évaluation}) est dédié à l'évaluation quantitative, aux campagnes de tests, aux benchmarks scientifiques et à l'analyse critique des limites de la solution réalisée.

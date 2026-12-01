@@ -1,0 +1,29 @@
+flowchart TB
+  subgraph Omnicanal["Modules Omnicanal & Client"]
+    F_PUB["Site Vitrine & Menu Public"]
+    F_QR["Menu QR Table & Panier"]
+    F_DEL["Livraison & Suivi GPS"]
+    F_RES["Réservations & Événements"]
+    F_LOY["Compte Client, Fidélité & Avis"]
+  end
+  subgraph Exploitation["Modules Exploitation Restaurant"]
+    F_SAL["Plan de Salle & Sessions Tables"]
+    F_KDS["KDS 3 Stations & Impression Tickets"]
+    F_POS["Caisse / POS, TVA & Crédits"]
+    F_STK["Inventaire, Achats & OCR Fournisseurs"]
+    F_HR["Personnel, Rôles & Planning"]
+  end
+  subgraph Intelligence["Modules BI, DataOps, MLOps & IA"]
+    F_BI["BI Studio & Rapports"]
+    F_DOPS["Ops Hub (DataOps / MLOps / DevOps)"]
+    F_ML["Prévision des Ventes v2.1"]
+    F_AI["Coordinateur Multi-Agents & Copilote"]
+  end
+  subgraph Transverse["Modules Transverses"]
+    F_RBAC["Auth & RBAC 8 Rôles"]
+    F_I18N["i18n 4 Langues + RTL + DeepL"]
+    F_AUD["Journal d'Audit SHA-256 & Conformité DE"]
+  end
+  Omnicanal --> Exploitation
+  Exploitation --> Intelligence
+  Transverse -.-> Omnicanal & Exploitation & Intelligence

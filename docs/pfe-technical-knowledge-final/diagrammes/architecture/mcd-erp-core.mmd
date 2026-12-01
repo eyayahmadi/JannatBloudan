@@ -1,0 +1,45 @@
+erDiagram
+  categories ||--o{ products : contient
+  products ||--o{ order_items : vendu_via
+  orders ||--|{ order_items : contient
+  orders }o--|| restaurant_tables : table
+  restaurant_tables ||--o{ table_sessions : session
+  orders ||--o| invoices : facture
+  invoices ||--|{ invoice_items : lignes
+  invoices ||--o{ payments : paiements
+  users ||--o{ orders : client
+  products ||--o{ product_ingredients : recette
+  ingredients ||--o{ product_ingredients : compose
+
+  categories {
+    uuid id PK
+    string name
+    string slug UK
+  }
+  products {
+    uuid id PK
+    decimal price
+    bool is_available
+  }
+  orders {
+    uuid id PK
+    string order_number UK
+    string status
+    decimal total
+  }
+  order_items {
+    uuid id PK
+    int quantity
+    string station
+    string item_status
+  }
+  invoices {
+    uuid id PK
+    decimal total
+    decimal tva_amount
+  }
+  payments {
+    uuid id PK
+    string payment_method
+    decimal amount
+  }

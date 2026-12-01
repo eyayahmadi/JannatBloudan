@@ -1,0 +1,17 @@
+@startuml
+title Diagramme de séquence — Numérisation intelligente OCR des factures fournisseurs
+participant "Administrateur" as adm
+participant "API Factures" as api
+participant "OpenAI Vision" as oai
+participant "match.ts" as mat
+participant "PostgreSQL" as db
+adm -> api : 1. Téléverser facture (image / PDF sécurisé)
+api -> oai : 2. Extraire JSON structuré (fournisseur, lignes, HT/TVA/TTC, confiance)
+oai --> api : 3. Payload JSON + extraction_confidence
+api -> mat : 4. Normalisation NFD + correspondance exacte / inclusion / Dice
+mat --> api : 5. matched_ingredient_id + score [0..1] (seuil 0,45)
+api -> db : 6. Enregistrer supplier_invoices (status='pending_review')
+adm -> api : 7. Corriger manuellement les lignes incertaines si besoin
+adm -> api : 8. Valider la facture (approbation humaine obligatoire)
+api -> db : 9. Incrémenter ingredients.stock_quantity, coût matière & expense
+@enduml

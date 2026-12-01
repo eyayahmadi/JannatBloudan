@@ -1,0 +1,15 @@
+@startuml
+title Chaîne DevOps / DevSecOps et articulation des environnements de livraison
+rectangle "1. Source & Install" as g1
+rectangle "2. Analyse Statique" as g2
+rectangle "3. Portes DevSecOps" as g3
+rectangle "4. Suites & Build" as g4
+rectangle "5. Conteneurs" as g5
+rectangle "Vercel + Supabase Cloud" as e1
+rectangle "Poste Développement & Services" as e2
+rectangle "Docker, Render & Serveurs CI" as e3
+g1 --> g2
+g2 --> g3
+g3 --> g4
+g4 --> g5
+@enduml

@@ -1,0 +1,13 @@
+flowchart TB
+  API["GET /api/admin/bi?period=7d&channel=all&station=all"]
+  AGG["Agrégateur Multi-Dimensionnel
+5 KPI × 8 Dimensions (day, hour, weekday, category, product, channel, station, paymentMethod)"]
+  REC["recommendChartType(dimension, metric)
+Sélection auto parmi 10 types Recharts"]
+  BCG["classifyMenuEngineering(products)
+Star (Q>=μQ, R>=μR) · Plowhorse (Q>=μQ, R<μR)
+Puzzle (Q<μQ, R>=μR) · Dog (Q<μQ, R<μR)"]
+  HEAT["Heatmap 7 jours × 6 tranches horaires (42 cellules)"]
+  NLG["generateBiDecisions() (max 6) + buildExecutiveNarrative()"]
+  UI["/admin/bi — Tableau de bord interactif + Export CSV"]
+  API --> AGG --> REC & BCG & HEAT & NLG --> UI

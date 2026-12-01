@@ -1,48 +1,40 @@
-# Rapport sur la Qualité des Données — Jannat Bloudan
+# Rapport d'Exécution & Qualité des Données — Jannat Bloudan
 
-## 1. Cadre méthodologique de qualité DataOps
+## 1. Rapport d'exécution réel du pipeline (`npm run dataops:audit`)
 
-La qualité des données ERP alimentant la Business Intelligence (BI Studio), le Feature Store, le modèle ML de prévision des ventes et les agents IA est évaluée selon **quatre dimensions normalisées** implémentées dans [`lib/ops/devops-dataops-mlops.ts`](file:///c:/Users/MSI/Downloads/pfe-main/pfe-main/lib/ops/devops-dataops-mlops.ts) et complétées par le pipeline de lignage et de réconciliation financière [`lib/dataops/lineage.ts`](file:///c:/Users/MSI/Downloads/pfe-main/pfe-main/lib/dataops/lineage.ts) :
+Exécution archivée dans [`docs/reports/dataops-execution-report.json`](file:///c:/Users/MSI/Downloads/pfe-main/pfe-main/docs/reports/dataops-execution-report.json) le **29/11/2026 à 14:49:05 UTC** :
 
-| Dimension | Définition opérationnelle | Contrôles automatisés appliqués |
-|---|---|---|
-| **Complétude** | Proportion de champs métier requis renseignés (prix, catégorie, horodatage, statut) | Vérification des produits sans catégorie/prix, commandes sans `created_at` ou `id` |
-| **Unicité** | Absence de doublons d'enregistrements faussant les agrégats CA / volumes | Déduplication idempotente `deduplicateById()` sur commandes et paiements avec comptage des doublons |
-| **Validité** | Conformité aux règles métier et contraintes comptables | Rejet des montants négatifs ou non finis, validation des horodatages ISO, rapprochement Commandes vs Paiements (`±0,02 €`), détection des paiements orphelins |
-| **Fraîcheur** | Respect des SLA de latence par source ERP | `orders`/`payments`/`products` en temps réel (`no-store` + `BroadcastChannel`), RAG `pgvector` en cycle quotidien recommandé (`0 3 * * *`) |
+| Paramètre d'exécution | Valeur observée |
+|---|---|
+| **Mode source (`sourceMode`)** | `isolated_validation_fixture_supabase_unreachable` *(données de fixture isolées — aucun accès écriture production, suite au `NXDOMAIN` sur `cddqfgiffgaztgkrcyep.supabase.co`)* |
+| **Durée totale (incluant tentative réseau)** | `7 145 ms` (dont **`5 ms`** d'exécution pure du pipeline DataOps) |
+| **Version du graphe de lignage** | `2.1.0` (`14` nœuds · `13` arcs) |
+| **Volumes traités** | `5` commandes brutes · `4` paiements · `4` lignes `order_items` · `4` produits |
+| **Déduplication** | `1` doublon exact supprimé (`ord-101` : `5 → 4` commandes) · `0` doublon paiements |
+| **Nettoyage & validation schémas** | `4` commandes valides · `0` rejetée |
+| **Intégrité référentielle** | **`OK`** — `0` `order_items` orphelin, `0` référence produit manquante, `0` paiement orphelin |
+| **Réconciliation financière** | **`OK`** — `3` commandes actives (`ord-104` annulée exclue), `3/3` rapprochées (**100 %**), CA commandes `109,70 €` vs encaissements `109,69 €`, delta `0,01 €` (`1` arrondi TVA/espèces ≤ `0,02 €`), dérive cumulée `0,01 €` < seuil `0,50 €` (`cumulativeDriftAlert: false`) |
+| **Empreinte cryptographique (`datasetFingerprint`)** | `1aba5789e4b67740` (SHA-256 déterministe) |
+| **Verdict Porte DataOps (`gatePassed`)** | **`true`** |
 
 ---
 
-## 2. Classification de sensibilité (PII) et gouvernance d'accès
+## 2. Qualité 4D & Gouvernance PII (`Ops Hub`)
 
-Extraite du graphe de lignage vérifié (`DATAOPS_LINEAGE_GRAPH` v2.0.0) :
+En complément de l'audit en ligne de commande, [`lib/ops/devops-dataops-mlops.ts`](file:///c:/Users/MSI/Downloads/pfe-main/pfe-main/lib/ops/devops-dataops-mlops.ts) évalue en continu 4 dimensions de qualité (Complétude, Unicité, Validité, Fraîcheur) et produit le Feature Store consommé par les agents IA (`4/4 PASS`, couverture V8 **97,53 % lignes**, **100 % fonctions**).
 
-| Table source | Sensibilité PII | Politique d'accès | Usage BI / IA |
+| Table ERP / IA | Niveau PII | Accès autorisé | Contrôles appliqués |
 |---|---|---|---|
-| `public.products` & `public.categories` | Aucune (`none`) | Lecture publique, écriture `ADMIN` | Catalogue, Matrice BCG, Recommandations |
-| `public.order_items` | Aucune (`none`) | RLS + `ADMIN`/`STAFF` | Mix produits, popularité, cross-selling |
-| `public.reviews` | Faible (`low`) | Lecture publique modérée | Analyse de sentiment, RAG |
-| `public.orders` & `public.payments` | Moyenne (`medium`) | RLS + `ADMIN`/`STAFF`/`CAISSIER` | CA temps réel, réconciliation, prévision ML |
-| `public.audit_logs` | Moyenne (`medium`) | Strictement `ADMIN` (immuable) | Détection d'anomalies caisse & remises |
-| `public.reservations` | Élevée (`high`) | RLS + `ADMIN`/`STAFF` | Prévision charge de salle (jamais exposée en client) |
-| `public.client_memory_embeddings` | Moyenne (`medium`) | `SERVICE_ROLE` / RPC `match_client_memory` | Mémoire sémantique RAG (1536 dims) |
+| `public.products` & `categories` | `none` | Lecture publique / Écriture `ADMIN` | Prix ≥ 0, stock ≥ 0, synchronisation `BroadcastChannel` + `no-store` |
+| `public.order_items` | `none` | RLS + `ADMIN`/`STAFF` | Intégrité référentielle `order_id` et `product_id` |
+| `public.orders` & `payments` | `medium` | RLS + `ADMIN`/`STAFF`/`CAISSIER` | Déduplication ID, filtrage statuts annulés, réconciliation `±0,02 €` + dérive cumulée |
+| `public.reservations` | `high` | RLS + `ADMIN`/`STAFF` | Jamais exposée aux outils client |
+| `public.reviews` | `low` | Lecture publique / Écriture AUTH | Assainissement anti-injection indirecte (`sanitizeUntrustedContextData`) avant RAG |
+| `public.audit_logs` | `medium` | Strictement `ADMIN` (lecture seule) | Immuabilité garantie, outil IA `read_audit_anomalies` réservé `ADMIN` |
 
 ---
 
-## 3. Résultats des contrôles automatisés de qualité et réconciliation
+## 3. Transparence sur la portée des données validées
 
-Exécution réelle via `npm run test:dataops` (6/6 PASS, 164 ms) et `npm run test:ops` (4/4 PASS, 205 ms) :
-
-- **Graphe de lignage** : 14 nœuds et 13 arcs vérifiés sans référence orpheline.
-- **Déduplication idempotente** : sur un lot contenant 1 doublon exact d'identifiant (`ord-1`), suppression confirmée (`3 → 2` lignes uniques).
-- **Nettoyage des schémas** : rejet confirmé de 100 % des lignes corrompues (montant négatif `-12 €` et date malformée `"not-a-date"`).
-- **Réconciliation financière** :
-  - **Cas nominal avec paiement fractionné** (`o1 = 45,50 €` réglée par `25,50 € + 20,00 €`, `o2 = 30,00 €`, `o3` annulée exclue) → **`matchRatePct = 100 %`**, **`deltaEur = 0,00 €`**, statut **`OK`**.
-  - **Cas anomalie** (sous-paiement de `15 €` + 1 paiement orphelin sur commande inexistante `o-ghost`) → **`unmatchedOrdersCount = 1`**, **`orphanPaymentsCount = 1`**, statut **`CRITICAL`** levé immédiatement.
-- **Reproductibilité** : empreinte SHA-256 (`datasetFingerprint`, 16 hex) strictement identique sur deux exécutions successives.
-
----
-
-## 4. Transparence sur la base distante locale
-
-Lors des validations locales sur le poste Windows, l'hôte Supabase configuré dans `.env.local` n'était pas résolvable par DNS (`ENOTFOUND`). Les contrôles qualité ont donc été validés sur des jeux déterministes isolés sans toucher aux données réelles de production ; l'exécution sur la base live fait partie des vérifications finales listées dans [`MANUAL-ACTIONS.md`](file:///c:/Users/MSI/Downloads/pfe-main/pfe-main/docs/final-validation/MANUAL-ACTIONS.md).
+- Les contrôles de logique DataOps (lignage, déduplication, idempotence, intégrité référentielle, réconciliation unitaire et cumulée) sont **exécutés et validés localement sur fixtures isolées**.
+- L'audit lecture seule sur les tables réelles de production reste conditionné à la mise à jour de la référence Supabase active dans `.env.local` (cf. [`MANUAL-ACTIONS.md`](file:///c:/Users/MSI/Downloads/pfe-main/pfe-main/docs/final-validation/MANUAL-ACTIONS.md)).

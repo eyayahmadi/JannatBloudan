@@ -1,0 +1,11 @@
+flowchart LR
+  C[Commit Git] --> GH[GitHub Actions]
+  GH --> TC[tsc --noEmit]
+  TC --> TST[76 tests Node]
+  TST --> SEC[devsecops + financial + rbac]
+  SEC --> SBOM[CycloneDX SBOM]
+  SBOM --> AUD[npm audit high]
+  AUD --> BLD[next build 202 routes]
+  BLD --> MS[build 5 microservices]
+  MS --> FLT[fault isolation 503]
+  FLT --> ART[Artefacts CI]

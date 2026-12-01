@@ -1,0 +1,22 @@
+@startuml SEQ-AUTH-001
+title SEQ-AUTH-001 — Session staff + accès route protégée
+
+actor Utilisateur
+participant "Supabase Auth" as Auth
+participant "Next.js middleware\n/layout" as MW
+participant "GET/POST /api/admin/*" as API
+participant "requireAdmin()" as Guard
+
+Utilisateur -> Auth : login email/password
+Auth --> Utilisateur : JWT + user_metadata.role
+Utilisateur -> MW : navigation /admin
+MW -> MW : normalizeRole(metadata)
+Utilisateur -> API : requête avec cookie/session
+API -> Guard : vérification rôle
+alt role == ADMIN
+  Guard --> API : ok + service client si besoin
+  API --> Utilisateur : 200 JSON
+else rôle insuffisant
+  Guard --> Utilisateur : 403
+end
+@enduml

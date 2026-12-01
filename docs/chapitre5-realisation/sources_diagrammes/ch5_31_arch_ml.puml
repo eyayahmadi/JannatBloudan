@@ -1,0 +1,17 @@
+@startuml
+title Pipeline Machine Learning — Prévision des ventes (Seasonal OLS Ridge v2.1)
+rectangle "Préparation temporelle" as m1
+rectangle "Tendance OLS Ridge" as m2
+rectangle "Saisonnalité Bayésienne" as m3
+rectangle "Prévision & IP 90 %" as m4
+rectangle "TRAIN (~65 %) — Ajustement uniquement" as sp1
+rectangle "VALIDATION (~15 %)" as sp2
+rectangle "TEST ISOLÉ (~20 %)" as sp3
+rectangle "Contrôle Data Leakage" as sp4
+rectangle "Rolling-Origin Cross-Validation (fenêtre croissante — 4 plis × 7 jours)" as cv
+m1 --> m2
+m2 --> m3
+m3 --> m4
+sp1 --> sp2
+sp2 --> sp3
+@enduml

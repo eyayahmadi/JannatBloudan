@@ -1,0 +1,32 @@
+\chapter*{Introduction générale}
+\addcontentsline{toc}{chapter}{Introduction générale}
+\label{ch:intro}
+
+\section*{Contexte du travail}
+
+La restauration est un secteur où la qualité de service et la maîtrise des flux financiers sont indissociables. Dans un établissement multiculturel en Allemagne, la complexité augmente : plusieurs langues de clientèle, plusieurs postes de production (cuisine, bar, chicha) et des exigences de traçabilité des encaissements. Ce projet de fin d'études ne documente pas un simple site vitrine, mais un \textbf{système d'information opérationnel} conçu pour centraliser les commandes, la facturation et l'exploitation analytique des données.
+
+\section*{Problématique}
+
+Comment concevoir et déployer un système intégré capable de (1) fiabiliser les opérations restaurant de la commande à l'encaissement, (2) garantir la cohérence des données sur l'ensemble des canaux, et (3) transformer ces données en indicateurs et modèles utiles à la direction, dans une démarche d'ingénierie vérifiable ?
+
+\section*{Objectifs}
+
+\begin{itemize}[nosep]
+  \item \textbf{Opérationnels} : QR, serveur, POS, KDS, caisse --- inventaire 234 entrées.
+  \item \textbf{Financiers} : TVA sur prix TTC, remises plafonnées, journal d'audit caisse.
+  \item \textbf{Décisionnels} : BI Studio, DataOps, MLOps avec métriques explicites.
+  \item \textbf{Transverses} : sécurité RBAC, internationalisation, campagne de tests documentée.
+\end{itemize}
+
+\section*{Méthode documentaire}
+
+Analyse statique du dépôt, diagrammes Mermaid, génération des fiches API (167 routes) et de l'inventaire fonctionnel. Les marqueurs \textbf{[C]} (code), \textbf{[D]} (documentation de tests) et \textbf{[P]} (proposition) distinguent ce qui est implémenté de ce qui reste prospective.
+
+\section*{Organisation du rapport}
+
+Les chapitres~\ref{ch:cadre} à~\ref{ch:conception} posent le contexte, l'état de l'art, les besoins et la conception. Les chapitres de réalisation détaillent frontend, backend, finance et BI. Les derniers chapitres traitent sécurité, tests, bilan et perspectives. Les annexes résument l'API et l'inventaire.
+
+\section*{Contributions attendues au jury BI}
+
+Insister sur : qualité des données avant tableaux de bord (DataOps), interprétation des KPI (BI), honnêteté méthodologique MLOps (origine des séries), agents comme consommateurs encadrés des mêmes faits.

@@ -1,0 +1,38 @@
+\chapter{Synthèse des routes API (167)}
+\label{ann:api}
+
+Le détail fichier par fichier est dans \fichier{../04-API-FICHES/}. Tableau~\ref{tab:api-domaines} : répartition par domaine (génération automatique 2026-11-29).
+
+\begin{table}[H]
+  \centering
+  \caption{Répartition des 167 routes API}
+  \label{tab:api-domaines}
+  \begin{tabular}{@{}lr@{}}
+    \toprule
+    \textbf{Domaine} & \textbf{Nombre} \\
+    \midrule
+    catalogue-admin & 52 \\
+    finance & 34 \\
+    transversal & 24 \\
+    ia & 24 \\
+    operations & 15 \\
+    commercial & 14 \\
+    analytique & 2 \\
+    ops & 2 \\
+    \midrule
+    \textbf{Total} & \textbf{167} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Routes critiques (fiches approfondies)}
+
+Document \fichier{99-API-APPROFONDIES-CRITIQUES.md} : \texttt{orders/qr}, \texttt{caisse/payment}, \texttt{admin/bi}, \texttt{chatbot}, \texttt{payments/stripe}, \texttt{admin/ops-hub}. Le mémoire s'appuie sur ces fiches pour les encadrés techniques sans recopier 167 pages.
+
+\section{Extrait --- endpoints BI et DataOps}
+
+\begin{tabular}{@{}ll@{}}
+  \texttt{GET /api/admin/bi} & Agrégats KPI, dimensions, graphiques \\
+  \texttt{GET /api/admin/dataops/...} & Qualité, lineage, réconciliation \\
+  \texttt{GET /api/admin/forecast/...} & Prévision et métriques MLOps \\
+\end{tabular}

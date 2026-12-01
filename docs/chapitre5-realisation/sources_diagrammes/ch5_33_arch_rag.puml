@@ -1,0 +1,17 @@
+@startuml
+title Architecture différenciée — Chatbot Client (RAG pgvector) vs Copilot Administrateur
+rectangle "Requête Client" as c1
+rectangle "Collecte Contexte & RAG" as c2
+rectangle "Prompt & Génération" as c3
+rectangle "Contrôle & Réponse" as c4
+rectangle "Requête Direction" as a1
+rectangle "Snapshot Live ERP" as a2
+rectangle "Prompt Exécutif & Repli" as a3
+rectangle "Validation & Audit" as a4
+c1 --> c2
+c2 --> c3
+c3 --> c4
+a1 --> a2
+a2 --> a3
+a3 --> a4
+@enduml

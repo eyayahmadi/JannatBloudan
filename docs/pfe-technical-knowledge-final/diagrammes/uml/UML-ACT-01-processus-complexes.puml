@@ -1,0 +1,30 @@
+@startuml UML-ACT-01-processus-complexes
+title Diagramme d'Activité UML — Pipeline MLOps Prévision des Ventes v2.1 (Split 3-Way, Rolling CV & Champion/Rollback)
+start
+:Collecter commandes ERP (ou fallback synthetic_benchmark_90d si DB indisponible);
+:Agréger en série journalière continue (hors annulées/négatives);
+if (Historique >= 28 jours ?) then (non)
+  :Lever erreur insuffisance historique;
+  stop
+else (oui)
+  :Split chronologique strict 3-way (Train 65% / Val 15% / Test 20%);
+  :Vérifier anti-fuite temporelle (trainEnd < valStart && valEnd < testStart);
+  fork
+    :Entraîner Seasonal OLS Ridge (lambda=2.0, prior=0.5) sur Train uniquement;
+    :Évaluer OLS vs Naive J-7 sur Validation (14j);
+    if (MAE_OLS_val <= MAE_Naive_val ?) then (oui)
+      :Sélectionner Champion = Seasonal OLS v2.1;
+    else (non)
+      :Activer Rollback automatique = Seasonal Naive J-7 v1.0;
+    endif
+  fork again
+    :Exécuter Rolling-Origin CV (4 plis x 7j, expanding window >= 21j);
+    :Calculer MAE/RMSE/WAPE moyens & WinRate OLS;
+  end fork
+  :Ré-entraîner sur Train+Val et évaluer sans biais sur Test isolé (18j);
+  :Calculer Drift (moyenne 7j récents vs moyenne Train : stable/watch/drift_detected);
+  :Générer prévisions h=1..30j + IC 90% croissant;
+  :Persister artefact JSON + Export MLflow-compatible (mlflow-run-export-v1);
+endif
+stop
+@enduml

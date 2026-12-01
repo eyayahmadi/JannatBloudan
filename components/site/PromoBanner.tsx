@@ -48,7 +48,10 @@ export function PromoBanner({ context = "all", className }: PromoBannerProps) {
 
   useEffect(() => {
     let cancelled = false
-    fetch(`/api/promotions/active?context=${encodeURIComponent(context)}`)
+    const controller = new AbortController()
+    fetch(`/api/promotions/active?context=${encodeURIComponent(context)}`, {
+      signal: controller.signal,
+    })
       .then((r) => r.json())
       .then((body) => {
         if (cancelled) return
@@ -60,6 +63,7 @@ export function PromoBanner({ context = "all", className }: PromoBannerProps) {
       })
     return () => {
       cancelled = true
+      controller.abort()
     }
   }, [context])
 

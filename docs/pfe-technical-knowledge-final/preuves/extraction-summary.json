@@ -1,0 +1,551 @@
+{
+  "extractedAt": "2026-11-29T17:38:59.408Z",
+  "git": {
+    "branch": "main",
+    "commit": "85398e9a83da02f40367976da879c45b97550e92",
+    "commitShort": "85398e9",
+    "commitDate": "2026-11-29 15:32:26 +0100",
+    "commitMessage": "feat: microservices, BI/DataOps/MLOps, CI and PFE validation suite",
+    "totalCommits": 95,
+    "statusSummary": [
+      "M .github/workflows/ci-cd.yml",
+      " M Jenkinsfile",
+      " M app/admin/ai/forecast/page.tsx",
+      " M app/api/admin/ops-hub/route.ts",
+      " M app/api/admin/products/upload-image/route.ts",
+      " M app/api/admin/upload-image/route.ts",
+      " M app/api/ai/forecast/route.ts",
+      " M app/api/chatbot/route.ts",
+      " M app/api/payments/stripe/route.ts",
+      " M app/layout.tsx",
+      " M components/admin/ops/OpsHubDashboard.tsx",
+      " M components/site/DeliveryPromoStrip.tsx",
+      " M components/site/PromoBanner.tsx",
+      " M docs/final-validation/AGENTOPS-IMPLEMENTATION.md",
+      " M docs/final-validation/AI-EVALUATION-REPORT.md",
+      " M docs/final-validation/DATA-QUALITY-REPORT.md",
+      " M docs/final-validation/DATAOPS-IMPLEMENTATION.md",
+      " M docs/final-validation/DEVOPS-IMPLEMENTATION.md",
+      " M docs/final-validation/DEVSECOPS-IMPLEMENTATION.md",
+      " M docs/final-validation/FINAL-ACCEPTANCE-CHECKLIST.md",
+      " M docs/final-validation/FINAL-TECHNICAL-REPORT.md",
+      " M docs/final-validation/MANUAL-ACTIONS.md",
+      " M docs/final-validation/MLOPS-IMPLEMENTATION.md",
+      " M docs/final-validation/README.md",
+      " M docs/final-validation/TEST-RESULTS-LATEST.md",
+      " M docs/final-validation/TEST-RESULTS.md",
+      " M e2e/pfe-critical-workflows.spec.ts",
+      " M lib/ai/agentops.ts",
+      " M lib/caisse/audit.ts",
+      " M lib/dataops/lineage.ts",
+      " M lib/hooks/useRealtimeOrders.ts",
+      " M lib/ml/sales-forecast-model.ts",
+      " M lib/ops/devops-dataops-mlops.ts",
+      " M next-env.d.ts",
+      " M next.config.mjs",
+      " M package-lock.json",
+      " M package.json",
+      " M playwright.config.ts",
+      " M scripts/devsecops-scan.mjs",
+      " M scripts/export-validation-report.mjs",
+      " M scripts/load-test.mjs",
+      " M scripts/test-agentops-eval.mjs",
+      " M scripts/test-dataops-pipeline.mjs",
+      " M scripts/test-mlops-forecast.mjs",
+      "?? .github/dependabot.yml",
+      "?? AGENTS.md",
+      "?? app/api/admin/mlops-experiment/",
+      "?? components/admin/ops/FiscalCompliancePanel.tsx",
+      "?? data/ml-artifacts/",
+      "?? docs/ETAT-PROJET.md",
+      "?? docs/final-validation/CHOIX-TECHNIQUES-NON-RETENUS.md",
+      "?? docs/final-validation/CLOSURE-CAMPAIGN-LATEST.md",
+      "?? docs/final-validation/DATA-GOVERNANCE-REPORT.md",
+      "?? docs/final-validation/DATAOPS-EXECUTION-REPORT-LATEST.md",
+      "?? docs/final-validation/DISASTER-RECOVERY.md",
+      "?? docs/final-validation/FINAL-CHANGELOG.md",
+      "?? docs/final-validation/FINAL-SECURITY-AUDIT.md",
+      "?? docs/final-validation/FINANCIAL-INTEGRITY-REPORT.md",
+      "?? docs/final-validation/LOAD-TEST-LATEST.md",
+      "?? docs/final-validation/MLOPS-REAL-DATA-REPORT-LATEST.md",
+      "?? docs/final-validation/NPM-AUDIT-PROD-LATEST.txt",
+      "?? docs/final-validation/PERFORMANCE-BENCHMARK.md",
+      "?? docs/final-validation/PLAYWRIGHT-E2E-LATEST.md",
+      "?? docs/final-validation/PRODUCTION-READINESS.md",
+      "?? docs/final-validation/SECURITY-BEFORE-AFTER.md",
+      "?? docs/final-validation/SUPABASE-DIAGNOSTIC-LATEST.md",
+      "?? docs/final-validation/TEST-CAMPAIGN-INVENTORY.md",
+      "?? docs/final-validation/mlflow-run-export-latest.json",
+      "?? docs/final-validation/sbom-cyclonedx.json",
+      "?? docs/integrations/",
+      "?? docs/pfe-rapport-academique-v0/",
+      "?? docs/pfe-report-v0/",
+      "?? docs/pfe-technical-knowledge-final/",
+      "?? docs/pfe-version-zero-final/",
+      "?? docs/pfe-version-zero/",
+      "?? lib/compliance/",
+      "?? lib/mlops/load-artifact.ts",
+      "?? lib/mlops/mlflow-compatible.ts",
+      "?? lib/security/",
+      "?? scripts/dataops-production-readonly.mjs",
+      "?? scripts/diagnose-supabase.mjs",
+      "?? scripts/final-validation-campaign.mjs",
+      "?? scripts/generate-sbom.mjs",
+      "?? scripts/mlops-real-data-readonly.mjs",
+      "?? scripts/run-dataops-audit.mjs",
+      "?? scripts/supabase-diagnose.mjs",
+      "?? scripts/test-financial-integrity.mjs",
+      "?? scripts/test-mlflow-export.mjs"
+    ]
+  },
+  "counts": {
+    "pages": 108,
+    "layouts": 12,
+    "components": 198,
+    "hooks": 2,
+    "contexts": 1,
+    "stores": 0,
+    "libFiles": 225,
+    "apiRouteFiles": 167,
+    "apiHttpHandlers": 227,
+    "microservices": 6,
+    "microserviceEndpoints": 28,
+    "sqlFiles": 96,
+    "sqlRaw": {
+      "tables": 134,
+      "dropTables": 0,
+      "functions": 39,
+      "triggers": 64,
+      "policies": 37,
+      "views": 26,
+      "indexes": 226,
+      "enums": 9
+    },
+    "sqlDeduplicated": {
+      "createdTablesUnique": 114,
+      "netActiveTables": 114,
+      "alteredOnlyExternalTables": 0,
+      "totalUniqueFunctions": 25,
+      "totalUniqueViews": 18,
+      "totalUniqueTriggers": 50,
+      "totalUniquePolicies": 37,
+      "totalUniqueIndexes": 194,
+      "totalUniqueEnums": 4,
+      "totalUniqueFKs": 212
+    },
+    "testFiles": 10,
+    "npmScripts": 93
+  },
+  "npmScripts": {
+    "build": "next build",
+    "verify:deploy": "npm run typecheck && npm run build",
+    "check:release": "npm run typecheck && npm run test:all && npm run build",
+    "check:quick": "npm run typecheck && npm run test:devsecops && npm run test:financial && npm run test:menu-i18n",
+    "typecheck": "tsc --noEmit",
+    "dev": "next dev",
+    "lint": "eslint .",
+    "start": "next start",
+    "seed:test-accounts": "node --env-file=.env.local scripts/seed-test-accounts.mjs",
+    "db:migrate": "node scripts/run-migrations.mjs",
+    "db:migrate:env": "node --env-file=.env.local scripts/run-migrations.mjs",
+    "db:migrate:baseline": "node --env-file=.env.local scripts/run-migrations.mjs --baseline",
+    "db:migrate:status": "node --env-file=.env.local scripts/run-migrations.mjs --status",
+    "db:test-connection": "node --env-file=.env.local scripts/test-db-connection.mjs",
+    "db:bootstrap": "node --env-file=.env.local scripts/bootstrap-new-supabase.mjs",
+    "db:check-rls": "node --env-file=.env.local scripts/check-rls-tables.mjs",
+    "test:tax": "node --test scripts/test-tax.mjs",
+    "test:invoice-remaining": "node --test scripts/test-invoice-remaining.mjs",
+    "test:prep-ticket": "node --test scripts/test-prep-ticket.mjs",
+    "test:security": "node --test scripts/test-rbac-and-guards.mjs",
+    "test:menu-i18n": "node --test scripts/test-menu-sync-and-i18n.mjs",
+    "test:bi": "node --test scripts/test-bi-engine.mjs",
+    "test:ops": "node --test scripts/test-ops-hub.mjs",
+    "test:dataops": "node --test scripts/test-dataops-pipeline.mjs",
+    "test:mlops": "node --test scripts/test-mlops-forecast.mjs",
+    "test:mlops:mlflow": "node --test scripts/test-mlflow-export.mjs",
+    "test:agentops": "node --test scripts/test-agentops-eval.mjs",
+    "test:devsecops": "node --test scripts/devsecops-scan.mjs",
+    "test:financial": "node --test scripts/test-financial-integrity.mjs",
+    "security:sbom": "node scripts/generate-sbom.mjs",
+    "test:microservices:fault": "node --test scripts/test-microservices-fault-isolation.mjs",
+    "test:load": "node scripts/load-test.mjs",
+    "test:all": "npm run test:devsecops && npm run test:financial && npm run test:tax && npm run test:invoice-remaining && npm run test:prep-ticket && npm run test:security && npm run test:menu-i18n && npm run test:bi && npm run test:ops && npm run test:dataops && npm run test:mlops && npm run test:agentops && npm run test:microservices:fault",
+    "test:e2e": "playwright test",
+    "invoices:recalc-taxes": "node --env-file=.env.local scripts/recalculate-invoice-taxes.mjs",
+    "menu:audit:bilingual-options": "node --env-file=.env.local scripts/audit-menu-bilingual-options.mjs",
+    "test:e2e:ui": "playwright test --ui",
+    "test:e2e:headed": "playwright test --headed",
+    "i18n:audit": "node scripts/i18n-audit.mjs && node scripts/i18n-keys-audit.mjs",
+    "i18n:audit:soft": "node scripts/i18n-audit.mjs --soft && node scripts/i18n-keys-audit.mjs --soft",
+    "i18n:audit:keys": "node scripts/i18n-keys-audit.mjs",
+    "tables:generate-sql": "node scripts/generate-jannat-tables-sql.mjs",
+    "tables:seed-info": "node scripts/seed-jannat-tables.mjs",
+    "menu:entrees:images": "node --env-file=.env.local scripts/assign-entrees-images.mjs",
+    "menu:salades:images": "node --env-file=.env.local scripts/assign-salades-images.mjs",
+    "menu:manakish:generate": "node --env-file=.env.local scripts/generate-manakish-images.mjs",
+    "menu:manakish:images": "node --env-file=.env.local scripts/assign-manakish-images.mjs",
+    "menu:tajine-hauptgerichte:generate": "node --env-file=.env.local scripts/generate-tajine-hauptgerichte-images.mjs",
+    "menu:tajine-hauptgerichte:prepare": "node scripts/prepare-tajine-hauptgerichte-public-images.mjs",
+    "menu:tajine-hauptgerichte:images": "node --env-file=.env.local scripts/assign-tajine-hauptgerichte-images.mjs",
+    "menu:plats:images": "node --env-file=.env.local scripts/assign-plats-images.mjs",
+    "menu:shawarma:images": "node --env-file=.env.local scripts/assign-shawarma-images.mjs",
+    "menu:grillades:images": "node --env-file=.env.local scripts/assign-grillades-images.mjs",
+    "menu:pizza:images": "node --env-file=.env.local scripts/assign-pizza-images.mjs",
+    "menu:burgers:images": "node --env-file=.env.local scripts/assign-burgers-images.mjs",
+    "menu:sandwiches:images": "node --env-file=.env.local scripts/assign-sandwiches-images.mjs",
+    "menu:bar-desserts:images": "node --env-file=.env.local scripts/assign-bar-desserts-images.mjs",
+    "menu:drinks:images": "node --env-file=.env.local scripts/assign-drinks-images.mjs",
+    "menu:sync-images": "node --env-file=.env.local scripts/sync-menu-product-image-urls.mjs",
+    "menu:audit:images": "node --env-file=.env.local scripts/audit-product-images.mjs",
+    "menu:audit:content": "node --env-file=.env.local scripts/audit-menu-content.mjs",
+    "menu:audit:production": "node --env-file=.env.local scripts/audit-menu-production.mjs",
+    "menu:audit:integrity": "node --env-file=.env.local scripts/audit-menu-integrity.mjs",
+    "menu:restore:canonical": "node scripts/fix-menu-canonical-data.mjs && node scripts/generate-restore-menu-canonical.mjs && node --env-file=.env.local scripts/apply-restore-menu-canonical.mjs",
+    "menu:optimize-image-cache": "node --env-file=.env.local scripts/optimize-menu-image-cache.mjs",
+    "microservices:compose:build": "docker compose --env-file .env.microservices build",
+    "microservices:compose:build-only": "docker compose --env-file .env.microservices.build build",
+    "microservices:compose:up": "docker compose --env-file .env.microservices up --build -d",
+    "microservices:compose:ps": "docker compose ps",
+    "microservices:compose:logs": "docker compose logs -f",
+    "microservices:compose:down": "docker compose down",
+    "microservices:smoke": "node scripts/smoke-microservices.mjs",
+    "microservices:test:integration": "node --test services/tests/integration.mjs",
+    "microservices:install:win": "powershell -ExecutionPolicy Bypass -File scripts/microservices-install.ps1",
+    "final:validate": "node scripts/final-validation.mjs",
+    "test:e2e:microservices": "playwright test e2e/microservices-primary.spec.ts",
+    "test:load:k6": "k6 run tests/load/k6-menu-smoke.js",
+    "devops:health": "powershell -ExecutionPolicy Bypass -File infrastructure/scripts/healthcheck-all.ps1",
+    "devops:stack:up": "docker compose --env-file .env.microservices up -d --build",
+    "devops:stack:down": "docker compose down",
+    "devops:stack:logs": "docker compose logs -f --tail=100",
+    "dataops:validate": "node --env-file=.env.local scripts/dataops/validate-rag-env.mjs",
+    "dataops:ingest": "node --env-file=.env.local scripts/ingest-embeddings.mjs",
+    "dataops:ingest:dry": "node --env-file=.env.local scripts/ingest-embeddings.mjs --dry-run --limit 10",
+    "dataops:agents:report": "node --env-file=.env.local scripts/dataops/agent-ops-report.mjs",
+    "dataops:audit": "node --env-file=.env.local scripts/run-dataops-audit.mjs",
+    "validation:final": "node scripts/export-validation-report.mjs",
+    "validation:campaign": "node scripts/final-validation-campaign.mjs",
+    "supabase:diagnose": "node --env-file=.env.local scripts/supabase-diagnose.mjs",
+    "dataops:report:production": "node --env-file=.env.local scripts/dataops-production-readonly.mjs",
+    "mlops:report:real": "node --env-file=.env.local scripts/mlops-real-data-readonly.mjs",
+    "env:microservices:bootstrap": "node scripts/bootstrap-env-microservices.mjs",
+    "deploy:tout:win": "powershell -ExecutionPolicy Bypass -File scripts/deploy-tout.ps1"
+  },
+  "dependencies": {
+    "@google-cloud/translate": "^9.4.1",
+    "@hookform/resolvers": "^3.10.0",
+    "@radix-ui/react-accordion": "1.2.2",
+    "@radix-ui/react-alert-dialog": "1.1.4",
+    "@radix-ui/react-aspect-ratio": "1.1.1",
+    "@radix-ui/react-avatar": "1.1.2",
+    "@radix-ui/react-checkbox": "1.1.3",
+    "@radix-ui/react-collapsible": "1.1.2",
+    "@radix-ui/react-context-menu": "2.2.4",
+    "@radix-ui/react-dialog": "1.1.4",
+    "@radix-ui/react-dropdown-menu": "2.1.4",
+    "@radix-ui/react-hover-card": "1.1.4",
+    "@radix-ui/react-label": "2.1.1",
+    "@radix-ui/react-menubar": "1.1.4",
+    "@radix-ui/react-navigation-menu": "1.2.3",
+    "@radix-ui/react-popover": "1.1.4",
+    "@radix-ui/react-progress": "1.1.1",
+    "@radix-ui/react-radio-group": "1.2.2",
+    "@radix-ui/react-scroll-area": "1.2.2",
+    "@radix-ui/react-select": "2.1.4",
+    "@radix-ui/react-separator": "1.1.1",
+    "@radix-ui/react-slider": "1.2.2",
+    "@radix-ui/react-slot": "1.1.1",
+    "@radix-ui/react-switch": "1.1.2",
+    "@radix-ui/react-tabs": "1.1.2",
+    "@radix-ui/react-toast": "1.2.4",
+    "@radix-ui/react-toggle": "1.1.1",
+    "@radix-ui/react-toggle-group": "1.1.1",
+    "@radix-ui/react-tooltip": "1.1.6",
+    "@stripe/react-stripe-js": "^5.4.1",
+    "@stripe/stripe-js": "^8.6.0",
+    "@supabase/ssr": "^0.12.3",
+    "@supabase/supabase-js": "^2.110.7",
+    "@types/leaflet": "^1.9.21",
+    "@vercel/analytics": "latest",
+    "autoprefixer": "^10.4.20",
+    "axios": "^1.21.1",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "cmdk": "1.0.4",
+    "date-fns": "4.1.0",
+    "deepl-node": "^1.27.0",
+    "embla-carousel-react": "8.5.1",
+    "framer-motion": "^12.38.0",
+    "input-otp": "1.4.1",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^0.454.0",
+    "next": "^16.4.6",
+    "next-themes": "^0.4.6",
+    "pdf-parse": "^2.4.5",
+    "pg": "^8.20.0",
+    "react": "^19.2.6",
+    "react-day-picker": "9.8.0",
+    "react-dom": "^19.2.6",
+    "react-hook-form": "^7.60.0",
+    "react-leaflet": "^5.0.0",
+    "react-resizable-panels": "^2.1.7",
+    "recharts": "2.15.4",
+    "redis": "^4.7.0",
+    "sonner": "^1.7.4",
+    "stripe": "^20.1.0",
+    "tailwind-merge": "^2.5.5",
+    "tailwindcss-animate": "^1.0.7",
+    "vaul": "^1.1.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.59.1",
+    "@tailwindcss/postcss": "^4.1.9",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "postcss": "^8.5",
+    "tailwindcss": "^4.1.9",
+    "tw-animate-css": "1.3.3",
+    "typescript": "^5"
+  },
+  "microservices": [
+    {
+      "service": "api-gateway",
+      "port": 8080,
+      "files": [
+        "services/api-gateway/src/auth-hook.ts",
+        "services/api-gateway/src/proxy.ts",
+        "services/api-gateway/src/server.ts"
+      ],
+      "routes": [
+        {
+          "method": "GET",
+          "path": "/health",
+          "file": "services/api-gateway/src/server.ts"
+        },
+        {
+          "method": "GET",
+          "path": "/ready",
+          "file": "services/api-gateway/src/server.ts"
+        },
+        {
+          "method": "ALL",
+          "path": "${publicPrefix}/*",
+          "file": "services/api-gateway/src/server.ts"
+        },
+        {
+          "method": "ALL",
+          "path": "/api/admin/catalog",
+          "file": "services/api-gateway/src/server.ts"
+        },
+        {
+          "method": "ALL",
+          "path": "/api/admin/catalog/*",
+          "file": "services/api-gateway/src/server.ts"
+        },
+        {
+          "method": "ALL",
+          "path": "${publicPrefix}/*",
+          "file": "services/api-gateway/src/server.ts"
+        },
+        {
+          "method": "ALL",
+          "path": "/api/reservations",
+          "file": "services/api-gateway/src/server.ts"
+        },
+        {
+          "method": "ALL",
+          "path": "/api/reservations/*",
+          "file": "services/api-gateway/src/server.ts"
+        },
+        {
+          "method": "ALL",
+          "path": "${publicPrefix}/*",
+          "file": "services/api-gateway/src/server.ts"
+        }
+      ],
+      "exchanges": [],
+      "queues": []
+    },
+    {
+      "service": "auth-service",
+      "port": 3001,
+      "files": [
+        "services/auth-service/src/middleware/jwt.ts",
+        "services/auth-service/src/server.ts"
+      ],
+      "routes": [
+        {
+          "method": "GET",
+          "path": "/health",
+          "file": "services/auth-service/src/server.ts"
+        },
+        {
+          "method": "GET",
+          "path": "/ready",
+          "file": "services/auth-service/src/server.ts"
+        },
+        {
+          "method": "GET",
+          "path": "/roles",
+          "file": "services/auth-service/src/server.ts"
+        },
+        {
+          "method": "GET",
+          "path": "/users/me",
+          "file": "services/auth-service/src/server.ts"
+        },
+        {
+          "method": "POST",
+          "path": "/auth/verify",
+          "file": "services/auth-service/src/server.ts"
+        }
+      ],
+      "exchanges": [],
+      "queues": []
+    },
+    {
+      "service": "menu-service",
+      "port": 3002,
+      "files": [
+        "services/menu-service/src/config/env.ts",
+        "services/menu-service/src/db/pool.ts",
+        "services/menu-service/src/middleware/internal.ts",
+        "services/menu-service/src/repositories/catalog.ts",
+        "services/menu-service/src/repositories/menu-extras.ts",
+        "services/menu-service/src/routes/health.ts",
+        "services/menu-service/src/routes/menu.ts",
+        "services/menu-service/src/server.ts"
+      ],
+      "routes": [
+        {
+          "method": "GET",
+          "path": "/health",
+          "file": "services/menu-service/src/routes/health.ts"
+        },
+        {
+          "method": "GET",
+          "path": "/ready",
+          "file": "services/menu-service/src/routes/health.ts"
+        },
+        {
+          "method": "GET",
+          "path": "/menu",
+          "file": "services/menu-service/src/routes/menu.ts"
+        },
+        {
+          "method": "GET",
+          "path": "/admin/catalog",
+          "file": "services/menu-service/src/routes/menu.ts"
+        },
+        {
+          "method": "GET",
+          "path": "/categories",
+          "file": "services/menu-service/src/routes/menu.ts"
+        },
+        {
+          "method": "GET",
+          "path": "/products",
+          "file": "services/menu-service/src/routes/menu.ts"
+        }
+      ],
+      "exchanges": [],
+      "queues": []
+    },
+    {
+      "service": "order-service",
+      "port": 3003,
+      "files": [
+        "services/order-service/src/clients/menu-client.ts",
+        "services/order-service/src/config/env.ts",
+        "services/order-service/src/db/pool.ts",
+        "services/order-service/src/events/consumer.ts",
+        "services/order-service/src/events/rabbitmq.ts",
+        "services/order-service/src/repositories/tables.ts",
+        "services/order-service/src/routes/health.ts",
+        "services/order-service/src/routes/orders.ts",
+        "services/order-service/src/server.ts",
+        "services/order-service/src/services/create-qr-order.ts"
+      ],
+      "routes": [
+        {
+          "method": "GET",
+          "path": "/health",
+          "file": "services/order-service/src/routes/health.ts"
+        },
+        {
+          "method": "GET",
+          "path": "/ready",
+          "file": "services/order-service/src/routes/health.ts"
+        },
+        {
+          "method": "GET",
+          "path": "/orders",
+          "file": "services/order-service/src/routes/orders.ts"
+        },
+        {
+          "method": "GET",
+          "path": "/tables",
+          "file": "services/order-service/src/routes/orders.ts"
+        }
+      ],
+      "exchanges": [],
+      "queues": [
+        "order.events",
+        "order.events.dlq"
+      ]
+    },
+    {
+      "service": "reservation-service",
+      "port": 3004,
+      "files": [
+        "services/reservation-service/src/server.ts"
+      ],
+      "routes": [
+        {
+          "method": "GET",
+          "path": "/health",
+          "file": "services/reservation-service/src/server.ts"
+        },
+        {
+          "method": "GET",
+          "path": "/ready",
+          "file": "services/reservation-service/src/server.ts"
+        },
+        {
+          "method": "GET",
+          "path": "/reservations",
+          "file": "services/reservation-service/src/server.ts"
+        },
+        {
+          "method": "GET",
+          "path": "/reservations/availability",
+          "file": "services/reservation-service/src/server.ts"
+        }
+      ],
+      "exchanges": [],
+      "queues": []
+    },
+    {
+      "service": "tests",
+      "port": null,
+      "files": [],
+      "routes": [],
+      "exchanges": [],
+      "queues": []
+    }
+  ],
+  "testFiles": [
+    "e2e/api-security.spec.ts",
+    "e2e/menu-mobile-scroll.spec.ts",
+    "e2e/microservices-primary.spec.ts",
+    "e2e/mobile-responsiveness.spec.ts",
+    "e2e/pfe-critical-workflows.spec.ts",
+    "e2e/smoke-routes.spec.ts",
+    "e2e/ui-chrome.spec.ts",
+    "lib/tax/calculate-tax.test.ts",
+    "services/tests/integration.mjs",
+    "tests/load/k6-menu-smoke.js"
+  ]
+}

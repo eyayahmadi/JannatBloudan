@@ -1,0 +1,58 @@
+\label{ch:besoins}
+
+\section{Approche}
+
+Les besoins sont dérivés de l'inventaire fonctionnel (234 entrées, six parties) et recoupés avec les user stories implicites dans les écrans App Router. Cette section synthétise sans dupliquer l'annexe complète.
+
+\section{Besoins fonctionnels par acteur}
+
+\subsection{Client (CLIENT)}
+
+Consultation du menu multilingue, commande par QR table, réservation, livraison, paiement en ligne selon configuration. Traçabilité de la commande jusqu'au statut préparé/servi.
+
+\subsection{Personnel salle (SERVER)}
+
+Prise de commande rapide, plan de salle, envoi cuisine/bar/chicha, gestion des modifications et refus documentés.
+
+\subsection{Production (KITCHEN, BAR, SHISHA)}
+
+File d'attente temps réel (KDS), priorisation, marquage « prêt », coordination multi-stations via dispatch automatique lorsque configuré.
+
+\subsection{Caisse (CASHIER)}
+
+Encaissement multi-mode, crédit client, clôture journalière, calcul TVA sur montants TTC, préparation exports conformité.
+
+\subsection{Livraison (DELIVERY)}
+
+Tournées, statuts, handover caisse.
+
+\subsection{Direction (ADMIN)}
+
+Catalogue, personnel, BI Studio, qualité données, prévisions, Ops Hub, paramétrage fiscal et modules optionnels (microservices).
+
+\section{Besoins non fonctionnels}
+
+\begin{itemize}
+  \item \textbf{Performance} : store KDS unique côté client, invalidation cache menu cohérente.
+  \item \textbf{Sécurité} : RBAC strict, journalisation, garde-fous agents.
+  \item \textbf{Maintenabilité} : TypeScript, campagne 76 tests Node + 80 scénarios E2E documentés.
+  \item \textbf{i18n} : français, anglais, allemand, arabe (RTL).
+  \item \textbf{Déploiement} : Vercel + Supabase ; microservices optionnels pour résilience catalogue/commandes.
+\end{itemize}
+
+\section{Contraintes}
+
+Contexte fiscal allemand (taux TVA 19\,\% / 7\,\%), hébergement cloud, absence d'entrepôt décisionnel séparé dans le périmètre actuel.
+
+\section{Exigences BI spécifiques}
+
+\begin{enumerate}
+  \item Définir chaque KPI avec source et limite d'interprétation.
+  \item Afficher un score de qualité données avant interprétation des graphiques.
+  \item Documenter l'origine des séries de prévision (réel vs \texttt{synthetic\_benchmark\_90d}).
+  \item Proposer des visualisations adaptées (heatmap affluence, menu engineering).
+\end{enumerate}
+
+\section{Traçabilité}
+
+Les matrices \fichier{34-MATRICE-FONCTIONNALITES-CONCEPTION-REALISATION.md} et \fichier{11-MATRICE-DE-TRACABILITE.md} relient besoin $\rightarrow$ conception $\rightarrow$ fichier source. L'annexe~\ref{ann:inventaire} en donne un extrait structuré.

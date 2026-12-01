@@ -1,0 +1,515 @@
+{
+  "modelId": "sales-forecast-seasonal-ols",
+  "modelVersion": "2.1.0",
+  "rollbackModelVersion": "seasonal-naive-j7-v1.0",
+  "selectedChampion": "sales-forecast-seasonal-ols-v2.1",
+  "championSelectionBasis": "Sélection Champion/Rollback réalisée exclusivement sur le jeu de Validation ; métriques finales mesurées sur le jeu de Test isolé.",
+  "dataOrigin": "synthetic_benchmark_90d",
+  "dataOriginNote": "Entraîné et évalué sur la série temporelle chronologique des commandes ERP.",
+  "datasetHash": "977a3d0c2e7ecad8",
+  "trainedAt": "2026-11-29T15:49:50.678Z",
+  "split": {
+    "protocol": "chronological_3way_train_val_test",
+    "totalDays": 90,
+    "trainDays": 58,
+    "validationDays": 14,
+    "testDays": 18,
+    "trainStartDate": "2026-08-31",
+    "trainEndDate": "2026-10-27",
+    "validationStartDate": "2026-10-28",
+    "validationEndDate": "2026-11-10",
+    "testStartDate": "2026-11-11",
+    "testEndDate": "2026-11-28",
+    "leakageCheckPassed": true
+  },
+  "parameters": {
+    "interceptEur": 1040.46,
+    "dailyTrendSlopeEur": 2.712,
+    "ridgeLambda": 2,
+    "avgTicketEur": 28.84,
+    "weekdayFactors": {
+      "0": 1.113,
+      "1": 0.672,
+      "2": 0.73,
+      "3": 0.787,
+      "4": 0.88,
+      "5": 1.339,
+      "6": 1.487
+    }
+  },
+  "validationSelection": {
+    "seasonalOls": {
+      "maeEur": 42.9,
+      "rmseEur": 49.08,
+      "wapePct": 3.58
+    },
+    "naiveBaselineJ7": {
+      "maeEur": 73.39,
+      "rmseEur": 86.55,
+      "wapePct": 6.13
+    },
+    "maeImprovementVsBaselinePct": 41.55
+  },
+  "evaluation": {
+    "seasonalOls": {
+      "maeEur": 43.61,
+      "rmseEur": 50.7,
+      "wapePct": 3.42
+    },
+    "naiveBaselineJ7": {
+      "maeEur": 85.79,
+      "rmseEur": 98.42,
+      "wapePct": 6.72
+    },
+    "maeImprovementVsBaselinePct": 49.17,
+    "rmseImprovementVsBaselinePct": 48.49
+  },
+  "rollingOriginCv": {
+    "foldsCount": 4,
+    "foldHorizonDays": 7,
+    "folds": [
+      {
+        "foldIndex": 1,
+        "trainSize": 62,
+        "trainEndDate": "2026-10-31",
+        "evalStartDate": "2026-11-01",
+        "evalEndDate": "2026-11-07",
+        "seasonalOls": {
+          "maeEur": 90.32,
+          "rmseEur": 96.28,
+          "wapePct": 7.72
+        },
+        "naiveBaselineJ7": {
+          "maeEur": 64.97,
+          "rmseEur": 75.1,
+          "wapePct": 5.56
+        },
+        "olsBeatsBaseline": false
+      },
+      {
+        "foldIndex": 2,
+        "trainSize": 69,
+        "trainEndDate": "2026-11-07",
+        "evalStartDate": "2026-11-08",
+        "evalEndDate": "2026-11-14",
+        "seasonalOls": {
+          "maeEur": 30.96,
+          "rmseEur": 35.15,
+          "wapePct": 2.49
+        },
+        "naiveBaselineJ7": {
+          "maeEur": 82.96,
+          "rmseEur": 98.06,
+          "wapePct": 6.67
+        },
+        "olsBeatsBaseline": true
+      },
+      {
+        "foldIndex": 3,
+        "trainSize": 76,
+        "trainEndDate": "2026-11-14",
+        "evalStartDate": "2026-11-15",
+        "evalEndDate": "2026-11-21",
+        "seasonalOls": {
+          "maeEur": 79.75,
+          "rmseEur": 86.15,
+          "wapePct": 6.67
+        },
+        "naiveBaselineJ7": {
+          "maeEur": 66.07,
+          "rmseEur": 76.45,
+          "wapePct": 5.53
+        },
+        "olsBeatsBaseline": false
+      },
+      {
+        "foldIndex": 4,
+        "trainSize": 83,
+        "trainEndDate": "2026-11-21",
+        "evalStartDate": "2026-11-22",
+        "evalEndDate": "2026-11-28",
+        "seasonalOls": {
+          "maeEur": 29.81,
+          "rmseEur": 34.13,
+          "wapePct": 2.34
+        },
+        "naiveBaselineJ7": {
+          "maeEur": 84.43,
+          "rmseEur": 99.57,
+          "wapePct": 6.63
+        },
+        "olsBeatsBaseline": true
+      }
+    ],
+    "aggregate": {
+      "meanOlsMaeEur": 57.71,
+      "meanNaiveMaeEur": 74.61,
+      "meanOlsRmseEur": 62.93,
+      "meanNaiveRmseEur": 87.3,
+      "meanOlsWapePct": 4.81,
+      "meanNaiveWapePct": 6.1,
+      "olsWinRatePct": 50,
+      "maeImprovementPct": 22.65
+    }
+  },
+  "drift": {
+    "recent7dMeanEur": 1272.56,
+    "trainMeanEur": 1116.54,
+    "meanShiftPct": 13.97,
+    "status": "watch"
+  },
+  "historical": [
+    {
+      "date": "2026-10-30",
+      "revenueEur": 1676.42,
+      "ordersCount": 54,
+      "dayOfWeek": 5,
+      "isWeekend": true
+    },
+    {
+      "date": "2026-10-31",
+      "revenueEur": 1853.77,
+      "ordersCount": 60,
+      "dayOfWeek": 6,
+      "isWeekend": true
+    },
+    {
+      "date": "2026-11-01",
+      "revenueEur": 1357.29,
+      "ordersCount": 49,
+      "dayOfWeek": 0,
+      "isWeekend": true
+    },
+    {
+      "date": "2026-11-02",
+      "revenueEur": 784.62,
+      "ordersCount": 29,
+      "dayOfWeek": 1,
+      "isWeekend": false
+    },
+    {
+      "date": "2026-11-03",
+      "revenueEur": 838.93,
+      "ordersCount": 31,
+      "dayOfWeek": 2,
+      "isWeekend": false
+    },
+    {
+      "date": "2026-11-04",
+      "revenueEur": 894.6,
+      "ordersCount": 33,
+      "dayOfWeek": 3,
+      "isWeekend": false
+    },
+    {
+      "date": "2026-11-05",
+      "revenueEur": 1000.5,
+      "ordersCount": 36,
+      "dayOfWeek": 4,
+      "isWeekend": false
+    },
+    {
+      "date": "2026-11-06",
+      "revenueEur": 1553.31,
+      "ordersCount": 50,
+      "dayOfWeek": 5,
+      "isWeekend": true
+    },
+    {
+      "date": "2026-11-07",
+      "revenueEur": 1755.92,
+      "ordersCount": 57,
+      "dayOfWeek": 6,
+      "isWeekend": true
+    },
+    {
+      "date": "2026-11-08",
+      "revenueEur": 1329.87,
+      "ordersCount": 48,
+      "dayOfWeek": 0,
+      "isWeekend": true
+    },
+    {
+      "date": "2026-11-09",
+      "revenueEur": 799.03,
+      "ordersCount": 29,
+      "dayOfWeek": 1,
+      "isWeekend": false
+    },
+    {
+      "date": "2026-11-10",
+      "revenueEur": 887.09,
+      "ordersCount": 32,
+      "dayOfWeek": 2,
+      "isWeekend": false
+    },
+    {
+      "date": "2026-11-11",
+      "revenueEur": 975.24,
+      "ordersCount": 35,
+      "dayOfWeek": 3,
+      "isWeekend": false
+    },
+    {
+      "date": "2026-11-12",
+      "revenueEur": 1108.42,
+      "ordersCount": 40,
+      "dayOfWeek": 4,
+      "isWeekend": false
+    },
+    {
+      "date": "2026-11-13",
+      "revenueEur": 1714.97,
+      "ordersCount": 55,
+      "dayOfWeek": 5,
+      "isWeekend": true
+    },
+    {
+      "date": "2026-11-14",
+      "revenueEur": 1896.45,
+      "ordersCount": 61,
+      "dayOfWeek": 6,
+      "isWeekend": true
+    },
+    {
+      "date": "2026-11-15",
+      "revenueEur": 1387.87,
+      "ordersCount": 50,
+      "dayOfWeek": 0,
+      "isWeekend": true
+    },
+    {
+      "date": "2026-11-16",
+      "revenueEur": 801.67,
+      "ordersCount": 29,
+      "dayOfWeek": 1,
+      "isWeekend": false
+    },
+    {
+      "date": "2026-11-17",
+      "revenueEur": 856.69,
+      "ordersCount": 31,
+      "dayOfWeek": 2,
+      "isWeekend": false
+    },
+    {
+      "date": "2026-11-18",
+      "revenueEur": 913.64,
+      "ordersCount": 33,
+      "dayOfWeek": 3,
+      "isWeekend": false
+    },
+    {
+      "date": "2026-11-19",
+      "revenueEur": 1022.67,
+      "ordersCount": 37,
+      "dayOfWeek": 4,
+      "isWeekend": false
+    },
+    {
+      "date": "2026-11-20",
+      "revenueEur": 1589.47,
+      "ordersCount": 51,
+      "dayOfWeek": 5,
+      "isWeekend": true
+    },
+    {
+      "date": "2026-11-21",
+      "revenueEur": 1797.88,
+      "ordersCount": 58,
+      "dayOfWeek": 6,
+      "isWeekend": true
+    },
+    {
+      "date": "2026-11-22",
+      "revenueEur": 1361.39,
+      "ordersCount": 50,
+      "dayOfWeek": 0,
+      "isWeekend": true
+    },
+    {
+      "date": "2026-11-23",
+      "revenueEur": 817.38,
+      "ordersCount": 30,
+      "dayOfWeek": 1,
+      "isWeekend": false
+    },
+    {
+      "date": "2026-11-24",
+      "revenueEur": 906.82,
+      "ordersCount": 33,
+      "dayOfWeek": 2,
+      "isWeekend": false
+    },
+    {
+      "date": "2026-11-25",
+      "revenueEur": 996.65,
+      "ordersCount": 36,
+      "dayOfWeek": 3,
+      "isWeekend": false
+    },
+    {
+      "date": "2026-11-26",
+      "revenueEur": 1132.98,
+      "ordersCount": 41,
+      "dayOfWeek": 4,
+      "isWeekend": false
+    },
+    {
+      "date": "2026-11-27",
+      "revenueEur": 1753.56,
+      "ordersCount": 57,
+      "dayOfWeek": 5,
+      "isWeekend": true
+    },
+    {
+      "date": "2026-11-28",
+      "revenueEur": 1939.15,
+      "ordersCount": 63,
+      "dayOfWeek": 6,
+      "isWeekend": true
+    }
+  ],
+  "predictions": [
+    {
+      "date": "2026-11-29",
+      "dayOfWeek": 0,
+      "predictedRevenueEur": 1429.65,
+      "lowerBoundEur": 1344.95,
+      "upperBoundEur": 1514.35,
+      "predictedOrders": 50,
+      "seasonalFactor": 1.113,
+      "modelUsed": "sales-forecast-seasonal-ols-v2.1"
+    },
+    {
+      "date": "2026-11-30",
+      "dayOfWeek": 1,
+      "predictedRevenueEur": 865.01,
+      "lowerBoundEur": 778.65,
+      "upperBoundEur": 951.37,
+      "predictedOrders": 30,
+      "seasonalFactor": 0.672,
+      "modelUsed": "sales-forecast-seasonal-ols-v2.1"
+    },
+    {
+      "date": "2026-12-01",
+      "dayOfWeek": 2,
+      "predictedRevenueEur": 941.64,
+      "lowerBoundEur": 853.62,
+      "upperBoundEur": 1029.66,
+      "predictedOrders": 33,
+      "seasonalFactor": 0.73,
+      "modelUsed": "sales-forecast-seasonal-ols-v2.1"
+    },
+    {
+      "date": "2026-12-02",
+      "dayOfWeek": 3,
+      "predictedRevenueEur": 1017.3,
+      "lowerBoundEur": 927.62,
+      "upperBoundEur": 1106.98,
+      "predictedOrders": 35,
+      "seasonalFactor": 0.787,
+      "modelUsed": "sales-forecast-seasonal-ols-v2.1"
+    },
+    {
+      "date": "2026-12-03",
+      "dayOfWeek": 4,
+      "predictedRevenueEur": 1139.91,
+      "lowerBoundEur": 1048.56,
+      "upperBoundEur": 1231.26,
+      "predictedOrders": 40,
+      "seasonalFactor": 0.88,
+      "modelUsed": "sales-forecast-seasonal-ols-v2.1"
+    },
+    {
+      "date": "2026-12-04",
+      "dayOfWeek": 5,
+      "predictedRevenueEur": 1738.1,
+      "lowerBoundEur": 1645.09,
+      "upperBoundEur": 1831.11,
+      "predictedOrders": 60,
+      "seasonalFactor": 1.339,
+      "modelUsed": "sales-forecast-seasonal-ols-v2.1"
+    },
+    {
+      "date": "2026-12-05",
+      "dayOfWeek": 6,
+      "predictedRevenueEur": 1934.24,
+      "lowerBoundEur": 1839.57,
+      "upperBoundEur": 2028.91,
+      "predictedOrders": 67,
+      "seasonalFactor": 1.487,
+      "modelUsed": "sales-forecast-seasonal-ols-v2.1"
+    },
+    {
+      "date": "2026-12-06",
+      "dayOfWeek": 0,
+      "predictedRevenueEur": 1450.77,
+      "lowerBoundEur": 1354.44,
+      "upperBoundEur": 1547.1,
+      "predictedOrders": 50,
+      "seasonalFactor": 1.113,
+      "modelUsed": "sales-forecast-seasonal-ols-v2.1"
+    },
+    {
+      "date": "2026-12-07",
+      "dayOfWeek": 1,
+      "predictedRevenueEur": 877.76,
+      "lowerBoundEur": 779.77,
+      "upperBoundEur": 975.75,
+      "predictedOrders": 30,
+      "seasonalFactor": 0.672,
+      "modelUsed": "sales-forecast-seasonal-ols-v2.1"
+    },
+    {
+      "date": "2026-12-08",
+      "dayOfWeek": 2,
+      "predictedRevenueEur": 955.5,
+      "lowerBoundEur": 855.85,
+      "upperBoundEur": 1055.15,
+      "predictedOrders": 33,
+      "seasonalFactor": 0.73,
+      "modelUsed": "sales-forecast-seasonal-ols-v2.1"
+    },
+    {
+      "date": "2026-12-09",
+      "dayOfWeek": 3,
+      "predictedRevenueEur": 1032.24,
+      "lowerBoundEur": 930.93,
+      "upperBoundEur": 1133.55,
+      "predictedOrders": 36,
+      "seasonalFactor": 0.787,
+      "modelUsed": "sales-forecast-seasonal-ols-v2.1"
+    },
+    {
+      "date": "2026-12-10",
+      "dayOfWeek": 4,
+      "predictedRevenueEur": 1156.61,
+      "lowerBoundEur": 1053.64,
+      "upperBoundEur": 1259.58,
+      "predictedOrders": 40,
+      "seasonalFactor": 0.88,
+      "modelUsed": "sales-forecast-seasonal-ols-v2.1"
+    },
+    {
+      "date": "2026-12-11",
+      "dayOfWeek": 5,
+      "predictedRevenueEur": 1763.52,
+      "lowerBoundEur": 1658.89,
+      "upperBoundEur": 1868.15,
+      "predictedOrders": 61,
+      "seasonalFactor": 1.339,
+      "modelUsed": "sales-forecast-seasonal-ols-v2.1"
+    },
+    {
+      "date": "2026-12-12",
+      "dayOfWeek": 6,
+      "predictedRevenueEur": 1962.47,
+      "lowerBoundEur": 1856.18,
+      "upperBoundEur": 2068.76,
+      "predictedOrders": 68,
+      "seasonalFactor": 1.487,
+      "modelUsed": "sales-forecast-seasonal-ols-v2.1"
+    }
+  ]
+}

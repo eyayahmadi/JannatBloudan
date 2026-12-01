@@ -1,0 +1,7 @@
+flowchart LR
+  ORD[order-service producteur] --> EX[exchange / queue]
+  EX --> Q[commande.events]
+  Q --> CON[consumer interne order-service]
+  CON --> DB[(PostgreSQL)]
+  ORD -.->|optionnel futur| N[notifications async]
+  note["Vérifier bindings réels dans services/order-service — lecture code"]

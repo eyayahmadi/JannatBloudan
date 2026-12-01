@@ -1,0 +1,129 @@
+@startuml UML-CL-03-finance-caisse-achats-events
+title Diagramme de Classes Détaillé — Caisse, Finance, Crédits, Stocks, OCR Fournisseurs & Événements
+skinparam classAttributeIconSize 0
+
+class Invoice <<Entity: public.invoices>> {
+  +id: uuid <<PK>>
+  +order_id: uuid <<FK>>
+  +session_id: uuid <<FK>>
+  +subtotal_ht: numeric(10,2)
+  +tva_amount: numeric(10,2)
+  +discount_amount: numeric(10,2)
+  +total: numeric(10,2)
+  +status: open|paid|cancelled|refunded
+  +billing_type: normal|hospitality|credit
+  +payment_stage: text
+  +payment_split: jsonb
+}
+
+class Payment <<Entity: public.payments>> {
+  +id: uuid <<PK>>
+  +invoice_id: uuid <<FK>>
+  +order_id: uuid <<FK>>
+  +amount: numeric(10,2)
+  +currency: EUR
+  +method: cash|card|online|wallet|hospitality
+  +status: pending|succeeded|failed|refunded
+  +processed_by: uuid <<FK>>
+}
+
+class CustomerCreditAccount <<Entity: customer_credit_accounts>> {
+  +id: uuid <<PK>>
+  +customer_name: text
+  +balance_due: numeric(10,2)
+  +credit_limit: numeric(10,2)
+}
+
+class CashRegisterMovement <<Entity: cash_register_movements>> {
+  +id: uuid <<PK>>
+  +type: cash_out|employee_advance|external_income|urgent_purchase
+  +amount: numeric(10,2)
+  +reason: text
+  +attachment_url: text
+}
+
+class DailyClosing <<Entity: cash_register_closings>> {
+  +id: uuid <<PK>>
+  +closing_date: date
+  +expected_cash: numeric(10,2)
+  +counted_cash: numeric(10,2)
+  +variance: numeric(10,2)
+}
+
+class AuditLog <<Entity: public.audit_logs>> {
+  +id: uuid <<PK>>
+  +user_id: uuid <<FK>>
+  +action: text
+  +entity_type: text
+  +entity_id: text
+  +old_values: jsonb
+  +new_values: jsonb
+  +metadata: jsonb (correlation_id, integrity_sha256)
+}
+
+class Supplier <<Entity: public.suppliers>> {
+  +id: uuid <<PK>>
+  +name: text
+  +contact_email: text
+}
+
+class SupplierInvoice <<Entity: supplier_invoices>> {
+  +id: uuid <<PK>>
+  +supplier_id: uuid <<FK>>
+  +invoice_number: text
+  +total_ttc: numeric(10,2)
+  +extraction_confidence: numeric(4,3)
+  +status: pending_review|validated|rejected
+}
+
+class SupplierInvoiceItem <<Entity: supplier_invoice_items>> {
+  +id: uuid <<PK>>
+  +supplier_invoice_id: uuid <<FK>>
+  +ingredient_id: uuid <<FK>>
+  +raw_label: text
+  +quantity: numeric
+  +unit_price: numeric(10,2)
+}
+
+class Ingredient <<Entity: public.ingredients>> {
+  +id: uuid <<PK>>
+  +name: text
+  +stock_quantity: numeric
+  +min_stock_level: numeric
+  +unit_cost: numeric(10,2)
+}
+
+class Event <<Entity: public.events>> {
+  +id: uuid <<PK>>
+  +title: text
+  +event_date: date
+  +capacity: int
+  +ticket_price: numeric(10,2)
+}
+
+class EventBooking <<Entity: event_bookings>> {
+  +id: uuid <<PK>>
+  +event_id: uuid <<FK>>
+  +seats: int
+  +qr_code_token: text
+  +checked_in_at: timestamptz
+  +status: confirmed|waitlisted|cancelled
+}
+
+class EventRequest <<Entity: event_requests>> {
+  +id: uuid <<PK>>
+  +package_id: uuid <<FK>>
+  +event_date: date
+  +guest_count: int
+  +status: pending|quoted|confirmed|cancelled
+}
+
+Invoice "1" -- "0..*" Payment
+CustomerCreditAccount "1" -- "0..*" Invoice : factures à crédit
+DailyClosing "1" .. "0..*" CashRegisterMovement : consolide
+Invoice "1" .. "0..*" AuditLog : trace SHA-256
+Supplier "1" -- "0..*" SupplierInvoice
+SupplierInvoice "1" *-- "1..*" SupplierInvoiceItem
+Ingredient "0..1" <-- "0..*" SupplierInvoiceItem : matching auto
+Event "1" *-- "0..*" EventBooking
+@enduml

@@ -1,0 +1,1452 @@
+{
+  "pages": [
+    {
+      "file": "app/403/page.tsx",
+      "route": "/403",
+      "isClient": true,
+      "lines": 86,
+      "fetches": [],
+      "roleMentions": []
+    },
+    {
+      "file": "app/account/history/page.tsx",
+      "route": "/account/history",
+      "isClient": true,
+      "lines": 378,
+      "fetches": [],
+      "roleMentions": []
+    },
+    {
+      "file": "app/account/loyalty/page.tsx",
+      "route": "/account/loyalty",
+      "isClient": true,
+      "lines": 370,
+      "fetches": [],
+      "roleMentions": []
+    },
+    {
+      "file": "app/account/notifications/page.tsx",
+      "route": "/account/notifications",
+      "isClient": true,
+      "lines": 295,
+      "fetches": [],
+      "roleMentions": []
+    },
+    {
+      "file": "app/account/page.tsx",
+      "route": "/account",
+      "isClient": true,
+      "lines": 792,
+      "fetches": [],
+      "roleMentions": []
+    },
+    {
+      "file": "app/account/reviews/page.tsx",
+      "route": "/account/reviews",
+      "isClient": true,
+      "lines": 372,
+      "fetches": [],
+      "roleMentions": []
+    },
+    {
+      "file": "app/admin/agents/page.tsx",
+      "route": "/admin/agents",
+      "isClient": true,
+      "lines": 367,
+      "fetches": [
+        "/api/agents/stats?days=${days}",
+        "/api/ai/coordinator"
+      ],
+      "roleMentions": [
+        "ADMIN"
+      ]
+    },
+    {
+      "file": "app/admin/ai/analytics/page.tsx",
+      "route": "/admin/ai/analytics",
+      "isClient": true,
+      "lines": 19,
+      "fetches": [],
+      "roleMentions": [
+        "ADMIN",
+        "STAFF"
+      ]
+    },
+    {
+      "file": "app/admin/ai/anomalies/page.tsx",
+      "route": "/admin/ai/anomalies",
+      "isClient": true,
+      "lines": 291,
+      "fetches": [
+        "/api/ai/anomalies"
+      ],
+      "roleMentions": [
+        "ADMIN",
+        "STAFF"
+      ]
+    },
+    {
+      "file": "app/admin/ai/auto-decisions/page.tsx",
+      "route": "/admin/ai/auto-decisions",
+      "isClient": true,
+      "lines": 18,
+      "fetches": [],
+      "roleMentions": []
+    },
+    {
+      "file": "app/admin/ai/coordinator/page.tsx",
+      "route": "/admin/ai/coordinator",
+      "isClient": true,
+      "lines": 482,
+      "fetches": [
+        "/api/ai/coordinator"
+      ],
+      "roleMentions": [
+        "ADMIN"
+      ]
+    },
+    {
+      "file": "app/admin/ai/customer-journey/page.tsx",
+      "route": "/admin/ai/customer-journey",
+      "isClient": true,
+      "lines": 18,
+      "fetches": [],
+      "roleMentions": []
+    },
+    {
+      "file": "app/admin/ai/event-planner/page.tsx",
+      "route": "/admin/ai/event-planner",
+      "isClient": true,
+      "lines": 649,
+      "fetches": [
+        "/api/ai/event-planner"
+      ],
+      "roleMentions": [
+        "ADMIN",
+        "STAFF"
+      ]
+    },
+    {
+      "file": "app/admin/ai/forecast/page.tsx",
+      "route": "/admin/ai/forecast",
+      "isClient": true,
+      "lines": 444,
+      "fetches": [
+        "/api/ai/forecast?days=${horizonDays}"
+      ],
+      "roleMentions": [
+        "ADMIN",
+        "STAFF"
+      ]
+    },
+    {
+      "file": "app/admin/ai/kitchen/page.tsx",
+      "route": "/admin/ai/kitchen",
+      "isClient": true,
+      "lines": 313,
+      "fetches": [
+        "/api/ai/kitchen"
+      ],
+      "roleMentions": [
+        "ADMIN",
+        "STAFF"
+      ]
+    },
+    {
+      "file": "app/admin/ai/learning/page.tsx",
+      "route": "/admin/ai/learning",
+      "isClient": true,
+      "lines": 18,
+      "fetches": [],
+      "roleMentions": []
+    },
+    {
+      "file": "app/admin/ai/loyalty/page.tsx",
+      "route": "/admin/ai/loyalty",
+      "isClient": true,
+      "lines": 594,
+      "fetches": [
+        "/api/ai/loyalty"
+      ],
+      "roleMentions": [
+        "ADMIN",
+        "STAFF"
+      ]
+    },
+    {
+      "file": "app/admin/ai/marketing/page.tsx",
+      "route": "/admin/ai/marketing",
+      "isClient": true,
+      "lines": 289,
+      "fetches": [
+        "/api/ai/marketing"
+      ],
+      "roleMentions": [
+        "ADMIN",
+        "STAFF"
+      ]
+    },
+    {
+      "file": "app/admin/ai/memory/page.tsx",
+      "route": "/admin/ai/memory",
+      "isClient": true,
+      "lines": 405,
+      "fetches": [],
+      "roleMentions": [
+        "ADMIN",
+        "STAFF"
+      ]
+    },
+    {
+      "file": "app/admin/ai/menu-engineering/page.tsx",
+      "route": "/admin/ai/menu-engineering",
+      "isClient": true,
+      "lines": 18,
+      "fetches": [],
+      "roleMentions": []
+    },
+    {
+      "file": "app/admin/ai/next-gen/page.tsx",
+      "route": "/admin/ai/next-gen",
+      "isClient": true,
+      "lines": 18,
+      "fetches": [],
+      "roleMentions": []
+    },
+    {
+      "file": "app/admin/ai/page.tsx",
+      "route": "/admin/ai",
+      "isClient": true,
+      "lines": 506,
+      "fetches": [
+        "/api/ai/coordinator"
+      ],
+      "roleMentions": [
+        "ADMIN"
+      ]
+    },
+    {
+      "file": "app/admin/ai/pricing/page.tsx",
+      "route": "/admin/ai/pricing",
+      "isClient": true,
+      "lines": 308,
+      "fetches": [
+        "/api/ai/pricing"
+      ],
+      "roleMentions": [
+        "ADMIN",
+        "STAFF"
+      ]
+    },
+    {
+      "file": "app/admin/ai/quality/page.tsx",
+      "route": "/admin/ai/quality",
+      "isClient": true,
+      "lines": 489,
+      "fetches": [
+        "/api/ai/quality"
+      ],
+      "roleMentions": [
+        "ADMIN",
+        "STAFF"
+      ]
+    },
+    {
+      "file": "app/admin/ai/realtime-ops/page.tsx",
+      "route": "/admin/ai/realtime-ops",
+      "isClient": true,
+      "lines": 18,
+      "fetches": [],
+      "roleMentions": []
+    },
+    {
+      "file": "app/admin/ai/recommendations/page.tsx",
+      "route": "/admin/ai/recommendations",
+      "isClient": true,
+      "lines": 388,
+      "fetches": [
+        "/api/ai/recommendations"
+      ],
+      "roleMentions": [
+        "ADMIN",
+        "STAFF"
+      ]
+    },
+    {
+      "file": "app/admin/ai/reservation/page.tsx",
+      "route": "/admin/ai/reservation",
+      "isClient": true,
+      "lines": 416,
+      "fetches": [
+        "/api/ai/reservation"
+      ],
+      "roleMentions": [
+        "ADMIN",
+        "STAFF"
+      ]
+    },
+    {
+      "file": "app/admin/ai/sentiment/page.tsx",
+      "route": "/admin/ai/sentiment",
+      "isClient": true,
+      "lines": 281,
+      "fetches": [
+        "/api/ai/sentiment"
+      ],
+      "roleMentions": [
+        "ADMIN",
+        "STAFF"
+      ]
+    },
+    {
+      "file": "app/admin/ai/stock/page.tsx",
+      "route": "/admin/ai/stock",
+      "isClient": true,
+      "lines": 458,
+      "fetches": [
+        "/api/ai/stock"
+      ],
+      "roleMentions": [
+        "ADMIN",
+        "STAFF"
+      ]
+    },
+    {
+      "file": "app/admin/ai/upsell/page.tsx",
+      "route": "/admin/ai/upsell",
+      "isClient": true,
+      "lines": 18,
+      "fetches": [],
+      "roleMentions": []
+    },
+    {
+      "file": "app/admin/ai/vision/page.tsx",
+      "route": "/admin/ai/vision",
+      "isClient": true,
+      "lines": 464,
+      "fetches": [
+        "/api/ai/vision"
+      ],
+      "roleMentions": [
+        "ADMIN",
+        "STAFF"
+      ]
+    },
+    {
+      "file": "app/admin/audit-log/page.tsx",
+      "route": "/admin/audit-log",
+      "isClient": true,
+      "lines": 447,
+      "fetches": [
+        "/api/admin/audit-logs?${sp.toString()}"
+      ],
+      "roleMentions": [
+        "ADMIN"
+      ]
+    },
+    {
+      "file": "app/admin/bi/page.tsx",
+      "route": "/admin/bi",
+      "isClient": true,
+      "lines": 19,
+      "fetches": [],
+      "roleMentions": [
+        "ADMIN",
+        "STAFF"
+      ]
+    },
+    {
+      "file": "app/admin/cash-sorties/page.tsx",
+      "route": "/admin/cash-sorties",
+      "isClient": true,
+      "lines": 260,
+      "fetches": [
+        "/api/staff/cash-register-movements?expand=users&limit=500&kinds=sortie_caisse,annulation_sortie",
+        "/api/caisse/sortie/annuler"
+      ],
+      "roleMentions": [
+        "ADMIN"
+      ]
+    },
+    {
+      "file": "app/admin/copilot/page.tsx",
+      "route": "/admin/copilot",
+      "isClient": true,
+      "lines": 385,
+      "fetches": [
+        "/api/ai/coordinator",
+        "/api/chatbot"
+      ],
+      "roleMentions": [
+        "ADMIN"
+      ]
+    },
+    {
+      "file": "app/admin/dashboard/page.tsx",
+      "route": "/admin/dashboard",
+      "isClient": false,
+      "lines": 7,
+      "fetches": [],
+      "roleMentions": [
+        "ADMIN"
+      ]
+    },
+    {
+      "file": "app/admin/events/calendar/page.tsx",
+      "route": "/admin/events/calendar",
+      "isClient": true,
+      "lines": 147,
+      "fetches": [
+        "/api/events"
+      ],
+      "roleMentions": [
+        "ADMIN",
+        "STAFF"
+      ]
+    },
+    {
+      "file": "app/admin/events/new/page.tsx",
+      "route": "/admin/events/new",
+      "isClient": true,
+      "lines": 271,
+      "fetches": [
+        "/api/events"
+      ],
+      "roleMentions": [
+        "ADMIN",
+        "STAFF"
+      ]
+    },
+    {
+      "file": "app/admin/events/page.tsx",
+      "route": "/admin/events",
+      "isClient": true,
+      "lines": 124,
+      "fetches": [
+        "/api/events"
+      ],
+      "roleMentions": [
+        "ADMIN",
+        "STAFF"
+      ]
+    },
+    {
+      "file": "app/admin/events/private/page.tsx",
+      "route": "/admin/events/private",
+      "isClient": true,
+      "lines": 976,
+      "fetches": [
+        "/api/admin/private-events?${qs.toString()}",
+        "/api/admin/private-events/upcoming",
+        "/api/admin/private-events/${id}",
+        "/api/admin/private-events/${selectedId}",
+        "/api/events/private/${selectedId}/quotes",
+        "/api/admin/private-events/${selectedId}/preparation-items",
+        "/api/admin/private-events/${rq.id}/preparation-items/${it.id}"
+      ],
+      "roleMentions": [
+        "ADMIN",
+        "SERVER",
+        "CASHIER",
+        "KITCHEN",
+        "BAR",
+        "SHISHA",
+        "DELIVERY"
+      ]
+    },
+    {
+      "file": "app/admin/events/[id]/participants/page.tsx",
+      "route": "/admin/events/[id]/participants",
+      "isClient": true,
+      "lines": 272,
+      "fetches": [
+        "/api/events/tickets?eventId=${encodeURIComponent(id)}",
+        "/api/events/${encodeURIComponent(id)}/waiting-list",
+        "/api/events/tickets/${encodeURIComponent(code)}"
+      ],
+      "roleMentions": [
+        "ADMIN",
+        "STAFF"
+      ]
+    },
+    {
+      "file": "app/admin/events/[id]/scan/page.tsx",
+      "route": "/admin/events/[id]/scan",
+      "isClient": true,
+      "lines": 142,
+      "fetches": [
+        "/api/events/tickets/${encodeURIComponent(code)}"
+      ],
+      "roleMentions": [
+        "ADMIN",
+        "STAFF"
+      ]
+    },
+    {
+      "file": "app/admin/finance/page.tsx",
+      "route": "/admin/finance",
+      "isClient": true,
+      "lines": 543,
+      "fetches": [
+        "/api/expenses/summary?days=${days}",
+        "/api/expenses?limit=50",
+        "/api/expenses"
+      ],
+      "roleMentions": [
+        "ADMIN"
+      ]
+    },
+    {
+      "file": "app/admin/hr/page.tsx",
+      "route": "/admin/hr",
+      "isClient": true,
+      "lines": 557,
+      "fetches": [],
+      "roleMentions": [
+        "ADMIN"
+      ]
+    },
+    {
+      "file": "app/admin/insights/page.tsx",
+      "route": "/admin/insights",
+      "isClient": true,
+      "lines": 170,
+      "fetches": [
+        "/api/admin/ops-insights"
+      ],
+      "roleMentions": [
+        "ADMIN"
+      ]
+    },
+    {
+      "file": "app/admin/inventory/page.tsx",
+      "route": "/admin/inventory",
+      "isClient": true,
+      "lines": 703,
+      "fetches": [
+        "/api/products",
+        "/api/stock/alerts",
+        "/api/stock/adjust",
+        "/api/products/${product.id}"
+      ],
+      "roleMentions": [
+        "ADMIN",
+        "STAFF"
+      ]
+    },
+    {
+      "file": "app/admin/menu/categories/page.tsx",
+      "route": "/admin/menu/categories",
+      "isClient": true,
+      "lines": 340,
+      "fetches": [
+        "/api/admin/catalog",
+        "/api/admin/categories",
+        "/api/admin/categories/${cat.id}",
+        "/api/admin/categories/reorder"
+      ],
+      "roleMentions": [
+        "ADMIN",
+        "STAFF"
+      ]
+    },
+    {
+      "file": "app/admin/menu/extras/page.tsx",
+      "route": "/admin/menu/extras",
+      "isClient": true,
+      "lines": 208,
+      "fetches": [
+        "/api/admin/modifiers",
+        "/api/admin/catalog",
+        "/api/admin/modifiers/${id}"
+      ],
+      "roleMentions": [
+        "ADMIN",
+        "STAFF"
+      ]
+    },
+    {
+      "file": "app/admin/menu/homepage/page.tsx",
+      "route": "/admin/menu/homepage",
+      "isClient": true,
+      "lines": 193,
+      "fetches": [
+        "/api/admin/menu-homepage"
+      ],
+      "roleMentions": [
+        "ADMIN",
+        "STAFF"
+      ]
+    },
+    {
+      "file": "app/admin/menu/page.tsx",
+      "route": "/admin/menu",
+      "isClient": false,
+      "lines": 6,
+      "fetches": [],
+      "roleMentions": []
+    },
+    {
+      "file": "app/admin/menu/products/page.tsx",
+      "route": "/admin/menu/products",
+      "isClient": true,
+      "lines": 707,
+      "fetches": [
+        "/api/admin/catalog",
+        "/api/admin/products/${editing.id}",
+        "/api/admin/products",
+        "/api/admin/product-recommendations/${productId}",
+        "/api/admin/products/reorder",
+        "/api/admin/products/${p.id}/duplicate",
+        "/api/admin/products/${p.id}",
+        "/api/admin/products/${id}"
+      ],
+      "roleMentions": [
+        "KITCHEN",
+        "ADMIN",
+        "STAFF"
+      ]
+    },
+    {
+      "file": "app/admin/menu/recommendations/page.tsx",
+      "route": "/admin/menu/recommendations",
+      "isClient": true,
+      "lines": 119,
+      "fetches": [
+        "/api/admin/catalog",
+        "/api/admin/product-recommendations/${selectedId}"
+      ],
+      "roleMentions": [
+        "ADMIN",
+        "STAFF"
+      ]
+    },
+    {
+      "file": "app/admin/menu/variants/page.tsx",
+      "route": "/admin/menu/variants",
+      "isClient": true,
+      "lines": 156,
+      "fetches": [
+        "/api/admin/variants",
+        "/api/admin/catalog",
+        "/api/admin/variants/${v.id}"
+      ],
+      "roleMentions": [
+        "ADMIN",
+        "STAFF"
+      ]
+    },
+    {
+      "file": "app/admin/offers/page.tsx",
+      "route": "/admin/offers",
+      "isClient": true,
+      "lines": 13,
+      "fetches": [],
+      "roleMentions": [
+        "ADMIN",
+        "STAFF"
+      ]
+    },
+    {
+      "file": "app/admin/ops-hub/page.tsx",
+      "route": "/admin/ops-hub",
+      "isClient": true,
+      "lines": 19,
+      "fetches": [],
+      "roleMentions": [
+        "ADMIN",
+        "STAFF"
+      ]
+    },
+    {
+      "file": "app/admin/page.tsx",
+      "route": "/admin",
+      "isClient": true,
+      "lines": 1149,
+      "fetches": [
+        "/api/orders",
+        "/api/products",
+        "/api/reservations",
+        "/api/events"
+      ],
+      "roleMentions": [
+        "ADMIN"
+      ]
+    },
+    {
+      "file": "app/admin/promotions/page.tsx",
+      "route": "/admin/promotions",
+      "isClient": true,
+      "lines": 13,
+      "fetches": [],
+      "roleMentions": [
+        "ADMIN",
+        "STAFF"
+      ]
+    },
+    {
+      "file": "app/admin/purchases/page.tsx",
+      "route": "/admin/purchases",
+      "isClient": true,
+      "lines": 970,
+      "fetches": [
+        "/api/admin/purchases/recommendations?${params.toString()}",
+        "/api/admin/purchases/reports",
+        "/api/admin/purchases/recommendations/generate",
+        "/api/admin/purchases/recommendations/${id}",
+        "/api/admin/ingredients",
+        "/api/admin/purchases/recommendations"
+      ],
+      "roleMentions": []
+    },
+    {
+      "file": "app/admin/qr/page.tsx",
+      "route": "/admin/qr",
+      "isClient": false,
+      "lines": 6,
+      "fetches": [],
+      "roleMentions": []
+    },
+    {
+      "file": "app/admin/reductions/page.tsx",
+      "route": "/admin/reductions",
+      "isClient": true,
+      "lines": 13,
+      "fetches": [],
+      "roleMentions": [
+        "ADMIN",
+        "STAFF"
+      ]
+    },
+    {
+      "file": "app/admin/reports/page.tsx",
+      "route": "/admin/reports",
+      "isClient": true,
+      "lines": 701,
+      "fetches": [
+        "/api/admin/reports-data?period=${selectedPeriod}",
+        "/api/admin/supplier-stats"
+      ],
+      "roleMentions": []
+    },
+    {
+      "file": "app/admin/settings/page.tsx",
+      "route": "/admin/settings",
+      "isClient": true,
+      "lines": 454,
+      "fetches": [
+        "/api/settings"
+      ],
+      "roleMentions": [
+        "ADMIN"
+      ]
+    },
+    {
+      "file": "app/admin/staff/page.tsx",
+      "route": "/admin/staff",
+      "isClient": true,
+      "lines": 438,
+      "fetches": [
+        "/api/admin/staff"
+      ],
+      "roleMentions": [
+        "ADMIN",
+        "STAFF"
+      ]
+    },
+    {
+      "file": "app/admin/supplier-intelligence/page.tsx",
+      "route": "/admin/supplier-intelligence",
+      "isClient": true,
+      "lines": 95,
+      "fetches": [
+        "/api/admin/supplier-stats"
+      ],
+      "roleMentions": [
+        "ADMIN"
+      ]
+    },
+    {
+      "file": "app/admin/supplier-invoices/page.tsx",
+      "route": "/admin/supplier-invoices",
+      "isClient": true,
+      "lines": 1015,
+      "fetches": [
+        "/api/admin/supplier-invoices",
+        "/api/admin/ingredients",
+        "/api/admin/supplier-invoices/${id}/upload",
+        "/api/admin/supplier-invoices/${inv.id}",
+        "/api/admin/supplier-invoices/${inv.id}/validate"
+      ],
+      "roleMentions": [
+        "ADMIN"
+      ]
+    },
+    {
+      "file": "app/admin/tables-qr/page.tsx",
+      "route": "/admin/tables-qr",
+      "isClient": true,
+      "lines": 746,
+      "fetches": [
+        "/api/admin/restaurant-tables${qs}",
+        "/api/caisse/tables-overview",
+        "/api/admin/restaurant-tables/${editing.id}",
+        "/api/admin/restaurant-tables",
+        "/api/admin/restaurant-tables/${t.id}"
+      ],
+      "roleMentions": [
+        "ADMIN",
+        "STAFF"
+      ]
+    },
+    {
+      "file": "app/admin/taxes/page.tsx",
+      "route": "/admin/taxes",
+      "isClient": true,
+      "lines": 121,
+      "fetches": [
+        "/api/admin/finance-tax-settings"
+      ],
+      "roleMentions": [
+        "ADMIN"
+      ]
+    },
+    {
+      "file": "app/admin/users/page.tsx",
+      "route": "/admin/users",
+      "isClient": true,
+      "lines": 603,
+      "fetches": [
+        "/api/admin/users",
+        "/api/admin/users/${user.id}"
+      ],
+      "roleMentions": [
+        "ADMIN",
+        "SERVER",
+        "KITCHEN",
+        "BAR",
+        "SHISHA",
+        "CASHIER",
+        "DELIVERY",
+        "CLIENT",
+        "STAFF"
+      ]
+    },
+    {
+      "file": "app/auth/confirm/page.tsx",
+      "route": "/auth/confirm",
+      "isClient": true,
+      "lines": 369,
+      "fetches": [],
+      "roleMentions": []
+    },
+    {
+      "file": "app/bar/orders/page.tsx",
+      "route": "/bar/orders",
+      "isClient": true,
+      "lines": 21,
+      "fetches": [],
+      "roleMentions": [
+        "ADMIN",
+        "BAR"
+      ]
+    },
+    {
+      "file": "app/bar/page.tsx",
+      "route": "/bar",
+      "isClient": false,
+      "lines": 6,
+      "fetches": [],
+      "roleMentions": []
+    },
+    {
+      "file": "app/caisse/page.tsx",
+      "route": "/caisse",
+      "isClient": true,
+      "lines": 1110,
+      "fetches": [
+        "/api/caisse/dashboard?date=${encodeURIComponent(date)}",
+        "/api/caisse/tables-overview",
+        "/api/caisse/closing",
+        "/api/caisse/staff-list",
+        "/api/caisse/employee-advance"
+      ],
+      "roleMentions": [
+        "CASHIER",
+        "ADMIN"
+      ]
+    },
+    {
+      "file": "app/cashier/dashboard/page.tsx",
+      "route": "/cashier/dashboard",
+      "isClient": false,
+      "lines": 8,
+      "fetches": [],
+      "roleMentions": [
+        "CASHIER"
+      ]
+    },
+    {
+      "file": "app/delivery/checkout/page.tsx",
+      "route": "/delivery/checkout",
+      "isClient": true,
+      "lines": 563,
+      "fetches": [
+        "/api/invoices",
+        "/api/payments/stripe"
+      ],
+      "roleMentions": []
+    },
+    {
+      "file": "app/delivery/dashboard/page.tsx",
+      "route": "/delivery/dashboard",
+      "isClient": true,
+      "lines": 20,
+      "fetches": [],
+      "roleMentions": [
+        "DELIVERY",
+        "ADMIN"
+      ]
+    },
+    {
+      "file": "app/delivery/orders/page.tsx",
+      "route": "/delivery/orders",
+      "isClient": true,
+      "lines": 225,
+      "fetches": [],
+      "roleMentions": []
+    },
+    {
+      "file": "app/delivery/page.tsx",
+      "route": "/delivery",
+      "isClient": true,
+      "lines": 846,
+      "fetches": [],
+      "roleMentions": []
+    },
+    {
+      "file": "app/delivery/track/[orderId]/page.tsx",
+      "route": "/delivery/track/[orderId]",
+      "isClient": true,
+      "lines": 505,
+      "fetches": [
+        "/api/payments/stripe"
+      ],
+      "roleMentions": []
+    },
+    {
+      "file": "app/driver/page.tsx",
+      "route": "/driver",
+      "isClient": true,
+      "lines": 23,
+      "fetches": [],
+      "roleMentions": []
+    },
+    {
+      "file": "app/driver/[orderId]/page.tsx",
+      "route": "/driver/[orderId]",
+      "isClient": true,
+      "lines": 471,
+      "fetches": [],
+      "roleMentions": []
+    },
+    {
+      "file": "app/events/create/page.tsx",
+      "route": "/events/create",
+      "isClient": true,
+      "lines": 259,
+      "fetches": [],
+      "roleMentions": []
+    },
+    {
+      "file": "app/events/page.tsx",
+      "route": "/events",
+      "isClient": true,
+      "lines": 370,
+      "fetches": [
+        "/api/events"
+      ],
+      "roleMentions": []
+    },
+    {
+      "file": "app/events/tickets/[code]/page.tsx",
+      "route": "/events/tickets/[code]",
+      "isClient": true,
+      "lines": 142,
+      "fetches": [
+        "/api/events/tickets/${encodeURIComponent(code)}"
+      ],
+      "roleMentions": []
+    },
+    {
+      "file": "app/events/[eventId]/book/page.tsx",
+      "route": "/events/[eventId]/book",
+      "isClient": true,
+      "lines": 364,
+      "fetches": [
+        "/api/events/${id}",
+        "/api/event-reservations"
+      ],
+      "roleMentions": []
+    },
+    {
+      "file": "app/events/[eventId]/participate/page.tsx",
+      "route": "/events/[eventId]/participate",
+      "isClient": true,
+      "lines": 459,
+      "fetches": [
+        "/api/events/${id}",
+        "/api/events/${id}/waiting-list",
+        "/api/events/tickets",
+        "/api/events/${event.id}/payment"
+      ],
+      "roleMentions": []
+    },
+    {
+      "file": "app/kitchen/orders/page.tsx",
+      "route": "/kitchen/orders",
+      "isClient": true,
+      "lines": 21,
+      "fetches": [],
+      "roleMentions": [
+        "ADMIN",
+        "KITCHEN"
+      ]
+    },
+    {
+      "file": "app/kitchen/page.tsx",
+      "route": "/kitchen",
+      "isClient": false,
+      "lines": 6,
+      "fetches": [],
+      "roleMentions": []
+    },
+    {
+      "file": "app/login/page.tsx",
+      "route": "/login",
+      "isClient": true,
+      "lines": 795,
+      "fetches": [],
+      "roleMentions": [
+        "CLIENT"
+      ]
+    },
+    {
+      "file": "app/menu/page.tsx",
+      "route": "/menu",
+      "isClient": true,
+      "lines": 8,
+      "fetches": [],
+      "roleMentions": []
+    },
+    {
+      "file": "app/page.tsx",
+      "route": "/",
+      "isClient": true,
+      "lines": 2022,
+      "fetches": [],
+      "roleMentions": []
+    },
+    {
+      "file": "app/pos/page.tsx",
+      "route": "/pos",
+      "isClient": true,
+      "lines": 460,
+      "fetches": [
+        "/api/orders/walk-in"
+      ],
+      "roleMentions": [
+        "ADMIN",
+        "CASHIER"
+      ]
+    },
+    {
+      "file": "app/pos/tables/page.tsx",
+      "route": "/pos/tables",
+      "isClient": true,
+      "lines": 398,
+      "fetches": [
+        "/api/caisse/mark-table-cleaned"
+      ],
+      "roleMentions": [
+        "ADMIN",
+        "CASHIER"
+      ]
+    },
+    {
+      "file": "app/reservation/my-reservations/page.tsx",
+      "route": "/reservation/my-reservations",
+      "isClient": true,
+      "lines": 560,
+      "fetches": [
+        "/api/reservations",
+        "/api/event-reservations"
+      ],
+      "roleMentions": []
+    },
+    {
+      "file": "app/reservation/page.tsx",
+      "route": "/reservation",
+      "isClient": true,
+      "lines": 8,
+      "fetches": [],
+      "roleMentions": []
+    },
+    {
+      "file": "app/server/page.tsx",
+      "route": "/server",
+      "isClient": false,
+      "lines": 6,
+      "fetches": [],
+      "roleMentions": []
+    },
+    {
+      "file": "app/server/tables/page.tsx",
+      "route": "/server/tables",
+      "isClient": true,
+      "lines": 16,
+      "fetches": [],
+      "roleMentions": [
+        "ADMIN",
+        "SERVER"
+      ]
+    },
+    {
+      "file": "app/server/walk-in/page.tsx",
+      "route": "/server/walk-in",
+      "isClient": true,
+      "lines": 419,
+      "fetches": [
+        "/api/orders/walk-in"
+      ],
+      "roleMentions": [
+        "CASHIER",
+        "ADMIN",
+        "SERVER"
+      ]
+    },
+    {
+      "file": "app/server/[tableId]/menu/page.tsx",
+      "route": "/server/[tableId]/menu",
+      "isClient": false,
+      "lines": 28,
+      "fetches": [],
+      "roleMentions": []
+    },
+    {
+      "file": "app/server/[tableId]/menu/[category]/page.tsx",
+      "route": "/server/[tableId]/menu/[category]",
+      "isClient": true,
+      "lines": 219,
+      "fetches": [],
+      "roleMentions": []
+    },
+    {
+      "file": "app/server/[tableId]/page.tsx",
+      "route": "/server/[tableId]",
+      "isClient": true,
+      "lines": 579,
+      "fetches": [
+        "/api/caisse/mark-table-cleaned"
+      ],
+      "roleMentions": [
+        "ADMIN",
+        "CASHIER",
+        "SERVER"
+      ]
+    },
+    {
+      "file": "app/shisha/orders/page.tsx",
+      "route": "/shisha/orders",
+      "isClient": true,
+      "lines": 21,
+      "fetches": [],
+      "roleMentions": [
+        "ADMIN",
+        "SHISHA"
+      ]
+    },
+    {
+      "file": "app/shisha/page.tsx",
+      "route": "/shisha",
+      "isClient": false,
+      "lines": 6,
+      "fetches": [],
+      "roleMentions": []
+    },
+    {
+      "file": "app/signup/page.tsx",
+      "route": "/signup",
+      "isClient": true,
+      "lines": 294,
+      "fetches": [],
+      "roleMentions": [
+        "CLIENT"
+      ]
+    },
+    {
+      "file": "app/table/[tableId]/bill/page.tsx",
+      "route": "/table/[tableId]/bill",
+      "isClient": true,
+      "lines": 183,
+      "fetches": [],
+      "roleMentions": []
+    },
+    {
+      "file": "app/table/[tableId]/menu/page.tsx",
+      "route": "/table/[tableId]/menu",
+      "isClient": true,
+      "lines": 8,
+      "fetches": [],
+      "roleMentions": []
+    },
+    {
+      "file": "app/table/[tableId]/menu/[category]/page.tsx",
+      "route": "/table/[tableId]/menu/[category]",
+      "isClient": true,
+      "lines": 141,
+      "fetches": [],
+      "roleMentions": []
+    },
+    {
+      "file": "app/table/[tableId]/order/page.tsx",
+      "route": "/table/[tableId]/order",
+      "isClient": true,
+      "lines": 245,
+      "fetches": [
+        "/api/orders/${orderId}"
+      ],
+      "roleMentions": []
+    },
+    {
+      "file": "app/table/[tableId]/page.tsx",
+      "route": "/table/[tableId]",
+      "isClient": true,
+      "lines": 408,
+      "fetches": [],
+      "roleMentions": []
+    }
+  ],
+  "layouts": [
+    "app/account/layout.tsx",
+    "app/admin/layout.tsx",
+    "app/admin/menu/layout.tsx",
+    "app/delivery/layout.tsx",
+    "app/events/layout.tsx",
+    "app/layout.tsx",
+    "app/login/layout.tsx",
+    "app/menu/layout.tsx",
+    "app/reservation/layout.tsx",
+    "app/server/[tableId]/menu/layout.tsx",
+    "app/table/layout.tsx",
+    "app/table/[tableId]/menu/layout.tsx"
+  ],
+  "components": [
+    "components/account/AccountAIConcierge.tsx",
+    "components/account/AccountDashboardOverview.tsx",
+    "components/account/client-portal-panels.tsx",
+    "components/account/ClientPortalMenuEmbed.tsx",
+    "components/account/PortalLoyaltyPanel.tsx",
+    "components/account/PortalNotificationsPanel.tsx",
+    "components/account/PortalProfileForm.tsx",
+    "components/admin/admin-portal-context.tsx",
+    "components/admin/admin-portal-nav.tsx",
+    "components/admin/AdminImageUpload.tsx",
+    "components/admin/AdminPortalShell.tsx",
+    "components/admin/ai/InsightAgentDashboards.tsx",
+    "components/admin/ai/TechnicalPayloadCollapsible.tsx",
+    "components/admin/AIInsightPage.tsx",
+    "components/admin/AuditLogDetailModal.tsx",
+    "components/admin/bi/BiStudioDashboard.tsx",
+    "components/admin/ClientPreviewDialog.tsx",
+    "components/admin/menu/AdminConfirmDialog.tsx",
+    "components/admin/menu/AdminDragReorderList.tsx",
+    "components/admin/menu/AdminFormModalShell.tsx",
+    "components/admin/menu/AdminMenuSectionHeader.tsx",
+    "components/admin/menu/CategoryFormModal.tsx",
+    "components/admin/menu/MenuAdminShell.tsx",
+    "components/admin/menu/ProductAttributePicker.tsx",
+    "components/admin/menu/ProductFormExtrasPanel.tsx",
+    "components/admin/menu/ProductFormModal.tsx",
+    "components/admin/menu/ProductFormRecipePanel.tsx",
+    "components/admin/menu/ProductFormVariantsPanel.tsx",
+    "components/admin/ops/FiscalCompliancePanel.tsx",
+    "components/admin/ops/OpsHubDashboard.tsx",
+    "components/admin/ProductMenuImageUpload.tsx",
+    "components/admin/promotions/PromotionsAdminModule.tsx",
+    "components/admin/TablesQrPrintCenter.tsx",
+    "components/ai/AIAgentBadge.tsx",
+    "components/auth/auth-form-primitives.tsx",
+    "components/auth/RequireAuth.tsx",
+    "components/caisse/CaisseEventTicketsPanel.tsx",
+    "components/caisse/CaisseFloorPlan.tsx",
+    "components/caisse/CaisseInvoicesPanel.tsx",
+    "components/caisse/CaisseMovementAttachmentUploader.tsx",
+    "components/caisse/CaisseTableSessionPanel.tsx",
+    "components/caisse/CashRegisterMovementForm.tsx",
+    "components/caisse/ClientCreditsPanel.tsx",
+    "components/caisse/CreditInvoiceDialog.tsx",
+    "components/caisse/DailyRevenueDashboard.tsx",
+    "components/caisse/ExternalIncomePanel.tsx",
+    "components/caisse/SortieCaisseDialog.tsx",
+    "components/caisse/SortiesJourTable.tsx",
+    "components/caisse/TablesToCashList.tsx",
+    "components/chat/ChatWidget.tsx",
+    "components/delivery/DriverDashboardView.tsx",
+    "components/events/EventsBrowsePanel.tsx",
+    "components/floor-plan/ServiceRequestIndicators.tsx",
+    "components/floor-plan/TableCleaningPanel.tsx",
+    "components/i18n/FloatingLanguagePill.tsx",
+    "components/maps/DeliveryMap.tsx",
+    "components/maps/DeliveryMapDynamic.tsx",
+    "components/menu/DigitalMenuExperience.tsx",
+    "components/menu/HighlightText.tsx",
+    "components/menu/MenuProductImage.tsx",
+    "components/menu/MenuStructuredData.tsx",
+    "components/menu/MenuSubcategoryHeader.tsx",
+    "components/menu/ProductAttributeBadges.tsx",
+    "components/menu/ProductCustomizationModal.tsx",
+    "components/menu/public/MenuAttributeFilterChips.tsx",
+    "components/menu/public/PublicMenuAdvancedFiltersSheet.tsx",
+    "components/menu/public/PublicMenuExperience.tsx",
+    "components/menu/public/PublicMenuPage.tsx",
+    "components/menu/qr/QrAttributeFilterChips.tsx",
+    "components/menu/qr/QrCategoryChips.tsx",
+    "components/menu/qr/QrHorizontalScrollRow.tsx",
+    "components/menu/qr/QrMenuCartSheet.tsx",
+    "components/menu/qr/QrMenuCategoryCards.tsx",
+    "components/menu/qr/QrMenuCategoryNav.tsx",
+    "components/menu/qr/QrMenuEmptyState.tsx",
+    "components/menu/qr/QrMenuFeaturedHub.tsx",
+    "components/menu/qr/QrMenuFeaturedStrip.tsx",
+    "components/menu/qr/QrMenuHero.tsx",
+    "components/menu/qr/QrMenuLayout.tsx",
+    "components/menu/qr/QrMenuProductCard.tsx",
+    "components/menu/qr/QrMenuPromoBanners.tsx",
+    "components/menu/qr/QrMenuQuickSections.tsx",
+    "components/menu/qr/QrMenuSearch.tsx",
+    "components/menu/qr/QrMenuSearchOverlay.tsx",
+    "components/menu/qr/QrMenuStickyNav.tsx",
+    "components/menu/qr/QrProductDetailSheet.tsx",
+    "components/menu/qr/QrTableMenuPage.tsx",
+    "components/menu/qr/QrTableMenuProductCell.tsx",
+    "components/menu/qr/QrTableMenuProductGrid.tsx",
+    "components/menu/qr/QrTableMenuProvider.tsx",
+    "components/menu/qr/QrTableMenuShell.tsx",
+    "components/menu/staff/StaffTableMenuProvider.tsx",
+    "components/menu/staff/StaffVisualProductGrid.tsx",
+    "components/menu/StaffMenuPicker.tsx",
+    "components/orders/OrderItemOptions.tsx",
+    "components/orders/OrderProductName.tsx",
+    "components/providers.tsx",
+    "components/purchases/UrgentPurchasesPanel.tsx",
+    "components/realtime/RealtimeIndicator.tsx",
+    "components/realtime/RealtimeSyncProvider.tsx",
+    "components/reservation/ReservationBookingFlow.tsx",
+    "components/server/ServerFloorPlan.tsx",
+    "components/server/SplitBillDialog.tsx",
+    "components/site/AccountSubLayout.tsx",
+    "components/site/AdminPageFrame.tsx",
+    "components/site/AICopilot.tsx",
+    "components/site/BloudanLogoMark.tsx",
+    "components/site/CartAbandonNudge.tsx",
+    "components/site/DeliveryPromoStrip.tsx",
+    "components/site/EmptyState.tsx",
+    "components/site/InvoicePDF.tsx",
+    "components/site/LanguageSwitcher.tsx",
+    "components/site/MenuCardSkeleton.tsx",
+    "components/site/MobileBottomNav.tsx",
+    "components/site/MobileCartBar.tsx",
+    "components/site/NotificationCenter.tsx",
+    "components/site/OrderTypeSelector.tsx",
+    "components/site/PageHero.tsx",
+    "components/site/PageShell.tsx",
+    "components/site/PageSkeleton.tsx",
+    "components/site/PremiumBackdrop.tsx",
+    "components/site/PromoBanner.tsx",
+    "components/site/PublicHeader.tsx",
+    "components/site/ScrollToTop.tsx",
+    "components/site/SiteFooter.tsx",
+    "components/site/SiteHeader.tsx",
+    "components/site/SmartRecommendations.tsx",
+    "components/site/ThemeToggle.tsx",
+    "components/stations/ItemRefuseDialog.tsx",
+    "components/stations/StationAvailabilityControl.tsx",
+    "components/stations/StationBoard.tsx",
+    "components/stations/StationBoardToast.tsx",
+    "components/stations/StationStatusBanner.tsx",
+    "components/supabase-auth-url-listener.tsx",
+    "components/table/OrderServiceActions.tsx",
+    "components/theme-provider.tsx",
+    "components/ui/accordion.tsx",
+    "components/ui/alert-dialog.tsx",
+    "components/ui/alert.tsx",
+    "components/ui/AnimatedCounter.tsx",
+    "components/ui/aspect-ratio.tsx",
+    "components/ui/avatar.tsx",
+    "components/ui/badge.tsx",
+    "components/ui/breadcrumb.tsx",
+    "components/ui/button-group.tsx",
+    "components/ui/button.tsx",
+    "components/ui/calendar.tsx",
+    "components/ui/card.tsx",
+    "components/ui/carousel.tsx",
+    "components/ui/chart.tsx",
+    "components/ui/checkbox.tsx",
+    "components/ui/collapsible.tsx",
+    "components/ui/command.tsx",
+    "components/ui/context-menu.tsx",
+    "components/ui/dialog.tsx",
+    "components/ui/drawer.tsx",
+    "components/ui/dropdown-menu.tsx",
+    "components/ui/empty.tsx",
+    "components/ui/field.tsx",
+    "components/ui/form.tsx",
+    "components/ui/hover-card.tsx",
+    "components/ui/input-group.tsx",
+    "components/ui/input-otp.tsx",
+    "components/ui/input.tsx",
+    "components/ui/item.tsx",
+    "components/ui/kbd.tsx",
+    "components/ui/label.tsx",
+    "components/ui/menubar.tsx",
+    "components/ui/motion-primitives.tsx",
+    "components/ui/navigation-menu.tsx",
+    "components/ui/pagination.tsx",
+    "components/ui/popover.tsx",
+    "components/ui/premium.tsx",
+    "components/ui/progress.tsx",
+    "components/ui/radio-group.tsx",
+    "components/ui/resizable.tsx",
+    "components/ui/Reveal.tsx",
+    "components/ui/scroll-area.tsx",
+    "components/ui/select.tsx",
+    "components/ui/separator.tsx",
+    "components/ui/sheet.tsx",
+    "components/ui/sidebar.tsx",
+    "components/ui/skeleton.tsx",
+    "components/ui/slider.tsx",
+    "components/ui/sonner.tsx",
+    "components/ui/spinner.tsx",
+    "components/ui/switch.tsx",
+    "components/ui/table.tsx",
+    "components/ui/tabs.tsx",
+    "components/ui/textarea.tsx",
+    "components/ui/toast.tsx",
+    "components/ui/toaster.tsx",
+    "components/ui/toggle-group.tsx",
+    "components/ui/toggle.tsx",
+    "components/ui/tooltip.tsx",
+    "components/ui/use-mobile.tsx",
+    "components/ui/use-toast.ts",
+    "components/workspace/StaffWorkspaceShell.tsx"
+  ],
+  "hooks": [
+    "hooks/use-mobile.ts",
+    "hooks/use-toast.ts"
+  ],
+  "contexts": [
+    "contexts/MenuCartContext.tsx"
+  ],
+  "stores": []
+}

@@ -1,0 +1,23 @@
+@startuml
+title Cas d'utilisation — Production multi-stations KDS
+left to right direction
+actor "Préparateur KDS" as kds
+actor "Cuisine" as kit
+actor "Bar" as bar
+actor "Chicha" as shi
+kit --|> kds
+bar --|> kds
+shi --|> kds
+rectangle "Jannat Bloudan End-to-End — KDS Multi-Stations" {
+  usecase "Consulter la file filtrée\nde sa station" as u1
+  usecase "Accepter et faire progresser\nl'état d'un article" as u2
+  usecase "Imprimer un bon\nbilingue FR/AR" as u3
+  usecase "Refuser un article indisponible\n& proposer un remplacement" as u4
+  usecase "Piloter la disponibilité\nopérationnelle de la station" as u5
+}
+kds -- u1
+kds -- u2
+kds -- u4
+kds -- u5
+u2 ..> u3 : «extend»
+@enduml

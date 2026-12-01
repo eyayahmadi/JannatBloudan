@@ -1,0 +1,123 @@
+@startuml UML-CL-02-catalogue-commandes-kds
+title Diagramme de Classes Détaillé — Utilisateurs, Catalogue, Tables, Commandes, KDS & Livraison
+skinparam classAttributeIconSize 0
+
+class User <<Entity: public.users>> {
+  +id: uuid <<PK>>
+  +email: text
+  +full_name: text
+  +phone: text
+  +role: AppRole
+  +loyalty_points: int
+}
+
+class Category <<Entity: public.categories>> {
+  +id: uuid <<PK>>
+  +slug: text
+  +name: text
+  +name_fr / name_de / name_ar: text
+  +display_order: int
+  +station_default: text
+}
+
+class Product <<Entity: public.products>> {
+  +id: uuid <<PK>>
+  +category_id: uuid <<FK>>
+  +name: text
+  +name_fr / name_de / name_ar: text
+  +price: numeric(10,2)
+  +stock_quantity: int
+  +station: KITCHEN|BAR|SHISHA
+  +is_available: boolean
+  +is_popular: boolean
+}
+
+class ProductOptionGroup <<Entity: product_option_groups>> {
+  +id: uuid <<PK>>
+  +product_id: uuid <<FK>>
+  +name: text
+  +is_required: boolean
+  +max_selections: int
+}
+
+class ProductOption <<Entity: product_options>> {
+  +id: uuid <<PK>>
+  +group_id: uuid <<FK>>
+  +name: text
+  +price_delta: numeric(10,2)
+}
+
+class RestaurantTable <<Entity: restaurant_tables>> {
+  +id: uuid <<PK>>
+  +table_number: text
+  +capacity: int
+  +zone: text
+  +status: free|occupied|needs_cleaning|reserved
+  +qr_token: text
+}
+
+class TableSession <<Entity: table_sessions>> {
+  +id: uuid <<PK>>
+  +table_id: uuid <<FK>>
+  +status: open|billing|closed
+  +paid: boolean
+  +opened_at: timestamptz
+  +closed_at: timestamptz
+}
+
+class GuestSession <<Entity: guest_sessions>> {
+  +id: uuid <<PK>>
+  +table_session_id: uuid <<FK>>
+  +guest_label: text
+}
+
+class Order <<Entity: public.orders>> {
+  +id: uuid <<PK>>
+  +user_id: uuid <<FK>>
+  +table_id: uuid <<FK>>
+  +session_id: uuid <<FK>>
+  +channel: qr|server|pos|walk_in|delivery|web
+  +status: pending|confirmed|preparing|ready|served|delivered|cancelled
+  +total: numeric(10,2)
+  +notes: text
+}
+
+class OrderItem <<Entity: public.order_items>> {
+  +id: uuid <<PK>>
+  +order_id: uuid <<FK>>
+  +product_id: uuid <<FK>>
+  +quantity: int
+  +unit_price: numeric(10,2)
+  +selected_options: jsonb
+  +station: KITCHEN|BAR|SHISHA
+  +station_status: new|accepted|preparing|ready|served|refused
+}
+
+class Delivery <<Entity: public.deliveries>> {
+  +id: uuid <<PK>>
+  +order_id: uuid <<FK>>
+  +driver_id: uuid <<FK>>
+  +address: text
+  +lat / lng: double
+  +status: pending|assigned|picked_up|on_the_way|delivered
+}
+
+class StationConfig <<Entity: station_availability>> {
+  +station: KITCHEN|BAR|SHISHA <<PK>>
+  +is_open: boolean
+  +updated_at: timestamptz
+}
+
+Category "1" *-- "0..*" Product
+Product "1" *-- "0..*" ProductOptionGroup
+ProductOptionGroup "1" *-- "1..*" ProductOption
+RestaurantTable "1" -- "0..*" TableSession
+TableSession "1" *-- "0..*" GuestSession
+TableSession "0..1" -- "0..*" Order
+User "0..1" -- "0..*" Order
+Order "1" *-- "1..*" OrderItem
+Product "0..1" <-- "0..*" OrderItem
+Order "1" -- "0..1" Delivery
+User "0..1" -- "0..*" Delivery : driver
+StationConfig "1" .. "0..*" OrderItem : route par station
+@enduml

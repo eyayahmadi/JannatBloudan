@@ -1,0 +1,48 @@
+@startuml UML-UC-02-client-qr-livraison
+title Cas d'Utilisation Détaillé — Parcours Client (Public, QR Table, Livraison, Réservations & IA)
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Visiteur / Client QR" as VIS
+actor "Client Authentifié (CLIENT)" as CLI
+actor "Stripe Checkout / PaymentIntent" as STRIPE <<system>>
+actor "OpenAI / RAG pgvector" as LLM <<system>>
+
+CLI --|> VIS
+
+rectangle "Domaine Client & Omnicanal" {
+  usecase "Basculer langue (FR/EN/DE/AR + RTL)" as UC1
+  usecase "Rechercher & filtrer menu live (no-store)" as UC2
+  usecase "Scanner QR Code de table (/table/[id]/menu)" as UC3
+  usecase "Personnaliser variantes, cuisson & suppléments" as UC4
+  usecase "Soumettre commande QR table" as UC5
+  usecase "Suivre avancement commande temps réel" as UC6
+  usecase "Appeler serveur ou demander l'addition" as UC7
+  usecase "Commander en livraison (/delivery)" as UC8
+  usecase "Payer en ligne en EUR (Stripe)" as UC9
+  usecase "Suivre livreur sur carte Leaflet GPS" as UC10
+  usecase "Réserver table ou billet événement (+ liste attente)" as UC11
+  usecase "Soumettre demande événement privé" as UC12
+  usecase "Consulter fidélité, historique & déposer avis" as UC13
+  usecase "Poser question au Chatbot Client (AgentOps)" as UC14
+}
+
+VIS --> UC1
+VIS --> UC2
+VIS --> UC3
+VIS --> UC5
+VIS --> UC6
+VIS --> UC7
+VIS --> UC11
+VIS --> UC12
+VIS --> UC14
+CLI --> UC8
+CLI --> UC10
+CLI --> UC13
+
+UC5 ..> UC3 : <<include>>
+UC5 ..> UC4 : <<extend>>
+UC8 ..> UC9 : <<include>>
+UC9 --> STRIPE
+UC14 --> LLM
+@enduml

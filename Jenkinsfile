@@ -58,15 +58,19 @@ pipeline {
       }
     }
 
-    stage('4. DevSecOps Security & Dependency Gate') {
+    stage('4. DevSecOps Security, Financial Integrity & SBOM Gate') {
       steps {
         script {
           if (isUnix()) {
             sh 'npm run test:devsecops'
+            sh 'npm run test:financial'
             sh 'npm run test:security'
+            sh 'npm run security:sbom'
           } else {
             bat 'npm run test:devsecops'
+            bat 'npm run test:financial'
             bat 'npm run test:security'
+            bat 'npm run security:sbom'
           }
         }
       }

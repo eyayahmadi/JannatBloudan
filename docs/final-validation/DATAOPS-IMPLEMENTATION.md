@@ -1,48 +1,50 @@
-# Implémentation DataOps, Lignage & Gouvernance des Données — Jannat Bloudan
+# Implémentation DataOps, Lignage & Diagnostic Supabase — Jannat Bloudan
 
-## 1. Enjeu Business Intelligence
+## 1. Architecture DataOps & Lignage (`v2.1.0`)
 
-Dans un système d'information de restauration combinant ERP transactionnel, caisse, commandes QR et pilotage IA, la fiabilité des indicateurs BI et des modèles prédictifs dépend directement de la qualité, de la traçabilité et de la cohérence financière des données en amont. La couche **DataOps** industrialise le flux **ERP → Nettoyage/Réconciliation → Feature Store → BI / ML / Agents IA**.
+La couche DataOps structure le flux complet **ERP PostgreSQL → Validation/Réconciliation (lecture seule) → Feature Store / BI Studio → Modèles ML & Agents IA** sans jamais modifier automatiquement les données comptables de production :
 
----
-
-## 2. Architecture DataOps implémentée
-
-### 2.1 Catalogue de métadonnées v2.0.0
-Le fichier [`infrastructure/dataops/pipeline.config.json`](file:///c:/Users/MSI/Downloads/pfe-main/pfe-main/infrastructure/dataops/pipeline.config.json) recense en version `2.0.0` (sans aucun secret) :
-- **9 sources ERP/RAG** (`orders`, `order_items`, `payments`, `products`, `categories`, `reservations`, `reviews`, `audit_logs`, `client_memory`) avec classification PII (`none`, `low`, `medium`, `high`) et SLA de fraîcheur.
-- Le pipeline vectoriel RAG (`scripts/ingest-embeddings.mjs`, modèle `text-embedding-3-small`, 1536 dimensions, table `client_memory_embeddings`, RPC `match_client_memory`).
-- Les 5 composants modèles/IA enregistrés (`sales-forecast-seasonal-ols`, `anomaly-zscore-detector`, `embeddings-openai`, `ocr-supplier`, `chatbot-llm`).
-
-### 2.2 Graphe de lignage et gouvernance (`lib/dataops/lineage.ts`)
-Le module [`lib/dataops/lineage.ts`](file:///c:/Users/MSI/Downloads/pfe-main/pfe-main/lib/dataops/lineage.ts) formalise un graphe orienté de **14 nœuds** et **13 arcs** répartis en 4 couches :
-1. **`erp_source` (8 tables)** : `orders`, `order_items`, `payments`, `products`, `categories`, `reservations`, `reviews`, `audit_logs`.
-2. **`dataops_transform` (2 pipelines)** : nettoyage/déduplication/réconciliation financière + ingestion vectorielle `pgvector`.
-3. **`bi_feature_store` (2 entrepôts logiques)** : moteur BI Studio (`lib/bi/bi-engine.ts`) et Feature Store 4D (`lib/ops/devops-dataops-mlops.ts`).
-4. **`ml_agent_consumer` (2 consommateurs)** : modèle de prévision des ventes (`lib/ml/sales-forecast-model.ts`) et coordinateur multi-agents/copilote.
-
-Chaque nœud documente : son niveau de sensibilité PII, sa politique d'accès RBAC/RLS, son SLA de fraîcheur et son propriétaire fonctionnel.
-
-### 2.3 Transformations déterministes & réconciliation financière
-Le pipeline `runDataOpsLineagePipeline()` exécute 4 contrôles automatisés :
-- **`deduplicateById()`** : déduplication idempotente sur l'identifiant métier avec comptage exact des doublons éliminés.
-- **`cleanAndValidateOrders()`** : rejet des commandes sans identifiant, à montant négatif/non fini ou horodatage invalide, et normalisation des statuts.
-- **`reconcileOrdersVsPayments()`** : rapprochement financier entre commandes actives (hors `cancelled`/`void`/`refunded`) et encaissements effectifs (paiements fractionnés agrégés par `order_id`, tolérance d'arrondi `±0,02 €`), détection des paiements orphelins et calcul du taux de rapprochement (`matchRatePct`) et statut (`OK`, `WARNING`, `CRITICAL`).
-- **Empreinte cryptographique (`datasetFingerprint`)** : empreinte SHA-256 tronquée à 16 caractères garantissant la reproductibilité exacte d'un jeu de données entre deux exécutions.
-
-### 2.4 Qualité 4D & Feature Store temps réel
-En complément, [`lib/ops/devops-dataops-mlops.ts`](file:///c:/Users/MSI/Downloads/pfe-main/pfe-main/lib/ops/devops-dataops-mlops.ts) calcule via `/api/admin/ops-hub` :
-- Les 4 dimensions de qualité : **Complétude**, **Unicité**, **Validité** et **Fraîcheur** (score global /100, note A–F et liste d'actions correctives).
-- Les features normalisées consommées par les agents IA (vélocité horaire, panier moyen, indice de risque de rupture stock, score d'anomalie Z-score).
+- **Catalogue de métadonnées** : [`infrastructure/dataops/pipeline.config.json`](file:///c:/Users/MSI/Downloads/pfe-main/pfe-main/infrastructure/dataops/pipeline.config.json) (9 sources ERP/RAG, PII, SLA fraîcheur, modèles ML et observabilité).
+- **Graphe de lignage formel** : [`lib/dataops/lineage.ts`](file:///c:/Users/MSI/Downloads/pfe-main/pfe-main/lib/dataops/lineage.ts) — **14 nœuds** et **13 arcs** couvrant `orders`, `order_items`, `payments`, `products`, `categories`, `reservations`, `reviews`, `audit_logs`, transformations, BI Studio, Feature Store, MLOps Forecast et Multi-Agents.
+- **Exécuteur auditable en lecture seule** : [`scripts/run-dataops-audit.mjs`](file:///c:/Users/MSI/Downloads/pfe-main/pfe-main/scripts/run-dataops-audit.mjs) (`npm run dataops:audit`), produisant l'artefact réel [`docs/reports/dataops-execution-report.json`](file:///c:/Users/MSI/Downloads/pfe-main/pfe-main/docs/reports/dataops-execution-report.json).
 
 ---
 
-## 3. Validation automatisée (`npm run test:dataops`)
+## 2. Diagnostic précis de la connectivité Supabase (`ENOTFOUND`)
 
-La suite [`scripts/test-dataops-pipeline.mjs`](file:///c:/Users/MSI/Downloads/pfe-main/pfe-main/scripts/test-dataops-pipeline.mjs) valide **6 scénarios en 164 ms (6/6 PASS)** :
-1. Intégrité référentielle complète du graphe de lignage (tous les arcs pointent vers des nœuds existants).
-2. Conformité du catalogue `infrastructure/dataops/pipeline.config.json` v2.0.0.
-3. Déduplication idempotente par identifiant.
-4. Rejet des montants négatifs et horodatages malformés.
-5. Réconciliation financière commandes/paiements (cas sain 100 % et détection critique d'écart + paiement orphelin).
-6. Déterminisme de l'empreinte SHA-256 de bout en bout.
+Exécuté en lecture seule via [`scripts/diagnose-supabase.mjs`](file:///c:/Users/MSI/Downloads/pfe-main/pfe-main/scripts/diagnose-supabase.mjs), `Resolve-DnsName` (Windows) et `npm.cmd run db:test-connection` (aucun secret affiché) :
+
+| Élément diagnostiqué | Observation exacte | Interprétation technique |
+|---|---|---|
+| Variables `.env.local` | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_DB_PASSWORD`, `DATABASE_URL` toutes **présentes** | Configuration locale complète côté structure |
+| Type de connexion PostgreSQL | `DATABASE_URL` utilise **déjà** le **Session Pooler IPv4** (`aws-1-eu-west-1.pooler.supabase.com:5432`) | Pas de problème IPv4-only sur le pooler |
+| Résolution DNS du Pooler | `aws-1-eu-west-1.pooler.supabase.com` résout vers **3 IP IPv4 AWS ELB** (`18.202.64.2`, `54.247.26.119`, `54.229.189.117`) | Le poste dispose bien d'un accès réseau et DNS fonctionnel |
+| Réponse du serveur Supavisor (`:5432` & `:6543`) | **`tenant/user postgres.cddqfgiffgaztgkrcyep not found`** | Le serveur Supabase est joignable mais ne reconnaît plus ce tenant sur `aws-1-eu-west-1` |
+| Résolution DNS REST & Direct DB | `cddqfgiffgaztgkrcyep.supabase.co` (A) et `db.cddqfgiffgaztgkrcyep.supabase.co` (AAAA) → **`NXDOMAIN` (« Le nom DNS n'existe pas »)** | **Cause racine prouvée** : la référence projet `cddqfgiffgaztgkrcyep` configurée dans `.env.local` est **supprimée, archivée ou remplacée** sur Supabase Cloud (contrairement à `jannat-bloudan.vercel.app` et `api-free.deepl.com` qui répondent bien en HTTPS) |
+
+> [!IMPORTANT]
+> **Action requise côté étudiant** (cf. [`MANUAL-ACTIONS.md`](file:///c:/Users/MSI/Downloads/pfe-main/pfe-main/docs/final-validation/MANUAL-ACTIONS.md)) : ouvrir le Dashboard Supabase, relever la référence active du projet et mettre à jour `.env.local` (URL REST, clés anon/service_role et URI Session Pooler `:5432`), puis relancer `npm.cmd run db:test-connection` et `npm.cmd run dataops:audit`.
+
+---
+
+## 3. Justification et garde-fou de la tolérance financière (`±0,02 €`)
+
+Dans [`reconcileOrdersVsPayments()`](file:///c:/Users/MSI/Downloads/pfe-main/pfe-main/lib/dataops/lineage.ts), la tolérance unitaire de **`±0,02 €`** répond à une règle métier précise de la restauration en Allemagne :
+- Lors des paiements fractionnés (ex. espèces + carte) et de la ventilation TVA multi-taux (19 % sur place / 7 % à emporter), l'arrondi au centime ligne par ligne peut produire un écart légitime de `0,01 €` à `0,02 €` par facture.
+- **Protection anti-masquage implémentée** : afin qu'un biais systématique de `0,02 €` sur $N$ commandes ne puisse jamais passer inaperçu, le pipeline agrège désormais la **dérive cumulée** (`cumulativeRoundingDriftEur`) et déclenche automatiquement une alerte (`cumulativeDriftAlert: true` → statut `WARNING` ou `CRITICAL`) dès que :
+  $$|\text{dérive cumulée}| > \max(0{,}50\;\text{€},\; 0{,}005\;\text{€} \times N_{\text{commandes}})$$
+- Testé explicitement dans `DataOps 6` : 40 commandes sous-payées de `0,02 €` chacune (`0,80 €` cumulé > seuil `0,50 €`) déclenchent immédiatement `cumulativeDriftAlert = true` et font basculer le statut hors `OK`.
+- **Principe immuable** : le pipeline DataOps ne corrige jamais automatiquement les écritures comptables ERP ; il détecte, mesure et remonte les anomalies à l'administrateur.
+
+---
+
+## 4. Résultats de la suite DataOps (`npm run test:dataops`)
+
+**7 / 7 PASS** (couverture V8 mesurée sur `lib/dataops/lineage.ts` : **96,60 % lignes**, **70,59 % branches**, **100 % fonctions**) :
+1. Cohérence du graphe de lignage (14 nœuds, 13 arcs).
+2. Conformité `pipeline.config.json` v2.0.0.
+3. Déduplication idempotente (double passage vérifié).
+4. Rejet des montants négatifs et dates invalides.
+5. Intégrité référentielle (`order_items → orders`, `order_items → products`, `payments → orders`).
+6. Réconciliation financière + détection des paiements orphelins + alerte dérive cumulée.
+7. Déterminisme de l'empreinte SHA-256 (`datasetFingerprint`).

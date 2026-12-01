@@ -1,0 +1,18 @@
+flowchart LR
+  subgraph Caissier["Couloir : Caissier (CASHIER)"]
+    C1(("Demande addition")) --> C2["Sélection table / facture"]
+    C2 --> C3["Saisie paiement simple ou fractionné / crédit"]
+    C3 --> C7["Clôture journalière & comptage espèces"]
+  end
+  subgraph Systeme["Couloir : Système Jannat Bloudan"]
+    S1["Calcul TVA 19%/7% en centimes & plafond remise"]
+    S2{"Facture déjà paid ?"}
+    S3["Retour idempotent (0 doublon)"]
+    S4["Insert payments + Update invoice paid"]
+    S5["insertCaisseAudit (Sanitize + SHA-256)"]
+    S6["Table -> needs_cleaning"]
+    S7["Réconciliation DataOps ±0,02€ + Dérive cumulée"]
+  end
+  C3 --> S1 --> S2
+  S2 -->|Oui| S3
+  S2 -->|Non| S4 --> S5 --> S6 --> C7 --> S7

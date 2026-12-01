@@ -1,0 +1,15 @@
+flowchart TD
+  Start([Client scanne QR]) --> Menu[Consultation menu i18n]
+  Menu --> Panier[Ajout panier options]
+  Panier --> Valid{Validation stock/disponibilité}
+  Valid -->|KO| Menu
+  Valid -->|OK| Persist[RPC insert_table_order]
+  Persist --> Dispatch[Trigger auto_dispatch_station]
+  Dispatch --> KDS[Affichage KDS]
+  KDS --> Prep{Préparation}
+  Prep -->|Refus| Notif[Motif + workflow]
+  Notif --> KDS
+  Prep -->|OK| Ready[Article prêt]
+  Ready --> Pay[Demande paiement]
+  Pay --> Caisse[Encaissement TVA audit]
+  Caisse --> End([Table libérée])

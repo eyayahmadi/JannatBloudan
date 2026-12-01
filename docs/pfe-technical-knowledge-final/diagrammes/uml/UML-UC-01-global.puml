@@ -1,0 +1,86 @@
+@startuml UML-UC-01-global
+title Diagramme de Cas d'Utilisation Global — Système d'Information Jannat Bloudan
+left to right direction
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+actor "Visiteur
+(Anonyme / QR)" as VIS
+actor "Client
+(CLIENT)" as CLI
+actor "Personnel
+<<abstrait>>" as STAFF
+actor "Serveur
+(SERVER)" as SRV
+actor "Préparateur KDS
+(KITCHEN / BAR / SHISHA)" as KDS
+actor "Caissier
+(CASHIER)" as CAI
+actor "Livreur
+(DELIVERY)" as DEL
+actor "Administrateur
+(ADMIN)" as ADM
+
+actor "Stripe API" as STRIPE <<système>>
+actor "OpenAI & DeepL" as AIEXT <<système>>
+
+' Héritages UML officiels (Généralisation d'acteurs)
+CLI --|> VIS
+SRV --|> STAFF
+KDS --|> STAFF
+CAI --|> STAFF
+DEL --|> STAFF
+ADM --|> STAFF
+
+rectangle "Système d'Information Intégré — Jannat Bloudan" {
+  usecase "Consulter le menu multilingue
+(FR / EN / DE / AR · RTL)" as UC1
+  usecase "Passer commande QR à table
+& suivre la préparation" as UC2
+  usecase "Réserver une table ou un événement" as UC3
+  usecase "Dialoguer avec l'assistant IA client" as UC4
+  usecase "Commander en livraison (Stripe) & GPS" as UC5
+  usecase "Gérer son compte, fidélité & avis" as UC6
+  usecase "Gérer la salle, tables & commandes" as UC7
+  usecase "Traiter la file KDS & tickets FR/AR" as UC8
+  usecase "Encaisser (split/TVA), crédits & clôture" as UC9
+  usecase "Livrer commandes & partager GPS" as UC10
+  usecase "Administrer catalogue, stocks, OCR & RBAC" as UC11
+  usecase "Piloter BI Studio (BCG/NLG) & DataOps" as UC12
+  usecase "Piloter MLOps Prévision & Multi-Agents IA" as UC13
+  usecase "S'authentifier
+(JWT / RBAC 8 rôles)" as UC_AUTH
+}
+
+' Associations Acteurs (traits simples sans flèche)
+VIS -- UC1
+VIS -- UC2
+VIS -- UC3
+VIS -- UC4
+CLI -- UC5
+CLI -- UC6
+SRV -- UC7
+KDS -- UC8
+CAI -- UC9
+DEL -- UC10
+ADM -- UC11
+ADM -- UC12
+ADM -- UC13
+
+' Inclusions d'authentification
+UC5 ..> UC_AUTH : <<include>>
+UC6 ..> UC_AUTH : <<include>>
+UC7 ..> UC_AUTH : <<include>>
+UC8 ..> UC_AUTH : <<include>>
+UC9 ..> UC_AUTH : <<include>>
+UC10 ..> UC_AUTH : <<include>>
+UC11 ..> UC_AUTH : <<include>>
+UC12 ..> UC_AUTH : <<include>>
+UC13 ..> UC_AUTH : <<include>>
+
+' Acteurs secondaires externes
+UC5 -- STRIPE
+UC4 -- AIEXT
+UC11 -- AIEXT
+UC13 -- AIEXT
+@enduml

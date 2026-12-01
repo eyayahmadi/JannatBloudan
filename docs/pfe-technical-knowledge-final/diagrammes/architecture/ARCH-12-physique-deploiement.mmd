@@ -1,0 +1,23 @@
+flowchart TB
+  subgraph Prod["ARCHITECTURE PRODUCTION ACTUELLE"]
+    V["Vercel Cloud
+Next.js 16.4.6 (https://jannat-bloudan.vercel.app)"]
+    SB["Supabase Cloud UE
+PostgreSQL + Auth + Storage + Realtime"]
+    EX["Stripe · OpenAI · DeepL"]
+    V --> SB & EX
+  end
+  subgraph Local["ARCHITECTURE LOCALE (POSTE WINDOWS VÉRIFIÉ)"]
+    L_N["Next.js 16.4.6 (127.0.0.1:3000 — 10 461 req load test)"]
+    L_MS["5 Microservices Node 22 / Fastify
+:8080, :3001..:3004 (Fault-Isolation PASS)"]
+    L_DIAG["Diagnostic DNS : cddqfgiffgaztgkrcyep.supabase.co -> NXDOMAIN"]
+  end
+  subgraph ConfigOnly["CONFIGURÉ MAIS NON EXÉCUTÉ LOCALEMENT (ABSENCE BINAIRES)"]
+    DK["Docker Compose (docker-compose.yml + docker-compose.prod.yml + RabbitMQ)"]
+    JK["Jenkinsfile (8 stages) + GitHub Actions (.github/workflows/ci-cd.yml)"]
+    RN["render.yaml (Déploiement Microservices Render)"]
+  end
+  subgraph Target["ARCHITECTURE CIBLE PRODUCTION ALLEMAGNE"]
+    TSE["Module Fiscal TSE certifié BSI (Fiskaly / Swissbit) + Export DSFinV-K + GoBD 10 ans"]
+  end

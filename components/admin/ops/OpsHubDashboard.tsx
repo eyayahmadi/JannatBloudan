@@ -36,6 +36,7 @@ import { Badge } from "@/components/ui/badge"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { cn } from "@/lib/utils"
 import type { OpsHubPayload } from "@/lib/ops/devops-dataops-mlops"
+import { FiscalCompliancePanel, MlflowExportPanel } from "@/components/admin/ops/FiscalCompliancePanel"
 
 export function OpsHubDashboard() {
   const [data, setData] = useState<OpsHubPayload | null>(null)
@@ -292,6 +293,10 @@ export function OpsHubDashboard() {
           <TabsTrigger value="devops" className="gap-1.5 text-xs sm:text-sm">
             <Server className="h-3.5 w-3.5" />
             DevOps · CI/CD &amp; Microservices
+          </TabsTrigger>
+          <TabsTrigger value="fiscal" className="gap-1.5 text-xs sm:text-sm">
+            <ShieldCheck className="h-3.5 w-3.5" />
+            Conformité DE
           </TabsTrigger>
         </TabsList>
 
@@ -553,6 +558,7 @@ export function OpsHubDashboard() {
 
         {/* TAB 3 : MLOPS & REGISTRE DES AGENTS */}
         <TabsContent value="mlops" className="space-y-4">
+          <MlflowExportPanel run={data.mlflowRunExport} />
           <div className="grid gap-4 md:grid-cols-2">
             {data.mlops.models.map((m) => (
               <Card key={m.id} className="border-border/80">
@@ -693,6 +699,10 @@ export function OpsHubDashboard() {
               ))}
             </CardContent>
           </Card>
+        </TabsContent>
+
+        <TabsContent value="fiscal">
+          <FiscalCompliancePanel report={data.fiscalDe} />
         </TabsContent>
       </Tabs>
     </div>

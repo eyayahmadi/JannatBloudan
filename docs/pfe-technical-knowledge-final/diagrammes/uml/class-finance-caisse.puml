@@ -1,0 +1,29 @@
+@startuml CLS-FIN-001
+title CLS-FIN-001 — Concepts financiers (implémentation)
+
+class Invoice {
+  id: uuid
+  gross_ttc_cents: int
+  discount_ttc_cents: int
+}
+class Payment {
+  id: uuid
+  method: string
+  amount_cents: int
+}
+class TaxBreakdown {
+  ht_cents: int
+  vat_cents: int
+  rate_percent: number
+}
+
+class "calculate-tax.ts" as TaxFn {
+  calculateInvoiceTotalsFromGrossTtc()
+  sumTaxesToPayFromInvoiceRows()
+}
+
+Invoice "1" -- "*" Payment
+TaxFn ..> Invoice : calcule
+TaxFn ..> TaxBreakdown : produit
+
+@enduml

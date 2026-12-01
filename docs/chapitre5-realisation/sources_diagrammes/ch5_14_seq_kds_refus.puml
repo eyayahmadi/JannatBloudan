@@ -1,0 +1,16 @@
+@startuml
+title Diagramme de séquence — Routage parallèle KDS, ticket FR/AR et refus
+participant "PostgreSQL / Vues" as db
+participant "Écrans KDS" as kds
+participant "/api/stations/*" as api
+participant "kitchen-ticket.ts" as tkt
+participant "Salle & Client" as srv
+db -> kds : 1. Dispatcher articles vers files KITCHEN / BAR / SHISHA
+kds -> api : 2. POST /api/stations/items/[id]/accept
+api -> tkt : 3. POST /api/stations/print-ticket (HTML 80 mm bilingue sans prix)
+kds -> api : 4. POST /advance (preparing -> ready)
+api -> db : 5. UPDATE order_items.station_status + recalcul statut commande
+db --> srv : 6. Notification prêt vers serveur et client
+kds -> api : 6b. POST /refuse (ou /refuse-bulk) + /replace (plat alternatif)
+api --> srv : 7. Alerte salle + mise à jour facture si refus définitif
+@enduml

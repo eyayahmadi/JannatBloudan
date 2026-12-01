@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="640" viewBox="0 0 1240 640">
+  <defs>
+    <marker id="arr-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+    </marker>
+    <marker id="arr-crimson" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9B1C26"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="arr-open" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="8.5" markerHeight="8.5" orient="auto">
+      <path d="M 1 1 L 10 5 L 1 9" fill="none" stroke="#475569" stroke-width="1.6"/>
+    </marker>
+    <marker id="arr-inherit" viewBox="0 0 14 12" refX="12" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1 L 12 6 L 1 11 z" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.6"/>
+    </marker>
+    <marker id="arr-diamond-fill" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 7 1 L 13 5 L 7 9 z" fill="#1E293B"/>
+    </marker>
+    <filter id="soft-shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Pure White Academic Canvas -->
+  <rect x="0" y="0" width="1240" height="640" fill="#FFFFFF"/>
+  <rect x="8" y="8" width="1224" height="624" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+
+  <!-- Unified Header Band -->
+  <path d="M 8 16 Q 8 8 16 8 L 1224 8 Q 1232 8 1232 16 L 1232 64 L 8 64 Z" fill="#F8FAFC"/>
+  <rect x="8" y="8" width="6" height="56" rx="2" fill="#9B1C26"/>
+  <line x1="8" y1="64" x2="1232" y2="64" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <text x="28" y="33" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Architecture DevOps, CI/CD, DevSecOps &amp; Hébergement Cloud</text>
+  <text x="28" y="53" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">Pipelines de contrôle qualité/sécurité, Supply Chain SBOM CycloneDX et topologie d'hébergement multi-couches</text>
+
+  <!-- Unified Category Badge -->
+  <rect x="1004" y="20" width="212" height="28" rx="14" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.1"/>
+  <text x="1110" y="38.5" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.5" fill="#9B1C26">DÉPLOIEMENT · DEVOPS</text>
+
+  <rect x="28" y="84" width="1184" height="175" rx="8" fill="#FAFBFC" stroke="#1E293B" stroke-width="1.5"/><rect x="28" y="84" width="1184" height="30" rx="8" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.2"/><text x="620" y="103" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Chaîne CI/CD &amp; DevSecOps — Jenkinsfile (8 Stages) &amp; GitHub Actions (3 Jobs)</text><g filter="url(#soft-shadow)">
+      <rect x="46" y="136" width="174" height="96" rx="7" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.6"/>
+      <text x="133" y="168" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">1. Git &amp; Install</text>
+      <text x="133" y="196" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10.2" fill="#1E293B">npm ci · Node 22</text>
+      <text x="133" y="218" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" fill="#475569">Bloquant CI</text>
+    </g><line x1="220" y1="184" x2="238" y2="184" stroke="#1E293B" stroke-width="1.8" marker-end="url(#arr-solid)"/><g filter="url(#soft-shadow)">
+      <rect x="240" y="136" width="174" height="96" rx="7" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6"/>
+      <text x="327" y="168" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">2. Typage Strict</text>
+      <text x="327" y="196" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10.2" fill="#1D4ED8">tsc --noEmit (0 err)</text>
+      <text x="327" y="218" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" fill="#475569">Bloquant CI</text>
+    </g><line x1="414" y1="184" x2="432" y2="184" stroke="#1E293B" stroke-width="1.8" marker-end="url(#arr-solid)"/><g filter="url(#soft-shadow)">
+      <rect x="434" y="136" width="174" height="96" rx="7" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.6"/>
+      <text x="521" y="168" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">3. DevSecOps</text>
+      <text x="521" y="196" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10.2" fill="#9B1C26">audit 0 Crit / 0 High</text>
+      <text x="521" y="218" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" fill="#475569">Bloquant CI</text>
+    </g><line x1="608" y1="184" x2="626" y2="184" stroke="#1E293B" stroke-width="1.8" marker-end="url(#arr-solid)"/><g filter="url(#soft-shadow)">
+      <rect x="628" y="136" width="174" height="96" rx="7" fill="#FFFBEB" stroke="#B45309" stroke-width="1.6"/>
+      <text x="715" y="168" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">4. Supply Chain</text>
+      <text x="715" y="196" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10.2" fill="#B45309">SBOM CycloneDX 435</text>
+      <text x="715" y="218" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" fill="#475569">Bloquant CI</text>
+    </g><line x1="802" y1="184" x2="820" y2="184" stroke="#1E293B" stroke-width="1.8" marker-end="url(#arr-solid)"/><g filter="url(#soft-shadow)">
+      <rect x="822" y="136" width="174" height="96" rx="7" fill="#ECFDF5" stroke="#047857" stroke-width="1.6"/>
+      <text x="909" y="168" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">5. Tests &amp; V8</text>
+      <text x="909" y="196" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10.2" fill="#047857">76/76 · V8 97,56 %</text>
+      <text x="909" y="218" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" fill="#475569">Bloquant CI</text>
+    </g><line x1="996" y1="184" x2="1014" y2="184" stroke="#1E293B" stroke-width="1.8" marker-end="url(#arr-solid)"/><g filter="url(#soft-shadow)">
+      <rect x="1016" y="136" width="174" height="96" rx="7" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6"/>
+      <text x="1103" y="168" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">6. Build &amp; Fault</text>
+      <text x="1103" y="196" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10.2" fill="#1D4ED8">202 routes · Fault 2,4s</text>
+      <text x="1103" y="218" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" fill="#475569">Bloquant CI</text>
+    </g><g filter="url(#soft-shadow)">
+      <rect x="28" y="295" width="270" height="275" rx="8" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8"/>
+      <rect x="28" y="295" width="270" height="52" rx="8" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+      <text x="163" y="316" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-style="italic" fill="#1E293B">«Clients &amp; Staff»</text>
+      <text x="163" y="336" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">Terminaux Erfurt</text><text x="42" y="377" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" fill="#1E293B">• Smartphones Clients (QR)</text><text x="42" y="407" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" fill="#1E293B">• Tablettes Serveurs (/pos)</text><text x="42" y="437" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" fill="#1E293B">• Écrans KDS (3 stations)</text><text x="42" y="467" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" fill="#1E293B">• Caisse &amp; Imprimante 80mm</text><text x="42" y="497" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" fill="#1E293B">• Poste Direction (BI / Ops)</text><text x="42" y="527" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" fill="#1E293B">HTTPS TLS 1.3 · 7 headers</text></g><g filter="url(#soft-shadow)">
+      <rect x="332" y="295" width="280" height="275" rx="8" fill="#FFFFFF" stroke="#9B1C26" stroke-width="1.8"/>
+      <rect x="332" y="295" width="280" height="52" rx="8" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.5"/>
+      <text x="472" y="316" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-style="italic" fill="#9B1C26">«Hébergement Web/BFF»</text>
+      <text x="472" y="336" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">Vercel Cloud (PROD)</text><text x="346" y="377" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" fill="#1E293B">• Next.js 16.4.6 App Router</text><text x="346" y="407" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" fill="#1E293B">• Edge Middleware RBAC</text><text x="346" y="437" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" fill="#1E293B">• 167 routes API Serverless</text><text x="346" y="467" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" fill="#1E293B">• CDN mondial &amp; no-store /menu</text><text x="346" y="497" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" fill="#1E293B">• jannat-bloudan.vercel.app</text><text x="346" y="527" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" fill="#1E293B">• Déploiement continu main</text></g><g filter="url(#soft-shadow)">
+      <rect x="646" y="295" width="275" height="275" rx="8" fill="#FFFFFF" stroke="#047857" stroke-width="1.8"/>
+      <rect x="646" y="295" width="275" height="52" rx="8" fill="#ECFDF5" stroke="#047857" stroke-width="1.5"/>
+      <text x="783.5" y="316" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-style="italic" fill="#047857">«Données &amp; Auth»</text>
+      <text x="783.5" y="336" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">Supabase Cloud (UE)</text><text x="660" y="377" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" fill="#1E293B">• PostgreSQL 114 tables</text><text x="660" y="407" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" fill="#1E293B">• 60 politiques RLS (35 tables)</text><text x="660" y="437" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" fill="#1E293B">• Supabase Auth SSR Cookies</text><text x="660" y="467" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" fill="#1E293B">• pgvector (RAG 1536d)</text><text x="660" y="497" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" fill="#1E293B">• Storage (Images &amp; OCR)</text><text x="660" y="527" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" fill="#1E293B">• Sauvegardes managées UE</text></g><g filter="url(#soft-shadow)">
+      <rect x="954" y="295" width="258" height="275" rx="8" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.8"/>
+      <rect x="954" y="295" width="258" height="52" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+      <text x="1083" y="316" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-style="italic" fill="#1D4ED8">«Hybride / Externe»</text>
+      <text x="1083" y="336" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">Conteneurs &amp; SaaS</text><text x="968" y="377" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" fill="#1E293B">• Docker / Render (render.yaml)</text><text x="968" y="407" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" fill="#1E293B">• 5 Fastify + RabbitMQ DLQ</text><text x="968" y="437" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" fill="#1E293B">• Stripe API (EUR + Webhook)</text><text x="968" y="467" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" fill="#1E293B">• OpenAI (OCR / LLM / RAG)</text><text x="968" y="497" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" fill="#1E293B">• DeepL &amp; Leaflet / OSM</text><text x="968" y="527" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" fill="#1E293B">• Cible : Module TSE BSI (DE)</text></g><line x1="298" y1="432" x2="330" y2="432" stroke="#9B1C26" stroke-width="2" marker-end="url(#arr-crimson)"/><line x1="612" y1="432" x2="644" y2="432" stroke="#047857" stroke-width="2" marker-end="url(#arr-solid)"/><line x1="921" y1="432" x2="952" y2="432" stroke="#1D4ED8" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr-blue)"/><path d="M 1110 232 L 1110 274 L 472 274 L 472 293" fill="none" stroke="#9B1C26" stroke-width="1.8" marker-end="url(#arr-crimson)"/><path d="M 1110 274 L 1083 274 L 1083 293" fill="none" stroke="#1D4ED8" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arr-blue)"/><rect x="28" y="586" width="1184" height="34" rx="5" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="620" y="607" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.8" fill="#475569">Architecture de production active : Vercel + Supabase Cloud UE + SaaS (Stripe/OpenAI). Cluster Docker/Render configuré et testé localement ; module fiscal TSE BSI documenté en architecture cible.</text>
+</svg>

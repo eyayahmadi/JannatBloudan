@@ -1,0 +1,28 @@
+flowchart TB
+  subgraph Entrees["Points d'Entrée IA"]
+    E1["Client Chat (/api/chatbot role=client)"]
+    E2["Admin Copilote (/api/chatbot role=admin — requireAdmin)"]
+    E3["Coordinateur (/api/ai/coordinator — requireAdmin)"]
+    E4["Routes Spécialisées (/api/ai/* — 23 routes)"]
+  end
+  subgraph AgentOps["Couche AgentOps v2.2 (lib/ai/agentops.ts)"]
+    G1["guardAgentInput() — Injection / SQL / Secrets"]
+    G2["AGENT_TOOL_REGISTRY — 8 outils read_only + RBAC"]
+    G3["sanitizeUntrustedContextData() — <untrusted_data>"]
+    G4["PROMPT_REGISTRY — v2.2.0 / v2.1.0 hash SHA-256"]
+    G5["validateAgentOutput() — Redaction secrets/JWT"]
+  end
+  subgraph Agents["Écosystème 14 Agents Enregistrés"]
+    A_LIVE["8 Agents LIVE : Coordinator · Chatbot · Stock · Analytics
+Anomalies · Réservation · Recommandation · Mémoire RAG"]
+    A_POC["6 Agents POC/Hybrides : Cuisine · Pricing · Forecast (v2.1)
+Sentiment · Menu Engineering · Vision"]
+  end
+  subgraph InfraIA["Moteurs & Mémoire"]
+    LLM["OpenAI Chat / Vision + Fallback Déterministe"]
+    MEM["pgvector (1536d) / Pinecone + Redis Chat Session"]
+    OBS["Observabilité : public.agent_executions"]
+  end
+  Entrees --> G1 --> G2 --> G3 --> G4 --> Agents
+  Agents --> LLM & MEM
+  LLM --> G5 --> OBS

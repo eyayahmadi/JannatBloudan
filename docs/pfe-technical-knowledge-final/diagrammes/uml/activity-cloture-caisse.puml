@@ -1,0 +1,16 @@
+@startuml ACT-CLOSE-001
+title ACT-CLOSE-001 — Clôture caisse (simplifié)
+
+start
+:Caissier ouvre clôture;
+:requireRoles CASHIER/ADMIN;
+:Récupérer mouvements session;
+if (Écarts?) then (oui)
+  :Documenter écart;
+else (non)
+endif
+:Agréger TVA / encaissements;
+:Écriture closing + audit;
+stop
+
+@enduml

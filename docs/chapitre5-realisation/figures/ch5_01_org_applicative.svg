@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="540" viewBox="0 0 1240 540">
+  <defs>
+    <marker id="arr-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+    </marker>
+    <marker id="arr-crimson" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9B1C26"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+    </marker>
+    <marker id="arr-open" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="8.5" markerHeight="8.5" orient="auto">
+      <path d="M 1 1 L 10 5 L 1 9" fill="none" stroke="#475569" stroke-width="1.6"/>
+    </marker>
+    <marker id="arr-inherit" viewBox="0 0 14 12" refX="12" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1 L 12 6 L 1 11 z" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.6"/>
+    </marker>
+    <marker id="arr-comp" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 7 1 L 13 5 L 7 9 z" fill="#9B1C26"/>
+    </marker>
+    <filter id="sh" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="1.4" stdDeviation="1.8" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect width="1240" height="540" fill="#FFFFFF"/>
+  <rect x="8" y="8" width="1224" height="524" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <path d="M 8 16 Q 8 8 16 8 L 1224 8 Q 1232 8 1232 16 L 1232 62 L 8 62 Z" fill="#F8FAFC"/>
+  <rect x="8" y="8" width="6" height="54" rx="2" fill="#9B1C26"/>
+  <line x1="8" y1="62" x2="1232" y2="62" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="26" y="31" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16.8" font-weight="700" fill="#0F172A">Organisation applicative en couches — Jannat Bloudan End-to-End</text>
+  <text x="26" y="50" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#475569">Séparation des responsabilités dans le dépôt Next.js, les bibliothèques métier et la couche microservices complémentaire</text>
+  <rect x="1006" y="18" width="210" height="26" rx="13" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.1"/>
+  <text x="1111" y="35" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.5" fill="#9B1C26">ARCHITECTURE · COUCHES</text>
+  <rect x="26" y="78" width="1188" height="112" rx="7" fill="#FEF2F2" fill-opacity="0.45" stroke="#9B1C26" stroke-width="1.3" /><text x="38" y="97" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#9B1C26">COUCHE PRÉSENTATION (app/**/page.tsx · components/ · i18n 4 langues RTL)</text>
+<rect x="26" y="204" width="1188" height="118" rx="7" fill="#EFF6FF" fill-opacity="0.45" stroke="#1D4ED8" stroke-width="1.3" /><text x="38" y="223" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1D4ED8">COUCHE API BFF &amp; SERVICES MÉTIER (app/api/**/route.ts · lib/)</text>
+<rect x="26" y="336" width="1188" height="140" rx="7" fill="#ECFDF5" fill-opacity="0.45" stroke="#047857" stroke-width="1.3" /><text x="38" y="355" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#047857">PERSISTANCE, EXTENSION MICROSERVICES &amp; SERVICES EXTERNES</text>
+<path d="M 180 176 L 180 234" fill="none" stroke="#1E293B" stroke-width="1.65" marker-end="url(#arr-solid)"/>
+<path d="M 475 176 L 475 234" fill="none" stroke="#1E293B" stroke-width="1.65" marker-end="url(#arr-solid)"/>
+<path d="M 770 176 L 770 234" fill="none" stroke="#1E293B" stroke-width="1.65" marker-end="url(#arr-solid)"/>
+<path d="M 1062 176 L 1062 234" fill="none" stroke="#1E293B" stroke-width="1.65" marker-end="url(#arr-solid)"/>
+<path d="M 180 308 L 186 368" fill="none" stroke="#047857" stroke-width="1.65" marker-end="url(#arr-emerald)"/>
+<path d="M 475 308 L 306 368" fill="none" stroke="#047857" stroke-width="1.65" marker-end="url(#arr-emerald)"/>
+<path d="M 535 308 L 626 368" fill="none" stroke="#1D4ED8" stroke-width="1.65" stroke-dasharray="5,4" marker-end="url(#arr-blue)"/>
+<path d="M 770 308 L 971 368" fill="none" stroke="#1E293B" stroke-width="1.65" marker-end="url(#arr-solid)"/>
+<path d="M 1062 308 L 1071 368" fill="none" stroke="#1D4ED8" stroke-width="1.65" marker-end="url(#arr-blue)"/>
+<g filter="url(#sh)"><rect x="46" y="108" width="268" height="68" rx="6" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.6" /><text x="180" y="130" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Portail Public &amp; QR</text><text x="180" y="148" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">Vitrine, Menu 4L/RTL, QR Table</text><text x="180" y="163" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">Réservations, Événements, Compte</text></g>
+<g filter="url(#sh)"><rect x="338" y="108" width="274" height="68" rx="6" fill="#FFFBEB" stroke="#B45309" stroke-width="1.6" /><text x="475" y="130" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Portails Exploitation</text><text x="475" y="148" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">Salle (/server), POS (/pos)</text><text x="475" y="163" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">KDS (3 stations), Caisse, Livreur</text></g>
+<g filter="url(#sh)"><rect x="636" y="108" width="268" height="68" rx="6" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.6" /><text x="770" y="130" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Back-Office &amp; Stocks</text><text x="770" y="148" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">Catalogue, Tables/QR, Personnel</text><text x="770" y="163" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">Stocks, Fournisseurs, OCR, Finance</text></g>
+<g filter="url(#sh)"><rect x="928" y="108" width="268" height="68" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6" /><text x="1062" y="130" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Pilotage BI &amp; IA</text><text x="1062" y="148" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">BI Studio, Ops Hub (DataOps)</text><text x="1062" y="163" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">Prévision ML/MLOps, Copilot, Agents</text></g>
+<g filter="url(#sh)"><rect x="46" y="234" width="268" height="74" rx="6" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.6" /><text x="180" y="256" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Contrôle d'accès &amp; Sécurité</text><text x="180" y="274" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">lib/auth/roles.ts &amp; admin-api.ts</text><text x="180" y="289" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">lib/security/hardening.ts (RBAC)</text></g>
+<g filter="url(#sh)"><rect x="338" y="234" width="274" height="74" rx="6" fill="#FFFBEB" stroke="#B45309" stroke-width="1.6" /><text x="475" y="256" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Cœur Opérationnel &amp; Finance</text><text x="475" y="274" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">lib/orders · lib/table-lifecycle</text><text x="475" y="289" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">lib/tax · lib/caisse · lib/events</text></g>
+<g filter="url(#sh)"><rect x="636" y="234" width="268" height="74" rx="6" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.6" /><text x="770" y="256" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Achats, OCR &amp; Traduction</text><text x="770" y="274" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">lib/supplier-invoices (extract/match)</text><text x="770" y="289" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">lib/menu/menu-i18n · env-providers</text></g>
+<g filter="url(#sh)"><rect x="928" y="234" width="268" height="74" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6" /><text x="1062" y="256" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">BI, DataOps, MLOps &amp; AgentOps</text><text x="1062" y="274" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">lib/bi · lib/dataops · lib/ml</text><text x="1062" y="289" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">lib/ai/agentops · agent-memory</text></g>
+<g filter="url(#sh)"><rect x="46" y="368" width="360" height="92" rx="6" fill="#ECFDF5" stroke="#047857" stroke-width="1.6" /><text x="226" y="390" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Supabase Cloud (PostgreSQL + pgvector)</text><text x="226" y="408" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">Schéma relationnel, RPC atomiques, Triggers</text><text x="226" y="423" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">Supabase Auth SSR, Politiques RLS, Storage</text></g>
+<g filter="url(#sh)"><rect x="438" y="368" width="376" height="92" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6" stroke-dasharray="5,3"/><text x="626" y="390" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Cluster Microservices Complémentaire</text><text x="626" y="408" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">Fastify 5.2.1 (:8080, :3001–:3004) + RabbitMQ</text><text x="626" y="423" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">Compilé/testé localement · Docker/Render configurés</text></g>
+<g filter="url(#sh)"><rect x="846" y="368" width="350" height="92" rx="6" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.6" /><text x="1021" y="390" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Services Externes &amp; Bibliothèques</text><text x="1021" y="408" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">Stripe (EUR), OpenAI (LLM/OCR)</text><text x="1021" y="423" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">Google Translation, DeepL, OpenStreetMap</text></g>
+<rect x="24" y="498" width="1192" height="26" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/><text x="620" y="515" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#475569">Développement itératif et incrémental : cœur applicatif modulaire en production (Vercel + Supabase) et services complémentaires isolés.</text>
+
+</svg>

@@ -1,0 +1,13 @@
+@startuml
+title Diagramme d'activité — Segmentation Menu Engineering et recommandation graphique
+start
+:Agréger par produit : quantité vendue Q_i, chiffre d'affaires et marge M_i;
+:Calculer moyennes de référence : Q_moy (popularité) et M_moy (marge);
+:STAR (Q ≥ Qm & M ≥ Mm) Promouvoir et protéger la recette;
+:PLOWHORSE (Q ≥ Qm & M < Mm) Optimiser coût matière / prix;
+:PUZZLE (Q < Qm & M ≥ Mm) Mettre en avant sur la carte;
+:DOG (Q < Qm & M < Mm) Revoir ou retirer du catalogue;
+:recommendChartType(dim, metric) -> Scatter BCG / Composed / Heatmap;
+:Générer narration NLG & recommandations managériales;
+stop
+@enduml

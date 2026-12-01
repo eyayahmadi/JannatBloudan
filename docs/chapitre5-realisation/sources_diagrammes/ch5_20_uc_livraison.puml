@@ -1,0 +1,18 @@
+@startuml
+title Cas d'utilisation — Livraison et suivi géolocalisé
+left to right direction
+actor "Client" as cli
+actor "Livreur" as drv
+rectangle "Jannat Bloudan End-to-End — Livraison & Suivi GPS" {
+  usecase "Passer une commande livraison\n(adresse, frais, créneau)" as u1
+  usecase "Régler en ligne\n(paiement sécurisé)" as u2
+  usecase "Suivre l'avancement & la carte\nGPS en temps réel" as u3
+  usecase "Consulter & accepter les courses\nassignées (/delivery/dashboard)" as u4
+  usecase "Partager sa position GPS\n& confirmer la remise client" as u5
+}
+cli -- u1
+cli -- u3
+drv -- u4
+drv -- u5
+u1 ..> u2 : «extend»
+@enduml

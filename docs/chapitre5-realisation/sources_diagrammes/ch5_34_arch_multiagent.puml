@@ -1,0 +1,18 @@
+@startuml
+title Architecture du système multi-agents et orchestration centralisée
+rectangle "Agent Coordinator (multi_agent_orchestrator_v2_live)" as co
+rectangle "1. Coordinator" as l1
+rectangle "2. Chatbot & Copilot" as l2
+rectangle "3. Stock (seuils)" as l3
+rectangle "4. Analytics & BI" as l4
+rectangle "5. Anomaly & Audit" as l5
+rectangle "6. Reservation" as l6
+rectangle "7. Recommendation" as l7
+rectangle "8. Memory & RAG" as l8
+rectangle "9. Kitchen Opt." as p1
+rectangle "10. Pricing Dyn." as p2
+rectangle "11. Forecast*" as p3
+rectangle "12. Sentiment" as p4
+rectangle "13. Menu Eng." as p5
+rectangle "14. Vision POC" as p6
+@enduml

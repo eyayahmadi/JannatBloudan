@@ -1,0 +1,234 @@
+@startuml
+' Figure 1.3 — style « 2 colonnes » + acteurs à gauche (type Plateforme de Dons)
+left to right direction
+scale max 2000 width
+
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 8
+skinparam ArrowColor #64748B
+skinparam linetype polyline
+skinparam nodesep 18
+skinparam ranksep 10
+skinparam padding 2
+skinparam backgroundColor #FFFFFF
+skinparam titleFontSize 12
+skinparam packageFontSize 8
+skinparam legendFontSize 8
+
+skinparam actor {
+  BorderColor #334155
+  BackgroundColor #E0E7FF
+  FontColor #1E293B
+  FontSize 8
+}
+
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #475569
+  FontColor #1E293B
+  FontSize 7
+}
+
+skinparam usecase<<included>> {
+  BackgroundColor #FEF9C3
+  BorderColor #CA8A04
+}
+
+skinparam rectangle {
+  BorderColor #334155
+}
+
+title Diagramme de cas d'utilisation global
+
+' —— Vue globale : héritage acteur = moins de traits (même fonction → parent unique)
+actor "Visiteur" as Visitor
+actor "Client" as Client
+actor "Administrateur" as Admin
+actor "Serveur" as Server
+actor "Caissier" as Cashier
+actor "Cuisine" as Kitchen
+actor "Bar" as Bar
+actor "Chicha" as Shisha
+actor "Livreur" as Delivery
+
+Visitor <|-- Client
+' KDS global : un seul acteur relié aux cas ; les deux autres héritent (fils = flèches <|-- seulement)
+Bar <|-- Kitchen
+Bar <|-- Shisha
+
+Visitor -[hidden]down- Client
+Client -[hidden]down- Admin
+Admin -[hidden]down- Server
+Server -[hidden]down- Cashier
+Cashier -[hidden]down- Bar
+Kitchen -[hidden]right- Bar
+Bar -[hidden]right- Shisha
+Shisha -[hidden]down- Delivery
+
+rectangle "Jannat Bloudan End-to-End" {
+
+  ' Colonne gauche — exploitation & parcours client
+  package "Identité et comptes" as PKG01 #EEF2FF {
+    usecase "Créer un compte" as UC_Register
+    usecase "S'authentifier" as UC_Login
+    usecase "Gérer son profil et son historique" as UC_Account
+  }
+  package "Catalogue et vitrine" as PKG02 #ECFDF5 {
+    usecase "Consulter la carte et le menu" as UC_Menu
+    usecase "Consulter les promotions" as UC_Promotions
+  }
+  package "Commandes et tables" as PKG03 #FFF7ED {
+    usecase "Commander depuis la table" as UC_QR
+    usecase "Saisir une commande en salle" as UC_OrderServer
+    usecase "Enregistrer une commande au comptoir" as UC_POS
+    usecase "Contrôler prix et disponibilités" as UC_ValidateOrder <<included>>
+    usecase "Gérer l'occupation des tables" as UC_Tables
+  }
+  package "Préparation (KDS)" as PKG04 #FCE7F3 {
+    usecase "Visualiser la file de préparation" as UC_KDS
+    usecase "Traiter les articles\nen production" as UC_Prepare
+    usecase "Refuser ou substituer un article" as UC_Refuse
+    usecase "Imprimer le bon de préparation" as UC_Print
+  }
+  package "Caisse et finances" as PKG05 #FEF3C7 {
+    usecase "Encaisser une vente" as UC_Payment
+    usecase "Appliquer la TVA sur la vente" as UC_VAT <<included>>
+    usecase "Répartir le paiement" as UC_Split
+    usecase "Gérer les crédits clients" as UC_Credit
+    usecase "Saisir les mouvements de caisse" as UC_CashFlow
+    usecase "Clôturer la caisse" as UC_Close
+    usecase "Consulter les rapports de caisse" as UC_CashReports
+    usecase "Consulter la synthèse financière" as UC_Finance
+    usecase "Régler une commande en ligne" as UC_OnlinePay
+  }
+  package "Livraison" as PKG06 #E0F2FE {
+    usecase "Commander une livraison" as UC_DeliveryOrder
+    usecase "Suivre sa livraison" as UC_Track
+    usecase "Exécuter les livraisons" as UC_DeliveryManage
+    usecase "Signaler sa position en tournée" as UC_GPS
+  }
+  package "Réservations et événements" as PKG07 #F5F3FF {
+    usecase "Réserver une table" as UC_Reservation
+    usecase "Consulter le programme" as UC_Events
+    usecase "Participer à un événement" as UC_Participate
+    usecase "Organiser tables et événements" as UC_EventAdmin
+  }
+
+  ' Colonne droite — pilotage, stocks, décision, IA
+  package "Pilotage administratif" as PKG08 #E2E8F0 {
+    usecase "Gérer l'offre (catalogue)" as UC_Catalog
+    usecase "Gérer comptes et habilitations" as UC_Users
+    usecase "Configurer tables et accès invités" as UC_QRAdmin
+    usecase "Paramétrer les promotions" as UC_PromoAdmin
+    usecase "Consulter le journal d'audit" as UC_Audit
+  }
+  package "Stocks et approvisionnements" as PKG09 #DCFCE7 {
+    usecase "Piloter stocks et ingrédients" as UC_Stock
+    usecase "Gérer fournisseurs et achats" as UC_Suppliers
+    usecase "Consulter les recommandations de réapprovisionnement" as UC_Replenishment
+    usecase "Enregistrer une facture fournisseur" as UC_Invoice
+    usecase "Analyser une facture importée" as UC_InvoiceAnalyze
+  }
+  package "Intelligence décisionnelle" as PKG10 #CCFBF1 {
+    usecase "Consulter les indicateurs clés" as UC_KPI
+    usecase "Exploiter les tableaux de bord" as UC_BI
+    usecase "Analyser la rentabilité de la carte" as UC_MenuEngineering
+  }
+  package "Gouvernance des données" as PKG11 #DBEAFE {
+    usecase "Mesurer la qualité des données" as UC_Quality
+    usecase "Consulter le lignage des données" as UC_Lineage
+    usecase "Consulter les résultats de réconciliation" as UC_Reconcile
+  }
+  package "Modèles prédictifs" as PKG12 #F3E8FF {
+    usecase "Consulter les prévisions des ventes" as UC_Forecast
+    usecase "Évaluer les modèles prédictifs" as UC_Model
+    usecase "Détecter la dérive des prévisions" as UC_Drift
+  }
+  package "Assistance intelligente\nmulti-agents" as PKG13 #EDE9FE {
+    usecase "Dialoguer avec l'assistant client" as UC_Chatbot
+    usecase "Interroger l'assistant décisionnel intelligent" as UC_Copilot
+  }
+
+  ' Grille 7×2 : chaque ligne = 2 packages côte à côte
+  PKG01 -[hidden]r- PKG08
+  PKG02 -[hidden]r- PKG09
+  PKG03 -[hidden]r- PKG10
+  PKG04 -[hidden]r- PKG11
+  PKG05 -[hidden]r- PKG12
+  PKG06 -[hidden]r- PKG13
+  PKG01 -[hidden]d- PKG02
+  PKG02 -[hidden]d- PKG03
+  PKG03 -[hidden]d- PKG04
+  PKG04 -[hidden]d- PKG05
+  PKG05 -[hidden]d- PKG06
+  PKG06 -[hidden]d- PKG07
+  PKG08 -[hidden]d- PKG09
+  PKG09 -[hidden]d- PKG10
+  PKG10 -[hidden]d- PKG11
+  PKG11 -[hidden]d- PKG12
+  PKG12 -[hidden]d- PKG13
+}
+
+' Public : visiteur porte les modules communs ; client hérite (+ modules authentifiés)
+Visitor -- PKG01
+Visitor -- PKG02
+Visitor -- PKG03
+Visitor -- PKG07
+
+Client -- PKG05
+Client -- PKG06
+Client -- PKG13
+
+' Admin : vue macro par domaine
+Admin -- PKG08
+Admin -- PKG09
+Admin -- PKG10
+Admin -- PKG11
+Admin -- PKG12
+Admin -- PKG13
+Admin -- PKG05
+Admin -- PKG07
+
+Server -- UC_Login
+Server -- UC_OrderServer
+Server -- UC_Tables
+
+Cashier -- UC_Login
+Cashier -- UC_POS
+Cashier -- UC_Payment
+Cashier -- UC_Close
+Cashier -- UC_Replenishment
+
+' KDS : Bar porte les liaisons ; Cuisine et Chicha héritent (pas de traits dupliqués)
+Bar -- UC_KDS
+Bar -- UC_Prepare
+Bar -- UC_Refuse
+Bar -- UC_Print
+
+Delivery -- UC_Login
+Delivery -- PKG06
+
+UC_QR ..[#0369A1]> UC_ValidateOrder : <<include>>
+UC_OrderServer ..[#0369A1]> UC_ValidateOrder : <<include>>
+UC_POS ..[#0369A1]> UC_ValidateOrder : <<include>>
+UC_DeliveryOrder ..[#0369A1]> UC_ValidateOrder : <<include>>
+UC_Payment ..[#0369A1]> UC_VAT : <<include>>
+
+UC_Split ..[#7C3AED]> UC_Payment : <<extend>>
+UC_OnlinePay ..[#7C3AED]> UC_Payment : <<extend>>
+UC_OnlinePay ..[#7C3AED]> UC_Participate : <<extend>>
+UC_InvoiceAnalyze ..[#7C3AED]> UC_Invoice : <<extend>>
+
+legend bottom
+  |= Élément |= Signification |
+  | **9 acteurs** | Visiteur + 8 rôles : ADMIN, CLIENT, SERVER, CASHIER, KITCHEN, BAR, SHISHA, DELIVERY |
+  | Trait → cas/package | Un seul acteur par fonction (ex. Bar pour KDS) |
+  | <|-- | Héritage : pas de trait supplémentaire vers les cas |
+  | Client ← Visiteur | Parcours public hérité |
+  | Cuisine, Chicha ← Bar | Même cas KDS, file filtrée par rôle |
+endlegend
+
+@enduml

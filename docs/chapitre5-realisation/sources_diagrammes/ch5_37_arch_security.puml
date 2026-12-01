@@ -1,0 +1,10 @@
+@startuml
+title Architecture de sécurité applicative en profondeur (RBAC, RLS & Hardening)
+rectangle "Périmètre HTTP" as l1
+rectangle "Auth SSR & RBAC" as l2
+rectangle "Hardening Applicatif" as l3
+rectangle "RLS & Audit Trail" as l4
+l1 --> l2
+l2 --> l3
+l3 --> l4
+@enduml

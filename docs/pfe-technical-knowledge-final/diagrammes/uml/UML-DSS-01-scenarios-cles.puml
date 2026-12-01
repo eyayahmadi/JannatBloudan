@@ -1,0 +1,26 @@
+@startuml UML-DSS-01-scenarios-cles
+title Diagramme de Séquence Système (DSS) — Flux Boutique bout-en-bout (QR -> KDS -> Caisse -> BI)
+actor "Client (Salle)" as CLI
+actor "Préparateur KDS" as KDS
+actor "Caissier" as CAI
+actor "Administrateur" as ADM
+participant "Système Jannat Bloudan" as SYS
+
+== Scénario 1 : Commande QR & Préparation KDS ==
+CLI -> SYS : Scanner QR table (/table/[id]/menu)
+SYS --> CLI : Afficher menu 4 langues (no-store) + session ouverte
+CLI -> SYS : Soumettre panier (plats, variantes, notes)
+SYS --> CLI : Confirmer commande & suivi temps réel
+SYS --> KDS : Notifier station cible (Cuisine/Bar/Chicha) + Ticket bilingue FR/AR
+KDS -> SYS : Accepter -> Préparer -> Marquer Prêt
+SYS --> CLI : Mettre à jour statut en direct
+
+== Scénario 2 : Encaissement Fractionné & Libération Table ==
+CLI -> SYS : Demander l'addition
+CAI -> SYS : Encaisser facture (ex: 20 EUR espèces + 16,40 EUR carte)
+SYS --> CAI : Confirmer facture paid, TVA 19%/7% exacte, table needs_cleaning
+
+== Scénario 3 : Exploitation BI, DataOps & Prévision MLOps ==
+ADM -> SYS : Consulter BI Studio, Ops Hub & Prévisions MLOps
+SYS --> ADM : KPI live, Matrice BCG, Qualité 4D, Prévisions 14j + Drift
+@enduml

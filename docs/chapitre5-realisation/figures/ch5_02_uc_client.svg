@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="560" viewBox="0 0 1160 560">
+  <defs>
+    <marker id="arr-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+    </marker>
+    <marker id="arr-crimson" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9B1C26"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+    </marker>
+    <marker id="arr-open" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="8.5" markerHeight="8.5" orient="auto">
+      <path d="M 1 1 L 10 5 L 1 9" fill="none" stroke="#475569" stroke-width="1.6"/>
+    </marker>
+    <marker id="arr-inherit" viewBox="0 0 14 12" refX="12" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1 L 12 6 L 1 11 z" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.6"/>
+    </marker>
+    <marker id="arr-comp" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 7 1 L 13 5 L 7 9 z" fill="#9B1C26"/>
+    </marker>
+    <filter id="sh" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="1.4" stdDeviation="1.8" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect width="1160" height="560" fill="#FFFFFF"/>
+  <rect x="8" y="8" width="1144" height="544" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <path d="M 8 16 Q 8 8 16 8 L 1144 8 Q 1152 8 1152 16 L 1152 62 L 8 62 Z" fill="#F8FAFC"/>
+  <rect x="8" y="8" width="6" height="54" rx="2" fill="#9B1C26"/>
+  <line x1="8" y1="62" x2="1152" y2="62" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="26" y="31" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16.8" font-weight="700" fill="#0F172A">Cas d'utilisation — Portail public et espace client</text>
+  <text x="26" y="50" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#475569">Consultation multilingue, personnalisation du menu, création de compte, espace personnel, fidélité et avis</text>
+  <rect x="926" y="18" width="210" height="26" rx="13" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.1"/>
+  <text x="1031" y="35" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.5" fill="#9B1C26">UML · CAS D'UTILISATION</text>
+  <rect x="235" y="82" width="889" height="454" rx="8" fill="#FAFBFC" stroke="#1E293B" stroke-width="1.6"/>
+<rect x="235" y="82" width="889" height="30" rx="8" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.2"/>
+<text x="679.5" y="102" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Jannat Bloudan End-to-End — Portail Public &amp; Espace Client</text>
+<line x1="112" y1="366" x2="112" y2="259" stroke="#1E293B" stroke-width="1.6" marker-end="url(#arr-inherit)"/>
+<line x1="130" y1="195" x2="313" y2="145" stroke="#475569" stroke-width="1.4"/>
+<line x1="130" y1="195" x2="313" y2="215" stroke="#475569" stroke-width="1.4"/>
+<line x1="130" y1="195" x2="313" y2="285" stroke="#475569" stroke-width="1.4"/>
+<line x1="130" y1="400" x2="313" y2="365" stroke="#475569" stroke-width="1.4"/>
+<line x1="130" y1="400" x2="313" y2="438" stroke="#475569" stroke-width="1.4"/>
+<line x1="130" y1="400" x2="313" y2="506" stroke="#475569" stroke-width="1.4"/>
+<path d="M 872 414 L 1096 414 L 1108 426 L 1108 518 L 872 518 Z" fill="#FFFBEB" stroke="#B45309" stroke-width="1.4"/>
+<path d="M 1096 414 L 1096 426 L 1108 426" fill="#FEF3C7" stroke="#B45309" stroke-width="1.2"/>
+<text x="882" y="434" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#B45309">«précondition»</text>
+<text x="882" y="452" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.3" fill="#1E293B">L'accès au profil, à l'historique,</text>
+<text x="882" y="467" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.3" fill="#1E293B">à la fidélité et au dépôt d'avis</text>
+<text x="882" y="482" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.3" fill="#1E293B">requiert une authentification</text>
+<text x="882" y="497" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.3" fill="#1E293B">préalable sous le rôle Client.</text>
+<g><circle cx="112" cy="175" r="10" fill="#fff" stroke="#1E293B" stroke-width="1.9"/>
+      <line x1="112" y1="185" x2="112" y2="209" stroke="#1E293B" stroke-width="1.9"/>
+      <line x1="97" y1="194" x2="127" y2="194" stroke="#1E293B" stroke-width="1.9"/>
+      <line x1="112" y1="209" x2="100" y2="226" stroke="#1E293B" stroke-width="1.9"/>
+      <line x1="112" y1="209" x2="124" y2="226" stroke="#1E293B" stroke-width="1.9"/>
+      <text x="112" y="242" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Visiteur</text>
+      <text x="112" y="256" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" fill="#475569">(Anonyme)</text>
+    </g>
+<g><circle cx="112" cy="380" r="10" fill="#fff" stroke="#9B1C26" stroke-width="1.9"/>
+      <line x1="112" y1="390" x2="112" y2="414" stroke="#9B1C26" stroke-width="1.9"/>
+      <line x1="97" y1="399" x2="127" y2="399" stroke="#9B1C26" stroke-width="1.9"/>
+      <line x1="112" y1="414" x2="100" y2="431" stroke="#9B1C26" stroke-width="1.9"/>
+      <line x1="112" y1="414" x2="124" y2="431" stroke="#9B1C26" stroke-width="1.9"/>
+      <text x="112" y="447" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Client</text>
+      <text x="112" y="461" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" fill="#475569">(Authentifié)</text>
+    </g>
+<g filter="url(#sh)"><ellipse cx="485" cy="145" rx="170" ry="23" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.6"/><text x="485" y="141.75" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#0F172A">Découvrir l'établissement</text><text x="485" y="156.25" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#0F172A">&amp; consulter les promotions</text></g>
+<g filter="url(#sh)"><ellipse cx="485" cy="215" rx="170" ry="24" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.6"/><text x="485" y="211.75" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#0F172A">Parcourir le menu multilingue</text><text x="485" y="226.25" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#0F172A">(filtres, allergènes, variantes)</text></g>
+<g filter="url(#sh)"><ellipse cx="485" cy="285" rx="170" ry="22" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.6"/><text x="485" y="289" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#0F172A">Créer un compte client</text></g>
+<g filter="url(#sh)"><ellipse cx="485" cy="365" rx="170" ry="23" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6"/><text x="485" y="361.75" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#0F172A">Gérer son profil &amp; consulter</text><text x="485" y="376.25" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#0F172A">l'historique des commandes</text></g>
+<g filter="url(#sh)"><ellipse cx="485" cy="438" rx="170" ry="23" fill="#ECFDF5" stroke="#047857" stroke-width="1.6"/><text x="485" y="434.75" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#0F172A">Suivre ses points de fidélité</text><text x="485" y="449.25" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#0F172A">&amp; récompenses</text></g>
+<g filter="url(#sh)"><ellipse cx="485" cy="506" rx="170" ry="22" fill="#FFFBEB" stroke="#B45309" stroke-width="1.6"/><text x="485" y="510" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#0F172A">Publier un avis sur sa visite</text></g>
+
+</svg>

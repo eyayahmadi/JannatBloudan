@@ -1,0 +1,16 @@
+@startuml
+title Diagramme de séquence — Paiement Stripe durci et suivi GPS Leaflet
+participant "Client" as cli
+participant "/api/payments/stripe" as api
+participant "Stripe API" as str
+participant "PostgreSQL" as db
+participant "Livreur / Leaflet" as drv
+cli -> api : 1. POST /api/payments/stripe (montant EUR, orderId)
+api -> api : 2. checkSlidingWindowRateLimit() + bornes EUR
+api --> cli : 2b. 429 Too Many Requests (blocage anti-card-testing)
+api -> str : 3. PaymentIntent.create() avec Idempotency-Key
+str -> api : 4. POST /webhook (vérification signature HMAC)
+api -> db : 5. Confirmer paiement + créer delivery_trackings (assigned)
+drv -> db : 6. Publier coordonnées driver_lat/driver_lng (picked -> delivered)
+db --> cli : 7. Mise à jour marqueur Leaflet / tuiles OpenStreetMap
+@enduml

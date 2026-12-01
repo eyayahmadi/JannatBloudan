@@ -1,0 +1,68 @@
+% ==============================================================================
+% PRÉAMBULE & MACROS À VÉRIFIER DANS TON FICHIER main.tex
+% ==============================================================================
+% Vérifie que ton préambule LaTeX charge bien les packages suivants (ne les
+% duplique pas s'ils sont déjà présents dans ton modèle ESPRIT) :
+%
+% \usepackage[utf8]{inputenc}       % (inutile si tu compiles en XeLaTeX/LuaLaTeX)
+% \usepackage[T1]{fontenc}
+% \usepackage[french]{babel}
+% \usepackage{graphicx}
+% \usepackage{float}
+% \usepackage{booktabs}
+% \usepackage{tabularx}
+% \usepackage{array}
+% \usepackage{xcolor}
+% \usepackage{tcolorbox}
+% \usepackage{amsmath,amssymb}
+% \usepackage{hyperref}
+%
+% Couleurs harmonisées avec les 23 diagrammes UML/Architecture :
+\definecolor{espritCrimson}{HTML}{9B1C26}
+\definecolor{espritSlate}{HTML}{1E293B}
+\definecolor{espritMuted}{HTML}{475569}
+\definecolor{espritSoftBg}{HTML}{F8FAFC}
+\definecolor{espritBorder}{HTML}{CBD5E1}
+
+% Macro intelligente pour les captures d'écran :
+% -> Si le fichier existe dans figures/, elle affiche automatiquement la vraie image.
+% -> Sinon, elle affiche un encadré propre indiquant le nom du fichier attendu.
+%    Il suffit ensuite de déposer la capture sous ce nom dans figures/ et de recompiler !
+\newcommand{\captureOuPlaceholder}[5][0.92\textwidth]{%
+  \begin{figure}[H]
+    \centering
+    \IfFileExists{figures/#2}{%
+      \fboxsep=1.5pt\fboxrule=0.6pt%
+      \textcolor{espritBorder}{\fbox{\includegraphics[width=#1]{figures/#2}}}%
+    }{%
+      \begin{tcolorbox}[
+        width=0.94\textwidth,
+        colback=espritSoftBg,
+        colframe=espritCrimson,
+        arc=3pt,
+        boxrule=0.9pt,
+        left=10pt, right=10pt, top=12pt, bottom=12pt
+      ]
+        \centering
+        {\small\bfseries\textcolor{espritCrimson}{[CAPTURE D'ÉCRAN À INSÉRER]}}\\[4pt]
+        {\footnotesize\texttt{figures/#2}}\\[6pt]
+        {\footnotesize\textcolor{espritSlate}{\textit{#4}}}
+      \end{tcolorbox}%
+    }%
+    \caption{#3}
+    \label{#5}
+  \end{figure}
+}
+
+% Macro uniforme pour l'insertion des diagrammes UML et d'architecture :
+\newcommand{\diagrammeUnifie}[4][0.98\textwidth]{%
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=#1]{figures/#2}
+    \caption{#3}
+    \label{#4}
+  \end{figure}
+}
+
+% Ensuite, dans le corps de ton document main.tex, inclus simplement :
+% \input{chapitre_realisation}

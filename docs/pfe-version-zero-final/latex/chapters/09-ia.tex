@@ -1,0 +1,32 @@
+\label{ch:ia}
+
+\section{Cadre}
+
+Les capacités « IA » du dépôt couvrent surtout \textbf{agents encadrés} et assistants conversationnels consommant les mêmes faits que la BI. Ils ne remplacent ni la caisse ni la validation humaine des décisions sensibles.
+
+\section{AgentOps}
+
+\begin{table}[H]
+  \centering
+  \caption{Mécanismes de confiance agents}
+  \label{tab:agents}
+  \begin{tabular}{@{}lp{8.5cm}@{}}
+    \toprule
+    \textbf{Composant} & \textbf{Rôle} \\
+    \midrule
+    \texttt{AGENT\_TOOL\_REGISTRY} & Outils en lecture seule \\
+    \texttt{guardAgentInput} & Anti-injection, anti-exfiltration \\
+    \texttt{sanitizeUntrustedContextData} & Contexte tiers \\
+    \texttt{validateAgentOutput} & Masquage secrets, limite taille \\
+    \texttt{withAgentTracking} & Latence, tokens, coût estimé \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{LLM}
+
+Service externe si clé configurée ; sinon fallback déterministe selon les routes. Vingt-quatre routes API domaine \texttt{ia} --- à présenter comme \textbf{consommateurs} de KPI, pas comme source de vérité comptable.
+
+\section{Conclusion}
+
+L'originalité BI reste dans DataOps/BI/MLOps ; l'IA illustre l'industrialisation de garde-fous plutôt qu'une automatisation opaque.

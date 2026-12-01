@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="540" viewBox="0 0 1240 540">
+  <defs>
+    <marker id="arr-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+    </marker>
+    <marker id="arr-crimson" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9B1C26"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+    </marker>
+    <marker id="arr-open" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="8.5" markerHeight="8.5" orient="auto">
+      <path d="M 1 1 L 10 5 L 1 9" fill="none" stroke="#475569" stroke-width="1.6"/>
+    </marker>
+    <marker id="arr-inherit" viewBox="0 0 14 12" refX="12" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1 L 12 6 L 1 11 z" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.6"/>
+    </marker>
+    <marker id="arr-comp" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 7 1 L 13 5 L 7 9 z" fill="#9B1C26"/>
+    </marker>
+    <filter id="sh" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="1.4" stdDeviation="1.8" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect width="1240" height="540" fill="#FFFFFF"/>
+  <rect x="8" y="8" width="1224" height="524" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <path d="M 8 16 Q 8 8 16 8 L 1224 8 Q 1232 8 1232 16 L 1232 62 L 8 62 Z" fill="#F8FAFC"/>
+  <rect x="8" y="8" width="6" height="54" rx="2" fill="#9B1C26"/>
+  <line x1="8" y1="62" x2="1232" y2="62" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="26" y="31" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16.8" font-weight="700" fill="#0F172A">Architecture du moteur décisionnel BI Studio (lib/bi/bi-engine.ts)</text>
+  <text x="26" y="50" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#475569">Collecte en lecture seule sur 8 tables ERP, agrégation multi-dimensions, recommandation graphique et narration NLG</text>
+  <rect x="1006" y="18" width="210" height="26" rx="13" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.1"/>
+  <text x="1111" y="35" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.5" fill="#9B1C26">BI STUDIO · ARCHITECTURE</text>
+  <rect x="24" y="78" width="280" height="400" rx="7" fill="#ECFDF5" fill-opacity="0.45" stroke="#047857" stroke-width="1.3" /><text x="36" y="97" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#047857">1. SOURCES ERP (LECTURE SEULE)</text>
+<rect x="326" y="78" width="430" height="400" rx="7" fill="#FEF2F2" fill-opacity="0.45" stroke="#9B1C26" stroke-width="1.3" /><text x="338" y="97" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#9B1C26">2. MOTEUR ANALYTIQUE (bi-engine.ts)</text>
+<rect x="778" y="78" width="438" height="400" rx="7" fill="#EFF6FF" fill-opacity="0.45" stroke="#1D4ED8" stroke-width="1.3" /><text x="790" y="97" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1D4ED8">3. RESTITUTION (/admin/bi · Recharts)</text>
+<path d="M 304 240 L 342 240" fill="none" stroke="#047857" stroke-width="1.65" marker-end="url(#arr-emerald)"/>
+<path d="M 738 150 L 794 150" fill="none" stroke="#9B1C26" stroke-width="1.65" marker-end="url(#arr-crimson)"/>
+<path d="M 738 244 L 794 244" fill="none" stroke="#1D4ED8" stroke-width="1.65" marker-end="url(#arr-blue)"/>
+<path d="M 738 336 L 794 336" fill="none" stroke="#047857" stroke-width="1.65" marker-end="url(#arr-emerald)"/>
+<path d="M 738 426 L 794 426" fill="none" stroke="#1E293B" stroke-width="1.65" marker-end="url(#arr-solid)"/>
+<g filter="url(#sh)"><rect x="40" y="112" width="248" height="58" rx="6" fill="#ECFDF5" stroke="#047857" stroke-width="1.6" /><text x="164" y="134" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Commandes &amp; Lignes</text><text x="164" y="152" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">orders, order_items</text></g>
+<g filter="url(#sh)"><rect x="40" y="184" width="248" height="58" rx="6" fill="#ECFDF5" stroke="#047857" stroke-width="1.6" /><text x="164" y="206" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Catalogue &amp; Stocks</text><text x="164" y="224" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">products, categories, ingredients</text></g>
+<g filter="url(#sh)"><rect x="40" y="256" width="248" height="58" rx="6" fill="#FFFBEB" stroke="#B45309" stroke-width="1.6" /><text x="164" y="278" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Finance &amp; Paiements</text><text x="164" y="296" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">payments, expenses</text></g>
+<g filter="url(#sh)"><rect x="40" y="328" width="248" height="58" rx="6" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.6" /><text x="164" y="350" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Salle &amp; Réservations</text><text x="164" y="368" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">restaurant_tables, reservations</text></g>
+<g filter="url(#sh)"><rect x="40" y="400" width="248" height="62" rx="6" fill="#FFFBEB" stroke="#B45309" stroke-width="1.6" stroke-dasharray="5,3"/><text x="164" y="422" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Repli étiqueté hors-ligne</text><text x="164" y="440" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">source: 'demo-fallback'</text><text x="164" y="455" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">(si base indisponible)</text></g>
+<g filter="url(#sh)"><rect x="344" y="112" width="394" height="78" rx="6" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.6" /><text x="541" y="134" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">5 KPI × 8 Dimensions × 4 Périodes</text><text x="541" y="152" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">CA, Commandes, Panier moyen, Quantité, Marge</text><text x="541" y="167" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">Jour, Heure, Semaine, Catégorie, Produit, Canal, Station, Paiement</text></g>
+<g filter="url(#sh)"><rect x="344" y="206" width="394" height="74" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6" /><text x="541" y="228" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">recommendChartType(dimension, metric)</text><text x="541" y="246" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">Heuristique déterministe sélectionnant parmi</text><text x="541" y="261" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">10 types Recharts + 6 préréglages métier</text></g>
+<g filter="url(#sh)"><rect x="344" y="296" width="394" height="78" rx="6" fill="#FFFBEB" stroke="#B45309" stroke-width="1.6" /><text x="541" y="318" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Menu Engineering &amp; Heatmap 7×6</text><text x="541" y="336" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">Segmentation Stars / Plowhorses / Puzzles / Dogs</text><text x="541" y="351" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">Matrice d'affluence Jour × Tranche horaire</text></g>
+<g filter="url(#sh)"><rect x="344" y="390" width="394" height="72" rx="6" fill="#ECFDF5" stroke="#047857" stroke-width="1.6" /><text x="541" y="412" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Décisions priorisées &amp; Narration NLG</text><text x="541" y="430" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">generateBiDecisions() + buildExecutiveNarrative()</text><text x="541" y="445" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">Synthèse textuelle déterministe sans hallucination</text></g>
+<g filter="url(#sh)"><rect x="796" y="112" width="402" height="76" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6" /><text x="997" y="134" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Cartes KPI &amp; Comparaison N vs N-1</text><text x="997" y="152" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">Évolution période sur période (today / 7d / 30d / 90d)</text><text x="997" y="167" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">Filtres dynamiques canal et station</text></g>
+<g filter="url(#sh)"><rect x="796" y="204" width="402" height="82" rx="6" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.6" /><text x="997" y="226" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">10 Visualisations Interactives Recharts</text><text x="997" y="244" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">Area, Line, Bar, HorizontalBar, Donut</text><text x="997" y="259" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">Composed, Scatter (BCG), Radar, Heatmap, Table</text></g>
+<g filter="url(#sh)"><rect x="796" y="302" width="402" height="74" rx="6" fill="#ECFDF5" stroke="#047857" stroke-width="1.6" /><text x="997" y="324" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Synthèse Exécutive &amp; Actions</text><text x="997" y="342" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">Texte NLG + alertes rentabilité / staffing</text><text x="997" y="357" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">Classement des plats à promouvoir ou revoir</text></g>
+<g filter="url(#sh)"><rect x="796" y="392" width="402" height="70" rx="6" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.6" /><text x="997" y="414" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Export CSV &amp; Audit Chiffré</text><text x="997" y="432" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">Téléchargement direct des tableaux agrégés</text></g>
+<rect x="24" y="498" width="1192" height="26" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/><text x="620" y="515" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#475569">Architecture analytique embarquée en lecture seule sur les données ERP (sans entrepôt physique ni serveur OLAP séparé).</text>
+
+</svg>

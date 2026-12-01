@@ -1,0 +1,4660 @@
+[
+  {
+    "file": "app/api/admin/audit-logs/[id]/route.ts",
+    "url": "/api/admin/audit-logs/[id]",
+    "methods": [
+      "GET"
+    ],
+    "guards": [
+      "requireAdmin()"
+    ],
+    "tables": [
+      "audit_logs"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/audit/audit-display"
+    ],
+    "statusCodes": [
+      400,
+      404,
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": true,
+    "lines": 31
+  },
+  {
+    "file": "app/api/admin/audit-logs/route.ts",
+    "url": "/api/admin/audit-logs",
+    "methods": [
+      "GET"
+    ],
+    "guards": [
+      "requireAdmin()"
+    ],
+    "tables": [
+      "audit_logs"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/audit/audit-display"
+    ],
+    "statusCodes": [
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": true,
+    "lines": 103
+  },
+  {
+    "file": "app/api/admin/bi/route.ts",
+    "url": "/api/admin/bi",
+    "methods": [
+      "GET"
+    ],
+    "guards": [
+      "requireRoles([\"ADMIN\", \"STAFF\"])"
+    ],
+    "tables": [
+      "orders",
+      "products",
+      "ingredients",
+      "payments",
+      "expenses",
+      "restaurant_tables",
+      "reservations"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/bi/bi-engine"
+    ],
+    "statusCodes": [],
+    "external": [
+      "Stripe"
+    ],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 721
+  },
+  {
+    "file": "app/api/admin/catalog/route.ts",
+    "url": "/api/admin/catalog",
+    "methods": [
+      "GET"
+    ],
+    "guards": [
+      "requireAdmin()"
+    ],
+    "tables": [
+      "ingredients",
+      "product_recommendations",
+      "product_modifier_groups",
+      "product_modifiers",
+      "product_variant_groups",
+      "product_variants"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/menu/menu-catalog-service",
+      "@/lib/menu/menu-order"
+    ],
+    "statusCodes": [
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 75
+  },
+  {
+    "file": "app/api/admin/categories/[id]/route.ts",
+    "url": "/api/admin/categories/[id]",
+    "methods": [
+      "PATCH",
+      "DELETE"
+    ],
+    "guards": [
+      "requireAdmin()"
+    ],
+    "tables": [
+      "categories"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/menu/menu-catalog-service"
+    ],
+    "statusCodes": [
+      400,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 59
+  },
+  {
+    "file": "app/api/admin/categories/reorder/route.ts",
+    "url": "/api/admin/categories/reorder",
+    "methods": [
+      "POST"
+    ],
+    "guards": [
+      "requireAdmin()"
+    ],
+    "tables": [
+      "categories"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/menu/menu-catalog-service"
+    ],
+    "statusCodes": [
+      400,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 30
+  },
+  {
+    "file": "app/api/admin/categories/route.ts",
+    "url": "/api/admin/categories",
+    "methods": [
+      "POST"
+    ],
+    "guards": [
+      "requireAdmin()"
+    ],
+    "tables": [
+      "categories"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/menu/menu-catalog-service",
+      "@/lib/microservices/bff-proxy",
+      "@/lib/microservices/primary-mode"
+    ],
+    "statusCodes": [
+      201,
+      400,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 64
+  },
+  {
+    "file": "app/api/admin/finance-tax-settings/route.ts",
+    "url": "/api/admin/finance-tax-settings",
+    "methods": [
+      "GET",
+      "PATCH"
+    ],
+    "guards": [
+      "requireAdmin()"
+    ],
+    "tables": [
+      "finance_tax_settings"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config"
+    ],
+    "statusCodes": [
+      200,
+      400,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 80
+  },
+  {
+    "file": "app/api/admin/ingredients/route.ts",
+    "url": "/api/admin/ingredients",
+    "methods": [
+      "GET"
+    ],
+    "guards": [
+      "requireAdmin()"
+    ],
+    "tables": [
+      "ingredients"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config"
+    ],
+    "statusCodes": [
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 30
+  },
+  {
+    "file": "app/api/admin/menu-homepage/route.ts",
+    "url": "/api/admin/menu-homepage",
+    "methods": [
+      "GET",
+      "PUT"
+    ],
+    "guards": [
+      "requireAdmin()"
+    ],
+    "tables": [
+      "menu_homepage_sections",
+      "products"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/menu/menu-homepage-sections",
+      "@/lib/menu/menu-catalog-service"
+    ],
+    "statusCodes": [
+      400,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 115
+  },
+  {
+    "file": "app/api/admin/mlops-experiment/route.ts",
+    "url": "/api/admin/mlops-experiment",
+    "methods": [
+      "GET"
+    ],
+    "guards": [
+      "requireRoles([\"ADMIN\", \"STAFF\"])"
+    ],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/mlops/load-artifact"
+    ],
+    "statusCodes": [
+      404
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 32
+  },
+  {
+    "file": "app/api/admin/modifiers/[id]/route.ts",
+    "url": "/api/admin/modifiers/[id]",
+    "methods": [
+      "PATCH",
+      "DELETE"
+    ],
+    "guards": [
+      "requireAdmin()"
+    ],
+    "tables": [
+      "product_modifiers"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/menu/menu-catalog-service"
+    ],
+    "statusCodes": [
+      400,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 46
+  },
+  {
+    "file": "app/api/admin/modifiers/route.ts",
+    "url": "/api/admin/modifiers",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "guards": [
+      "requireAdmin()"
+    ],
+    "tables": [
+      "product_modifier_groups",
+      "product_modifiers"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/menu/menu-catalog-service"
+    ],
+    "statusCodes": [
+      201,
+      400,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 92
+  },
+  {
+    "file": "app/api/admin/ops-hub/route.ts",
+    "url": "/api/admin/ops-hub",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "guards": [
+      "requireRoles([\"ADMIN\", \"STAFF\"])"
+    ],
+    "tables": [
+      "orders",
+      "products",
+      "categories",
+      "ingredients",
+      "payments",
+      "expenses",
+      "reservations"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/microservices/gateway",
+      "@/lib/ops/devops-dataops-mlops",
+      "@/lib/compliance/de-fiscal-readiness",
+      "@/lib/mlops/load-artifact"
+    ],
+    "statusCodes": [],
+    "external": [
+      "RabbitMQ"
+    ],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 307
+  },
+  {
+    "file": "app/api/admin/ops-insights/route.ts",
+    "url": "/api/admin/ops-insights",
+    "methods": [
+      "GET"
+    ],
+    "guards": [
+      "requireAdmin()"
+    ],
+    "tables": [
+      "orders",
+      "ingredients",
+      "caisse_intelligence_alerts"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/insights/ops-rules"
+    ],
+    "statusCodes": [
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 138
+  },
+  {
+    "file": "app/api/admin/place-summary/route.ts",
+    "url": "/api/admin/place-summary",
+    "methods": [
+      "GET"
+    ],
+    "guards": [
+      "requireAdmin()"
+    ],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/server/env-providers"
+    ],
+    "statusCodes": [
+      502,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 71
+  },
+  {
+    "file": "app/api/admin/private-events/[id]/preparation-items/[itemId]/route.ts",
+    "url": "/api/admin/private-events/[id]/preparation-items/[itemId]",
+    "methods": [
+      "PATCH",
+      "DELETE"
+    ],
+    "guards": [],
+    "tables": [
+      "event_preparation_items"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config"
+    ],
+    "statusCodes": [
+      404,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 68
+  },
+  {
+    "file": "app/api/admin/private-events/[id]/preparation-items/route.ts",
+    "url": "/api/admin/private-events/[id]/preparation-items",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "guards": [],
+    "tables": [
+      "event_preparation_items"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config"
+    ],
+    "statusCodes": [
+      201,
+      400,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 62
+  },
+  {
+    "file": "app/api/admin/private-events/[id]/route.ts",
+    "url": "/api/admin/private-events/[id]",
+    "methods": [
+      "GET",
+      "PATCH"
+    ],
+    "guards": [],
+    "tables": [
+      "event_requests",
+      "event_preparation_items",
+      "private_event_status_history",
+      "event_reminder_log"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config"
+    ],
+    "statusCodes": [
+      404,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 156
+  },
+  {
+    "file": "app/api/admin/private-events/route.ts",
+    "url": "/api/admin/private-events",
+    "methods": [
+      "GET"
+    ],
+    "guards": [],
+    "tables": [
+      "event_requests",
+      "event_packages"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/events/private-event-filters",
+      "@/lib/supabase/config"
+    ],
+    "statusCodes": [
+      400,
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 110
+  },
+  {
+    "file": "app/api/admin/private-events/upcoming/route.ts",
+    "url": "/api/admin/private-events/upcoming",
+    "methods": [
+      "GET"
+    ],
+    "guards": [],
+    "tables": [
+      "event_requests"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config"
+    ],
+    "statusCodes": [
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 58
+  },
+  {
+    "file": "app/api/admin/product-ingredients/[productId]/route.ts",
+    "url": "/api/admin/product-ingredients/[productId]",
+    "methods": [
+      "PUT"
+    ],
+    "guards": [
+      "requireAdmin()"
+    ],
+    "tables": [
+      "product_ingredients"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/menu/menu-catalog-service"
+    ],
+    "statusCodes": [
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 44
+  },
+  {
+    "file": "app/api/admin/product-recommendations/[productId]/route.ts",
+    "url": "/api/admin/product-recommendations/[productId]",
+    "methods": [
+      "GET",
+      "PUT"
+    ],
+    "guards": [
+      "requireAdmin()"
+    ],
+    "tables": [
+      "product_recommendations"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/menu/menu-catalog-service"
+    ],
+    "statusCodes": [
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 60
+  },
+  {
+    "file": "app/api/admin/products/[id]/duplicate/route.ts",
+    "url": "/api/admin/products/[id]/duplicate",
+    "methods": [
+      "POST"
+    ],
+    "guards": [
+      "requireAdmin()"
+    ],
+    "tables": [
+      "products",
+      "product_modifier_groups",
+      "product_variant_groups",
+      "product_recommendations",
+      "product_modifiers",
+      "product_variants"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/menu/menu-catalog-service"
+    ],
+    "statusCodes": [
+      201,
+      404,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 90
+  },
+  {
+    "file": "app/api/admin/products/[id]/route.ts",
+    "url": "/api/admin/products/[id]",
+    "methods": [
+      "PATCH",
+      "DELETE"
+    ],
+    "guards": [
+      "requireAdmin()"
+    ],
+    "tables": [
+      "products"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/caisse/audit",
+      "@/lib/menu/product-attributes",
+      "@/lib/menu/menu-catalog-service"
+    ],
+    "statusCodes": [
+      400,
+      404,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": true,
+    "lines": 128
+  },
+  {
+    "file": "app/api/admin/products/reorder/route.ts",
+    "url": "/api/admin/products/reorder",
+    "methods": [
+      "POST"
+    ],
+    "guards": [
+      "requireAdmin()"
+    ],
+    "tables": [
+      "products"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/menu/menu-catalog-service"
+    ],
+    "statusCodes": [
+      400,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 31
+  },
+  {
+    "file": "app/api/admin/products/route.ts",
+    "url": "/api/admin/products",
+    "methods": [
+      "POST"
+    ],
+    "guards": [
+      "requireAdmin()"
+    ],
+    "tables": [
+      "products"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/menu/product-attributes",
+      "@/lib/menu/menu-catalog-service"
+    ],
+    "statusCodes": [
+      201,
+      400,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 69
+  },
+  {
+    "file": "app/api/admin/products/upload-image/route.ts",
+    "url": "/api/admin/products/upload-image",
+    "methods": [
+      "POST"
+    ],
+    "guards": [
+      "requireAdmin()"
+    ],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/server/admin-public-image-upload",
+      "@/lib/security/hardening"
+    ],
+    "statusCodes": [
+      400,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 63
+  },
+  {
+    "file": "app/api/admin/promotional-offers/[id]/duplicate/route.ts",
+    "url": "/api/admin/promotional-offers/[id]/duplicate",
+    "methods": [
+      "POST"
+    ],
+    "guards": [
+      "requireAdmin()"
+    ],
+    "tables": [
+      "promotional_offers"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config"
+    ],
+    "statusCodes": [
+      404,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 55
+  },
+  {
+    "file": "app/api/admin/promotional-offers/[id]/route.ts",
+    "url": "/api/admin/promotional-offers/[id]",
+    "methods": [
+      "PATCH",
+      "DELETE"
+    ],
+    "guards": [
+      "requireAdmin()"
+    ],
+    "tables": [
+      "promotional_offers"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/promotions/admin-payload"
+    ],
+    "statusCodes": [
+      400,
+      404,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 57
+  },
+  {
+    "file": "app/api/admin/promotional-offers/route.ts",
+    "url": "/api/admin/promotional-offers",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "guards": [
+      "requireAdmin()"
+    ],
+    "tables": [
+      "promotional_offers"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config"
+    ],
+    "statusCodes": [
+      400,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 106
+  },
+  {
+    "file": "app/api/admin/promotions-analytics/route.ts",
+    "url": "/api/admin/promotions-analytics",
+    "methods": [
+      "GET"
+    ],
+    "guards": [],
+    "tables": [
+      "invoice_offer_redemptions",
+      "promotional_offers"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config"
+    ],
+    "statusCodes": [
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 102
+  },
+  {
+    "file": "app/api/admin/purchases/notifications/route.ts",
+    "url": "/api/admin/purchases/notifications",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "guards": [],
+    "tables": [
+      "v_purchase_recommendations",
+      "purchase_notification_seen"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/purchases/rules",
+      "@/lib/purchases/types"
+    ],
+    "statusCodes": [
+      400,
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 121
+  },
+  {
+    "file": "app/api/admin/purchases/recommendations/[id]/route.ts",
+    "url": "/api/admin/purchases/recommendations/[id]",
+    "methods": [
+      "PATCH",
+      "DELETE"
+    ],
+    "guards": [
+      "requireAdmin()"
+    ],
+    "tables": [
+      "reorder_requests",
+      "stock_movements",
+      "ingredients",
+      "expenses",
+      "purchase_recommendation_log"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/caisse/audit",
+      "@/lib/purchases/types"
+    ],
+    "statusCodes": [
+      400,
+      404,
+      409,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": true,
+    "lines": 327
+  },
+  {
+    "file": "app/api/admin/purchases/recommendations/generate/route.ts",
+    "url": "/api/admin/purchases/recommendations/generate",
+    "methods": [
+      "POST"
+    ],
+    "guards": [
+      "requireAdmin()"
+    ],
+    "tables": [
+      "ingredients",
+      "stock_movements",
+      "reorder_requests",
+      "purchase_recommendation_log"
+    ],
+    "rpcs": [
+      "generate_purchase_recommendations"
+    ],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/caisse/audit",
+      "@/lib/purchases/rules"
+    ],
+    "statusCodes": [
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": true,
+    "lines": 175
+  },
+  {
+    "file": "app/api/admin/purchases/recommendations/route.ts",
+    "url": "/api/admin/purchases/recommendations",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "guards": [
+      "requireAdmin()"
+    ],
+    "tables": [
+      "v_purchase_recommendations",
+      "reorder_requests",
+      "purchase_recommendation_log"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/caisse/audit",
+      "@/lib/purchases/types"
+    ],
+    "statusCodes": [
+      400,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": true,
+    "lines": 208
+  },
+  {
+    "file": "app/api/admin/purchases/reports/route.ts",
+    "url": "/api/admin/purchases/reports",
+    "methods": [
+      "GET"
+    ],
+    "guards": [
+      "requireAdmin()"
+    ],
+    "tables": [
+      "v_purchase_recommendations"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/purchases/types"
+    ],
+    "statusCodes": [
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 99
+  },
+  {
+    "file": "app/api/admin/reports-data/route.ts",
+    "url": "/api/admin/reports-data",
+    "methods": [
+      "GET"
+    ],
+    "guards": [
+      "requireAdmin()"
+    ],
+    "tables": [
+      "payments",
+      "invoices",
+      "invoice_items",
+      "invoice_offer_redemptions",
+      "expenses",
+      "stock_movements",
+      "cash_register_movements",
+      "orders",
+      "users",
+      "products",
+      "v_low_stock"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/insights/ops-rules"
+    ],
+    "statusCodes": [
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 499
+  },
+  {
+    "file": "app/api/admin/restaurant-tables/[id]/route.ts",
+    "url": "/api/admin/restaurant-tables/[id]",
+    "methods": [
+      "PATCH",
+      "DELETE"
+    ],
+    "guards": [],
+    "tables": [
+      "restaurant_tables"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/admin/restaurant-tables"
+    ],
+    "statusCodes": [
+      400,
+      404,
+      409,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": true,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 175
+  },
+  {
+    "file": "app/api/admin/restaurant-tables/route.ts",
+    "url": "/api/admin/restaurant-tables",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "guards": [],
+    "tables": [
+      "restaurant_tables"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/admin/restaurant-tables",
+      "@/lib/site/public-url"
+    ],
+    "statusCodes": [
+      400,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": true,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 179
+  },
+  {
+    "file": "app/api/admin/staff/route.ts",
+    "url": "/api/admin/staff",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "guards": [
+      "requireAdmin()"
+    ],
+    "tables": [
+      "user_roles",
+      "staff",
+      "users"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/supabase/server",
+      "@/lib/auth/admin-api"
+    ],
+    "statusCodes": [
+      200,
+      400,
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 321
+  },
+  {
+    "file": "app/api/admin/supplier-invoices/[id]/route.ts",
+    "url": "/api/admin/supplier-invoices/[id]",
+    "methods": [
+      "GET",
+      "PATCH",
+      "DELETE"
+    ],
+    "guards": [
+      "requireAdmin()"
+    ],
+    "tables": [
+      "supplier_invoices",
+      "ingredients",
+      "supplier_invoice_items"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/supplier-invoices/match",
+      "@/lib/supplier-invoices/types"
+    ],
+    "statusCodes": [
+      400,
+      404,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 174
+  },
+  {
+    "file": "app/api/admin/supplier-invoices/[id]/upload/route.ts",
+    "url": "/api/admin/supplier-invoices/[id]/upload",
+    "methods": [
+      "POST"
+    ],
+    "guards": [
+      "requireAdmin()"
+    ],
+    "tables": [
+      "supplier_invoices",
+      "ingredients",
+      "supplier_invoice_items"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/supplier-invoices/extract",
+      "@/lib/supplier-invoices/match",
+      "@/lib/supplier-invoices/types"
+    ],
+    "statusCodes": [
+      400,
+      404,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 161
+  },
+  {
+    "file": "app/api/admin/supplier-invoices/[id]/validate/route.ts",
+    "url": "/api/admin/supplier-invoices/[id]/validate",
+    "methods": [
+      "POST"
+    ],
+    "guards": [
+      "requireAdmin()"
+    ],
+    "tables": [
+      "supplier_invoices",
+      "ingredients",
+      "expense_categories",
+      "stock_movements",
+      "expenses",
+      "supplier_invoice_items",
+      "suppliers"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/supplier-invoices/types"
+    ],
+    "statusCodes": [
+      400,
+      404,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 279
+  },
+  {
+    "file": "app/api/admin/supplier-invoices/route.ts",
+    "url": "/api/admin/supplier-invoices",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "guards": [
+      "requireAdmin()"
+    ],
+    "tables": [
+      "supplier_invoices",
+      "suppliers",
+      "supplier_invoice_items"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/supplier-invoices/types"
+    ],
+    "statusCodes": [
+      201,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 153
+  },
+  {
+    "file": "app/api/admin/supplier-stats/route.ts",
+    "url": "/api/admin/supplier-stats",
+    "methods": [
+      "GET"
+    ],
+    "guards": [
+      "requireAdmin()"
+    ],
+    "tables": [
+      "supplier_invoices"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config"
+    ],
+    "statusCodes": [
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 62
+  },
+  {
+    "file": "app/api/admin/upload-image/route.ts",
+    "url": "/api/admin/upload-image",
+    "methods": [
+      "POST"
+    ],
+    "guards": [
+      "requireAdmin()"
+    ],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/admin/image-upload-scope",
+      "@/lib/server/admin-public-image-upload",
+      "@/lib/security/hardening"
+    ],
+    "statusCodes": [
+      400,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 69
+  },
+  {
+    "file": "app/api/admin/users/[id]/route.ts",
+    "url": "/api/admin/users/[id]",
+    "methods": [
+      "PATCH",
+      "DELETE"
+    ],
+    "guards": [
+      "requireAdmin()"
+    ],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/auth/roles"
+    ],
+    "statusCodes": [
+      400,
+      404
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 137
+  },
+  {
+    "file": "app/api/admin/users/route.ts",
+    "url": "/api/admin/users",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "guards": [
+      "requireAdmin()"
+    ],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/auth/roles"
+    ],
+    "statusCodes": [
+      201,
+      400,
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 101
+  },
+  {
+    "file": "app/api/admin/variants/[id]/route.ts",
+    "url": "/api/admin/variants/[id]",
+    "methods": [
+      "PATCH",
+      "DELETE"
+    ],
+    "guards": [
+      "requireAdmin()"
+    ],
+    "tables": [
+      "product_variants"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/menu/menu-catalog-service"
+    ],
+    "statusCodes": [
+      400,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 46
+  },
+  {
+    "file": "app/api/admin/variants/route.ts",
+    "url": "/api/admin/variants",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "guards": [
+      "requireAdmin()"
+    ],
+    "tables": [
+      "product_variant_groups",
+      "product_variants"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/menu/menu-catalog-service"
+    ],
+    "statusCodes": [
+      201,
+      400,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 89
+  },
+  {
+    "file": "app/api/agents/stats/route.ts",
+    "url": "/api/agents/stats",
+    "methods": [
+      "GET"
+    ],
+    "guards": [
+      "requireAdmin()"
+    ],
+    "tables": [
+      "v_agent_stats",
+      "agent_executions",
+      "model_registry"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/supabase/server",
+      "@/lib/supabase/config",
+      "@/lib/auth/admin-api"
+    ],
+    "statusCodes": [],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 86
+  },
+  {
+    "file": "app/api/ai/analytics/route.ts",
+    "url": "/api/ai/analytics",
+    "methods": [
+      "GET"
+    ],
+    "guards": [
+      "requireRoles([\"ADMIN\", \"STAFF\"])"
+    ],
+    "tables": [
+      "orders"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/bi/bi-engine"
+    ],
+    "statusCodes": [],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 165
+  },
+  {
+    "file": "app/api/ai/anomalies/route.ts",
+    "url": "/api/ai/anomalies",
+    "methods": [
+      "GET"
+    ],
+    "guards": [],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [],
+    "statusCodes": [],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 102
+  },
+  {
+    "file": "app/api/ai/auto-decisions/route.ts",
+    "url": "/api/ai/auto-decisions",
+    "methods": [
+      "GET"
+    ],
+    "guards": [],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/agent-context/context"
+    ],
+    "statusCodes": [],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 77
+  },
+  {
+    "file": "app/api/ai/coordinator/route.ts",
+    "url": "/api/ai/coordinator",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "guards": [
+      "requireAdmin()"
+    ],
+    "tables": [
+      "orders",
+      "products",
+      "ingredients",
+      "table_reservations",
+      "events",
+      "audit_logs",
+      "agent_executions"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/agent-context/context",
+      "@/lib/ai/observability",
+      "@/lib/auth/admin-api",
+      "@/lib/llm/chat",
+      "@/lib/supabase/config",
+      "@/lib/supabase/server"
+    ],
+    "statusCodes": [],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": true,
+    "lines": 591
+  },
+  {
+    "file": "app/api/ai/customer-journey/route.ts",
+    "url": "/api/ai/customer-journey",
+    "methods": [
+      "GET"
+    ],
+    "guards": [],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [],
+    "statusCodes": [],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 82
+  },
+  {
+    "file": "app/api/ai/event-planner/route.ts",
+    "url": "/api/ai/event-planner",
+    "methods": [
+      "POST"
+    ],
+    "guards": [],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/llm/chat"
+    ],
+    "statusCodes": [
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 277
+  },
+  {
+    "file": "app/api/ai/forecast/route.ts",
+    "url": "/api/ai/forecast",
+    "methods": [
+      "GET"
+    ],
+    "guards": [
+      "requireRoles([\"ADMIN\", \"STAFF\"])"
+    ],
+    "tables": [
+      "orders"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/ai/observability",
+      "@/lib/ml/sales-forecast-model"
+    ],
+    "statusCodes": [
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 124
+  },
+  {
+    "file": "app/api/ai/kitchen/route.ts",
+    "url": "/api/ai/kitchen",
+    "methods": [
+      "GET"
+    ],
+    "guards": [],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [],
+    "statusCodes": [],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 63
+  },
+  {
+    "file": "app/api/ai/learning/route.ts",
+    "url": "/api/ai/learning",
+    "methods": [
+      "GET"
+    ],
+    "guards": [],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [],
+    "statusCodes": [],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 52
+  },
+  {
+    "file": "app/api/ai/loyalty/route.ts",
+    "url": "/api/ai/loyalty",
+    "methods": [
+      "POST"
+    ],
+    "guards": [],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [],
+    "statusCodes": [
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 71
+  },
+  {
+    "file": "app/api/ai/marketing/route.ts",
+    "url": "/api/ai/marketing",
+    "methods": [
+      "GET"
+    ],
+    "guards": [],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [],
+    "statusCodes": [],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 110
+  },
+  {
+    "file": "app/api/ai/memory/route.ts",
+    "url": "/api/ai/memory",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "guards": [],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/agent-memory/store",
+      "@/lib/agent-memory/pinecone"
+    ],
+    "statusCodes": [
+      400,
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 37
+  },
+  {
+    "file": "app/api/ai/menu-engineering/route.ts",
+    "url": "/api/ai/menu-engineering",
+    "methods": [
+      "GET"
+    ],
+    "guards": [],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [],
+    "statusCodes": [],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 104
+  },
+  {
+    "file": "app/api/ai/next-gen/route.ts",
+    "url": "/api/ai/next-gen",
+    "methods": [
+      "GET"
+    ],
+    "guards": [],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [],
+    "statusCodes": [],
+    "external": [
+      "Redis"
+    ],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 78
+  },
+  {
+    "file": "app/api/ai/pricing/route.ts",
+    "url": "/api/ai/pricing",
+    "methods": [
+      "GET"
+    ],
+    "guards": [],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [],
+    "statusCodes": [],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 80
+  },
+  {
+    "file": "app/api/ai/quality/route.ts",
+    "url": "/api/ai/quality",
+    "methods": [
+      "GET"
+    ],
+    "guards": [],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [],
+    "statusCodes": [],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 48
+  },
+  {
+    "file": "app/api/ai/realtime-ops/route.ts",
+    "url": "/api/ai/realtime-ops",
+    "methods": [
+      "GET"
+    ],
+    "guards": [],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/agent-context/context"
+    ],
+    "statusCodes": [],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 70
+  },
+  {
+    "file": "app/api/ai/recommendations/route.ts",
+    "url": "/api/ai/recommendations",
+    "methods": [
+      "POST"
+    ],
+    "guards": [],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/agent-context/context",
+      "@/lib/agent-memory/store",
+      "@/lib/supabase/server",
+      "@/lib/menu/menu-catalog-service"
+    ],
+    "statusCodes": [
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 195
+  },
+  {
+    "file": "app/api/ai/reservation/route.ts",
+    "url": "/api/ai/reservation",
+    "methods": [
+      "POST"
+    ],
+    "guards": [],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [],
+    "statusCodes": [
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 56
+  },
+  {
+    "file": "app/api/ai/sentiment/route.ts",
+    "url": "/api/ai/sentiment",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "guards": [],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [],
+    "statusCodes": [
+      400,
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 94
+  },
+  {
+    "file": "app/api/ai/stock/route.ts",
+    "url": "/api/ai/stock",
+    "methods": [
+      "GET"
+    ],
+    "guards": [],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [],
+    "statusCodes": [],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 53
+  },
+  {
+    "file": "app/api/ai/upsell/route.ts",
+    "url": "/api/ai/upsell",
+    "methods": [
+      "GET"
+    ],
+    "guards": [],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/agent-context/context"
+    ],
+    "statusCodes": [],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 64
+  },
+  {
+    "file": "app/api/ai/vision/route.ts",
+    "url": "/api/ai/vision",
+    "methods": [
+      "GET"
+    ],
+    "guards": [],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [],
+    "statusCodes": [],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 39
+  },
+  {
+    "file": "app/api/caisse/batch-pay/route.ts",
+    "url": "/api/caisse/batch-pay",
+    "methods": [
+      "POST"
+    ],
+    "guards": [],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/caisse/process-payment",
+      "@/lib/caisse/friendly-payment-error",
+      "@/lib/caisse/resolve-staff-user-id"
+    ],
+    "statusCodes": [
+      400,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 46
+  },
+  {
+    "file": "app/api/caisse/cancel-invoice/route.ts",
+    "url": "/api/caisse/cancel-invoice",
+    "methods": [
+      "POST"
+    ],
+    "guards": [],
+    "tables": [
+      "invoices",
+      "caisse_intelligence_alerts"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/caisse/audit"
+    ],
+    "statusCodes": [
+      400,
+      403,
+      404,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": true,
+    "lines": 85
+  },
+  {
+    "file": "app/api/caisse/close-table/route.ts",
+    "url": "/api/caisse/close-table",
+    "methods": [
+      "POST"
+    ],
+    "guards": [],
+    "tables": [
+      "table_sessions",
+      "invoices"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/caisse/audit",
+      "@/lib/table-sessions/ensure-session"
+    ],
+    "statusCodes": [
+      400,
+      404,
+      409,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": true,
+    "lines": 163
+  },
+  {
+    "file": "app/api/caisse/closing/route.ts",
+    "url": "/api/caisse/closing",
+    "methods": [
+      "POST"
+    ],
+    "guards": [],
+    "tables": [
+      "cash_day_closings",
+      "payments",
+      "cash_register_movements",
+      "employee_advances",
+      "invoices",
+      "caisse_intelligence_alerts"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/caisse/cash-movements"
+    ],
+    "statusCodes": [
+      400,
+      409,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 181
+  },
+  {
+    "file": "app/api/caisse/credit/clients/[clientId]/route.ts",
+    "url": "/api/caisse/credit/clients/[clientId]",
+    "methods": [
+      "GET",
+      "PUT"
+    ],
+    "guards": [
+      "requireRoles([\"ADMIN\"])"
+    ],
+    "tables": [
+      "v_client_credit_summary",
+      "invoices",
+      "client_credit_payments",
+      "client_credit_reminders",
+      "client_credit_limits",
+      "users"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config"
+    ],
+    "statusCodes": [
+      400,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 128
+  },
+  {
+    "file": "app/api/caisse/credit/clients/route.ts",
+    "url": "/api/caisse/credit/clients",
+    "methods": [
+      "GET"
+    ],
+    "guards": [],
+    "tables": [
+      "v_client_credit_summary"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config"
+    ],
+    "statusCodes": [
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 52
+  },
+  {
+    "file": "app/api/caisse/credit/invoice/route.ts",
+    "url": "/api/caisse/credit/invoice",
+    "methods": [
+      "POST"
+    ],
+    "guards": [],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/credit/process-credit",
+      "@/lib/credit/types",
+      "@/lib/caisse/friendly-payment-error",
+      "@/lib/caisse/resolve-staff-user-id"
+    ],
+    "statusCodes": [
+      400,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 70
+  },
+  {
+    "file": "app/api/caisse/credit/payment/route.ts",
+    "url": "/api/caisse/credit/payment",
+    "methods": [
+      "POST"
+    ],
+    "guards": [],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/credit/process-credit",
+      "@/lib/credit/types",
+      "@/lib/caisse/friendly-payment-error",
+      "@/lib/caisse/resolve-staff-user-id"
+    ],
+    "statusCodes": [
+      400,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 59
+  },
+  {
+    "file": "app/api/caisse/credit/remind/route.ts",
+    "url": "/api/caisse/credit/remind",
+    "methods": [
+      "POST"
+    ],
+    "guards": [],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/credit/process-credit"
+    ],
+    "statusCodes": [
+      400,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 45
+  },
+  {
+    "file": "app/api/caisse/dashboard/route.ts",
+    "url": "/api/caisse/dashboard",
+    "methods": [
+      "GET"
+    ],
+    "guards": [],
+    "tables": [
+      "finance_tax_settings",
+      "payments",
+      "invoices",
+      "cash_register_movements",
+      "employee_advances",
+      "external_cash_incomes",
+      "cash_day_closings",
+      "caisse_intelligence_alerts",
+      "v_client_credit_summary"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/caisse/vat",
+      "@/lib/caisse/split-vat",
+      "@/lib/caisse/cash-movements"
+    ],
+    "statusCodes": [
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 399
+  },
+  {
+    "file": "app/api/caisse/employee-advance/route.ts",
+    "url": "/api/caisse/employee-advance",
+    "methods": [
+      "POST"
+    ],
+    "guards": [],
+    "tables": [
+      "cash_register_movements",
+      "employee_advances"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config"
+    ],
+    "statusCodes": [
+      400,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 86
+  },
+  {
+    "file": "app/api/caisse/event-tickets/route.ts",
+    "url": "/api/caisse/event-tickets",
+    "methods": [
+      "GET"
+    ],
+    "guards": [
+      "requireRoles([\"ADMIN\", \"CASHIER\"])"
+    ],
+    "tables": [
+      "events"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/supabase/server",
+      "@/lib/auth/admin-api",
+      "@/lib/events/tickets-store"
+    ],
+    "statusCodes": [
+      500
+    ],
+    "external": [
+      "Stripe"
+    ],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 59
+  },
+  {
+    "file": "app/api/caisse/export/route.ts",
+    "url": "/api/caisse/export",
+    "methods": [
+      "GET"
+    ],
+    "guards": [],
+    "tables": [
+      "invoices"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config"
+    ],
+    "statusCodes": [
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 65
+  },
+  {
+    "file": "app/api/caisse/external-income/route.ts",
+    "url": "/api/caisse/external-income",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "guards": [],
+    "tables": [
+      "external_cash_incomes",
+      "cash_register_movements"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/caisse/audit"
+    ],
+    "statusCodes": [
+      400,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": true,
+    "lines": 235
+  },
+  {
+    "file": "app/api/caisse/guest-sessions/route.ts",
+    "url": "/api/caisse/guest-sessions",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "guards": [],
+    "tables": [
+      "guest_sessions",
+      "table_sessions"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/caisse/audit"
+    ],
+    "statusCodes": [
+      400,
+      404,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": true,
+    "lines": 76
+  },
+  {
+    "file": "app/api/caisse/invoice-apply-offer/route.ts",
+    "url": "/api/caisse/invoice-apply-offer",
+    "methods": [
+      "POST"
+    ],
+    "guards": [],
+    "tables": [
+      "invoices",
+      "invoice_items",
+      "promotional_offers",
+      "invoice_offer_redemptions"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/caisse/audit",
+      "@/lib/caisse/offer-math",
+      "@/lib/caisse/recalc-invoice"
+    ],
+    "statusCodes": [
+      400,
+      404,
+      409,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": true,
+    "lines": 183
+  },
+  {
+    "file": "app/api/caisse/invoice-hospitality/route.ts",
+    "url": "/api/caisse/invoice-hospitality",
+    "methods": [
+      "POST"
+    ],
+    "guards": [],
+    "tables": [
+      "invoices",
+      "invoice_items"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/caisse/audit",
+      "@/lib/caisse/process-payment",
+      "@/lib/caisse/recalc-invoice",
+      "@/lib/caisse/friendly-payment-error",
+      "@/lib/caisse/resolve-staff-user-id"
+    ],
+    "statusCodes": [
+      400,
+      404,
+      409,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": true,
+    "lines": 131
+  },
+  {
+    "file": "app/api/caisse/invoice-items/cancel/route.ts",
+    "url": "/api/caisse/invoice-items/cancel",
+    "methods": [
+      "POST"
+    ],
+    "guards": [],
+    "tables": [
+      "invoice_items",
+      "invoices"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/caisse/audit",
+      "@/lib/caisse/recalc-invoice"
+    ],
+    "statusCodes": [
+      400,
+      404,
+      409,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": true,
+    "lines": 109
+  },
+  {
+    "file": "app/api/caisse/invoices/route.ts",
+    "url": "/api/caisse/invoices",
+    "methods": [
+      "GET"
+    ],
+    "guards": [],
+    "tables": [
+      "invoices"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/caisse/recalc-invoice"
+    ],
+    "statusCodes": [
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 90
+  },
+  {
+    "file": "app/api/caisse/mark-table-cleaned/route.ts",
+    "url": "/api/caisse/mark-table-cleaned",
+    "methods": [
+      "POST"
+    ],
+    "guards": [],
+    "tables": [
+      "restaurant_tables"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/caisse/audit",
+      "@/lib/table-lifecycle",
+      "@/lib/caisse/resolve-staff-user-id"
+    ],
+    "statusCodes": [
+      400,
+      409,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": true,
+    "lines": 63
+  },
+  {
+    "file": "app/api/caisse/merge-tables/route.ts",
+    "url": "/api/caisse/merge-tables",
+    "methods": [
+      "POST",
+      "GET"
+    ],
+    "guards": [],
+    "tables": [
+      "table_sessions",
+      "restaurant_tables",
+      "orders",
+      "invoices",
+      "table_session_merges"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/caisse/audit"
+    ],
+    "statusCodes": [
+      400,
+      404,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": true,
+    "lines": 420
+  },
+  {
+    "file": "app/api/caisse/movement-attachment/route.ts",
+    "url": "/api/caisse/movement-attachment",
+    "methods": [
+      "POST"
+    ],
+    "guards": [],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config"
+    ],
+    "statusCodes": [
+      400,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 80
+  },
+  {
+    "file": "app/api/caisse/payment/route.ts",
+    "url": "/api/caisse/payment",
+    "methods": [
+      "POST"
+    ],
+    "guards": [],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/caisse/process-payment",
+      "@/lib/caisse/friendly-payment-error",
+      "@/lib/caisse/resolve-staff-user-id"
+    ],
+    "statusCodes": [
+      400,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 54
+  },
+  {
+    "file": "app/api/caisse/reports/route.ts",
+    "url": "/api/caisse/reports",
+    "methods": [
+      "GET"
+    ],
+    "guards": [],
+    "tables": [
+      "finance_tax_settings",
+      "payments",
+      "invoices",
+      "cash_day_closings",
+      "cash_register_movements",
+      "employee_advances"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/caisse/vat",
+      "@/lib/caisse/split-vat",
+      "@/lib/caisse/cash-movements"
+    ],
+    "statusCodes": [
+      400,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 187
+  },
+  {
+    "file": "app/api/caisse/request-payment/route.ts",
+    "url": "/api/caisse/request-payment",
+    "methods": [
+      "POST"
+    ],
+    "guards": [],
+    "tables": [
+      "invoices"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/caisse/audit",
+      "@/lib/caisse/resolve-staff-user-id"
+    ],
+    "statusCodes": [
+      400,
+      404,
+      409,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": true,
+    "lines": 58
+  },
+  {
+    "file": "app/api/caisse/revenue/daily/route.ts",
+    "url": "/api/caisse/revenue/daily",
+    "methods": [
+      "GET"
+    ],
+    "guards": [],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/revenue/daily-breakdown"
+    ],
+    "statusCodes": [
+      400,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 44
+  },
+  {
+    "file": "app/api/caisse/session-financials/route.ts",
+    "url": "/api/caisse/session-financials",
+    "methods": [
+      "GET"
+    ],
+    "guards": [],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/caisse/session-financials"
+    ],
+    "statusCodes": [
+      400,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 25
+  },
+  {
+    "file": "app/api/caisse/sortie/annuler/route.ts",
+    "url": "/api/caisse/sortie/annuler",
+    "methods": [
+      "POST"
+    ],
+    "guards": [
+      "requireAdmin()"
+    ],
+    "tables": [
+      "cash_register_movements"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config"
+    ],
+    "statusCodes": [
+      400,
+      404,
+      409,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 110
+  },
+  {
+    "file": "app/api/caisse/staff-list/route.ts",
+    "url": "/api/caisse/staff-list",
+    "methods": [
+      "GET"
+    ],
+    "guards": [],
+    "tables": [
+      "staff",
+      "users"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config"
+    ],
+    "statusCodes": [],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 57
+  },
+  {
+    "file": "app/api/caisse/tables-overview/route.ts",
+    "url": "/api/caisse/tables-overview",
+    "methods": [
+      "GET"
+    ],
+    "guards": [],
+    "tables": [
+      "restaurant_tables",
+      "table_sessions",
+      "invoices",
+      "table_alerts",
+      "table_session_merges",
+      "guest_sessions"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/table-status/unified"
+    ],
+    "statusCodes": [
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 373
+  },
+  {
+    "file": "app/api/caisse/transfer-table/route.ts",
+    "url": "/api/caisse/transfer-table",
+    "methods": [
+      "POST"
+    ],
+    "guards": [],
+    "tables": [
+      "table_sessions",
+      "restaurant_tables",
+      "orders",
+      "table_session_transfers"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/caisse/audit"
+    ],
+    "statusCodes": [
+      400,
+      404,
+      409,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": true,
+    "lines": 120
+  },
+  {
+    "file": "app/api/caisse/urgent-purchases/route.ts",
+    "url": "/api/caisse/urgent-purchases",
+    "methods": [
+      "GET"
+    ],
+    "guards": [],
+    "tables": [
+      "v_urgent_purchases"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/purchases/types"
+    ],
+    "statusCodes": [
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 49
+  },
+  {
+    "file": "app/api/caisse/verify-online-payment/route.ts",
+    "url": "/api/caisse/verify-online-payment",
+    "methods": [
+      "POST"
+    ],
+    "guards": [],
+    "tables": [
+      "payments"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/caisse/friendly-payment-error",
+      "@/lib/supabase/config",
+      "@/lib/payments/online-provider",
+      "@/lib/stripe"
+    ],
+    "statusCodes": [
+      400,
+      500,
+      503
+    ],
+    "external": [
+      "Stripe"
+    ],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 104
+  },
+  {
+    "file": "app/api/categories/route.ts",
+    "url": "/api/categories",
+    "methods": [
+      "GET"
+    ],
+    "guards": [],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/supabase/server",
+      "@/lib/menu/menu-catalog-service",
+      "@/lib/microservices/bff-proxy"
+    ],
+    "statusCodes": [
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 28
+  },
+  {
+    "file": "app/api/chatbot/route.ts",
+    "url": "/api/chatbot",
+    "methods": [
+      "POST"
+    ],
+    "guards": [
+      "requireAdmin()"
+    ],
+    "tables": [
+      "products",
+      "orders",
+      "ingredients",
+      "table_reservations",
+      "events",
+      "audit_logs"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/agent-context/context",
+      "@/lib/agent-memory/pinecone",
+      "@/lib/agent-memory/store",
+      "@/lib/ai/observability",
+      "@/lib/ai/agentops",
+      "@/lib/auth/admin-api",
+      "@/lib/llm/chat",
+      "@/lib/redis/chat-session",
+      "@/lib/site-config",
+      "@/lib/supabase/config",
+      "@/lib/supabase/server"
+    ],
+    "statusCodes": [
+      400,
+      403,
+      500
+    ],
+    "external": [
+      "Redis"
+    ],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": true,
+    "lines": 709
+  },
+  {
+    "file": "app/api/cron/private-event-reminders/route.ts",
+    "url": "/api/cron/private-event-reminders",
+    "methods": [
+      "GET"
+    ],
+    "guards": [
+      "CRON_SECRET/Bearer"
+    ],
+    "tables": [
+      "event_requests",
+      "event_reminder_log",
+      "event_preparation_items"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config"
+    ],
+    "statusCodes": [
+      401,
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 157
+  },
+  {
+    "file": "app/api/deliveries/[id]/position/route.ts",
+    "url": "/api/deliveries/[id]/position",
+    "methods": [
+      "POST"
+    ],
+    "guards": [],
+    "tables": [
+      "delivery_trackings"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/supabase/server"
+    ],
+    "statusCodes": [
+      200,
+      400,
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 58
+  },
+  {
+    "file": "app/api/deliveries/[id]/route.ts",
+    "url": "/api/deliveries/[id]",
+    "methods": [
+      "GET",
+      "PATCH"
+    ],
+    "guards": [],
+    "tables": [
+      "delivery_trackings"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/supabase/server"
+    ],
+    "statusCodes": [
+      400,
+      404,
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 75
+  },
+  {
+    "file": "app/api/deliveries/route.ts",
+    "url": "/api/deliveries",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "guards": [],
+    "tables": [
+      "delivery_trackings"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/supabase/server"
+    ],
+    "statusCodes": [
+      200,
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 93
+  },
+  {
+    "file": "app/api/event-reservations/route.ts",
+    "url": "/api/event-reservations",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "guards": [],
+    "tables": [
+      "event_reservations"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/supabase/server"
+    ],
+    "statusCodes": [
+      200,
+      201,
+      400,
+      404,
+      409,
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 87
+  },
+  {
+    "file": "app/api/events/[id]/availability/route.ts",
+    "url": "/api/events/[id]/availability",
+    "methods": [
+      "GET"
+    ],
+    "guards": [],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/events/event-availability",
+      "@/lib/events/event-pricing",
+      "@/lib/events/event-queries"
+    ],
+    "statusCodes": [
+      400,
+      404,
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 47
+  },
+  {
+    "file": "app/api/events/[id]/cancel/route.ts",
+    "url": "/api/events/[id]/cancel",
+    "methods": [
+      "POST"
+    ],
+    "guards": [],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/events/tickets-store",
+      "@/lib/events/event-pricing",
+      "@/lib/events/waitlist-service",
+      "@/lib/events/event-queries"
+    ],
+    "statusCodes": [
+      400,
+      404,
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 44
+  },
+  {
+    "file": "app/api/events/[id]/payment/route.ts",
+    "url": "/api/events/[id]/payment",
+    "methods": [
+      "POST"
+    ],
+    "guards": [],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/events/tickets-store"
+    ],
+    "statusCodes": [
+      400,
+      404,
+      500
+    ],
+    "external": [
+      "Stripe"
+    ],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 41
+  },
+  {
+    "file": "app/api/events/[id]/release-seat/route.ts",
+    "url": "/api/events/[id]/release-seat",
+    "methods": [
+      "POST"
+    ],
+    "guards": [],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/events/tickets-store",
+      "@/lib/events/waitlist-service",
+      "@/lib/events/event-queries",
+      "@/lib/events/event-pricing"
+    ],
+    "statusCodes": [
+      400,
+      404,
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 45
+  },
+  {
+    "file": "app/api/events/[id]/route.ts",
+    "url": "/api/events/[id]",
+    "methods": [
+      "GET",
+      "PATCH"
+    ],
+    "guards": [],
+    "tables": [
+      "events"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/server",
+      "@/lib/events/event-availability",
+      "@/lib/events/event-pricing",
+      "@/lib/events/event-queries"
+    ],
+    "statusCodes": [
+      200,
+      400,
+      404,
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 139
+  },
+  {
+    "file": "app/api/events/[id]/waiting-list/route.ts",
+    "url": "/api/events/[id]/waiting-list",
+    "methods": [
+      "POST",
+      "GET"
+    ],
+    "guards": [],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/events/event-availability",
+      "@/lib/events/waitlist-service",
+      "@/lib/events/event-queries"
+    ],
+    "statusCodes": [
+      201,
+      400,
+      404,
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 70
+  },
+  {
+    "file": "app/api/events/private/[id]/quotes/route.ts",
+    "url": "/api/events/private/[id]/quotes",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "guards": [],
+    "tables": [
+      "event_quotes",
+      "event_requests"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/supabase/server",
+      "@/lib/supabase/config",
+      "@/lib/caisse/recalc-invoice",
+      "@/lib/tax/calculate-tax"
+    ],
+    "statusCodes": [
+      201,
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 101
+  },
+  {
+    "file": "app/api/events/private/[id]/route.ts",
+    "url": "/api/events/private/[id]",
+    "methods": [
+      "GET",
+      "PATCH"
+    ],
+    "guards": [],
+    "tables": [
+      "event_requests"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/supabase/server",
+      "@/lib/supabase/config"
+    ],
+    "statusCodes": [
+      404,
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 73
+  },
+  {
+    "file": "app/api/events/private/route.ts",
+    "url": "/api/events/private",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "guards": [],
+    "tables": [
+      "event_requests",
+      "event_packages"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/supabase/server",
+      "@/lib/supabase/config"
+    ],
+    "statusCodes": [
+      201,
+      400,
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 126
+  },
+  {
+    "file": "app/api/events/route.ts",
+    "url": "/api/events",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "guards": [],
+    "tables": [
+      "events"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/events/event-availability",
+      "@/lib/events/event-pricing",
+      "@/lib/supabase/server"
+    ],
+    "statusCodes": [
+      200,
+      201,
+      400,
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 135
+  },
+  {
+    "file": "app/api/events/tickets/[code]/route.ts",
+    "url": "/api/events/tickets/[code]",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "guards": [],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/events/event-pricing",
+      "@/lib/events/event-queries",
+      "@/lib/events/waitlist-service",
+      "@/lib/events/tickets-store"
+    ],
+    "statusCodes": [
+      400,
+      404,
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 55
+  },
+  {
+    "file": "app/api/events/tickets/route.ts",
+    "url": "/api/events/tickets",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "guards": [],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/events/event-availability",
+      "@/lib/events/event-pricing",
+      "@/lib/events/event-queries",
+      "@/lib/events/tickets-store"
+    ],
+    "statusCodes": [
+      201,
+      400,
+      404,
+      409,
+      500
+    ],
+    "external": [
+      "Stripe"
+    ],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 187
+  },
+  {
+    "file": "app/api/expenses/route.ts",
+    "url": "/api/expenses",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "guards": [
+      "requireAdmin()"
+    ],
+    "tables": [
+      "expenses",
+      "expense_categories"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/supabase/server",
+      "@/lib/supabase/config",
+      "@/lib/auth/admin-api"
+    ],
+    "statusCodes": [
+      201,
+      400,
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 109
+  },
+  {
+    "file": "app/api/expenses/summary/route.ts",
+    "url": "/api/expenses/summary",
+    "methods": [
+      "GET"
+    ],
+    "guards": [
+      "requireAdmin()"
+    ],
+    "tables": [
+      "expenses",
+      "v_daily_pnl"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/supabase/server",
+      "@/lib/supabase/config",
+      "@/lib/auth/admin-api"
+    ],
+    "statusCodes": [],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 86
+  },
+  {
+    "file": "app/api/i18n/translate/route.ts",
+    "url": "/api/i18n/translate",
+    "methods": [
+      "POST"
+    ],
+    "guards": [],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/i18n/messages/fr",
+      "@/lib/i18n/flatten-messages",
+      "@/lib/i18n/source-version",
+      "@/lib/i18n/config",
+      "@/lib/server/translation-service"
+    ],
+    "statusCodes": [
+      400,
+      502,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 89
+  },
+  {
+    "file": "app/api/invoices/[id]/route.ts",
+    "url": "/api/invoices/[id]",
+    "methods": [
+      "GET",
+      "PATCH",
+      "DELETE"
+    ],
+    "guards": [
+      "requireRoles([\"ADMIN\", \"CASHIER\"])"
+    ],
+    "tables": [
+      "invoices"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/supabase/server",
+      "@/lib/supabase/config",
+      "@/lib/auth/admin-api"
+    ],
+    "statusCodes": [
+      404,
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 111
+  },
+  {
+    "file": "app/api/invoices/route.ts",
+    "url": "/api/invoices",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "guards": [],
+    "tables": [
+      "invoices",
+      "invoice_items"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/supabase/server",
+      "@/lib/supabase/config",
+      "@/lib/caisse/recalc-invoice",
+      "@/lib/tax/calculate-tax"
+    ],
+    "statusCodes": [
+      201,
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 172
+  },
+  {
+    "file": "app/api/menu/health/route.ts",
+    "url": "/api/menu/health",
+    "methods": [
+      "GET"
+    ],
+    "guards": [],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/supabase/server",
+      "@/lib/supabase/config",
+      "@/lib/menu/menu-catalog-service",
+      "@/lib/microservices/gateway"
+    ],
+    "statusCodes": [
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 38
+  },
+  {
+    "file": "app/api/menu/route.ts",
+    "url": "/api/menu",
+    "methods": [
+      "GET"
+    ],
+    "guards": [
+      "service_role_client"
+    ],
+    "tables": [
+      "product_recommendations",
+      "product_modifier_groups",
+      "product_modifiers",
+      "product_variant_groups",
+      "product_variants",
+      "order_items",
+      "station_availability"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/supabase/server",
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/menu/availability",
+      "@/lib/menu/build-pairs",
+      "@/lib/menu/menu-constants",
+      "@/lib/i18n/config",
+      "@/lib/server/translation-service",
+      "@/lib/menu/menu-i18n",
+      "@/lib/menu/digital-menu-product",
+      "@/lib/menu/filter-menu-client",
+      "@/lib/menu/menu-order",
+      "@/lib/stations/config",
+      "@/lib/stations/availability",
+      "@/lib/menu/menu-homepage-sections",
+      "@/lib/menu/menu-catalog-service",
+      "@/lib/menu/resolve-product-image"
+    ],
+    "statusCodes": [
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 702
+  },
+  {
+    "file": "app/api/orders/[id]/route.ts",
+    "url": "/api/orders/[id]",
+    "methods": [
+      "GET",
+      "PATCH"
+    ],
+    "guards": [],
+    "tables": [
+      "orders"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/orders/guest-tracking"
+    ],
+    "statusCodes": [
+      400,
+      404,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 91
+  },
+  {
+    "file": "app/api/orders/live/route.ts",
+    "url": "/api/orders/live",
+    "methods": [
+      "GET"
+    ],
+    "guards": [],
+    "tables": [
+      "orders",
+      "order_items"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/orders/live-order-mapper",
+      "@/lib/orders/order-item-fields"
+    ],
+    "statusCodes": [
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 76
+  },
+  {
+    "file": "app/api/orders/qr/route.ts",
+    "url": "/api/orders/qr",
+    "methods": [
+      "POST"
+    ],
+    "guards": [],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/restaurant/resolve-table",
+      "@/lib/orders/create-table-order",
+      "@/lib/orders/customer-display",
+      "@/lib/microservices/order-gateway"
+    ],
+    "statusCodes": [
+      201,
+      400,
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 163
+  },
+  {
+    "file": "app/api/orders/route.ts",
+    "url": "/api/orders",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "guards": [],
+    "tables": [
+      "orders",
+      "order_items"
+    ],
+    "rpcs": [
+      "decrement_stock_for_order"
+    ],
+    "libImports": [
+      "@/lib/supabase/server",
+      "@/lib/stock/validate-order"
+    ],
+    "statusCodes": [
+      201,
+      409,
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 115
+  },
+  {
+    "file": "app/api/orders/server/route.ts",
+    "url": "/api/orders/server",
+    "methods": [
+      "POST"
+    ],
+    "guards": [],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/restaurant/resolve-table",
+      "@/lib/orders/create-table-order"
+    ],
+    "statusCodes": [
+      201,
+      400,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 117
+  },
+  {
+    "file": "app/api/orders/walk-in/route.ts",
+    "url": "/api/orders/walk-in",
+    "methods": [
+      "POST"
+    ],
+    "guards": [],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/orders/create-walk-in-order"
+    ],
+    "statusCodes": [
+      201,
+      400,
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 114
+  },
+  {
+    "file": "app/api/payments/stripe/route.ts",
+    "url": "/api/payments/stripe",
+    "methods": [
+      "POST"
+    ],
+    "guards": [],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/stripe",
+      "@/lib/security/hardening"
+    ],
+    "statusCodes": [
+      400,
+      429,
+      500
+    ],
+    "external": [
+      "Stripe"
+    ],
+    "hasZod": false,
+    "hasRateLimit": true,
+    "hasAudit": false,
+    "lines": 82
+  },
+  {
+    "file": "app/api/pos/daily-summary/route.ts",
+    "url": "/api/pos/daily-summary",
+    "methods": [
+      "GET"
+    ],
+    "guards": [
+      "requireRoles([\"ADMIN\", \"CASHIER\"])"
+    ],
+    "tables": [
+      "v_daily_revenue",
+      "orders"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/supabase/server",
+      "@/lib/supabase/config",
+      "@/lib/auth/admin-api"
+    ],
+    "statusCodes": [],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 71
+  },
+  {
+    "file": "app/api/products/[id]/route.ts",
+    "url": "/api/products/[id]",
+    "methods": [
+      "GET",
+      "PATCH",
+      "DELETE"
+    ],
+    "guards": [
+      "requireAdmin()",
+      "requireRoles([\"ADMIN\", \"STAFF\"])"
+    ],
+    "tables": [
+      "products"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/supabase/server",
+      "@/lib/menu/menu-visibility",
+      "@/lib/menu/menu-catalog-service",
+      "@/lib/auth/admin-api"
+    ],
+    "statusCodes": [
+      404,
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 81
+  },
+  {
+    "file": "app/api/products/route.ts",
+    "url": "/api/products",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "guards": [
+      "requireAdmin()"
+    ],
+    "tables": [
+      "products"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/supabase/server",
+      "@/lib/menu/menu-order",
+      "@/lib/menu/menu-catalog-service",
+      "@/lib/auth/admin-api"
+    ],
+    "statusCodes": [
+      201,
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 127
+  },
+  {
+    "file": "app/api/promotions/active/route.ts",
+    "url": "/api/promotions/active",
+    "methods": [
+      "GET"
+    ],
+    "guards": [],
+    "tables": [
+      "promotional_offers"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/promotions/filter-active"
+    ],
+    "statusCodes": [
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 42
+  },
+  {
+    "file": "app/api/public/table-resolve/route.ts",
+    "url": "/api/public/table-resolve",
+    "methods": [
+      "GET"
+    ],
+    "guards": [],
+    "tables": [
+      "restaurant_tables"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/restaurant/resolve-table"
+    ],
+    "statusCodes": [
+      400,
+      404,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 27
+  },
+  {
+    "file": "app/api/qr/route.ts",
+    "url": "/api/qr",
+    "methods": [
+      "GET"
+    ],
+    "guards": [],
+    "tables": [
+      "restaurant_tables"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/admin/restaurant-tables",
+      "@/lib/site/public-url"
+    ],
+    "statusCodes": [],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 83
+  },
+  {
+    "file": "app/api/reservations/reminders/route.ts",
+    "url": "/api/reservations/reminders",
+    "methods": [
+      "POST",
+      "GET"
+    ],
+    "guards": [],
+    "tables": [
+      "reservation_reminders"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/supabase/server",
+      "@/lib/supabase/config"
+    ],
+    "statusCodes": [
+      400,
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 96
+  },
+  {
+    "file": "app/api/reservations/route.ts",
+    "url": "/api/reservations",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "guards": [],
+    "tables": [
+      "table_reservations"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/supabase/server",
+      "@/lib/microservices/gateway"
+    ],
+    "statusCodes": [
+      200,
+      201,
+      400,
+      500,
+      502
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 106
+  },
+  {
+    "file": "app/api/settings/route.ts",
+    "url": "/api/settings",
+    "methods": [
+      "GET",
+      "PATCH"
+    ],
+    "guards": [
+      "requireAdmin()",
+      "requireRoles([\"ADMIN\", \"CASHIER\"])"
+    ],
+    "tables": [
+      "restaurant_settings"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/supabase/server",
+      "@/lib/supabase/config",
+      "@/lib/auth/admin-api"
+    ],
+    "statusCodes": [
+      400,
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 88
+  },
+  {
+    "file": "app/api/setup/first-admin/route.ts",
+    "url": "/api/setup/first-admin",
+    "methods": [
+      "POST"
+    ],
+    "guards": [
+      "service_role_client"
+    ],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/auth/roles"
+    ],
+    "statusCodes": [
+      400,
+      403,
+      404,
+      409,
+      500,
+      502,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 147
+  },
+  {
+    "file": "app/api/staff/cash-register-movements/route.ts",
+    "url": "/api/staff/cash-register-movements",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "guards": [],
+    "tables": [
+      "cash_register_movements",
+      "users",
+      "expense_categories",
+      "expenses"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config"
+    ],
+    "statusCodes": [
+      200,
+      400,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 320
+  },
+  {
+    "file": "app/api/stations/[station]/refuse-bulk/route.ts",
+    "url": "/api/stations/[station]/refuse-bulk",
+    "methods": [
+      "POST"
+    ],
+    "guards": [],
+    "tables": [
+      "order_items",
+      "order_item_refusals"
+    ],
+    "rpcs": [
+      "refuse_order_items_bulk"
+    ],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/caisse/audit",
+      "@/lib/caisse/sync-order-invoice",
+      "@/lib/stations/config",
+      "@/lib/stations/refusal-reasons",
+      "@/lib/auth/roles"
+    ],
+    "statusCodes": [
+      400,
+      403,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": true,
+    "lines": 244
+  },
+  {
+    "file": "app/api/stations/[station]/route.ts",
+    "url": "/api/stations/[station]",
+    "methods": [
+      "GET"
+    ],
+    "guards": [],
+    "tables": [
+      "v_station_queue",
+      "v_station_stats"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/supabase/server",
+      "@/lib/stations/config"
+    ],
+    "statusCodes": [
+      200,
+      400
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 87
+  },
+  {
+    "file": "app/api/stations/availability/[station]/route.ts",
+    "url": "/api/stations/availability/[station]",
+    "methods": [
+      "GET",
+      "PATCH"
+    ],
+    "guards": [],
+    "tables": [
+      "station_availability"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/caisse/audit",
+      "@/lib/stations/config",
+      "@/lib/stations/availability",
+      "@/lib/auth/roles"
+    ],
+    "statusCodes": [
+      200,
+      400,
+      403,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": true,
+    "lines": 250
+  },
+  {
+    "file": "app/api/stations/availability/route.ts",
+    "url": "/api/stations/availability",
+    "methods": [
+      "GET"
+    ],
+    "guards": [],
+    "tables": [
+      "station_availability"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/supabase/server",
+      "@/lib/supabase/config",
+      "@/lib/stations/config",
+      "@/lib/stations/availability"
+    ],
+    "statusCodes": [
+      200
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 121
+  },
+  {
+    "file": "app/api/stations/items/[id]/accept/route.ts",
+    "url": "/api/stations/items/[id]/accept",
+    "methods": [
+      "POST"
+    ],
+    "guards": [],
+    "tables": [
+      "order_items"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/caisse/audit",
+      "@/lib/caisse/sync-order-invoice",
+      "@/lib/orders/order-item-fields",
+      "@/lib/stations/config",
+      "@/lib/auth/roles"
+    ],
+    "statusCodes": [
+      403,
+      404,
+      409,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": true,
+    "lines": 127
+  },
+  {
+    "file": "app/api/stations/items/[id]/advance/route.ts",
+    "url": "/api/stations/items/[id]/advance",
+    "methods": [
+      "PATCH"
+    ],
+    "guards": [],
+    "tables": [
+      "order_items"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/caisse/audit",
+      "@/lib/caisse/sync-order-invoice",
+      "@/lib/orders/order-item-fields",
+      "@/lib/stations/config",
+      "@/lib/auth/roles"
+    ],
+    "statusCodes": [
+      400,
+      403,
+      404,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": true,
+    "lines": 113
+  },
+  {
+    "file": "app/api/stations/items/[id]/refuse/route.ts",
+    "url": "/api/stations/items/[id]/refuse",
+    "methods": [
+      "POST"
+    ],
+    "guards": [],
+    "tables": [
+      "order_items",
+      "order_item_refusals"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/caisse/audit",
+      "@/lib/caisse/sync-order-invoice",
+      "@/lib/stations/refusal-reasons",
+      "@/lib/orders/order-item-fields",
+      "@/lib/stations/config",
+      "@/lib/auth/roles"
+    ],
+    "statusCodes": [
+      400,
+      403,
+      404,
+      409,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": true,
+    "lines": 187
+  },
+  {
+    "file": "app/api/stations/items/[id]/replace/route.ts",
+    "url": "/api/stations/items/[id]/replace",
+    "methods": [
+      "POST"
+    ],
+    "guards": [],
+    "tables": [
+      "order_items",
+      "products",
+      "order_item_refusals"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/caisse/audit",
+      "@/lib/caisse/sync-order-invoice",
+      "@/lib/stations/config",
+      "@/lib/stations/refusal-reasons",
+      "@/lib/auth/roles"
+    ],
+    "statusCodes": [
+      400,
+      403,
+      404,
+      409,
+      500,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": true,
+    "lines": 279
+  },
+  {
+    "file": "app/api/stations/print-ticket/route.ts",
+    "url": "/api/stations/print-ticket",
+    "methods": [
+      "POST"
+    ],
+    "guards": [],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/hooks/useRealtimeOrders",
+      "@/lib/print/kitchen-ticket",
+      "@/lib/site-config",
+      "@/lib/stations/config"
+    ],
+    "statusCodes": [
+      400
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 55
+  },
+  {
+    "file": "app/api/stock/adjust/route.ts",
+    "url": "/api/stock/adjust",
+    "methods": [
+      "POST"
+    ],
+    "guards": [
+      "requireAdmin()"
+    ],
+    "tables": [
+      "stock_movements",
+      "ingredients"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/supabase/server",
+      "@/lib/supabase/config",
+      "@/lib/auth/admin-api",
+      "@/lib/menu/menu-catalog-service"
+    ],
+    "statusCodes": [
+      400,
+      404,
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 101
+  },
+  {
+    "file": "app/api/stock/alerts/route.ts",
+    "url": "/api/stock/alerts",
+    "methods": [
+      "GET"
+    ],
+    "guards": [],
+    "tables": [
+      "v_low_stock"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/supabase/server",
+      "@/lib/supabase/config",
+      "@/lib/auth/admin-api",
+      "@/lib/auth/roles"
+    ],
+    "statusCodes": [],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 53
+  },
+  {
+    "file": "app/api/table-alerts/route.ts",
+    "url": "/api/table-alerts",
+    "methods": [
+      "GET",
+      "POST",
+      "PATCH"
+    ],
+    "guards": [],
+    "tables": [
+      "table_alerts"
+    ],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/supabase/server",
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/caisse/resolve-staff-user-id",
+      "@/lib/table/service-requests"
+    ],
+    "statusCodes": [
+      201,
+      400,
+      403,
+      500
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 263
+  },
+  {
+    "file": "app/api/table-sessions/ensure/route.ts",
+    "url": "/api/table-sessions/ensure",
+    "methods": [
+      "POST"
+    ],
+    "guards": [],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/auth/admin-api",
+      "@/lib/supabase/config",
+      "@/lib/restaurant/resolve-table",
+      "@/lib/table-sessions/ensure-session"
+    ],
+    "statusCodes": [
+      400,
+      404,
+      503
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 51
+  },
+  {
+    "file": "app/api/translate-page/route.ts",
+    "url": "/api/translate-page",
+    "methods": [
+      "POST"
+    ],
+    "guards": [],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/server/translate-page-batch"
+    ],
+    "statusCodes": [
+      400
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 37
+  },
+  {
+    "file": "app/api/translate/route.ts",
+    "url": "/api/translate",
+    "methods": [
+      "POST"
+    ],
+    "guards": [],
+    "tables": [],
+    "rpcs": [],
+    "libImports": [
+      "@/lib/server/translate-page-batch"
+    ],
+    "statusCodes": [
+      400
+    ],
+    "external": [],
+    "hasZod": false,
+    "hasRateLimit": false,
+    "hasAudit": false,
+    "lines": 35
+  }
+]

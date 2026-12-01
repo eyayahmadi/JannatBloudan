@@ -1,0 +1,11 @@
+@startuml
+title Diagramme d'activité — Traitement omnicanal d'une commande
+start
+:Soumettre commande (QR table / Serveur / Comptoir);
+:Vérifier session/table active & droits si canal interne;
+:Recalculer prix réels serveur (jamais de confiance aux prix client);
+:Notifier rupture / conflit (409) & proposer ajustement;
+:Persister Order + OrderItems de façon atomique (RPC);
+:Router lignes vers KDS 3 stations & mettre à jour facture session;
+stop
+@enduml

@@ -3,6 +3,7 @@ import { createServiceRoleClient, requireAdmin } from "@/lib/auth/admin-api"
 import { hasServerSupabaseEnv } from "@/lib/supabase/config"
 import type { AdminImageScope } from "@/lib/admin/image-upload-scope"
 import { normalizeAdminImageScope, uploadAdminPublicImage } from "@/lib/server/admin-public-image-upload"
+import { validateImageMagicBytes } from "@/lib/security/hardening"
 
 const MIME_OK = new Set(["image/png", "image/jpeg", "image/jpg", "image/webp"])
 const MAX_BYTES = 5 * 1024 * 1024
@@ -39,6 +40,13 @@ export async function POST(request: Request) {
   try {
     const supabase = createServiceRoleClient()
     const buf = await file.arrayBuffer()
+    const magic = validateImageMagicBytes(buf, mime)
+    if (!magic.ok) {
+      return NextResponse.json(
+        { error: "Signature binaire d'image invalide ou incohérente avec le format déclaré." },
+        { status: 400 },
+      )
+    }
     const uid = String(guard.user.id ?? "admin")
 
     const out = await uploadAdminPublicImage({
@@ -50,11 +58,11 @@ export async function POST(request: Request) {
     })
 
     if (!out.ok) {
-      return NextResponse.json({ error: out.message, detail: out.detail }, { status: 500 })
+      return NextResponse.json({ error: out.message }, { status: 500 })
     }
     return NextResponse.json({ ok: true, url: out.url, path: out.path })
   } catch (e) {
     console.error("[admin/upload-image]", e)
-    return NextResponse.json({ error: String(e) }, { status: 500 })
+    return NextResponse.json({ error: "Erreur interne lors du téléversement de l'image." }, { status: 500 })
   }
 }

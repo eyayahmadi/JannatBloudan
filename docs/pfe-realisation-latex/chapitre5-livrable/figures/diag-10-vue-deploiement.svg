@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1420" height="850" viewBox="0 0 1420 850">
+  <defs>
+    <marker id="arr-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+    </marker>
+    <marker id="arr-crimson" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9B1C26"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/>
+    </marker>
+    <filter id="soft-shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="1420" height="850" fill="#FFFFFF"/>
+  <rect x="8" y="8" width="1404" height="834" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+
+  <!-- Official ESPRIT Header Band -->
+  <path d="M 8 16 Q 8 8 16 8 L 1404 8 Q 1412 8 1412 16 L 1412 56 L 8 56 Z" fill="#F8FAFC"/>
+  <rect x="8" y="8" width="6" height="48" rx="2" fill="#9B1C26"/>
+  <line x1="8" y1="56" x2="1412" y2="56" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <text x="28" y="38" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Diagramme de déploiement général — Jannat Bloudan End-to-End</text>
+
+  <rect x="1174" y="18" width="222" height="26" rx="13" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.1"/>
+  <text x="1285" y="35" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.8" font-weight="700" letter-spacing="0.5" fill="#9B1C26">UML · DÉPLOIEMENT</text>
+
+  <g filter="url(#soft-shadow)">
+  <polygon points="32,116 46,102 318,102 304,116" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.6"/>
+  <polygon points="304,116 318,102 318,416 304,430" fill="#E2E8F0" stroke="#1E293B" stroke-width="1.6"/>
+  <rect x="32" y="116" width="272" height="314" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8"/>
+  <rect x="32" y="116" width="272" height="44" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.4"/>
+  <text x="168" y="132" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.8" font-style="italic" fill="#1E293B">«site physique · Erfurt»</text>
+  <text x="168" y="150" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Terminaux du Restaurant</text>
+  <g>
+  <rect x="46" y="174" width="244" height="54" rx="4" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.25"/>
+  <path d="M 272 180 L 280 180 L 284 184 L 284 194 L 272 194 Z" fill="#FFFFFF" stroke="#9B1C26" stroke-width="1"/>
+  <path d="M 280 180 L 280 184 L 284 184" fill="none" stroke="#9B1C26" stroke-width="1"/>
+  <text x="56" y="189" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9" font-style="italic" fill="#475569">«device · Navigateur Web»</text>
+  <text x="56" y="205" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.3" font-weight="700" fill="#0F172A">Smartphones Clients &amp; Livreurs</text>
+  <text x="56" y="220" font-family="Consolas, Courier New, monospace" font-size="9.4" fill="#475569">Interface QR · Leaflet 1.9.4 (frontend)</text>
+</g>
+<g>
+  <rect x="46" y="238" width="244" height="52" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.25"/>
+  <path d="M 272 244 L 280 244 L 284 248 L 284 258 L 272 258 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="1"/>
+  <path d="M 280 244 L 280 248 L 284 248" fill="none" stroke="#1E293B" stroke-width="1"/>
+  <text x="56" y="253" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9" font-style="italic" fill="#475569">«device · Tablette»</text>
+  <text x="56" y="269" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.3" font-weight="700" fill="#0F172A">Tablettes Salle &amp; POS</text>
+  <text x="56" y="284" font-family="Consolas, Courier New, monospace" font-size="9.4" fill="#475569">Prise de commande &amp; gestion tables</text>
+</g>
+<g>
+  <rect x="46" y="300" width="244" height="52" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="1.25"/>
+  <path d="M 272 306 L 280 306 L 284 310 L 284 320 L 272 320 Z" fill="#FFFFFF" stroke="#B45309" stroke-width="1"/>
+  <path d="M 280 306 L 280 310 L 284 310" fill="none" stroke="#B45309" stroke-width="1"/>
+  <text x="56" y="315" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9" font-style="italic" fill="#475569">«device · Écran &amp; Imprimante»</text>
+  <text x="56" y="331" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.3" font-weight="700" fill="#0F172A">Écrans KDS &amp; Imprimante 80 mm</text>
+  <text x="56" y="346" font-family="Consolas, Courier New, monospace" font-size="9.4" fill="#475569">Postes Cuisine, Bar, Chicha (FR/AR)</text>
+</g>
+<g>
+  <rect x="46" y="362" width="244" height="52" rx="4" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.25"/>
+  <path d="M 272 368 L 280 368 L 284 372 L 284 382 L 272 382 Z" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1"/>
+  <path d="M 280 368 L 280 372 L 284 372" fill="none" stroke="#1D4ED8" stroke-width="1"/>
+  <text x="56" y="377" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9" font-style="italic" fill="#475569">«device · Poste de travail»</text>
+  <text x="56" y="393" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.3" font-weight="700" fill="#0F172A">Poste Caisse &amp; Direction</text>
+  <text x="56" y="408" font-family="Consolas, Courier New, monospace" font-size="9.4" fill="#475569">Encaissement, back-office &amp; pilotage BI</text>
+</g>
+
+</g>
+<g filter="url(#soft-shadow)">
+  <polygon points="396,116 410,102 738,102 724,116" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.6"/>
+  <polygon points="724,116 738,102 738,392 724,406" fill="#FECDD3" stroke="#9B1C26" stroke-width="1.6"/>
+  <rect x="396" y="116" width="328" height="290" fill="#FFFFFF" stroke="#9B1C26" stroke-width="1.8"/>
+  <rect x="396" y="116" width="328" height="44" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.4"/>
+  <text x="560" y="132" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.8" font-style="italic" fill="#9B1C26">«cloud · Production active»</text>
+  <text x="560" y="150" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Vercel Cloud Platform</text>
+  <g>
+  <rect x="412" y="174" width="296" height="54" rx="4" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.25"/>
+  <path d="M 690 180 L 698 180 L 702 184 L 702 194 L 690 194 Z" fill="#FFFFFF" stroke="#9B1C26" stroke-width="1"/>
+  <path d="M 698 180 L 698 184 L 702 184" fill="none" stroke="#9B1C26" stroke-width="1"/>
+  <text x="422" y="189" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9" font-style="italic" fill="#475569">«executionEnvironment»</text>
+  <text x="422" y="205" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.3" font-weight="700" fill="#0F172A">Vercel Edge Network</text>
+  <text x="422" y="220" font-family="Consolas, Courier New, monospace" font-size="9.4" fill="#475569">Terminaison TLS · Middleware RBAC · Headers</text>
+</g>
+<g>
+  <rect x="412" y="240" width="296" height="54" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.25"/>
+  <path d="M 690 246 L 698 246 L 702 250 L 702 260 L 690 260 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="1"/>
+  <path d="M 698 246 L 698 250 L 702 250" fill="none" stroke="#1E293B" stroke-width="1"/>
+  <text x="422" y="255" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9" font-style="italic" fill="#475569">«artifact · Next.js 16.4.6»</text>
+  <text x="422" y="271" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.3" font-weight="700" fill="#0F172A">Frontend React 19.2.6 (App Router)</text>
+  <text x="422" y="286" font-family="Consolas, Courier New, monospace" font-size="9.4" fill="#475569">Rendu SSR/Client · i18n 4 langues (RTL)</text>
+</g>
+<g>
+  <rect x="412" y="306" width="296" height="56" rx="4" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.25"/>
+  <path d="M 690 312 L 698 312 L 702 316 L 702 326 L 690 326 Z" fill="#FFFFFF" stroke="#9B1C26" stroke-width="1"/>
+  <path d="M 698 312 L 698 316 L 702 316" fill="none" stroke="#9B1C26" stroke-width="1"/>
+  <text x="422" y="321" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9" font-style="italic" fill="#475569">«executionEnvironment · Serverless»</text>
+  <text x="422" y="337" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.3" font-weight="700" fill="#0F172A">Backend-for-Frontend (API Routes)</text>
+  <text x="422" y="352" font-family="Consolas, Courier New, monospace" font-size="9.4" fill="#475569">Métier, Caisse/TVA, BI, DataOps, ML &amp; IA</text>
+</g>
+<text x="560" y="388" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10" font-weight="700" fill="#9B1C26">https://jannat-bloudan.vercel.app</text>
+</g>
+<g filter="url(#soft-shadow)">
+  <polygon points="816,116 830,102 1108,102 1094,116" fill="#ECFDF5" stroke="#047857" stroke-width="1.6"/>
+  <polygon points="1094,116 1108,102 1108,392 1094,406" fill="#A7F3D0" stroke="#047857" stroke-width="1.6"/>
+  <rect x="816" y="116" width="278" height="290" fill="#FFFFFF" stroke="#047857" stroke-width="1.8"/>
+  <rect x="816" y="116" width="278" height="44" fill="#ECFDF5" stroke="#047857" stroke-width="1.4"/>
+  <text x="955" y="132" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.8" font-style="italic" fill="#047857">«cloud · Production active»</text>
+  <text x="955" y="150" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Supabase Cloud</text>
+  <g>
+  <rect x="832" y="174" width="246" height="54" rx="4" fill="#ECFDF5" stroke="#047857" stroke-width="1.25"/>
+  <path d="M 1060 180 L 1068 180 L 1072 184 L 1072 194 L 1060 194 Z" fill="#FFFFFF" stroke="#047857" stroke-width="1"/>
+  <path d="M 1068 180 L 1068 184 L 1072 184" fill="none" stroke="#047857" stroke-width="1"/>
+  <text x="842" y="189" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9" font-style="italic" fill="#475569">«database»</text>
+  <text x="842" y="205" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.3" font-weight="700" fill="#0F172A">PostgreSQL + pgvector</text>
+  <text x="842" y="220" font-family="Consolas, Courier New, monospace" font-size="9.4" fill="#475569">Données relationnelles, vues &amp; vecteurs</text>
+</g>
+<g>
+  <rect x="832" y="240" width="246" height="54" rx="4" fill="#FFFFFF" stroke="#047857" stroke-width="1.25"/>
+  <path d="M 1060 246 L 1068 246 L 1072 250 L 1072 260 L 1060 260 Z" fill="#FFFFFF" stroke="#047857" stroke-width="1"/>
+  <path d="M 1068 246 L 1068 250 L 1072 250" fill="none" stroke="#047857" stroke-width="1"/>
+  <text x="842" y="255" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9" font-style="italic" fill="#475569">«executionEnvironment»</text>
+  <text x="842" y="271" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.3" font-weight="700" fill="#0F172A">Supabase Auth SSR &amp; RLS</text>
+  <text x="842" y="286" font-family="Consolas, Courier New, monospace" font-size="9.4" fill="#475569">Sessions cookies &amp; contrôle d'accès</text>
+</g>
+<g>
+  <rect x="832" y="306" width="246" height="54" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.25"/>
+  <path d="M 1060 312 L 1068 312 L 1072 316 L 1072 326 L 1060 326 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="1"/>
+  <path d="M 1068 312 L 1068 316 L 1072 316" fill="none" stroke="#1E293B" stroke-width="1"/>
+  <text x="842" y="321" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9" font-style="italic" fill="#475569">«storageService»</text>
+  <text x="842" y="337" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.3" font-weight="700" fill="#0F172A">Supabase Storage &amp; Realtime</text>
+  <text x="842" y="352" font-family="Consolas, Courier New, monospace" font-size="9.4" fill="#475569">Images catalogue &amp; factures fournisseurs</text>
+</g>
+<text x="955" y="388" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" font-style="italic" fill="#475569">Pooler configuré : eu-west-1 (région effective à confirmer)</text>
+</g>
+<g filter="url(#soft-shadow)">
+  <polygon points="1154,116 1168,102 1402,102 1388,116" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6"/>
+  <polygon points="1388,116 1402,102 1402,406 1388,420" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="1.6"/>
+  <rect x="1154" y="116" width="234" height="304" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.8"/>
+  <rect x="1154" y="116" width="234" height="44" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.4"/>
+  <text x="1271" y="132" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.8" font-style="italic" fill="#1D4ED8">«externalSaaS»</text>
+  <text x="1271" y="150" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Services Externes</text>
+  <g>
+  <rect x="1168" y="174" width="206" height="50" rx="4" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.25"/>
+  <path d="M 1356 180 L 1364 180 L 1368 184 L 1368 194 L 1356 194 Z" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1"/>
+  <path d="M 1364 180 L 1364 184 L 1368 184" fill="none" stroke="#1D4ED8" stroke-width="1"/>
+  <text x="1178" y="189" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9" font-style="italic" fill="#475569">«externalService»</text>
+  <text x="1178" y="205" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.3" font-weight="700" fill="#0F172A">Stripe API (SDK 20.1)</text>
+  <text x="1178" y="220" font-family="Consolas, Courier New, monospace" font-size="9.4" fill="#475569">Paiement EUR &amp; Webhooks</text>
+</g>
+<g>
+  <rect x="1168" y="234" width="206" height="50" rx="4" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.25"/>
+  <path d="M 1356 240 L 1364 240 L 1368 244 L 1368 254 L 1356 254 Z" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1"/>
+  <path d="M 1364 240 L 1364 244 L 1368 244" fill="none" stroke="#1D4ED8" stroke-width="1"/>
+  <text x="1178" y="249" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9" font-style="italic" fill="#475569">«externalService»</text>
+  <text x="1178" y="265" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.3" font-weight="700" fill="#0F172A">OpenAI API</text>
+  <text x="1178" y="280" font-family="Consolas, Courier New, monospace" font-size="9.4" fill="#475569">Extraction OCR · LLM / RAG</text>
+</g>
+<g>
+  <rect x="1168" y="294" width="206" height="50" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.25"/>
+  <path d="M 1356 300 L 1364 300 L 1368 304 L 1368 314 L 1356 314 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="1"/>
+  <path d="M 1364 300 L 1364 304 L 1368 304" fill="none" stroke="#1E293B" stroke-width="1"/>
+  <text x="1178" y="309" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9" font-style="italic" fill="#475569">«externalService»</text>
+  <text x="1178" y="325" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.3" font-weight="700" fill="#0F172A">Google Cloud Translation</text>
+  <text x="1178" y="340" font-family="Consolas, Courier New, monospace" font-size="9.4" fill="#475569">&amp; DeepL API (traduction 4L)</text>
+</g>
+<g>
+  <rect x="1168" y="354" width="206" height="50" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.25"/>
+  <path d="M 1356 360 L 1364 360 L 1368 364 L 1368 374 L 1356 374 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="1"/>
+  <path d="M 1364 360 L 1364 364 L 1368 364" fill="none" stroke="#1E293B" stroke-width="1"/>
+  <text x="1178" y="369" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9" font-style="italic" fill="#475569">«externalMapService»</text>
+  <text x="1178" y="385" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.3" font-weight="700" fill="#0F172A">OpenStreetMap Tiles</text>
+  <text x="1178" y="400" font-family="Consolas, Courier New, monospace" font-size="9.4" fill="#475569">Tuiles consommées par Leaflet</text>
+</g>
+
+</g>
+<g filter="url(#soft-shadow)">
+  <polygon points="32,502 46,488 318,488 304,502" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.6"/>
+  <polygon points="304,502 318,488 318,738 304,752" fill="#E2E8F0" stroke="#1E293B" stroke-width="1.6"/>
+  <rect x="32" y="502" width="272" height="250" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8"/>
+  <rect x="32" y="502" width="272" height="44" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.4"/>
+  <text x="168" y="518" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.8" font-style="italic" fill="#1E293B">«source &amp; configurations CI/CD»</text>
+  <text x="168" y="536" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Dépôt &amp; Pipelines Configurés</text>
+  <g>
+  <rect x="46" y="560" width="244" height="52" rx="4" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.25"/>
+  <path d="M 272 566 L 280 566 L 284 570 L 284 580 L 272 580 Z" fill="#FFFFFF" stroke="#9B1C26" stroke-width="1"/>
+  <path d="M 280 566 L 280 570 L 284 570" fill="none" stroke="#9B1C26" stroke-width="1"/>
+  <text x="56" y="575" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9" font-style="italic" fill="#475569">«repository · Actif»</text>
+  <text x="56" y="591" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.3" font-weight="700" fill="#0F172A">GitHub (branche main)</text>
+  <text x="56" y="606" font-family="Consolas, Courier New, monospace" font-size="9.4" fill="#475569">Déclenchement déploiement continu Vercel</text>
+</g>
+<g>
+  <rect x="46" y="622" width="244" height="52" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.25"/>
+  <path d="M 272 628 L 280 628 L 284 632 L 284 642 L 272 642 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="1"/>
+  <path d="M 280 628 L 280 632 L 284 632" fill="none" stroke="#1E293B" stroke-width="1"/>
+  <text x="56" y="637" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9" font-style="italic" fill="#475569">«artifact · Configuré»</text>
+  <text x="56" y="653" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.3" font-weight="700" fill="#0F172A">GitHub Actions &amp; Dependabot</text>
+  <text x="56" y="668" font-family="Consolas, Courier New, monospace" font-size="9.4" fill="#475569">ci-cd.yml versionné (non prouvé en prod)</text>
+</g>
+<g>
+  <rect x="46" y="684" width="244" height="52" rx="4" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.25"/>
+  <path d="M 272 690 L 280 690 L 284 694 L 284 704 L 272 704 Z" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1"/>
+  <path d="M 280 690 L 280 694 L 284 694" fill="none" stroke="#1D4ED8" stroke-width="1"/>
+  <text x="56" y="699" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9" font-style="italic" fill="#475569">«artifact · Configuré»</text>
+  <text x="56" y="715" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.3" font-weight="700" fill="#0F172A">Jenkinsfile &amp; Blueprint Render</text>
+  <text x="56" y="730" font-family="Consolas, Courier New, monospace" font-size="9.4" fill="#475569">Configurations prêtes (non exécutées en prod)</text>
+</g>
+
+</g>
+<g filter="url(#soft-shadow)">
+  <polygon points="396,502 410,488 918,488 904,502" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <polygon points="904,502 918,488 918,720 904,734" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <rect x="396" y="502" width="508" height="232" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <rect x="396" y="502" width="508" height="44" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.4" stroke-dasharray="6,4"/>
+  <text x="650" y="518" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.8" font-style="italic" fill="#1D4ED8">«executionEnvironment · Local / Docker configuré»</text>
+  <text x="650" y="536" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Architecture Microservices Complémentaire</text>
+  <g>
+  <rect x="412" y="560" width="214" height="54" rx="4" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.25"/>
+  <path d="M 608 566 L 616 566 L 620 570 L 620 580 L 608 580 Z" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1"/>
+  <path d="M 616 566 L 616 570 L 620 570" fill="none" stroke="#1D4ED8" stroke-width="1"/>
+  <text x="422" y="575" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9" font-style="italic" fill="#475569">«artifact · Fastify 5.2.1»</text>
+  <text x="422" y="591" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.3" font-weight="700" fill="#0F172A">api-gateway (:8080)</text>
+  <text x="422" y="606" font-family="Consolas, Courier New, monospace" font-size="9.4" fill="#475569">Proxy · x-internal-token · /health</text>
+</g>
+<g>
+  <rect x="640" y="560" width="248" height="54" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="1.25"/>
+  <path d="M 870 566 L 878 566 L 882 570 L 882 580 L 870 580 Z" fill="#FFFFFF" stroke="#B45309" stroke-width="1"/>
+  <path d="M 878 566 L 878 570 L 882 570" fill="none" stroke="#B45309" stroke-width="1"/>
+  <text x="650" y="575" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9" font-style="italic" fill="#475569">«container · RabbitMQ 3.13»</text>
+  <text x="650" y="591" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.3" font-weight="700" fill="#0F172A">Broker AMQP (:5672 / :15672)</text>
+  <text x="650" y="606" font-family="Consolas, Courier New, monospace" font-size="9.4" fill="#475569">Exchange jannat.orders · DLQ</text>
+</g>
+<g>
+  <rect x="412" y="626" width="214" height="54" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.25"/>
+  <path d="M 608 632 L 616 632 L 620 636 L 620 646 L 608 646 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="1"/>
+  <path d="M 616 632 L 616 636 L 620 636" fill="none" stroke="#1E293B" stroke-width="1"/>
+  <text x="422" y="641" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9" font-style="italic" fill="#475569">«artifacts · Fastify 5.2.1»</text>
+  <text x="422" y="657" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.3" font-weight="700" fill="#0F172A">auth (:3001) &amp; menu (:3002)</text>
+  <text x="422" y="672" font-family="Consolas, Courier New, monospace" font-size="9.4" fill="#475569">JWT verifyBearer · Allowlist SQL</text>
+</g>
+<g>
+  <rect x="640" y="626" width="248" height="54" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.25"/>
+  <path d="M 870 632 L 878 632 L 882 636 L 882 646 L 870 646 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="1"/>
+  <path d="M 878 632 L 878 636 L 882 636" fill="none" stroke="#1E293B" stroke-width="1"/>
+  <text x="650" y="641" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9" font-style="italic" fill="#475569">«artifacts · Fastify 5.2.1»</text>
+  <text x="650" y="657" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.3" font-weight="700" fill="#0F172A">order (:3003) &amp; reservation (:3004)</text>
+  <text x="650" y="672" font-family="Consolas, Courier New, monospace" font-size="9.4" fill="#475569">Publication AMQP · Réservations</text>
+</g>
+<text x="650" y="712" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-style="italic" fill="#1D4ED8">Services Fastify compilés et testés localement — Docker Compose (jannat_net) &amp; render.yaml non déployés en prod</text>
+</g>
+<g filter="url(#soft-shadow)">
+  <polygon points="986,502 1000,488 1404,488 1390,502" fill="#FFFBEB" stroke="#B45309" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <polygon points="1390,502 1404,488 1404,720 1390,734" fill="#FDE68A" stroke="#B45309" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <rect x="986" y="502" width="404" height="232" fill="#FFFFFF" stroke="#B45309" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <rect x="986" y="502" width="404" height="44" fill="#FFFBEB" stroke="#B45309" stroke-width="1.4" stroke-dasharray="6,4"/>
+  <text x="1188" y="518" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.8" font-style="italic" fill="#B45309">«architecture cible · Perspective»</text>
+  <text x="1188" y="536" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Extension Fiscale Allemagne (TSE)</text>
+  <g>
+  <rect x="1002" y="560" width="372" height="54" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="1.25"/>
+  <path d="M 1356 566 L 1364 566 L 1368 570 L 1368 580 L 1356 580 Z" fill="#FFFFFF" stroke="#B45309" stroke-width="1"/>
+  <path d="M 1364 566 L 1364 570 L 1368 570" fill="none" stroke="#B45309" stroke-width="1"/>
+  <text x="1012" y="575" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9" font-style="italic" fill="#475569">«targetComponent · Perspective»</text>
+  <text x="1012" y="591" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.3" font-weight="700" fill="#0F172A">Module TSE Certifié BSI (KassenSichV)</text>
+  <text x="1012" y="606" font-family="Consolas, Courier New, monospace" font-size="9.4" fill="#475569">Signature fiscale matérielle ou cloud à intégrer</text>
+</g>
+<g>
+  <rect x="1002" y="626" width="372" height="54" rx="4" fill="#FFFFFF" stroke="#B45309" stroke-width="1.25"/>
+  <path d="M 1356 632 L 1364 632 L 1368 636 L 1368 646 L 1356 646 Z" fill="#FFFFFF" stroke="#B45309" stroke-width="1"/>
+  <path d="M 1364 632 L 1364 636 L 1368 636" fill="none" stroke="#B45309" stroke-width="1"/>
+  <text x="1012" y="641" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9" font-style="italic" fill="#475569">«targetComponent · Perspective»</text>
+  <text x="1012" y="657" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.3" font-weight="700" fill="#0F172A">Archivage GoBD &amp; Export DSFinV-K</text>
+  <text x="1012" y="672" font-family="Consolas, Courier New, monospace" font-size="9.4" fill="#475569">Évolution réglementaire hors périmètre production actuel</text>
+</g>
+<text x="1188" y="712" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#B45309">Perspective d'évolution cible — non implémentée en production</text>
+</g>
+<path d="M 318 250 L 394 250" fill="none" stroke="#9B1C26" stroke-width="1.8" marker-end="url(#arr-crimson)"/>
+  <rect x="317.1" y="224" width="77.8" height="16" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="356" y="235.5" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="9.5" font-weight="700" fill="#9B1C26">HTTPS / TLS</text>
+<path d="M 738 250 L 814 250" fill="none" stroke="#047857" stroke-width="1.8" marker-end="url(#arr-emerald)"/>
+  <rect x="728.4" y="224" width="95.2" height="16" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="776" y="235.5" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="9.5" font-weight="700" fill="#047857">HTTPS / PG SSL</text>
+<path d="M 560 102 L 560 82 L 1265 82 L 1265 100" fill="none" stroke="#1D4ED8" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <rect x="805.7" y="72" width="228.6" height="16" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="920" y="83.5" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="9.5" font-weight="700" fill="#1D4ED8">HTTPS · Stripe / OpenAI / Translation</text>
+<path d="M 170 102 L 170 68 L 1335 68 L 1335 100" fill="none" stroke="#1E293B" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arr-solid)"/>
+  <rect x="494.6" y="58" width="280.8" height="16" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="635" y="69.5" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="9.5" font-weight="700" fill="#1E293B">HTTPS · Tuiles OSM (depuis Leaflet navigateur)</text>
+<path d="M 318 578 L 358 578 L 358 355 L 394 355" fill="none" stroke="#9B1C26" stroke-width="1.8" marker-end="url(#arr-crimson)"/>
+  <rect x="313.3" y="458" width="89.39999999999999" height="16" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="358" y="469.5" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="9.5" font-weight="700" fill="#9B1C26">Git Push main</text>
+<path d="M 318 668 L 394 668" fill="none" stroke="#1D4ED8" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arr-blue)"/>
+  <rect x="291" y="640" width="130" height="16" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="356" y="651.5" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="9.5" font-weight="700" fill="#1D4ED8">Config Docker/Render</text>
+<path d="M 560 406 L 560 486" fill="none" stroke="#1D4ED8" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arr-blue)"/>
+  <rect x="466" y="436" width="188" height="16" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="560" y="447.5" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="9.5" font-weight="700" fill="#1D4ED8">HTTP :8080 (USE_API_GATEWAY=1)</text>
+<path d="M 918 560 L 952 560 L 952 408" fill="none" stroke="#047857" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arr-emerald)"/>
+  <rect x="892.8" y="456" width="118.39999999999999" height="16" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="952" y="467.5" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="9.5" font-weight="700" fill="#047857">PG SSL :5432/:6543</text>
+<path d="M 738 355 L 786 355 L 786 446 L 1188 446 L 1188 486" fill="none" stroke="#B45309" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arr-amber)"/>
+  <rect x="1017.8" y="436" width="176.4" height="16" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="1106" y="447.5" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="9.5" font-weight="700" fill="#B45309">Connecteur TSE (perspective)</text>
+<rect x="32" y="782" width="1356" height="44" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.1"/>
+  <line x1="54" y1="804" x2="96" y2="804" stroke="#9B1C26" stroke-width="2.2"/>
+  <text x="106" y="808" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Production active (Vercel, Supabase, GitHub main, APIs externes)</text>
+
+  <line x1="538" y1="804" x2="580" y2="804" stroke="#1D4ED8" stroke-width="2" stroke-dasharray="5,4"/>
+  <text x="590" y="808" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Local / Configuré non déployé en prod (Fastify, Docker, Render, CI)</text>
+
+  <line x1="1032" y1="804" x2="1074" y2="804" stroke="#B45309" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="1084" y="808" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Architecture cible (Perspective TSE / GoBD)</text>
+</svg>

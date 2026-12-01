@@ -1,0 +1,17 @@
+flowchart LR
+  REQ["Requête HTTP / Cookie SSR / Bearer JWT"]
+  GUARD["Gardes Serveur
+requireAdmin() (49 routes)
+requireRoles() (70 routes)
+CRON_SECRET / Stripe-Sig"]
+  VAL["Validation & Sécurité
+Zod · validateImageMagicBytes · checkSlidingWindowRateLimit"]
+  SVC["Services Métier lib/
+processInvoicePayment · calculateTaxFromTtc · createTableOrder
+bi-engine · lineage · sales-forecast-model · agentops"]
+  SQL["PostgreSQL / Supabase
+27 Fonctions/RPC · 50 Triggers · 60 Politiques RLS · 114 Tables"]
+  AUD["Audit & Observabilité
+audit_logs (SHA-256) · agent_executions"]
+  REQ --> GUARD --> VAL --> SVC --> SQL
+  SVC --> AUD --> SQL

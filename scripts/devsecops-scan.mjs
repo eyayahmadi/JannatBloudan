@@ -85,6 +85,7 @@ test("DevSecOps 3: next.config.mjs enforces core HTTP security headers", () => {
     "X-Content-Type-Options",
     "Referrer-Policy",
     "Strict-Transport-Security",
+    "Content-Security-Policy",
     "Permissions-Policy",
   ]
   for (const h of requiredHeaders) {

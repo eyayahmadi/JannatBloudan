@@ -33,9 +33,10 @@ jobs:
       - name: Run TypeScript typecheck
         run: npm run typecheck
 
-      - name: Run Unit, RBAC Security, DevSecOps, Menu Sync, BI, DataOps, MLOps & AgentOps Tests
+      - name: Run Unit, RBAC Security, DevSecOps, Financial, Menu Sync, BI, DataOps, MLOps & AgentOps Tests
         run: |
           npm run test:devsecops
+          npm run test:financial
           npm run test:tax
           npm run test:invoice-remaining
           npm run test:prep-ticket
@@ -47,8 +48,10 @@ jobs:
           npm run test:mlops
           npm run test:agentops
 
-      - name: Dependency Vulnerability Audit (Production)
-        run: npm audit --omit=dev --audit-level=critical || true
+      - name: Generate CycloneDX 1.5 SBOM & Production Dependency Audit
+        run: |
+          npm run security:sbom
+          npm audit --omit=dev --audit-level=high
 
       - name: Production Next.js build
         env:

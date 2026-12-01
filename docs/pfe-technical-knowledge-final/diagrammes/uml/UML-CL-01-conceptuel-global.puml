@@ -1,0 +1,155 @@
+@startuml UML-CL-01-conceptuel-global
+title Diagramme de Classes Conceptuel Global — Jannat Bloudan SI (Multiplicités SQL vérifiées)
+hide empty methods
+skinparam classAttributeIconSize 0
+
+class User {
+  +id: uuid <<PK>>
+  +email: text <<UNIQUE>>
+  +full_name: text
+  +role: AppRole
+  +is_active: boolean
+}
+
+class Category {
+  +id: uuid <<PK>>
+  +slug: text <<UNIQUE>>
+  +name_fr / de / ar / en: text
+  +display_order: int
+  +is_active: boolean
+}
+
+class Product {
+  +id: uuid <<PK>>
+  +category_id: uuid <<FK>>
+  +name: text
+  +price: numeric(10,2)
+  +stock_quantity: int
+  +station: text
+  +is_available: boolean
+}
+
+class RestaurantTable {
+  +id: uuid <<PK>>
+  +table_number: text <<UNIQUE>>
+  +capacity: int
+  +status: text
+  +qr_token: text
+}
+
+class TableSession {
+  +id: uuid <<PK>>
+  +table_id: uuid <<FK>>
+  +status: text
+  +paid: boolean
+  +opened_at: timestamptz
+  +closed_at: timestamptz
+}
+
+class Order {
+  +id: uuid <<PK>>
+  +user_id: uuid <<FK>>
+  +table_id: uuid <<FK>>
+  +session_id: uuid <<FK>>
+  +order_type / channel: text
+  +status: text
+  +total: numeric(10,2)
+}
+
+class OrderItem {
+  +id: uuid <<PK>>
+  +order_id: uuid <<FK>>
+  +product_id: uuid <<FK>>
+  +quantity: int
+  +unit_price: numeric(10,2)
+  +station: text
+  +station_status: text
+}
+
+class Invoice {
+  +id: uuid <<PK>>
+  +order_id: uuid <<FK>>
+  +session_id: uuid <<FK>>
+  +subtotal_ht: numeric(10,2)
+  +tva_amount: numeric(10,2)
+  +total: numeric(10,2)
+  +status: text
+  +payment_stage: text
+}
+
+class Payment {
+  +id: uuid <<PK>>
+  +invoice_id: uuid <<FK>>
+  +order_id: uuid <<FK>>
+  +amount: numeric(10,2)
+  +method: text
+  +status: text
+  +currency: text
+}
+
+class SupplierInvoice {
+  +id: uuid <<PK>>
+  +supplier_id: uuid <<FK>>
+  +invoice_number: text
+  +total_ttc: numeric(10,2)
+  +extraction_confidence: numeric
+  +status: text
+}
+
+class Ingredient {
+  +id: uuid <<PK>>
+  +name: text
+  +stock_quantity: numeric
+  +min_stock_level: numeric
+  +unit: text
+}
+
+class Reservation {
+  +id: uuid <<PK>>
+  +user_id: uuid <<FK>>
+  +table_id: uuid <<FK>>
+  +reservation_date: date
+  +party_size: int
+  +status: text
+}
+
+class Event {
+  +id: uuid <<PK>>
+  +title: text
+  +event_date: date
+  +capacity: int
+  +ticket_price: numeric(10,2)
+}
+
+class AuditLog {
+  +id: uuid <<PK>>
+  +user_id: uuid <<FK>>
+  +action: text
+  +entity_type: text
+  +entity_id: text
+  +metadata: jsonb
+}
+
+class AgentExecution {
+  +id: uuid <<PK>>
+  +agent_name: text
+  +status: text
+  +latency_ms: int
+  +prompt_version: text
+}
+
+Category "1" *-- "0..*" Product
+RestaurantTable "1" -- "0..*" TableSession
+TableSession "0..1" -- "0..*" Order
+User "0..1" -- "0..*" Order
+Order "1" *-- "1..*" OrderItem
+Product "0..1" <-- "0..*" OrderItem
+Order "0..1" -- "0..*" Invoice
+TableSession "0..1" -- "0..*" Invoice
+Invoice "0..1" -- "0..*" Payment
+User "0..1" -- "0..*" Reservation
+RestaurantTable "0..1" -- "0..*" Reservation
+SupplierInvoice "1" -- "0..*" Ingredient : matching OCR
+User "0..1" -- "0..*" AuditLog
+User "0..1" -- "0..*" AgentExecution
+@enduml

@@ -1,0 +1,18 @@
+@startuml
+title Diagramme de séquence — Encaissement fractionné idempotent et audit SHA-256
+participant "Caissier" as csh
+participant "/caisse" as ui
+participant "processInvoicePayment" as api
+participant "calculateTaxFromTtc" as tax
+participant "PostgreSQL + Audit" as db
+csh -> ui : 1. Saisir ventilation multi-moyens (ex. espèces + carte)
+ui -> api : 2. POST /api/caisse/pay-invoice (requireRoles CASHIER|ADMIN)
+api -> db : 3. Charger facture courante & paiements existants
+api --> ui : 4a. Retour idempotent 200 OK (zéro doublon)
+api -> tax : 4b. Ventiler HT / TVA en centimes (HT + TVA === TTC)
+tax --> api : 5. Montants exacts vérifiés
+api -> db : 6. INSERT payments[] + UPDATE invoices (status='paid')
+api -> db : 7. insertCaisseAudit() (métadonnées assainies + SHA-256)
+api -> db : 8. Clore table_sessions -> table needs_cleaning
+api --> ui : 9. 200 OK : reçu généré & solde à zéro
+@enduml

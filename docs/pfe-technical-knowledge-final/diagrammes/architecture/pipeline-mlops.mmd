@@ -1,0 +1,16 @@
+flowchart TD
+  RAW[Données journalières CA] --> ORIGIN{Origine typée}
+  ORIGIN -->|synthetic_benchmark_90d| SYN[buildOfflineBenchmarkDailySeries]
+  ORIGIN -->|live_supabase_orders| LIVE[Requête ERP]
+  SYN & LIVE --> AGG[Agrégation par jour]
+  AGG --> SPLIT[Split 3-way chronologique]
+  SPLIT --> TRAIN[Seasonal OLS Ridge]
+  SPLIT --> VAL[Sélection hyperparamètres]
+  SPLIT --> TEST[Jeu test isolé]
+  TRAIN --> EVAL[MAE RMSE WAPE]
+  EVAL --> CHAMP{OLS bat Naive J-7?}
+  CHAMP -->|oui| REG[Registry champion]
+  CHAMP -->|non| ROLL[Rollback naive]
+  REG --> ART[data/ml-artifacts/*.json]
+  ART --> EXP[Export mlflow-run-export-v1]
+  EXP --> UI[Ops Hub / admin forecast]

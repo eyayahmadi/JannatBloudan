@@ -1,0 +1,10 @@
+flowchart LR
+  ERP[(PostgreSQL ERP)] --> DQ[DataOps qualité 4D]
+  DQ --> BI[bi-engine agrégations]
+  BI --> VIZ[Recharts + recommendChartType]
+  BI --> DEC[Décisions opérationnelles]
+  ERP --> ML[Series journalières]
+  ML --> MLOPS[OLS vs Naive]
+  MLOPS --> PREV[Prévisions admin]
+  DQ --> AG[Agents read_only]
+  BI --> AG

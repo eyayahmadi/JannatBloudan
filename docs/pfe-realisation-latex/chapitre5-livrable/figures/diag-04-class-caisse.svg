@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="645" viewBox="0 0 1360 645">
+  <defs>
+    <marker id="arr-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+    </marker>
+    <marker id="arr-crimson" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9B1C26"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="arr-open" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="8.5" markerHeight="8.5" orient="auto">
+      <path d="M 1 1 L 10 5 L 1 9" fill="none" stroke="#475569" stroke-width="1.6"/>
+    </marker>
+    <marker id="arr-inherit" viewBox="0 0 14 12" refX="12" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1 L 12 6 L 1 11 z" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.6"/>
+    </marker>
+    <marker id="arr-diamond-fill" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 7 1 L 13 5 L 7 9 z" fill="#1E293B"/>
+    </marker>
+    <filter id="soft-shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Pure White Academic Canvas -->
+  <rect x="0" y="0" width="1360" height="645" fill="#FFFFFF"/>
+  <rect x="8" y="8" width="1344" height="629" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+
+  <!-- Unified Header Band -->
+  <path d="M 8 16 Q 8 8 16 8 L 1344 8 Q 1352 8 1352 16 L 1352 64 L 8 64 Z" fill="#F8FAFC"/>
+  <rect x="8" y="8" width="6" height="56" rx="2" fill="#9B1C26"/>
+  <line x1="8" y1="64" x2="1352" y2="64" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <text x="28" y="33" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Diagramme de classes — Encaissement, Crédits &amp; Audit Financier</text>
+  <text x="28" y="53" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">Facturation exacte au centime (TVA 19%/7%), règlements idempotents, comptes crédit et journalisation SHA-256</text>
+
+  <!-- Unified Category Badge -->
+  <rect x="1124" y="20" width="212" height="28" rx="14" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.1"/>
+  <text x="1230" y="38.5" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.5" fill="#9B1C26">UML · DIAGRAMME DE CLASSES</text>
+
+  <path d="M 312 192 L 405 184" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+<path d="M 675 184 L 768 168" fill="none" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arr-open)"/>
+<path d="M 1013 168 L 1110 176" fill="none" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arr-open)"/>
+<path d="M 312 481 L 405 481" fill="none" stroke="#1E293B" stroke-width="1.5" marker-start="url(#arr-diamond-fill)"/>
+<path d="M 172 289 L 172 360 L 540 360 L 540 400" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+<path d="M 585 273 L 585 345 L 890.5 345 L 890.5 400" fill="none" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arr-open)"/>
+<path d="M 1013 481 L 1110 465" fill="none" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arr-open)"/>
+<g filter="url(#soft-shadow)">
+  <rect x="32" y="95" width="280" height="194" rx="4" fill="#FFFFFF" stroke="#9B1C26" stroke-width="1.6"/>
+  <rect x="32" y="95" width="280" height="42" rx="4" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.6"/>
+  <text x="172" y="110" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" font-style="italic" fill="#475569">«entity: public.invoices»</text>
+  <text x="172" y="128" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Invoice</text>
+  <text x="42" y="153" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ id : uuid {PK}</text>
+  <text x="42" y="169" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ order_id / session_id : uuid {FK}</text>
+  <text x="42" y="185" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ subtotal_ht : numeric(10,2)</text>
+  <text x="42" y="201" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ tva_amount : numeric(10,2)</text>
+  <text x="42" y="217" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ discount_amount : numeric(10,2)</text>
+  <text x="42" y="233" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ total : numeric(10,2)</text>
+  <text x="42" y="249" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ status : open|paid|cancelled</text>
+  <line x1="32" y1="261" x2="312" y2="261" stroke="#9B1C26" stroke-width="1.2"/>
+  <text x="42" y="277" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#9B1C26">+ calculateRemaining() : number</text>
+</g>
+<g filter="url(#soft-shadow)">
+  <rect x="405" y="95" width="270" height="178" rx="4" fill="#FFFFFF" stroke="#B45309" stroke-width="1.6"/>
+  <rect x="405" y="95" width="270" height="42" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="1.6"/>
+  <text x="540" y="110" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" font-style="italic" fill="#475569">«entity: public.payments»</text>
+  <text x="540" y="128" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Payment</text>
+  <text x="415" y="153" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ id : uuid {PK}</text>
+  <text x="415" y="169" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ invoice_id : uuid {FK}</text>
+  <text x="415" y="185" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ amount : numeric(10,2)</text>
+  <text x="415" y="201" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ currency : EUR</text>
+  <text x="415" y="217" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ method : cash|card|credit|...</text>
+  <text x="415" y="233" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ processed_by : uuid {FK}</text>
+  <line x1="405" y1="245" x2="675" y2="245" stroke="#B45309" stroke-width="1.2"/>
+  <text x="415" y="261" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#9B1C26">+ processInvoicePayment()</text>
+</g>
+<g filter="url(#soft-shadow)">
+  <rect x="768" y="95" width="245" height="146" rx="4" fill="#FFFFFF" stroke="#047857" stroke-width="1.6"/>
+  <rect x="768" y="95" width="245" height="42" rx="4" fill="#ECFDF5" stroke="#047857" stroke-width="1.6"/>
+  <text x="890.5" y="110" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" font-style="italic" fill="#475569">«lib: calculate-tax.ts»</text>
+  <text x="890.5" y="128" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">TaxEngine</text>
+  <text x="778" y="153" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ dineInRate : 0.19</text>
+  <text x="778" y="169" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ takeawayRate : 0.07</text>
+  <text x="778" y="185" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ precision : integer cents</text>
+  <line x1="768" y1="197" x2="1013" y2="197" stroke="#047857" stroke-width="1.2"/>
+  <text x="778" y="213" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#9B1C26">+ calculateTaxFromTtc(ttc)</text>
+  <text x="778" y="229" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#9B1C26">+ assertInvariant(ht+tva=ttc)</text>
+</g>
+<g filter="url(#soft-shadow)">
+  <rect x="1110" y="95" width="215" height="162" rx="4" fill="#FFFFFF" stroke="#9B1C26" stroke-width="1.6"/>
+  <rect x="1110" y="95" width="215" height="42" rx="4" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.6"/>
+  <text x="1217.5" y="110" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" font-style="italic" fill="#475569">«entity: audit_logs»</text>
+  <text x="1217.5" y="128" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">AuditLog</text>
+  <text x="1120" y="153" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ id : uuid {PK}</text>
+  <text x="1120" y="169" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ user_id : uuid {FK}</text>
+  <text x="1120" y="185" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ action : text</text>
+  <text x="1120" y="201" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ correlation_id : uuid</text>
+  <text x="1120" y="217" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ integrity_sha256 : text</text>
+  <line x1="1110" y1="229" x2="1325" y2="229" stroke="#9B1C26" stroke-width="1.2"/>
+  <text x="1120" y="245" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#9B1C26">+ insertCaisseAudit()</text>
+</g>
+<g filter="url(#soft-shadow)">
+  <rect x="32" y="400" width="280" height="162" rx="4" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.6"/>
+  <rect x="32" y="400" width="280" height="42" rx="4" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6"/>
+  <text x="172" y="415" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" font-style="italic" fill="#475569">«entity: customer_credit_accounts»</text>
+  <text x="172" y="433" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">CustomerCreditAccount</text>
+  <text x="42" y="458" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ id : uuid {PK}</text>
+  <text x="42" y="474" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ customer_name : text</text>
+  <text x="42" y="490" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ credit_limit : numeric</text>
+  <text x="42" y="506" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ balance_due : numeric</text>
+  <text x="42" y="522" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ status : active|blocked</text>
+  <line x1="32" y1="534" x2="312" y2="534" stroke="#1D4ED8" stroke-width="1.2"/>
+  <text x="42" y="550" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#9B1C26">+ checkLimit(amount)</text>
+</g>
+<g filter="url(#soft-shadow)">
+  <rect x="405" y="400" width="270" height="162" rx="4" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.6"/>
+  <rect x="405" y="400" width="270" height="42" rx="4" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6"/>
+  <text x="540" y="415" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" font-style="italic" fill="#475569">«entity: credit_transactions»</text>
+  <text x="540" y="433" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">CreditTransaction</text>
+  <text x="415" y="458" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ id : uuid {PK}</text>
+  <text x="415" y="474" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ account_id : uuid {FK}</text>
+  <text x="415" y="490" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ invoice_id : uuid {FK}</text>
+  <text x="415" y="506" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ tx_type : charge|payment</text>
+  <text x="415" y="522" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ amount : numeric(10,2)</text>
+  <line x1="405" y1="534" x2="675" y2="534" stroke="#1D4ED8" stroke-width="1.2"/>
+  <text x="415" y="550" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#9B1C26">+ settleBalance()</text>
+</g>
+<g filter="url(#soft-shadow)">
+  <rect x="768" y="400" width="245" height="162" rx="4" fill="#FFFFFF" stroke="#047857" stroke-width="1.6"/>
+  <rect x="768" y="400" width="245" height="42" rx="4" fill="#ECFDF5" stroke="#047857" stroke-width="1.6"/>
+  <text x="890.5" y="415" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" font-style="italic" fill="#475569">«entity: cash_register_closings»</text>
+  <text x="890.5" y="433" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">CashRegisterClosing</text>
+  <text x="778" y="458" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ id : uuid {PK}</text>
+  <text x="778" y="474" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ closed_by : uuid {FK}</text>
+  <text x="778" y="490" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ expected_cash : numeric</text>
+  <text x="778" y="506" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ counted_cash : numeric</text>
+  <text x="778" y="522" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ variance : numeric</text>
+  <line x1="768" y1="534" x2="1013" y2="534" stroke="#047857" stroke-width="1.2"/>
+  <text x="778" y="550" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#9B1C26">+ generateDailyZReport()</text>
+</g>
+<g filter="url(#soft-shadow)">
+  <rect x="1110" y="400" width="215" height="130" rx="4" fill="#FFFFFF" stroke="#B45309" stroke-width="1.6"/>
+  <rect x="1110" y="400" width="215" height="42" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="1.6"/>
+  <text x="1217.5" y="415" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" font-style="italic" fill="#475569">«lib: de-fiscal-readiness.ts»</text>
+  <text x="1217.5" y="433" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">DeFiscalReadiness</text>
+  <text x="1120" y="458" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ tseSignature : null</text>
+  <text x="1120" y="474" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ gobdArchival : target</text>
+  <text x="1120" y="490" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ dsfinvkPreview : v0</text>
+  <line x1="1110" y1="502" x2="1325" y2="502" stroke="#B45309" stroke-width="1.2"/>
+  <text x="1120" y="518" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#9B1C26">+ evaluateReadiness()</text>
+</g>
+<rect x="321.0" y="169.0" width="75.0" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
+<text x="358.5" y="179.0" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#475569">règlements</text>
+<text x="320" y="207" text-anchor="start" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#9B1C26">1</text>
+<text x="397" y="199" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#9B1C26">0..*</text>
+<rect x="680.9" y="157.0" width="81.3" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
+<text x="721.5" y="167.0" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#475569">ventile TVA</text>
+<rect x="1014.5" y="153.0" width="93.9" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
+<text x="1061.5" y="163.0" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#475569">signe SHA-256</text>
+<rect x="324.1" y="462.0" width="68.7" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
+<text x="358.5" y="472.0" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#475569">écritures</text>
+<text x="320" y="496" text-anchor="start" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#9B1C26">1</text>
+<text x="397" y="496" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#9B1C26">0..*</text>
+<rect x="331.1" y="341.0" width="49.8" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
+<text x="356.0" y="351.0" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#475569">impute</text>
+<text x="182" y="304" text-anchor="start" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#9B1C26">0..1</text>
+<text x="550" y="392" text-anchor="start" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#9B1C26">0..*</text>
+<rect x="706.5" y="326.0" width="62.4" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
+<text x="737.8" y="336.0" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#475569">agrège Z</text>
+<rect x="1036.6" y="454.0" width="49.8" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
+<text x="1061.5" y="464.0" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#475569">évalue</text>
+
+</svg>

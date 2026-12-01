@@ -1,0 +1,12 @@
+@startuml
+title Cycle MLOps — Sélection champion, rollback, surveillance de dérive et export MLflow
+start
+:Calculer datasetHash SHA-256 & entraîner sur fenêtre Train;
+:Promouvoir Champion : sales-forecast-seasonal-ols-v2.1;
+:Rollback automatique : seasonal-naive-j7-v1.0;
+:Comparer moyenne 7 j récents vs moyenne Train (Δ %);
+:< 12 % : stable | 12–25 % : watch ≥ 25 % : drift_detected (alerte);
+:Persister artefact JSON versionné (data/ml-artifacts/sales-forecast-latest.json);
+:Générer export compatible MLflow (toMlflowCompatibleRun — format JSON);
+stop
+@enduml

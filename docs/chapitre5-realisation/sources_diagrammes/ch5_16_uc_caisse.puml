@@ -1,0 +1,19 @@
+@startuml
+title Cas d'utilisation — Encaissement, caisse et gouvernance financière
+left to right direction
+actor "Caissier" as csh
+actor "Administrateur" as adm
+adm --|> csh
+rectangle "Jannat Bloudan End-to-End — Caisse & Finance" {
+  usecase "Encaisser une facture\n(simple, fractionné, lot ou hospitalité)" as u1
+  usecase "Appliquer remises, annulations\n& gérer les crédits clients" as u2
+  usecase "Enregistrer mouvements de caisse\n& exécuter la clôture journalière" as u3
+  usecase "Suivre dépenses, avances,\nmarges et rapports financiers" as u4
+  usecase "Consulter le journal d'audit\n& la préparation fiscale allemande" as u5
+}
+csh -- u1
+csh -- u2
+csh -- u3
+adm -- u4
+adm -- u5
+@enduml

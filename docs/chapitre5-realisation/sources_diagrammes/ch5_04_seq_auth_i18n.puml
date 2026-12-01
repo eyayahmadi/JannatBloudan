@@ -1,0 +1,19 @@
+@startuml
+title Diagramme de séquence — Authentification SSR et consultation multilingue
+participant "Visiteur / Client" as u
+participant "Interface Next.js" as ui
+participant "API / Middleware" as api
+participant "Supabase Auth/DB" as db
+participant "Service Traduction" as tr
+u -> ui : 1. Saisir email / mot de passe (/login)
+ui -> db : 2. signInWithPassword() (Supabase SSR)
+db -> api : 3. getUser() + lecture public.users.role
+api --> ui : 4. normalizeRole() -> dashboardPathForRole() (200)
+db --> ui : 4b. Erreur 401 : identifiants invalides
+u -> ui : 5. Ouvrir /menu & sélectionner langue (ex. AR)
+ui -> api : 6. GET /api/menu (Cache-Control: no-store)
+api -> db : 7. SELECT categories, products, variants, promotions
+api -> tr : 8. translatePageBatch() (repli dictionnaire si hors-ligne)
+tr --> api : 9. Libellés traduits + activation dir='rtl' (AR)
+api --> ui : 10. Catalogue localisé prêt au filtrage
+@enduml

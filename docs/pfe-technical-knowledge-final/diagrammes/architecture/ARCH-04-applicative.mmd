@@ -1,0 +1,26 @@
+flowchart LR
+  subgraph NextApp["Application Next.js 16.4.6 (Monolithe Modulaire Prod)"]
+    APP_UI["app/**/page.tsx (108 pages)"]
+    APP_API["app/api/**/route.ts (167 routes)"]
+    LIB["lib/* (225 modules métier)"]
+    APP_UI --> APP_API --> LIB
+  end
+  subgraph Micro["Cluster Microservices (Mode Hybride Docker/Render)"]
+    GW["api-gateway :8080"]
+    SVCS["auth :3001 · menu :3002 · order :3003 · reservation :3004"]
+    RMQ(("RabbitMQ :5672"))
+    GW --> SVCS --> RMQ
+  end
+  subgraph Data["Persistance Supabase"]
+    PG[("PostgreSQL 114 tables + pgvector")]
+    ST[("Storage Buckets")]
+  end
+  subgraph Ext["APIs Externes"]
+    STR["Stripe"]
+    OAI["OpenAI"]
+    DPL["DeepL / GTranslate"]
+    RED["Redis / Pinecone (opt.)"]
+  end
+  LIB --> PG & ST & STR & OAI & DPL & RED
+  APP_API -. "MICROSERVICES_ENABLED" .-> GW
+  SVCS --> PG

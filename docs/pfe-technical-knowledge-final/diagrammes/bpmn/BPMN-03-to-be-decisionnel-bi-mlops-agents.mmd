@@ -1,0 +1,19 @@
+flowchart LR
+  subgraph ERP["Couloir : Exploitation ERP"]
+    E1["Ventes, Paiements, Stocks, Avis"]
+  end
+  subgraph DataOps["Couloir : Pipeline DataOps"]
+    D1["Déduplication + Nettoyage + FK"]
+    D2["Réconciliation ±0,02€ + Dérive cumulée"]
+    D3["Qualité 4D + Feature Store Mémoire"]
+  end
+  subgraph MLOps["Couloir : MLOps & BI Studio"]
+    M1["BI Studio : KPI + Matrice BCG + NLG"]
+    M2["Seasonal OLS v2.1 : 3-way + Rolling CV 4 plis + Drift"]
+  end
+  subgraph Direction["Couloir : Direction & Copilote IA"]
+    G1["Coordinateur Multi-Agents + AgentOps v2.2"]
+    G2(("Décision Opérationnelle / Achats / Staffing"))
+  end
+  E1 --> D1 --> D2 --> D3
+  D3 --> M1 & M2 --> G1 --> G2

@@ -1,0 +1,17 @@
+@startuml
+title Cas d'utilisation — Espace Salle et Service
+left to right direction
+actor "Serveur" as srv
+rectangle "Jannat Bloudan End-to-End — Salle & Service" {
+  usecase "Consulter le plan de salle\n& les statuts en temps réel" as u1
+  usecase "Ouvrir une session & saisir\nune commande de table" as u2
+  usecase "Fusionner deux tables ou\ntransférer une session active" as u3
+  usecase "Traiter les appels d'assistance\n& déclencher l'addition" as u4
+  usecase "Confirmer le nettoyage\n& libérer la table" as u5
+}
+srv -- u1
+srv -- u2
+srv -- u3
+srv -- u4
+srv -- u5
+@enduml

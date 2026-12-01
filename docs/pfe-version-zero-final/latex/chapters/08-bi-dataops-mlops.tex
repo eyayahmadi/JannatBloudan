@@ -1,0 +1,69 @@
+\label{ch:bi}
+
+\section{Positionnement scientifique}
+
+La chaîne opérationnelle \(\rightarrow\) DataOps \(\rightarrow\) BI \(\rightarrow\) MLOps \(\rightarrow\) agents lecture seule est vérifiable dans \texttt{lib/dataops}, \texttt{lib/bi}, \texttt{lib/ml}. En spécialité BI, l'enjeu n'est pas le volume de graphiques mais la \textbf{confiance} et la \textbf{reproductibilité}.
+
+\section{Sources et granularité}
+
+Faits : commandes, lignes, paiements, produits. Périodes \texttt{today}, \texttt{7d}, \texttt{30d}, \texttt{90d} ; huit dimensions (temps, canal, station, mode de paiement, etc.). Calcul à la demande via \texttt{GET /api/admin/bi} --- pas de cube OLAP matérialisé.
+
+\section{Catalogue KPI}
+
+\begin{table}[H]
+  \centering
+  \caption{KPI principaux (\texttt{BiMetricId})}
+  \label{tab:kpi}
+  \begin{tabular}{@{}llp{6.5cm}@{}}
+    \toprule
+    \textbf{KPI} & \textbf{Forme} & \textbf{Limite} \\
+    \midrule
+    revenue & $\sum$ ventes période & Hors avoirs non modélisés \\
+    orders & cardinalité commandes & Statuts filtrés moteur \\
+    avgBasket & revenue / orders & Division protégée \\
+    quantity & $\sum$ quantités lignes & --- \\
+    estimatedMargin & revenue $-$ coût estimé & Dépend fiches recettes \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Menu engineering}
+
+Pour chaque produit \(p\), volume \(V_p\) et revenu \(R_p\) ; seuils médians \(V_m, R_m\) :
+\begin{itemize}[nosep]
+  \item \textbf{Star} : \(V_p \ge V_m\) et \(R_p \ge R_m\)
+  \item \textbf{Plowhorse} : \(V_p \ge V_m\) et \(R_p < R_m\)
+  \item \textbf{Puzzle} : \(V_p < V_m\) et \(R_p \ge R_m\)
+  \item \textbf{Dog} : sinon
+\end{itemize}
+Logique dans \texttt{bi-engine.ts}.
+
+\section{Heatmap et recommandation de graphiques}
+
+Grille (jour, heure) pour l'affluence. \texttt{recommendChartType(metric, dimension)} mappe vers barres, aires, heatmap, nuage de points avec justification textuelle --- heuristique déterministe, pas LLM.
+
+\section{DataOps}
+
+Score qualité 4D : complétude, unicité, validité, fraîcheur (\texttt{lineage.ts}). Réconciliation commandes/paiements avec tolérance et plafond cumulatif. Feature store pour consommateurs ML/agents.
+
+\section{MLOps --- prévision OLS saisonnière}
+
+Modèle ridge avec facteurs jour de semaine (\texttt{sales-forecast-model.ts}). Baseline naive : \(\hat{y}_t = y_{t-7}\).
+
+Métriques : MAE, RMSE, WAPE. Validation split chronologique 3-way et rolling-origin CV.
+
+\subsection{Transparence données}
+
+\texttt{ForecastDataOrigin} inclut \texttt{synthetic\_benchmark\_90d} --- à déclarer au jury. Export \texttt{mlflow-run-export-v1} sans serveur MLflow déployé.
+
+\section{Interface BI Studio}
+
+\texttt{BiStudioDashboard.tsx} matérialise le pipeline ERP \(\rightarrow\) collecte \(\rightarrow\) studio \(\rightarrow\) décision.
+
+\section{Limites}
+
+Mode démo si Supabase indisponible ; scalabilité long terme sans DWH ; agents consommateurs, pas arbitres financiers.
+
+\section{Conclusion}
+
+La valeur BI du PFE : industrialiser la confiance (DataOps) et des agrégats reproductibles avant d'empiler des routes IA accessoires.

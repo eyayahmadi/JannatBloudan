@@ -1,0 +1,33 @@
+@startuml UML-DSO-06-microservices-rabbitmq-fault
+title Diagramme de Séquence Objet (DSO) — Microservices Fastify, RabbitMQ (DLQ) & Isolation de Panne 503
+actor "Client / Next.js BFF" as CLI
+participant "api-gateway (:8080)" as GW
+participant "auth-service (:3001)" as AUTH
+participant "menu-service (:3002)" as MENU
+participant "order-service (:3003)" as ORD
+participant "reservation-service (:3004)" as RESV
+queue "RabbitMQ (:5672)
+jannat.orders + DLQ" as RMQ
+
+== Flux nominal : Création commande distribuée ==
+CLI -> GW : POST /api/orders (Bearer JWT)
+GW -> ORD : Proxy HTTP + x-internal-token
+ORD -> MENU : GET /internal/products/validate (x-internal-token)
+MENU --> ORD : Prix & stock validés
+ORD -> RMQ : Publish exchange "jannat.orders" (key: order.created, persistent)
+ORD --> GW : 201 Created
+GW --> CLI : 201 Created
+alt Échec traitement consommateur après retries
+  RMQ -> RMQ : Dead-Letter Routing -> queue "order.events.dlq"
+end
+
+== Flux dégradé : Panne brutale reservation-service (Test Fault-Isolation PASS) ==
+destroy RESV
+CLI -> GW : GET /api/reservations
+GW -> RESV : Proxy HTTP (timeout / ECONNREFUSED)
+GW --> CLI : 503 Service Unavailable { code: "UPSTREAM_UNAVAILABLE" }
+CLI -> GW : GET /api/auth/health
+GW -> AUTH : Proxy HTTP
+AUTH --> GW : 200 OK
+GW --> CLI : 200 OK (Isolation confirmée : panne locale non propagée)
+@enduml

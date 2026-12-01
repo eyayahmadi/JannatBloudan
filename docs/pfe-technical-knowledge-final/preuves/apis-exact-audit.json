@@ -1,0 +1,4165 @@
+{
+  "summary": {
+    "totalFiles": 167,
+    "totalHandlers": 227,
+    "protectedCount": 116,
+    "publicOrNoGuardCount": 51,
+    "requireAdminCount": 49,
+    "requireRolesCount": 70,
+    "serviceRoleWithoutGuard": [
+      "/api/menu",
+      "/api/orders/[id]",
+      "/api/orders/qr",
+      "/api/promotions/active",
+      "/api/public/table-resolve",
+      "/api/qr",
+      "/api/setup/first-admin"
+    ],
+    "unguardedAdminCaisseAiStations": [
+      "/api/ai/anomalies",
+      "/api/ai/auto-decisions",
+      "/api/ai/customer-journey",
+      "/api/ai/event-planner",
+      "/api/ai/kitchen",
+      "/api/ai/learning",
+      "/api/ai/loyalty",
+      "/api/ai/marketing",
+      "/api/ai/memory",
+      "/api/ai/menu-engineering",
+      "/api/ai/next-gen",
+      "/api/ai/pricing",
+      "/api/ai/quality",
+      "/api/ai/realtime-ops",
+      "/api/ai/recommendations",
+      "/api/ai/reservation",
+      "/api/ai/sentiment",
+      "/api/ai/stock",
+      "/api/ai/upsell",
+      "/api/ai/vision",
+      "/api/stations/[station]",
+      "/api/stations/availability"
+    ],
+    "allRequireRolesResolved": [
+      "requireRoles(ADMIN=[\"ADMIN\"])",
+      "requireRoles(ADMIN_STAFF_CASHIER=[\"ADMIN\", \"STAFF\", \"CASHIER\"])",
+      "requireRoles(ALLOW=[\"ADMIN\", \"CASHIER\", \"SERVER\"])",
+      "requireRoles(ALLOW=[\"ADMIN\", \"CASHIER\"])",
+      "requireRoles(ALLOW=[\"ADMIN\", \"SERVER\", \"CASHIER\"])",
+      "requireRoles(ALLOW=[\"ADMIN\", \"SERVER\"])",
+      "requireRoles(ALLOW=[\"ADMIN\", \"STAFF\"])",
+      "requireRoles(CASHIER_ADMIN=[\"ADMIN\", \"CASHIER\"])",
+      "requireRoles(INTERNAL_ROLES)",
+      "requireRoles(READ_ROLES=[\"ADMIN\", \"CASHIER\"])",
+      "requireRoles(ROLES=[\"ADMIN\", \"CASHIER\", \"SERVER\"])",
+      "requireRoles(ROLES=[\"ADMIN\", \"CASHIER\"])",
+      "requireRoles(ROLES=[\"ADMIN\", \"KITCHEN\", \"BAR\", \"SHISHA\"])",
+      "requireRoles(ROLES=[\"ADMIN\", \"SERVER\", \"CASHIER\"])",
+      "requireRoles(STAFF=[\"ADMIN\", \"SERVER\", \"CASHIER\", \"KITCHEN\", \"BAR\", \"SHISHA\"])",
+      "requireRoles(STAFF_ALLOWED=[\"ADMIN\", \"CASHIER\"])",
+      "requireRoles(STAFF_CREATE_ROLES=[\"ADMIN\", \"SERVER\", \"CASHIER\", \"KITCHEN\", \"BAR\", \"SHISHA\"])",
+      "requireRoles(STAFF_ROLES=[ \"ADMIN\", \"KITCHEN\", \"BAR\", \"SHISHA\", \"SERVER\", \"CASHIER\", ])",
+      "requireRoles(STAFF_ROLES=[ \"ADMIN\", \"KITCHEN\", \"BAR\", \"SHISHA\", \"SERVER\", ])",
+      "requireRoles(STAFF_ROLES=[ \"ADMIN\", \"KITCHEN\", \"BAR\", \"SHISHA\", ])",
+      "requireRoles(STAFF_ROLES=[\"ADMIN\", \"KITCHEN\", \"BAR\", \"SHISHA\"])",
+      "requireRoles(STAFF_ROLES=[\"ADMIN\", \"SERVER\", \"CASHIER\", \"KITCHEN\", \"BAR\", \"SHISHA\"])",
+      "requireRoles(STAFF_ROLES=[\"ADMIN\", \"SERVER\", \"CASHIER\"])",
+      "requireRoles([\"ADMIN\", \"CASHIER\"])",
+      "requireRoles([\"ADMIN\", \"STAFF\"])",
+      "requireRoles([\"ADMIN\"] as const)"
+    ]
+  },
+  "apis": [
+    {
+      "url": "/api/admin/audit-logs/[id]",
+      "file": "app/api/admin/audit-logs/[id]/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [
+        "requireAdmin()"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "audit_logs"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        404,
+        500
+      ],
+      "external": [],
+      "hasAudit": true,
+      "hasRateLimit": false,
+      "lines": 31
+    },
+    {
+      "url": "/api/admin/audit-logs",
+      "file": "app/api/admin/audit-logs/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [
+        "requireAdmin()"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "audit_logs"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        500
+      ],
+      "external": [],
+      "hasAudit": true,
+      "hasRateLimit": false,
+      "lines": 103
+    },
+    {
+      "url": "/api/admin/bi",
+      "file": "app/api/admin/bi/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [
+        "requireRoles([\"ADMIN\", \"STAFF\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "orders",
+        "products",
+        "ingredients",
+        "payments",
+        "expenses",
+        "restaurant_tables",
+        "reservations"
+      ],
+      "rpcs": [],
+      "statusCodes": [],
+      "external": [
+        "Stripe"
+      ],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 721
+    },
+    {
+      "url": "/api/admin/catalog",
+      "file": "app/api/admin/catalog/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [
+        "requireAdmin()"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "ingredients",
+        "product_recommendations",
+        "product_modifier_groups",
+        "product_modifiers",
+        "product_variant_groups",
+        "product_variants"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 75
+    },
+    {
+      "url": "/api/admin/categories/[id]",
+      "file": "app/api/admin/categories/[id]/route.ts",
+      "methods": [
+        "PATCH",
+        "DELETE"
+      ],
+      "guards": [
+        "requireAdmin()"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "categories"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 59
+    },
+    {
+      "url": "/api/admin/categories/reorder",
+      "file": "app/api/admin/categories/reorder/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [
+        "requireAdmin()"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "categories"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 30
+    },
+    {
+      "url": "/api/admin/categories",
+      "file": "app/api/admin/categories/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [
+        "requireAdmin()"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "categories"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        201,
+        400,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 64
+    },
+    {
+      "url": "/api/admin/finance-tax-settings",
+      "file": "app/api/admin/finance-tax-settings/route.ts",
+      "methods": [
+        "GET",
+        "PATCH"
+      ],
+      "guards": [
+        "requireAdmin()"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "finance_tax_settings"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        200,
+        400,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 80
+    },
+    {
+      "url": "/api/admin/ingredients",
+      "file": "app/api/admin/ingredients/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [
+        "requireAdmin()"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "ingredients"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 30
+    },
+    {
+      "url": "/api/admin/menu-homepage",
+      "file": "app/api/admin/menu-homepage/route.ts",
+      "methods": [
+        "GET",
+        "PUT"
+      ],
+      "guards": [
+        "requireAdmin()"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "menu_homepage_sections",
+        "products"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 115
+    },
+    {
+      "url": "/api/admin/mlops-experiment",
+      "file": "app/api/admin/mlops-experiment/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [
+        "requireRoles([\"ADMIN\", \"STAFF\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": false,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [
+        404
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 32
+    },
+    {
+      "url": "/api/admin/modifiers/[id]",
+      "file": "app/api/admin/modifiers/[id]/route.ts",
+      "methods": [
+        "PATCH",
+        "DELETE"
+      ],
+      "guards": [
+        "requireAdmin()"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "product_modifiers"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 46
+    },
+    {
+      "url": "/api/admin/modifiers",
+      "file": "app/api/admin/modifiers/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "guards": [
+        "requireAdmin()"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "product_modifier_groups",
+        "product_modifiers"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        201,
+        400,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 92
+    },
+    {
+      "url": "/api/admin/ops-hub",
+      "file": "app/api/admin/ops-hub/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "guards": [
+        "requireRoles([\"ADMIN\", \"STAFF\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "orders",
+        "products",
+        "categories",
+        "ingredients",
+        "payments",
+        "expenses",
+        "reservations"
+      ],
+      "rpcs": [],
+      "statusCodes": [],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 307
+    },
+    {
+      "url": "/api/admin/ops-insights",
+      "file": "app/api/admin/ops-insights/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [
+        "requireAdmin()"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "orders",
+        "ingredients",
+        "caisse_intelligence_alerts"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 138
+    },
+    {
+      "url": "/api/admin/place-summary",
+      "file": "app/api/admin/place-summary/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [
+        "requireAdmin()"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": false,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [
+        502,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 71
+    },
+    {
+      "url": "/api/admin/private-events/[id]/preparation-items/[itemId]",
+      "file": "app/api/admin/private-events/[id]/preparation-items/[itemId]/route.ts",
+      "methods": [
+        "PATCH",
+        "DELETE"
+      ],
+      "guards": [
+        "requireRoles(STAFF_ROLES=[\"ADMIN\", \"SERVER\", \"CASHIER\", \"KITCHEN\", \"BAR\", \"SHISHA\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "event_preparation_items"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        404,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 68
+    },
+    {
+      "url": "/api/admin/private-events/[id]/preparation-items",
+      "file": "app/api/admin/private-events/[id]/preparation-items/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "guards": [
+        "requireRoles(STAFF_ROLES=[\"ADMIN\", \"SERVER\", \"CASHIER\", \"KITCHEN\", \"BAR\", \"SHISHA\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "event_preparation_items"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        201,
+        400,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 62
+    },
+    {
+      "url": "/api/admin/private-events/[id]",
+      "file": "app/api/admin/private-events/[id]/route.ts",
+      "methods": [
+        "GET",
+        "PATCH"
+      ],
+      "guards": [
+        "requireRoles(STAFF_ROLES=[\"ADMIN\", \"SERVER\", \"CASHIER\", \"KITCHEN\", \"BAR\", \"SHISHA\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "event_requests",
+        "event_preparation_items",
+        "private_event_status_history",
+        "event_reminder_log"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        404,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 156
+    },
+    {
+      "url": "/api/admin/private-events",
+      "file": "app/api/admin/private-events/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [
+        "requireRoles(STAFF_ROLES=[\"ADMIN\", \"SERVER\", \"CASHIER\", \"KITCHEN\", \"BAR\", \"SHISHA\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "event_requests",
+        "event_packages"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 110
+    },
+    {
+      "url": "/api/admin/private-events/upcoming",
+      "file": "app/api/admin/private-events/upcoming/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [
+        "requireRoles(STAFF_ROLES=[\"ADMIN\", \"SERVER\", \"CASHIER\", \"KITCHEN\", \"BAR\", \"SHISHA\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "event_requests"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 58
+    },
+    {
+      "url": "/api/admin/product-ingredients/[productId]",
+      "file": "app/api/admin/product-ingredients/[productId]/route.ts",
+      "methods": [
+        "PUT"
+      ],
+      "guards": [
+        "requireAdmin()"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "product_ingredients"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 44
+    },
+    {
+      "url": "/api/admin/product-recommendations/[productId]",
+      "file": "app/api/admin/product-recommendations/[productId]/route.ts",
+      "methods": [
+        "GET",
+        "PUT"
+      ],
+      "guards": [
+        "requireAdmin()"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "product_recommendations"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 60
+    },
+    {
+      "url": "/api/admin/products/[id]/duplicate",
+      "file": "app/api/admin/products/[id]/duplicate/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [
+        "requireAdmin()"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "products",
+        "product_modifier_groups",
+        "product_variant_groups",
+        "product_recommendations",
+        "product_modifiers",
+        "product_variants"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        201,
+        404,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 90
+    },
+    {
+      "url": "/api/admin/products/[id]",
+      "file": "app/api/admin/products/[id]/route.ts",
+      "methods": [
+        "PATCH",
+        "DELETE"
+      ],
+      "guards": [
+        "requireAdmin()"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "products"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        404,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": true,
+      "hasRateLimit": false,
+      "lines": 128
+    },
+    {
+      "url": "/api/admin/products/reorder",
+      "file": "app/api/admin/products/reorder/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [
+        "requireAdmin()"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "products"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 31
+    },
+    {
+      "url": "/api/admin/products",
+      "file": "app/api/admin/products/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [
+        "requireAdmin()"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "products"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        201,
+        400,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 69
+    },
+    {
+      "url": "/api/admin/products/upload-image",
+      "file": "app/api/admin/products/upload-image/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [
+        "requireAdmin()"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 63
+    },
+    {
+      "url": "/api/admin/promotional-offers/[id]/duplicate",
+      "file": "app/api/admin/promotional-offers/[id]/duplicate/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [
+        "requireAdmin()"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "promotional_offers"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        404,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 55
+    },
+    {
+      "url": "/api/admin/promotional-offers/[id]",
+      "file": "app/api/admin/promotional-offers/[id]/route.ts",
+      "methods": [
+        "PATCH",
+        "DELETE"
+      ],
+      "guards": [
+        "requireAdmin()"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "promotional_offers"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        404,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 57
+    },
+    {
+      "url": "/api/admin/promotional-offers",
+      "file": "app/api/admin/promotional-offers/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "guards": [
+        "requireAdmin()",
+        "requireRoles(ADMIN_STAFF_CASHIER=[\"ADMIN\", \"STAFF\", \"CASHIER\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "promotional_offers"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 106
+    },
+    {
+      "url": "/api/admin/promotions-analytics",
+      "file": "app/api/admin/promotions-analytics/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [
+        "requireRoles(ALLOW=[\"ADMIN\", \"STAFF\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "invoice_offer_redemptions",
+        "promotional_offers"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 102
+    },
+    {
+      "url": "/api/admin/purchases/notifications",
+      "file": "app/api/admin/purchases/notifications/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "guards": [
+        "requireRoles(ALLOW=[\"ADMIN\", \"CASHIER\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "v_purchase_recommendations",
+        "purchase_notification_seen"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 121
+    },
+    {
+      "url": "/api/admin/purchases/recommendations/[id]",
+      "file": "app/api/admin/purchases/recommendations/[id]/route.ts",
+      "methods": [
+        "PATCH",
+        "DELETE"
+      ],
+      "guards": [
+        "requireAdmin()"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "reorder_requests",
+        "stock_movements",
+        "ingredients",
+        "expenses",
+        "purchase_recommendation_log"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        404,
+        409,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": true,
+      "hasRateLimit": false,
+      "lines": 327
+    },
+    {
+      "url": "/api/admin/purchases/recommendations/generate",
+      "file": "app/api/admin/purchases/recommendations/generate/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [
+        "requireAdmin()"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "ingredients",
+        "stock_movements",
+        "reorder_requests",
+        "purchase_recommendation_log"
+      ],
+      "rpcs": [
+        "generate_purchase_recommendations"
+      ],
+      "statusCodes": [
+        503
+      ],
+      "external": [],
+      "hasAudit": true,
+      "hasRateLimit": false,
+      "lines": 175
+    },
+    {
+      "url": "/api/admin/purchases/recommendations",
+      "file": "app/api/admin/purchases/recommendations/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "guards": [
+        "requireAdmin()",
+        "requireRoles(READ_ROLES=[\"ADMIN\", \"CASHIER\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "v_purchase_recommendations",
+        "reorder_requests",
+        "purchase_recommendation_log"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": true,
+      "hasRateLimit": false,
+      "lines": 208
+    },
+    {
+      "url": "/api/admin/purchases/reports",
+      "file": "app/api/admin/purchases/reports/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [
+        "requireAdmin()"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "v_purchase_recommendations"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 99
+    },
+    {
+      "url": "/api/admin/reports-data",
+      "file": "app/api/admin/reports-data/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [
+        "requireAdmin()"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "payments",
+        "invoices",
+        "invoice_items",
+        "invoice_offer_redemptions",
+        "expenses",
+        "stock_movements",
+        "cash_register_movements",
+        "orders",
+        "users",
+        "products",
+        "v_low_stock"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 499
+    },
+    {
+      "url": "/api/admin/restaurant-tables/[id]",
+      "file": "app/api/admin/restaurant-tables/[id]/route.ts",
+      "methods": [
+        "PATCH",
+        "DELETE"
+      ],
+      "guards": [
+        "requireRoles(ALLOW=[\"ADMIN\", \"SERVER\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "restaurant_tables"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        404,
+        409,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 175
+    },
+    {
+      "url": "/api/admin/restaurant-tables",
+      "file": "app/api/admin/restaurant-tables/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "guards": [
+        "requireRoles(ALLOW=[\"ADMIN\", \"SERVER\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "restaurant_tables"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 179
+    },
+    {
+      "url": "/api/admin/staff",
+      "file": "app/api/admin/staff/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "guards": [
+        "requireAdmin()"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": false,
+      "tables": [
+        "user_roles",
+        "staff",
+        "users"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        200,
+        400,
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 321
+    },
+    {
+      "url": "/api/admin/supplier-invoices/[id]",
+      "file": "app/api/admin/supplier-invoices/[id]/route.ts",
+      "methods": [
+        "GET",
+        "PATCH",
+        "DELETE"
+      ],
+      "guards": [
+        "requireAdmin()"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "supplier_invoices",
+        "ingredients",
+        "supplier_invoice_items"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        404,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 174
+    },
+    {
+      "url": "/api/admin/supplier-invoices/[id]/upload",
+      "file": "app/api/admin/supplier-invoices/[id]/upload/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [
+        "requireAdmin()"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "supplier_invoices",
+        "ingredients",
+        "supplier_invoice_items"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        404,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 161
+    },
+    {
+      "url": "/api/admin/supplier-invoices/[id]/validate",
+      "file": "app/api/admin/supplier-invoices/[id]/validate/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [
+        "requireAdmin()"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "supplier_invoices",
+        "ingredients",
+        "expense_categories",
+        "stock_movements",
+        "expenses",
+        "supplier_invoice_items",
+        "suppliers"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        404,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 279
+    },
+    {
+      "url": "/api/admin/supplier-invoices",
+      "file": "app/api/admin/supplier-invoices/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "guards": [
+        "requireAdmin()"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "supplier_invoices",
+        "suppliers",
+        "supplier_invoice_items"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        201,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 153
+    },
+    {
+      "url": "/api/admin/supplier-stats",
+      "file": "app/api/admin/supplier-stats/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [
+        "requireAdmin()"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "supplier_invoices"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 62
+    },
+    {
+      "url": "/api/admin/upload-image",
+      "file": "app/api/admin/upload-image/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [
+        "requireAdmin()"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 69
+    },
+    {
+      "url": "/api/admin/users/[id]",
+      "file": "app/api/admin/users/[id]/route.ts",
+      "methods": [
+        "PATCH",
+        "DELETE"
+      ],
+      "guards": [
+        "requireAdmin()"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        404
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 137
+    },
+    {
+      "url": "/api/admin/users",
+      "file": "app/api/admin/users/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "guards": [
+        "requireAdmin()"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [
+        201,
+        400,
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 101
+    },
+    {
+      "url": "/api/admin/variants/[id]",
+      "file": "app/api/admin/variants/[id]/route.ts",
+      "methods": [
+        "PATCH",
+        "DELETE"
+      ],
+      "guards": [
+        "requireAdmin()"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "product_variants"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 46
+    },
+    {
+      "url": "/api/admin/variants",
+      "file": "app/api/admin/variants/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "guards": [
+        "requireAdmin()"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "product_variant_groups",
+        "product_variants"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        201,
+        400,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 89
+    },
+    {
+      "url": "/api/agents/stats",
+      "file": "app/api/agents/stats/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [
+        "requireAdmin()"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": false,
+      "tables": [
+        "v_agent_stats",
+        "agent_executions",
+        "model_registry"
+      ],
+      "rpcs": [],
+      "statusCodes": [],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 86
+    },
+    {
+      "url": "/api/ai/analytics",
+      "file": "app/api/ai/analytics/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [
+        "requireRoles([\"ADMIN\", \"STAFF\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "orders"
+      ],
+      "rpcs": [],
+      "statusCodes": [],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 165
+    },
+    {
+      "url": "/api/ai/anomalies",
+      "file": "app/api/ai/anomalies/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": false,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 102
+    },
+    {
+      "url": "/api/ai/auto-decisions",
+      "file": "app/api/ai/auto-decisions/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": false,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 77
+    },
+    {
+      "url": "/api/ai/coordinator",
+      "file": "app/api/ai/coordinator/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "guards": [
+        "requireAdmin()"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": false,
+      "tables": [
+        "orders",
+        "products",
+        "ingredients",
+        "table_reservations",
+        "events",
+        "audit_logs",
+        "agent_executions"
+      ],
+      "rpcs": [],
+      "statusCodes": [],
+      "external": [],
+      "hasAudit": true,
+      "hasRateLimit": false,
+      "lines": 591
+    },
+    {
+      "url": "/api/ai/customer-journey",
+      "file": "app/api/ai/customer-journey/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": false,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 82
+    },
+    {
+      "url": "/api/ai/event-planner",
+      "file": "app/api/ai/event-planner/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": false,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [
+        500
+      ],
+      "external": [
+        "OpenAI/LLM"
+      ],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 277
+    },
+    {
+      "url": "/api/ai/forecast",
+      "file": "app/api/ai/forecast/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [
+        "requireRoles([\"ADMIN\", \"STAFF\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "orders"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 124
+    },
+    {
+      "url": "/api/ai/kitchen",
+      "file": "app/api/ai/kitchen/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": false,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 63
+    },
+    {
+      "url": "/api/ai/learning",
+      "file": "app/api/ai/learning/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": false,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 52
+    },
+    {
+      "url": "/api/ai/loyalty",
+      "file": "app/api/ai/loyalty/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": false,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 71
+    },
+    {
+      "url": "/api/ai/marketing",
+      "file": "app/api/ai/marketing/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": false,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 110
+    },
+    {
+      "url": "/api/ai/memory",
+      "file": "app/api/ai/memory/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": false,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        500
+      ],
+      "external": [
+        "Pinecone"
+      ],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 37
+    },
+    {
+      "url": "/api/ai/menu-engineering",
+      "file": "app/api/ai/menu-engineering/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": false,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 104
+    },
+    {
+      "url": "/api/ai/next-gen",
+      "file": "app/api/ai/next-gen/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": false,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [],
+      "external": [
+        "Redis",
+        "Pinecone"
+      ],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 78
+    },
+    {
+      "url": "/api/ai/pricing",
+      "file": "app/api/ai/pricing/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": false,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 80
+    },
+    {
+      "url": "/api/ai/quality",
+      "file": "app/api/ai/quality/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": false,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 48
+    },
+    {
+      "url": "/api/ai/realtime-ops",
+      "file": "app/api/ai/realtime-ops/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": false,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 70
+    },
+    {
+      "url": "/api/ai/recommendations",
+      "file": "app/api/ai/recommendations/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": false,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 195
+    },
+    {
+      "url": "/api/ai/reservation",
+      "file": "app/api/ai/reservation/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": false,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 56
+    },
+    {
+      "url": "/api/ai/sentiment",
+      "file": "app/api/ai/sentiment/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": false,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 94
+    },
+    {
+      "url": "/api/ai/stock",
+      "file": "app/api/ai/stock/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": false,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 53
+    },
+    {
+      "url": "/api/ai/upsell",
+      "file": "app/api/ai/upsell/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": false,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 64
+    },
+    {
+      "url": "/api/ai/vision",
+      "file": "app/api/ai/vision/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": false,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 39
+    },
+    {
+      "url": "/api/caisse/batch-pay",
+      "file": "app/api/caisse/batch-pay/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [
+        "requireRoles(ALLOW=[\"ADMIN\", \"CASHIER\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 46
+    },
+    {
+      "url": "/api/caisse/cancel-invoice",
+      "file": "app/api/caisse/cancel-invoice/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [
+        "requireRoles(ALLOW=[\"ADMIN\", \"CASHIER\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "invoices",
+        "caisse_intelligence_alerts"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        403,
+        404,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": true,
+      "hasRateLimit": false,
+      "lines": 85
+    },
+    {
+      "url": "/api/caisse/close-table",
+      "file": "app/api/caisse/close-table/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [
+        "requireRoles(ALLOW=[\"ADMIN\", \"CASHIER\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "table_sessions",
+        "invoices"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        404,
+        409,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": true,
+      "hasRateLimit": false,
+      "lines": 163
+    },
+    {
+      "url": "/api/caisse/closing",
+      "file": "app/api/caisse/closing/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [
+        "requireRoles(ALLOW=[\"ADMIN\", \"CASHIER\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "cash_day_closings",
+        "payments",
+        "cash_register_movements",
+        "employee_advances",
+        "invoices",
+        "caisse_intelligence_alerts"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        409,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 181
+    },
+    {
+      "url": "/api/caisse/credit/clients/[clientId]",
+      "file": "app/api/caisse/credit/clients/[clientId]/route.ts",
+      "methods": [
+        "GET",
+        "PUT"
+      ],
+      "guards": [
+        "requireRoles(ALLOW=[\"ADMIN\", \"CASHIER\"])",
+        "requireRoles([\"ADMIN\"] as const)"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "v_client_credit_summary",
+        "invoices",
+        "client_credit_payments",
+        "client_credit_reminders",
+        "client_credit_limits",
+        "users"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 128
+    },
+    {
+      "url": "/api/caisse/credit/clients",
+      "file": "app/api/caisse/credit/clients/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [
+        "requireRoles(ALLOW=[\"ADMIN\", \"CASHIER\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "v_client_credit_summary"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 52
+    },
+    {
+      "url": "/api/caisse/credit/invoice",
+      "file": "app/api/caisse/credit/invoice/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [
+        "requireRoles(ALLOW=[\"ADMIN\", \"CASHIER\", \"SERVER\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 70
+    },
+    {
+      "url": "/api/caisse/credit/payment",
+      "file": "app/api/caisse/credit/payment/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [
+        "requireRoles(ALLOW=[\"ADMIN\", \"CASHIER\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 59
+    },
+    {
+      "url": "/api/caisse/credit/remind",
+      "file": "app/api/caisse/credit/remind/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [
+        "requireRoles(ALLOW=[\"ADMIN\", \"CASHIER\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 45
+    },
+    {
+      "url": "/api/caisse/dashboard",
+      "file": "app/api/caisse/dashboard/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [
+        "requireRoles(ROLES=[\"ADMIN\", \"CASHIER\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "finance_tax_settings",
+        "payments",
+        "invoices",
+        "cash_register_movements",
+        "employee_advances",
+        "external_cash_incomes",
+        "cash_day_closings",
+        "caisse_intelligence_alerts",
+        "v_client_credit_summary"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 399
+    },
+    {
+      "url": "/api/caisse/employee-advance",
+      "file": "app/api/caisse/employee-advance/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [
+        "requireRoles(ALLOW=[\"ADMIN\", \"CASHIER\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "cash_register_movements",
+        "employee_advances"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 86
+    },
+    {
+      "url": "/api/caisse/event-tickets",
+      "file": "app/api/caisse/event-tickets/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [
+        "requireRoles([\"ADMIN\", \"CASHIER\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": false,
+      "tables": [
+        "events"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        500
+      ],
+      "external": [
+        "Stripe"
+      ],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 59
+    },
+    {
+      "url": "/api/caisse/export",
+      "file": "app/api/caisse/export/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [
+        "requireRoles(ALLOW=[\"ADMIN\", \"CASHIER\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "invoices"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 65
+    },
+    {
+      "url": "/api/caisse/external-income",
+      "file": "app/api/caisse/external-income/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "guards": [
+        "requireRoles(ALLOW=[\"ADMIN\", \"CASHIER\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "external_cash_incomes",
+        "cash_register_movements"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": true,
+      "hasRateLimit": false,
+      "lines": 235
+    },
+    {
+      "url": "/api/caisse/guest-sessions",
+      "file": "app/api/caisse/guest-sessions/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "guards": [
+        "requireRoles(ALLOW=[\"ADMIN\", \"CASHIER\", \"SERVER\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "guest_sessions",
+        "table_sessions"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        404,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": true,
+      "hasRateLimit": false,
+      "lines": 76
+    },
+    {
+      "url": "/api/caisse/invoice-apply-offer",
+      "file": "app/api/caisse/invoice-apply-offer/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [
+        "requireRoles(ALLOW=[\"ADMIN\", \"CASHIER\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "invoices",
+        "invoice_items",
+        "promotional_offers",
+        "invoice_offer_redemptions"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        404,
+        409,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": true,
+      "hasRateLimit": false,
+      "lines": 183
+    },
+    {
+      "url": "/api/caisse/invoice-hospitality",
+      "file": "app/api/caisse/invoice-hospitality/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [
+        "requireRoles(ALLOW=[\"ADMIN\", \"CASHIER\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "invoices",
+        "invoice_items"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        404,
+        409,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": true,
+      "hasRateLimit": false,
+      "lines": 131
+    },
+    {
+      "url": "/api/caisse/invoice-items/cancel",
+      "file": "app/api/caisse/invoice-items/cancel/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [
+        "requireRoles(ALLOW=[\"ADMIN\", \"CASHIER\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "invoice_items",
+        "invoices"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        404,
+        409,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": true,
+      "hasRateLimit": false,
+      "lines": 109
+    },
+    {
+      "url": "/api/caisse/invoices",
+      "file": "app/api/caisse/invoices/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [
+        "requireRoles(ROLES=[\"ADMIN\", \"CASHIER\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "invoices"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 90
+    },
+    {
+      "url": "/api/caisse/mark-table-cleaned",
+      "file": "app/api/caisse/mark-table-cleaned/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [
+        "requireRoles(ALLOW=[\"ADMIN\", \"CASHIER\", \"SERVER\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "restaurant_tables"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        409,
+        503
+      ],
+      "external": [],
+      "hasAudit": true,
+      "hasRateLimit": false,
+      "lines": 63
+    },
+    {
+      "url": "/api/caisse/merge-tables",
+      "file": "app/api/caisse/merge-tables/route.ts",
+      "methods": [
+        "POST",
+        "GET"
+      ],
+      "guards": [
+        "requireRoles(ALLOW=[\"ADMIN\", \"CASHIER\", \"SERVER\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "table_sessions",
+        "restaurant_tables",
+        "orders",
+        "invoices",
+        "table_session_merges"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        404,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": true,
+      "hasRateLimit": false,
+      "lines": 420
+    },
+    {
+      "url": "/api/caisse/movement-attachment",
+      "file": "app/api/caisse/movement-attachment/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [
+        "requireRoles(ALLOW=[\"ADMIN\", \"CASHIER\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 80
+    },
+    {
+      "url": "/api/caisse/payment",
+      "file": "app/api/caisse/payment/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [
+        "requireRoles(ALLOW=[\"ADMIN\", \"CASHIER\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 54
+    },
+    {
+      "url": "/api/caisse/reports",
+      "file": "app/api/caisse/reports/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [
+        "requireRoles(CASHIER_ADMIN=[\"ADMIN\", \"CASHIER\"])",
+        "requireRoles(ADMIN=[\"ADMIN\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "finance_tax_settings",
+        "payments",
+        "invoices",
+        "cash_day_closings",
+        "cash_register_movements",
+        "employee_advances"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 187
+    },
+    {
+      "url": "/api/caisse/request-payment",
+      "file": "app/api/caisse/request-payment/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [
+        "requireRoles(ROLES=[\"ADMIN\", \"CASHIER\", \"SERVER\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "invoices"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        404,
+        409,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": true,
+      "hasRateLimit": false,
+      "lines": 58
+    },
+    {
+      "url": "/api/caisse/revenue/daily",
+      "file": "app/api/caisse/revenue/daily/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [
+        "requireRoles(ALLOW=[\"ADMIN\", \"CASHIER\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 44
+    },
+    {
+      "url": "/api/caisse/session-financials",
+      "file": "app/api/caisse/session-financials/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [
+        "requireRoles(ALLOW=[\"ADMIN\", \"CASHIER\", \"SERVER\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 25
+    },
+    {
+      "url": "/api/caisse/sortie/annuler",
+      "file": "app/api/caisse/sortie/annuler/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [
+        "requireAdmin()"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "cash_register_movements"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        404,
+        409,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 110
+    },
+    {
+      "url": "/api/caisse/staff-list",
+      "file": "app/api/caisse/staff-list/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [
+        "requireRoles(ALLOW=[\"ADMIN\", \"CASHIER\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "staff",
+        "users"
+      ],
+      "rpcs": [],
+      "statusCodes": [],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 57
+    },
+    {
+      "url": "/api/caisse/tables-overview",
+      "file": "app/api/caisse/tables-overview/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [
+        "requireRoles(ROLES=[\"ADMIN\", \"CASHIER\", \"SERVER\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "restaurant_tables",
+        "table_sessions",
+        "invoices",
+        "table_alerts",
+        "table_session_merges",
+        "guest_sessions"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 373
+    },
+    {
+      "url": "/api/caisse/transfer-table",
+      "file": "app/api/caisse/transfer-table/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [
+        "requireRoles(ALLOW=[\"ADMIN\", \"CASHIER\", \"SERVER\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "table_sessions",
+        "restaurant_tables",
+        "orders",
+        "table_session_transfers"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        404,
+        409,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": true,
+      "hasRateLimit": false,
+      "lines": 120
+    },
+    {
+      "url": "/api/caisse/urgent-purchases",
+      "file": "app/api/caisse/urgent-purchases/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [
+        "requireRoles(ALLOW=[\"ADMIN\", \"CASHIER\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "v_urgent_purchases"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 49
+    },
+    {
+      "url": "/api/caisse/verify-online-payment",
+      "file": "app/api/caisse/verify-online-payment/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [
+        "requireRoles(ALLOW=[\"ADMIN\", \"CASHIER\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "payments"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        500,
+        503
+      ],
+      "external": [
+        "Stripe"
+      ],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 104
+    },
+    {
+      "url": "/api/categories",
+      "file": "app/api/categories/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": false,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 28
+    },
+    {
+      "url": "/api/chatbot",
+      "file": "app/api/chatbot/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [
+        "requireAdmin()"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": false,
+      "tables": [
+        "products",
+        "orders",
+        "ingredients",
+        "table_reservations",
+        "events",
+        "audit_logs"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        403,
+        500
+      ],
+      "external": [
+        "OpenAI/LLM",
+        "Redis",
+        "Pinecone"
+      ],
+      "hasAudit": true,
+      "hasRateLimit": false,
+      "lines": 709
+    },
+    {
+      "url": "/api/cron/private-event-reminders",
+      "file": "app/api/cron/private-event-reminders/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [
+        "CRON_SECRET"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "event_requests",
+        "event_reminder_log",
+        "event_preparation_items"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        401,
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 157
+    },
+    {
+      "url": "/api/deliveries/[id]/position",
+      "file": "app/api/deliveries/[id]/position/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": false,
+      "tables": [
+        "delivery_trackings"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        200,
+        400,
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 58
+    },
+    {
+      "url": "/api/deliveries/[id]",
+      "file": "app/api/deliveries/[id]/route.ts",
+      "methods": [
+        "GET",
+        "PATCH"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": false,
+      "tables": [
+        "delivery_trackings"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        404,
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 75
+    },
+    {
+      "url": "/api/deliveries",
+      "file": "app/api/deliveries/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": false,
+      "tables": [
+        "delivery_trackings"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        200,
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 93
+    },
+    {
+      "url": "/api/event-reservations",
+      "file": "app/api/event-reservations/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": false,
+      "tables": [
+        "event_reservations"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        200,
+        201,
+        400,
+        404,
+        409,
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 87
+    },
+    {
+      "url": "/api/events/[id]/availability",
+      "file": "app/api/events/[id]/availability/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": false,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        404,
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 47
+    },
+    {
+      "url": "/api/events/[id]/cancel",
+      "file": "app/api/events/[id]/cancel/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": false,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        404,
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 44
+    },
+    {
+      "url": "/api/events/[id]/payment",
+      "file": "app/api/events/[id]/payment/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": false,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        404,
+        500
+      ],
+      "external": [
+        "Stripe"
+      ],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 41
+    },
+    {
+      "url": "/api/events/[id]/release-seat",
+      "file": "app/api/events/[id]/release-seat/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [
+        "requireRoles(STAFF=[\"ADMIN\", \"SERVER\", \"CASHIER\", \"KITCHEN\", \"BAR\", \"SHISHA\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": false,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        404,
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 45
+    },
+    {
+      "url": "/api/events/[id]",
+      "file": "app/api/events/[id]/route.ts",
+      "methods": [
+        "GET",
+        "PATCH"
+      ],
+      "guards": [
+        "requireRoles(STAFF=[\"ADMIN\", \"SERVER\", \"CASHIER\", \"KITCHEN\", \"BAR\", \"SHISHA\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": false,
+      "tables": [
+        "events"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        200,
+        400,
+        404,
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 139
+    },
+    {
+      "url": "/api/events/[id]/waiting-list",
+      "file": "app/api/events/[id]/waiting-list/route.ts",
+      "methods": [
+        "POST",
+        "GET"
+      ],
+      "guards": [
+        "requireRoles(STAFF=[\"ADMIN\", \"SERVER\", \"CASHIER\", \"KITCHEN\", \"BAR\", \"SHISHA\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": false,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [
+        201,
+        400,
+        404,
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 70
+    },
+    {
+      "url": "/api/events/private/[id]/quotes",
+      "file": "app/api/events/private/[id]/quotes/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": false,
+      "tables": [
+        "event_quotes",
+        "event_requests"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        201,
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 101
+    },
+    {
+      "url": "/api/events/private/[id]",
+      "file": "app/api/events/private/[id]/route.ts",
+      "methods": [
+        "GET",
+        "PATCH"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": false,
+      "tables": [
+        "event_requests"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        404,
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 73
+    },
+    {
+      "url": "/api/events/private",
+      "file": "app/api/events/private/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": false,
+      "tables": [
+        "event_requests",
+        "event_packages"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        201,
+        400,
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 126
+    },
+    {
+      "url": "/api/events",
+      "file": "app/api/events/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "guards": [
+        "requireRoles(STAFF_CREATE_ROLES=[\"ADMIN\", \"SERVER\", \"CASHIER\", \"KITCHEN\", \"BAR\", \"SHISHA\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": false,
+      "tables": [
+        "events"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        200,
+        201,
+        400,
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 135
+    },
+    {
+      "url": "/api/events/tickets/[code]",
+      "file": "app/api/events/tickets/[code]/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": false,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        404,
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 55
+    },
+    {
+      "url": "/api/events/tickets",
+      "file": "app/api/events/tickets/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": false,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [
+        201,
+        400,
+        404,
+        409,
+        500
+      ],
+      "external": [
+        "Stripe"
+      ],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 187
+    },
+    {
+      "url": "/api/expenses",
+      "file": "app/api/expenses/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "guards": [
+        "requireAdmin()"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": false,
+      "tables": [
+        "expenses",
+        "expense_categories"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        201,
+        400,
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 109
+    },
+    {
+      "url": "/api/expenses/summary",
+      "file": "app/api/expenses/summary/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [
+        "requireAdmin()"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": false,
+      "tables": [
+        "expenses",
+        "v_daily_pnl"
+      ],
+      "rpcs": [],
+      "statusCodes": [],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 86
+    },
+    {
+      "url": "/api/i18n/translate",
+      "file": "app/api/i18n/translate/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": false,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        502,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 89
+    },
+    {
+      "url": "/api/invoices/[id]",
+      "file": "app/api/invoices/[id]/route.ts",
+      "methods": [
+        "GET",
+        "PATCH",
+        "DELETE"
+      ],
+      "guards": [
+        "requireRoles([\"ADMIN\", \"CASHIER\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": false,
+      "tables": [
+        "invoices"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        404,
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 111
+    },
+    {
+      "url": "/api/invoices",
+      "file": "app/api/invoices/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": false,
+      "tables": [
+        "invoices",
+        "invoice_items"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        201,
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 172
+    },
+    {
+      "url": "/api/menu/health",
+      "file": "app/api/menu/health/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": false,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 38
+    },
+    {
+      "url": "/api/menu",
+      "file": "app/api/menu/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": true,
+      "tables": [
+        "product_recommendations",
+        "product_modifier_groups",
+        "product_modifiers",
+        "product_variant_groups",
+        "product_variants",
+        "order_items",
+        "station_availability"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 702
+    },
+    {
+      "url": "/api/orders/[id]",
+      "file": "app/api/orders/[id]/route.ts",
+      "methods": [
+        "GET",
+        "PATCH"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": true,
+      "tables": [
+        "orders"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        404,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 91
+    },
+    {
+      "url": "/api/orders/live",
+      "file": "app/api/orders/live/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [
+        "requireRoles(STAFF_ROLES=[\"ADMIN\", \"SERVER\", \"CASHIER\", \"KITCHEN\", \"BAR\", \"SHISHA\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "orders",
+        "order_items"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 76
+    },
+    {
+      "url": "/api/orders/qr",
+      "file": "app/api/orders/qr/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": true,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [
+        201,
+        400,
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 163
+    },
+    {
+      "url": "/api/orders",
+      "file": "app/api/orders/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": false,
+      "tables": [
+        "orders",
+        "order_items"
+      ],
+      "rpcs": [
+        "decrement_stock_for_order"
+      ],
+      "statusCodes": [
+        201,
+        409,
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 115
+    },
+    {
+      "url": "/api/orders/server",
+      "file": "app/api/orders/server/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [
+        "requireRoles(ALLOW=[\"ADMIN\", \"SERVER\", \"CASHIER\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [
+        201,
+        400,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 117
+    },
+    {
+      "url": "/api/orders/walk-in",
+      "file": "app/api/orders/walk-in/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [
+        "requireRoles(ROLES=[\"ADMIN\", \"SERVER\", \"CASHIER\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [
+        201,
+        400,
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 114
+    },
+    {
+      "url": "/api/payments/stripe",
+      "file": "app/api/payments/stripe/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": false,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        429,
+        500
+      ],
+      "external": [
+        "Stripe"
+      ],
+      "hasAudit": false,
+      "hasRateLimit": true,
+      "lines": 82
+    },
+    {
+      "url": "/api/pos/daily-summary",
+      "file": "app/api/pos/daily-summary/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [
+        "requireRoles([\"ADMIN\", \"CASHIER\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": false,
+      "tables": [
+        "v_daily_revenue",
+        "orders"
+      ],
+      "rpcs": [],
+      "statusCodes": [],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 71
+    },
+    {
+      "url": "/api/products/[id]",
+      "file": "app/api/products/[id]/route.ts",
+      "methods": [
+        "GET",
+        "PATCH",
+        "DELETE"
+      ],
+      "guards": [
+        "requireAdmin()",
+        "requireRoles([\"ADMIN\", \"STAFF\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "products"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        404,
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 81
+    },
+    {
+      "url": "/api/products",
+      "file": "app/api/products/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "guards": [
+        "requireAdmin()"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "products"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        201,
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 127
+    },
+    {
+      "url": "/api/promotions/active",
+      "file": "app/api/promotions/active/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": true,
+      "tables": [
+        "promotional_offers"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 42
+    },
+    {
+      "url": "/api/public/table-resolve",
+      "file": "app/api/public/table-resolve/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": true,
+      "tables": [
+        "restaurant_tables"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        404,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 27
+    },
+    {
+      "url": "/api/qr",
+      "file": "app/api/qr/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": true,
+      "tables": [
+        "restaurant_tables"
+      ],
+      "rpcs": [],
+      "statusCodes": [],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 83
+    },
+    {
+      "url": "/api/reservations/reminders",
+      "file": "app/api/reservations/reminders/route.ts",
+      "methods": [
+        "POST",
+        "GET"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": false,
+      "tables": [
+        "reservation_reminders"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 96
+    },
+    {
+      "url": "/api/reservations",
+      "file": "app/api/reservations/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": false,
+      "tables": [
+        "table_reservations"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        200,
+        201,
+        400,
+        500,
+        502
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 106
+    },
+    {
+      "url": "/api/settings",
+      "file": "app/api/settings/route.ts",
+      "methods": [
+        "GET",
+        "PATCH"
+      ],
+      "guards": [
+        "requireAdmin()",
+        "requireRoles([\"ADMIN\", \"CASHIER\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": false,
+      "tables": [
+        "restaurant_settings"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 88
+    },
+    {
+      "url": "/api/setup/first-admin",
+      "file": "app/api/setup/first-admin/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": true,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        403,
+        404,
+        409,
+        500,
+        502,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 147
+    },
+    {
+      "url": "/api/staff/cash-register-movements",
+      "file": "app/api/staff/cash-register-movements/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "guards": [
+        "requireRoles(STAFF_ALLOWED=[\"ADMIN\", \"CASHIER\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "cash_register_movements",
+        "users",
+        "expense_categories",
+        "expenses"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        200,
+        400,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 320
+    },
+    {
+      "url": "/api/stations/[station]/refuse-bulk",
+      "file": "app/api/stations/[station]/refuse-bulk/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [
+        "requireRoles(STAFF_ROLES=[ \"ADMIN\", \"KITCHEN\", \"BAR\", \"SHISHA\", ])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "order_items",
+        "order_item_refusals"
+      ],
+      "rpcs": [
+        "refuse_order_items_bulk"
+      ],
+      "statusCodes": [
+        400,
+        403,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": true,
+      "hasRateLimit": false,
+      "lines": 244
+    },
+    {
+      "url": "/api/stations/[station]",
+      "file": "app/api/stations/[station]/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": false,
+      "tables": [
+        "v_station_queue",
+        "v_station_stats"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        200,
+        400
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 87
+    },
+    {
+      "url": "/api/stations/availability/[station]",
+      "file": "app/api/stations/availability/[station]/route.ts",
+      "methods": [
+        "GET",
+        "PATCH"
+      ],
+      "guards": [
+        "requireRoles(STAFF_ROLES=[ \"ADMIN\", \"KITCHEN\", \"BAR\", \"SHISHA\", \"SERVER\", \"CASHIER\", ])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "station_availability"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        200,
+        400,
+        403,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": true,
+      "hasRateLimit": false,
+      "lines": 250
+    },
+    {
+      "url": "/api/stations/availability",
+      "file": "app/api/stations/availability/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": false,
+      "tables": [
+        "station_availability"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        200
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 121
+    },
+    {
+      "url": "/api/stations/items/[id]/accept",
+      "file": "app/api/stations/items/[id]/accept/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [
+        "requireRoles(STAFF_ROLES=[ \"ADMIN\", \"KITCHEN\", \"BAR\", \"SHISHA\", ])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "order_items"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        403,
+        404,
+        409,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": true,
+      "hasRateLimit": false,
+      "lines": 127
+    },
+    {
+      "url": "/api/stations/items/[id]/advance",
+      "file": "app/api/stations/items/[id]/advance/route.ts",
+      "methods": [
+        "PATCH"
+      ],
+      "guards": [
+        "requireRoles(STAFF_ROLES=[\"ADMIN\", \"KITCHEN\", \"BAR\", \"SHISHA\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "order_items"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        403,
+        404,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": true,
+      "hasRateLimit": false,
+      "lines": 113
+    },
+    {
+      "url": "/api/stations/items/[id]/refuse",
+      "file": "app/api/stations/items/[id]/refuse/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [
+        "requireRoles(STAFF_ROLES=[ \"ADMIN\", \"KITCHEN\", \"BAR\", \"SHISHA\", \"SERVER\", \"CASHIER\", ])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "order_items",
+        "order_item_refusals"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        403,
+        404,
+        409,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": true,
+      "hasRateLimit": false,
+      "lines": 187
+    },
+    {
+      "url": "/api/stations/items/[id]/replace",
+      "file": "app/api/stations/items/[id]/replace/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [
+        "requireRoles(STAFF_ROLES=[ \"ADMIN\", \"KITCHEN\", \"BAR\", \"SHISHA\", \"SERVER\", ])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "order_items",
+        "products",
+        "order_item_refusals"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        403,
+        404,
+        409,
+        500,
+        503
+      ],
+      "external": [],
+      "hasAudit": true,
+      "hasRateLimit": false,
+      "lines": 279
+    },
+    {
+      "url": "/api/stations/print-ticket",
+      "file": "app/api/stations/print-ticket/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [
+        "requireRoles(ROLES=[\"ADMIN\", \"KITCHEN\", \"BAR\", \"SHISHA\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": false,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [
+        400
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 55
+    },
+    {
+      "url": "/api/stock/adjust",
+      "file": "app/api/stock/adjust/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [
+        "requireAdmin()"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": false,
+      "tables": [
+        "stock_movements",
+        "ingredients"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        404,
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 101
+    },
+    {
+      "url": "/api/stock/alerts",
+      "file": "app/api/stock/alerts/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "guards": [
+        "requireRoles(INTERNAL_ROLES)"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": false,
+      "tables": [
+        "v_low_stock"
+      ],
+      "rpcs": [],
+      "statusCodes": [],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 53
+    },
+    {
+      "url": "/api/table-alerts",
+      "file": "app/api/table-alerts/route.ts",
+      "methods": [
+        "GET",
+        "POST",
+        "PATCH"
+      ],
+      "guards": [
+        "requireRoles(STAFF_ROLES=[\"ADMIN\", \"SERVER\", \"CASHIER\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [
+        "table_alerts"
+      ],
+      "rpcs": [],
+      "statusCodes": [
+        201,
+        400,
+        403,
+        500
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 263
+    },
+    {
+      "url": "/api/table-sessions/ensure",
+      "file": "app/api/table-sessions/ensure/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [
+        "requireRoles(ALLOW=[\"ADMIN\", \"SERVER\", \"CASHIER\"])"
+      ],
+      "authCategory": "PROTECTED",
+      "usesServiceRole": true,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [
+        400,
+        404,
+        503
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 51
+    },
+    {
+      "url": "/api/translate-page",
+      "file": "app/api/translate-page/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": false,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [
+        400
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 37
+    },
+    {
+      "url": "/api/translate",
+      "file": "app/api/translate/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "guards": [],
+      "authCategory": "PUBLIC_OR_NO_SERVER_GUARD",
+      "usesServiceRole": false,
+      "tables": [],
+      "rpcs": [],
+      "statusCodes": [
+        400
+      ],
+      "external": [],
+      "hasAudit": false,
+      "hasRateLimit": false,
+      "lines": 35
+    }
+  ]
+}

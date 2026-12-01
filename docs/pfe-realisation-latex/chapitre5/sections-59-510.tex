@@ -1,0 +1,113 @@
+% Sections 5.9 et 5.10 — Réservations / événements et back-office
+% Fusion technique intégrale issue de chapitre_realisation.tex
+
+\section{Réalisation du système de réservation et de gestion événementielle}
+\label{sec:59-reservations}
+
+\subsection{Présentation et articulation avec le portail public}
+
+Au-delà d'un formulaire isolé, le module de réservation et d'événements couvre l'ensemble du cycle commercial des soirées à thème, concerts intimistes et privatisations : réservations de tables classiques, événements publics et privés, billetterie avec QR Code de contrôle à l'entrée, listes d'attente automatiques lorsque la capacité est atteinte, devis de privatisation et encaissement d'avances. Il prolonge directement les points d'entrée publics décrits au \S\ref{sec:52-portail} (\texttt{/reservation}, \texttt{/events}) et alimente les files opérationnelles salle et caisse.
+
+\paragraph{Lien avec la fidélisation et l'assistant.} Un client authentifié peut réserver un billet événementiel muni d'un QR Code unique ; la contrôle d'accès à l'entrée évite la fraude par re-photographie d'écran. Les demandes de privatisation sur devis sont traitées dans le back-office administratif avec traçabilité des échanges et validation des acomptes.
+
+\subsection{Modélisation et règles métier}
+
+Les entités \texttt{Event}, \texttt{EventBooking}, \texttt{Reservation} et tables associées modélisent capacités, créneaux horaires, tarification dynamique et statuts d'occupation. Les services \texttt{lib/events/event-availability.ts}, \texttt{waitlist-service.ts} et \texttt{event-pricing.ts} gèrent le contrôle de capacité en temps quasi réel, l'insertion FIFO en liste d'attente lorsque le quota est épuisé et la tarification selon le type d'événement (places standard, VIP, forfaits groupe).
+
+\paragraph{Anti-double scan et intégrité billetterie.} Le scan d'entrée administrateur (\texttt{/admin/events/[id]/scan}) vérifie la signature du billet, son statut (\texttt{valid}, \texttt{used}, \texttt{cancelled}) et renvoie HTTP \texttt{409} si le billet a déjà été validé --- garde-fou essentiel lors des pointes d'affluence à l'entrée de l'établissement.
+
+\subsection{Réalisation technique des routes et automatisations}
+
+Les pages publiques \texttt{/reservation} et \texttt{/events/[slug]} consomment les APIs \texttt{/api/reservations/*} et \texttt{/api/events/*}. L'administration s'effectue sous \texttt{/admin/events/*} et \texttt{/admin/reservations}, protégées par \texttt{requireAdmin()}. Les devis et privatisations passent par \texttt{/api/admin/private-events/*}. Un job planifié \texttt{/api/cron/event-reminders} émet des rappels avant les événements lorsque la configuration d'exploitation l'autorise.
+
+\paragraph{Synchronisation avec la salle.} Une réservation confirmée peut pré-positionner une table en état \texttt{occupied} planifié ou réserver un segment du plan de salle, selon la politique configurée ; la cohérence avec \texttt{lib/table-lifecycle.ts} (\S\ref{sec:54-salle}) évite les doubles attributions simultanées table physique / réservation en ligne.
+
+\subsection{Interfaces réalisées}
+
+\captureOuPlaceholder{ch5_reservation_form.png}{Formulaire de réservation publique avec sélection de créneau et confirmation.}{Route \texttt{/reservation} — visiteur, créneau sélectionné, capacité affichée.}{fig:ch5-reservation}
+
+\captureOuPlaceholder{ch5_event_ticket_qr.png}{Billet événementiel délivré au client avec QR Code de contrôle.}{Route \texttt{/events/[slug]} après achat — rôle \texttt{CLIENT}, QR visible.}{fig:ch5-billet}
+
+\captureOuPlaceholder{ch5_admin_event_scan.png}{Interface de contrôle des billets QR à l'entrée.}{Route \texttt{/admin/events/[id]/scan} — rôle \texttt{ADMIN}, résultat scan affiché.}{fig:ch5-scan}
+
+\subsection{Apport}
+
+Lissage de la fréquentation, monétisation des soirées thématiques et traçabilité juridique et comptable des privatisations ; réduction des no-shows grâce aux rappels et listes d'attente ordonnées.
+
+\subsection{Inventaire des surfaces API événementielles}
+
+\begin{table}[H]
+  \centering
+  \caption{Routes principales — réservations et événements.}
+  \label{tab:ch5-events-api}
+  \small
+  \begin{tabularx}{\textwidth}{l X l}
+    \toprule
+    \textbf{Préfixe} & \textbf{Rôle fonctionnel} & \textbf{Contrôle d'accès} \\
+    \midrule
+    \texttt{/api/reservations/*} & Créneaux, confirmation, annulation client & Auth client / public partiel \\
+    \texttt{/api/events/*} & Catalogue public, achat billet & Auth client pour achat \\
+    \texttt{/api/admin/private-events/*} & Devis, validation gérant & \texttt{requireAdmin()} \\
+    \texttt{/api/cron/event-reminders} & Rappels automatiques & Secret cron / service \\
+    \texttt{/admin/events/[id]/scan} & Contrôle QR entrée & \texttt{requireAdmin()} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\paragraph{Traçabilité billetterie.} Chaque billet émis conserve un identifiant unique, un hash de contrôle et un horodatage de première validation. Les tentatives de double scan laissent une trace dans \texttt{audit\_logs}, ce qui permet d'auditer les incidents en soirée à forte affluence sans interrompre le flux d'entrée.
+
+\section{Réalisation du back-office administratif}
+\label{sec:510-admin}
+
+\subsection{Présentation et périmètre \texttt{/admin/*}}
+
+Le back-office opérationnel (\texttt{/admin/*}, intégralement verrouillé par \texttt{requireAdmin()} côté serveur) centralise la gestion quotidienne de l'établissement. Dans \emph{Jannat Bloudan End-to-End}, il constitue le \textbf{point de vérité unique} pour le catalogue, les promotions, la configuration des tables et QR Codes, la gouvernance du personnel, les paramètres transverses et le journal d'audit consultable. Les chantiers «~stocks intelligents~» et «~OCR fournisseurs~» sont approfondis aux \S\ref{sec:511-stocks} et \ref{sec:512-ocr} ; ici nous décrivons le socle catalogue, la synchronisation multicanale et le contrôle d'accès RBAC.
+
+\diagrammeUnifie{diag-06-uc-admin-ops.png}{Diagramme de cas d'utilisation dédié à l'administration opérationnelle, aux stocks intelligents et à l'OCR.}{fig:uc-admin-ops}
+
+\diagrammeUnifie{diag-06-class-admin-ops.png}{Diagramme de classes dédié à la chaîne fournisseurs, à l'OCR factures, aux stocks intelligents et au contrôle RBAC.}{fig:class-admin-ops}
+
+\subsection{Catalogue source unique et synchronisation temps réel}
+
+\begin{itemize}
+  \item \textbf{Catalogue source unique synchronisé en temps réel} : toute modification de prix, de disponibilité ou d'ordre d'affichage sur \texttt{/admin/menu/products} invalide le cache et diffuse un événement \texttt{menu:updated} via \texttt{BroadcastChannel}, alignant en moins d'une seconde le site public, les QR Codes de table et le POS. Les téléversements d'images vers Supabase Storage sont vérifiés par inspection des \textbf{octets magiques binaires} (\texttt{validateImageMagicBytes} : PNG, JPEG, WebP) afin de bloquer tout fichier falsifié (tel qu'un script SVG renommé en PNG).
+\end{itemize}
+
+\paragraph{Détail d'implémentation.} L'invalidation du cache menu est déclenchée côté serveur après chaque mutation réussie ; les clients connectés au POS et au portail public rechargent le catalogue sans redémarrage applicatif. Les stations KDS héritent des attributs \texttt{station} (\texttt{KITCHEN}, \texttt{BAR}, \texttt{SHISHA}) modifiés en administration, ce qui ajuste immédiatement le routage décrit au \S\ref{sec:55-kds}.
+
+\subsection{Gestion intelligente des stocks (aperçu)}
+
+Au-delà d'un inventaire déclaratif classique, le système croise en continu les niveaux d'ingrédients (\texttt{ingredients.stock\_quantity}), les seuils critiques (\texttt{min\_stock\_level}), l'historique des mouvements (\texttt{stock\_movements}) et les alertes produites par l'agent stock prédictif (\texttt{/api/ai/stock}) afin de suggérer des bons de commande fournisseurs avant rupture. L'approfondissement technique figure au \S\ref{sec:511-stocks}.
+
+\subsection{Gouvernance du personnel, événements et contrôle d'accès RBAC}
+
+\begin{itemize}
+  \item \textbf{Gouvernance du personnel, événements et contrôle d'accès RBAC} : création de comptes internes via \texttt{service\_role} côté serveur, affectation des 8 rôles canoniques, gestion des devis de privatisations et contrôle des billets événementiels par scan QR (\texttt{/admin/events/[id]/scan}) avec protection anti-double scan (\texttt{409}), comme détaillé au \S\ref{sec:59-reservations}.
+\end{itemize}
+
+\paragraph{Personnel et habilitations.} Les pages \texttt{/admin/users} et \texttt{/admin/staff} permettent d'attribuer les rôles métier sans exposer la clé \texttt{service\_role} au navigateur : toute création de compte transite par une route API serveur qui journalise l'opération dans \texttt{audit\_logs}.
+
+\subsection{Activité de maintenance catalogue}
+
+\diagrammeUnifie{diag-06-act-admin-ops.png}{Diagramme d'activité de la numérisation OCR des factures fournisseurs et de la mise à jour intelligente des stocks (aperçu du pipeline complet).}{fig:act-admin-ops}
+
+\captureOuPlaceholder{cap-12-admin-catalogue-sync.png}{Administration du catalogue source unique (\texttt{/admin/menu/products}) avec édition produit, disponibilité et synchronisation instantanée.}{Se connecter en ADMIN, ouvrir /admin/menu/products montrant la liste des plats, leurs prix, stations (KITCHEN/BAR/SHISHA) et le bouton de modification/upload image.}{fig:cap-admin-cat}
+
+\captureOuPlaceholder{ch5_admin_users_roles.png}{Attribution des rôles canoniques sur les comptes internes.}{Route \texttt{/admin/users} — création compte interne et liste des rôles visibles.}{fig:ch5-roles}
+
+\captureOuPlaceholder{ch5_admin_audit_log.png}{Journal d'audit consultable : opérations sensibles horodatées.}{Route \texttt{/admin/audit-log} — filtre par type d'événement.}{fig:ch5-audit}
+
+\subsection{Apport}
+
+Point de vérité unique pour prix, disponibilités et droits d'accès sur l'ensemble des canaux (vitrine, QR, POS, KDS, livraison) ; réduction des incohérences de carte observées dans les déploiements «~multi-fichiers Excel~» classiques des restaurants.
+
+\subsection{Périmètre \texttt{/admin/*} et cloisonnement}
+
+Le back-office regroupe plus d'une trentaine de routes App Router sous le préfixe \texttt{/admin}, toutes soumises à un contrôle \texttt{requireAdmin()} ou équivalent sur les API associées. Les familles suivantes structurent l'arborescence administrateur et facilitent la formation du personnel :
+\begin{enumerate}
+  \item \textbf{Catalogue et promotions} : produits, catégories, options, uploads image, campagnes promotionnelles ;
+  \item \textbf{Salle et QR} : plan de tables, génération de QR, paramètres de session ;
+  \item \textbf{Personnel et audit} : comptes internes, journal d'audit, paramètres RBAC ;
+  \item \textbf{Finance et fournisseurs} : synthèse financière, factures OCR (\S\ref{sec:512-ocr}), achats (\S\ref{sec:511-stocks}) ;
+  \item \textbf{Décisionnel et IA} : BI Studio, Ops Hub, forecast, coordinateur agents (\S\ref{sec:513-bi} et suivants).
+\end{enumerate}

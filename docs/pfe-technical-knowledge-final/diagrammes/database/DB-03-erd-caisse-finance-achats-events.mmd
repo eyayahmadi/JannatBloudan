@@ -1,0 +1,73 @@
+erDiagram
+  INVOICES {
+    uuid id PK
+    uuid order_id FK
+    uuid session_id FK
+    numeric subtotal_ht
+    numeric tva_amount
+    numeric discount_amount
+    numeric total
+    text status
+    text payment_stage
+    jsonb payment_split
+  }
+  PAYMENTS {
+    uuid id PK
+    uuid invoice_id FK
+    uuid order_id FK
+    numeric amount
+    text currency
+    text method
+    text status
+    uuid processed_by FK
+  }
+  CUSTOMER_CREDIT_ACCOUNTS {
+    uuid id PK
+    text customer_name
+    numeric balance_due
+    numeric credit_limit
+  }
+  CASH_REGISTER_MOVEMENTS {
+    uuid id PK
+    text type
+    numeric amount
+    text reason
+    timestamptz created_at
+  }
+  SUPPLIERS {
+    uuid id PK
+    text name
+    text email
+  }
+  SUPPLIER_INVOICES {
+    uuid id PK
+    uuid supplier_id FK
+    text invoice_number
+    numeric total_ttc
+    numeric extraction_confidence
+    text status
+  }
+  INGREDIENTS {
+    uuid id PK
+    text name
+    numeric stock_quantity
+    numeric min_stock_level
+  }
+  EVENTS {
+    uuid id PK
+    text title
+    date event_date
+    int capacity
+    numeric ticket_price
+  }
+  EVENT_BOOKINGS {
+    uuid id PK
+    uuid event_id FK
+    int seats
+    text qr_code_token
+    timestamptz checked_in_at
+  }
+  INVOICES ||--o{ PAYMENTS : paid_by
+  CUSTOMER_CREDIT_ACCOUNTS ||--o{ INVOICES : credits
+  SUPPLIERS ||--o{ SUPPLIER_INVOICES : issues
+  EVENTS ||--o{ EVENT_BOOKINGS : books

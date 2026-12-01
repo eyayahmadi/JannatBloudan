@@ -1,0 +1,1833 @@
+{
+  "generatedAt": "2026-11-29T17:37:43.485Z",
+  "analysisRefCommit": "85398e9a83da02f40367976da879c45b97550e92",
+  "note": "Working tree may have uncommitted changes; counts from filesystem scan.",
+  "git": {
+    "branch": "main",
+    "commit": "85398e9a83da02f40367976da879c45b97550e92",
+    "subject": "feat: microservices, BI/DataOps/MLOps, CI and PFE validation suite",
+    "dirty": 88
+  },
+  "frontend": {
+    "appRouterPages": 108,
+    "pagePaths": [
+      "app\\403\\page.tsx",
+      "app\\account\\history\\page.tsx",
+      "app\\account\\loyalty\\page.tsx",
+      "app\\account\\notifications\\page.tsx",
+      "app\\account\\page.tsx",
+      "app\\account\\reviews\\page.tsx",
+      "app\\admin\\agents\\page.tsx",
+      "app\\admin\\ai\\analytics\\page.tsx",
+      "app\\admin\\ai\\anomalies\\page.tsx",
+      "app\\admin\\ai\\auto-decisions\\page.tsx",
+      "app\\admin\\ai\\coordinator\\page.tsx",
+      "app\\admin\\ai\\customer-journey\\page.tsx",
+      "app\\admin\\ai\\event-planner\\page.tsx",
+      "app\\admin\\ai\\forecast\\page.tsx",
+      "app\\admin\\ai\\kitchen\\page.tsx",
+      "app\\admin\\ai\\learning\\page.tsx",
+      "app\\admin\\ai\\loyalty\\page.tsx",
+      "app\\admin\\ai\\marketing\\page.tsx",
+      "app\\admin\\ai\\memory\\page.tsx",
+      "app\\admin\\ai\\menu-engineering\\page.tsx",
+      "app\\admin\\ai\\next-gen\\page.tsx",
+      "app\\admin\\ai\\page.tsx",
+      "app\\admin\\ai\\pricing\\page.tsx",
+      "app\\admin\\ai\\quality\\page.tsx",
+      "app\\admin\\ai\\realtime-ops\\page.tsx",
+      "app\\admin\\ai\\recommendations\\page.tsx",
+      "app\\admin\\ai\\reservation\\page.tsx",
+      "app\\admin\\ai\\sentiment\\page.tsx",
+      "app\\admin\\ai\\stock\\page.tsx",
+      "app\\admin\\ai\\upsell\\page.tsx",
+      "app\\admin\\ai\\vision\\page.tsx",
+      "app\\admin\\audit-log\\page.tsx",
+      "app\\admin\\bi\\page.tsx",
+      "app\\admin\\cash-sorties\\page.tsx",
+      "app\\admin\\copilot\\page.tsx",
+      "app\\admin\\dashboard\\page.tsx",
+      "app\\admin\\events\\calendar\\page.tsx",
+      "app\\admin\\events\\new\\page.tsx",
+      "app\\admin\\events\\page.tsx",
+      "app\\admin\\events\\private\\page.tsx",
+      "app\\admin\\events\\[id]\\participants\\page.tsx",
+      "app\\admin\\events\\[id]\\scan\\page.tsx",
+      "app\\admin\\finance\\page.tsx",
+      "app\\admin\\hr\\page.tsx",
+      "app\\admin\\insights\\page.tsx",
+      "app\\admin\\inventory\\page.tsx",
+      "app\\admin\\menu\\categories\\page.tsx",
+      "app\\admin\\menu\\extras\\page.tsx",
+      "app\\admin\\menu\\homepage\\page.tsx",
+      "app\\admin\\menu\\page.tsx",
+      "app\\admin\\menu\\products\\page.tsx",
+      "app\\admin\\menu\\recommendations\\page.tsx",
+      "app\\admin\\menu\\variants\\page.tsx",
+      "app\\admin\\offers\\page.tsx",
+      "app\\admin\\ops-hub\\page.tsx",
+      "app\\admin\\page.tsx",
+      "app\\admin\\promotions\\page.tsx",
+      "app\\admin\\purchases\\page.tsx",
+      "app\\admin\\qr\\page.tsx",
+      "app\\admin\\reductions\\page.tsx",
+      "app\\admin\\reports\\page.tsx",
+      "app\\admin\\settings\\page.tsx",
+      "app\\admin\\staff\\page.tsx",
+      "app\\admin\\supplier-intelligence\\page.tsx",
+      "app\\admin\\supplier-invoices\\page.tsx",
+      "app\\admin\\tables-qr\\page.tsx",
+      "app\\admin\\taxes\\page.tsx",
+      "app\\admin\\users\\page.tsx",
+      "app\\auth\\confirm\\page.tsx",
+      "app\\bar\\orders\\page.tsx",
+      "app\\bar\\page.tsx",
+      "app\\caisse\\page.tsx",
+      "app\\cashier\\dashboard\\page.tsx",
+      "app\\delivery\\checkout\\page.tsx",
+      "app\\delivery\\dashboard\\page.tsx",
+      "app\\delivery\\orders\\page.tsx",
+      "app\\delivery\\page.tsx",
+      "app\\delivery\\track\\[orderId]\\page.tsx",
+      "app\\driver\\page.tsx",
+      "app\\driver\\[orderId]\\page.tsx",
+      "app\\events\\create\\page.tsx",
+      "app\\events\\page.tsx",
+      "app\\events\\tickets\\[code]\\page.tsx",
+      "app\\events\\[eventId]\\book\\page.tsx",
+      "app\\events\\[eventId]\\participate\\page.tsx",
+      "app\\kitchen\\orders\\page.tsx",
+      "app\\kitchen\\page.tsx",
+      "app\\login\\page.tsx",
+      "app\\menu\\page.tsx",
+      "app\\page.tsx",
+      "app\\pos\\page.tsx",
+      "app\\pos\\tables\\page.tsx",
+      "app\\reservation\\my-reservations\\page.tsx",
+      "app\\reservation\\page.tsx",
+      "app\\server\\page.tsx",
+      "app\\server\\tables\\page.tsx",
+      "app\\server\\walk-in\\page.tsx",
+      "app\\server\\[tableId]\\menu\\page.tsx",
+      "app\\server\\[tableId]\\menu\\[category]\\page.tsx",
+      "app\\server\\[tableId]\\page.tsx",
+      "app\\shisha\\orders\\page.tsx",
+      "app\\shisha\\page.tsx",
+      "app\\signup\\page.tsx",
+      "app\\table\\[tableId]\\bill\\page.tsx",
+      "app\\table\\[tableId]\\menu\\page.tsx",
+      "app\\table\\[tableId]\\menu\\[category]\\page.tsx",
+      "app\\table\\[tableId]\\order\\page.tsx",
+      "app\\table\\[tableId]\\page.tsx"
+    ]
+  },
+  "backend": {
+    "routeHandlers": 167
+  },
+  "sql": {
+    "sqlFiles": 93,
+    "uniqueTables": [
+      "ab_test_results",
+      "ab_test_variants",
+      "ab_tests",
+      "agent_decisions",
+      "agent_executions",
+      "agent_feedback",
+      "ai_recommendations",
+      "anomalies_detected",
+      "attendance",
+      "audit_logs",
+      "budgets",
+      "caisse_intelligence_alerts",
+      "cash_day_closings",
+      "cash_register_movements",
+      "categories",
+      "chat_sessions",
+      "client_credit_limits",
+      "client_credit_payments",
+      "client_credit_reminders",
+      "client_memory",
+      "client_memory_embeddings",
+      "coupons",
+      "customer_journey_events",
+      "daily_metrics",
+      "delivery_trackings",
+      "delivery_zones",
+      "drivers",
+      "employee_advances",
+      "event_assignments",
+      "event_bookings",
+      "event_notification_log",
+      "event_packages",
+      "event_preparation_items",
+      "event_quotes",
+      "event_reminder_log",
+      "event_requests",
+      "event_reservations",
+      "event_tickets",
+      "event_waitlist",
+      "events",
+      "expense_categories",
+      "expenses",
+      "external_cash_incomes",
+      "finance_tax_settings",
+      "guest_sessions",
+      "ingredients",
+      "integrations",
+      "inventory_items",
+      "inventory_transactions",
+      "invoice_items",
+      "invoice_offer_redemptions",
+      "invoices",
+      "loyalty_accounts",
+      "loyalty_points",
+      "loyalty_rewards",
+      "loyalty_transactions",
+      "menu_homepage_sections",
+      "menu_item_addons",
+      "menu_item_variants",
+      "menu_items",
+      "model_registry",
+      "model_versions",
+      "notifications",
+      "order_item_refusals",
+      "order_items",
+      "order_tracking",
+      "orders",
+      "payments",
+      "private_event_status_history",
+      "product_analytics",
+      "product_ingredients",
+      "product_modifier_groups",
+      "product_modifiers",
+      "product_recommendations",
+      "product_variant_groups",
+      "product_variants",
+      "products",
+      "profiles",
+      "promotional_offers",
+      "promotions",
+      "purchase_notification_seen",
+      "purchase_recommendation_log",
+      "purchases",
+      "reorder_requests",
+      "reservation_reminders",
+      "reservations",
+      "restaurant_settings",
+      "restaurant_tables",
+      "restaurants",
+      "reviews",
+      "sales_reports",
+      "schema_migrations",
+      "shifts",
+      "staff",
+      "staff_profiles",
+      "station_availability",
+      "station_availability_log",
+      "stock_movements",
+      "supplier_invoice_items",
+      "supplier_invoices",
+      "suppliers",
+      "table_alerts",
+      "table_reservations",
+      "table_session_merges",
+      "table_session_transfers",
+      "table_sessions",
+      "table_transfers",
+      "tables",
+      "translation_cache",
+      "user_addresses",
+      "user_interactions",
+      "user_preferences",
+      "user_roles",
+      "users"
+    ],
+    "tableCount": 114,
+    "policyMentions": 32,
+    "triggerMentions": 64,
+    "functionMentions": 41,
+    "indexMentions": 226,
+    "viewMentions": 28,
+    "policies": [
+      {
+        "file": "scripts\\63-public-rls-hardening.sql",
+        "name": "jb_"
+      },
+      {
+        "file": "scripts\\63-public-rls-hardening.sql",
+        "name": "jb_"
+      },
+      {
+        "file": "scripts\\63-public-rls-hardening.sql",
+        "name": "jb_"
+      },
+      {
+        "file": "scripts\\63-public-rls-hardening.sql",
+        "name": "jb_"
+      },
+      {
+        "file": "scripts\\63-public-rls-hardening.sql",
+        "name": "jb_station_availability_public_read"
+      },
+      {
+        "file": "scripts\\63-public-rls-hardening.sql",
+        "name": "jb_station_availability_staff_write"
+      },
+      {
+        "file": "scripts\\63-public-rls-hardening.sql",
+        "name": "jb_events_public_read"
+      },
+      {
+        "file": "scripts\\63-public-rls-hardening.sql",
+        "name": "jb_events_staff_write"
+      },
+      {
+        "file": "scripts\\63-public-rls-hardening.sql",
+        "name": "jb_promotional_offers_public_read"
+      },
+      {
+        "file": "scripts\\63-public-rls-hardening.sql",
+        "name": "jb_promotional_offers_staff_write"
+      },
+      {
+        "file": "scripts\\63-public-rls-hardening.sql",
+        "name": "jb_"
+      },
+      {
+        "file": "scripts\\63-public-rls-hardening.sql",
+        "name": "jb_invoice_items_staff_all"
+      },
+      {
+        "file": "scripts\\63-public-rls-hardening.sql",
+        "name": "jb_payments_staff_all"
+      },
+      {
+        "file": "scripts\\63-public-rls-hardening.sql",
+        "name": "jb_users_self_read"
+      },
+      {
+        "file": "scripts\\63-public-rls-hardening.sql",
+        "name": "jb_users_self_update"
+      },
+      {
+        "file": "scripts\\63-public-rls-hardening.sql",
+        "name": "jb_users_staff_insert"
+      },
+      {
+        "file": "scripts\\63-public-rls-hardening.sql",
+        "name": "jb_event_reservations_self"
+      },
+      {
+        "file": "scripts\\63-public-rls-hardening.sql",
+        "name": "jb_table_reservations_self"
+      },
+      {
+        "file": "scripts\\64-sensitive-data-lockdown.sql",
+        "name": "jb_"
+      },
+      {
+        "file": "scripts\\64-sensitive-data-lockdown.sql",
+        "name": "jb_users_self_read"
+      },
+      {
+        "file": "scripts\\64-sensitive-data-lockdown.sql",
+        "name": "jb_users_self_update"
+      },
+      {
+        "file": "scripts\\64-sensitive-data-lockdown.sql",
+        "name": "jb_users_staff_insert"
+      },
+      {
+        "file": "scripts\\64-sensitive-data-lockdown.sql",
+        "name": "jb_users_staff_delete"
+      },
+      {
+        "file": "scripts\\64-sensitive-data-lockdown.sql",
+        "name": "jb_profiles_deny_anon_select"
+      },
+      {
+        "file": "scripts\\64-sensitive-data-lockdown.sql",
+        "name": "jb_profiles_select_own"
+      },
+      {
+        "file": "scripts\\64-sensitive-data-lockdown.sql",
+        "name": "jb_profiles_update_own"
+      },
+      {
+        "file": "scripts\\68-qr-order-checkout.sql",
+        "name": "jb_orders_qr_guest_insert"
+      },
+      {
+        "file": "scripts\\68-qr-order-checkout.sql",
+        "name": "jb_orders_qr_guest_read"
+      },
+      {
+        "file": "scripts\\68-qr-order-checkout.sql",
+        "name": "jb_order_items_qr_guest_insert"
+      },
+      {
+        "file": "scripts\\68-qr-order-checkout.sql",
+        "name": "jb_order_items_qr_guest_read"
+      },
+      {
+        "file": "scripts\\68-qr-order-checkout.sql",
+        "name": "jb_table_sessions_qr_guest_read"
+      },
+      {
+        "file": "scripts\\68-qr-order-checkout.sql",
+        "name": "jb_table_alerts_qr_guest_insert"
+      }
+    ],
+    "triggers": [
+      {
+        "file": "scripts\\01-create-database-schema.sql",
+        "name": "update_products_updated_at"
+      },
+      {
+        "file": "scripts\\01-create-database-schema.sql",
+        "name": "update_users_updated_at"
+      },
+      {
+        "file": "scripts\\01-create-database-schema.sql",
+        "name": "update_orders_updated_at"
+      },
+      {
+        "file": "scripts\\04-qr-flow-and-ai-schema.sql",
+        "name": "update_restaurant_tables_updated_at"
+      },
+      {
+        "file": "scripts\\04-qr-flow-and-ai-schema.sql",
+        "name": "update_event_tickets_updated_at"
+      },
+      {
+        "file": "scripts\\04-qr-flow-and-ai-schema.sql",
+        "name": "update_client_memory_updated_at"
+      },
+      {
+        "file": "scripts\\04-qr-flow-and-ai-schema.sql",
+        "name": "update_chat_sessions_updated_at"
+      },
+      {
+        "file": "scripts\\04-qr-flow-and-ai-schema.sql",
+        "name": "update_product_analytics_updated_at"
+      },
+      {
+        "file": "scripts\\05-roles-and-auth-alignment.sql",
+        "name": "users_sync_role_from_role_id"
+      },
+      {
+        "file": "scripts\\05-roles-and-auth-alignment.sql",
+        "name": "update_staff_profiles_updated_at"
+      },
+      {
+        "file": "scripts\\06-commercial-ready.sql",
+        "name": "update_staff_updated_at"
+      },
+      {
+        "file": "scripts\\06-commercial-ready.sql",
+        "name": "update_invoices_updated_at"
+      },
+      {
+        "file": "scripts\\06-commercial-ready.sql",
+        "name": "update_payments_updated_at"
+      },
+      {
+        "file": "scripts\\06-commercial-ready.sql",
+        "name": "update_ingredients_updated_at"
+      },
+      {
+        "file": "scripts\\06-commercial-ready.sql",
+        "name": "update_reorder_requests_updated_at"
+      },
+      {
+        "file": "scripts\\06-commercial-ready.sql",
+        "name": "update_loyalty_accounts_updated_at"
+      },
+      {
+        "file": "scripts\\06-commercial-ready.sql",
+        "name": "update_promotions_updated_at"
+      },
+      {
+        "file": "scripts\\06-commercial-ready.sql",
+        "name": "on_auth_user_created"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "update_event_packages_updated_at"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "update_event_requests_updated_at"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "update_event_quotes_updated_at"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "update_expenses_updated_at"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "update_shifts_updated_at"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "update_integrations_updated_at"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "audit_invoices_trg"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "audit_payments_trg"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "audit_products_trg"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "audit_users_trg"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "update_model_registry_updated_at"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "update_ab_tests_updated_at"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "update_anomalies_updated_at"
+      },
+      {
+        "file": "scripts\\10-stations.sql",
+        "name": "trg_auto_dispatch_station"
+      },
+      {
+        "file": "scripts\\10-stations.sql",
+        "name": "trg_track_station_status"
+      },
+      {
+        "file": "scripts\\10-stations.sql",
+        "name": "trg_sync_order_from_items"
+      },
+      {
+        "file": "scripts\\11-delivery-tracking.sql",
+        "name": "trg_dt_touch_updated_at"
+      },
+      {
+        "file": "scripts\\11-delivery-tracking.sql",
+        "name": "trg_drivers_touch_updated_at"
+      },
+      {
+        "file": "scripts\\12-supplier-invoices.sql",
+        "name": "update_suppliers_updated_at"
+      },
+      {
+        "file": "scripts\\12-supplier-invoices.sql",
+        "name": "update_supplier_invoices_updated_at"
+      },
+      {
+        "file": "scripts\\18-advanced-table-pos.sql",
+        "name": "update_promotional_offers_updated_at"
+      },
+      {
+        "file": "scripts\\19-private-events-calendar.sql",
+        "name": "update_event_prep_items_updated"
+      },
+      {
+        "file": "scripts\\23-client-profiles-confirm.sql",
+        "name": "trg_profiles_updated_at"
+      },
+      {
+        "file": "scripts\\23-client-profiles-confirm.sql",
+        "name": "trg_profile_after_email_confirmed"
+      },
+      {
+        "file": "scripts\\29-station-acceptance-and-availability.sql",
+        "name": "trg_log_station_availability"
+      },
+      {
+        "file": "scripts\\29-station-acceptance-and-availability.sql",
+        "name": "trg_sync_order_item_billable"
+      },
+      {
+        "file": "scripts\\30-purchases-to-plan.sql",
+        "name": "trg_reorder_requests_apply_received"
+      },
+      {
+        "file": "scripts\\31-client-credit-and-station-revenue.sql",
+        "name": "trg_auto_dispatch_invoice_item_station"
+      },
+      {
+        "file": "scripts\\APPLY-ALL-NEW.sql",
+        "name": "update_restaurant_tables_updated_at"
+      },
+      {
+        "file": "scripts\\APPLY-ALL-NEW.sql",
+        "name": "update_event_tickets_updated_at"
+      },
+      {
+        "file": "scripts\\APPLY-ALL-NEW.sql",
+        "name": "update_client_memory_updated_at"
+      },
+      {
+        "file": "scripts\\APPLY-ALL-NEW.sql",
+        "name": "update_chat_sessions_updated_at"
+      },
+      {
+        "file": "scripts\\APPLY-ALL-NEW.sql",
+        "name": "update_product_analytics_updated_at"
+      },
+      {
+        "file": "scripts\\APPLY-ALL-NEW.sql",
+        "name": "users_sync_role_from_role_id"
+      },
+      {
+        "file": "scripts\\APPLY-ALL-NEW.sql",
+        "name": "update_staff_profiles_updated_at"
+      },
+      {
+        "file": "scripts\\APPLY-ROLE-HARDENING.sql",
+        "name": "trg_enforce_client_role_on_signup"
+      },
+      {
+        "file": "scripts\\APPLY-TODAY.sql",
+        "name": "trg_auto_dispatch_station"
+      },
+      {
+        "file": "scripts\\APPLY-TODAY.sql",
+        "name": "trg_track_station_status"
+      },
+      {
+        "file": "scripts\\APPLY-TODAY.sql",
+        "name": "trg_sync_order_from_items"
+      },
+      {
+        "file": "scripts\\APPLY-TODAY.sql",
+        "name": "trg_dt_touch_updated_at"
+      },
+      {
+        "file": "scripts\\APPLY-TODAY.sql",
+        "name": "trg_drivers_touch_updated_at"
+      },
+      {
+        "file": "docs\\DATABASE_SCHEMA.sql",
+        "name": "update_users_updated_at"
+      },
+      {
+        "file": "docs\\DATABASE_SCHEMA.sql",
+        "name": "update_menu_items_updated_at"
+      },
+      {
+        "file": "docs\\DATABASE_SCHEMA.sql",
+        "name": "update_orders_updated_at"
+      },
+      {
+        "file": "docs\\DATABASE_SCHEMA.sql",
+        "name": "update_reservations_updated_at"
+      },
+      {
+        "file": "docs\\DATABASE_SCHEMA.sql",
+        "name": "update_events_updated_at"
+      }
+    ],
+    "functions": [
+      {
+        "file": "scripts\\01-create-database-schema.sql",
+        "name": "update_updated_at_column"
+      },
+      {
+        "file": "scripts\\03-create-rpc-functions.sql",
+        "name": "decrement_stock"
+      },
+      {
+        "file": "scripts\\03-create-rpc-functions.sql",
+        "name": "get_dashboard_stats"
+      },
+      {
+        "file": "scripts\\05-roles-and-auth-alignment.sql",
+        "name": "sync_user_role_from_role_id"
+      },
+      {
+        "file": "scripts\\06-commercial-ready.sql",
+        "name": "sync_auth_user_to_public"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "log_audit_event"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "match_client_memory"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "is_staff_or_admin"
+      },
+      {
+        "file": "scripts\\10-stations.sql",
+        "name": "auto_dispatch_station"
+      },
+      {
+        "file": "scripts\\10-stations.sql",
+        "name": "track_station_status_change"
+      },
+      {
+        "file": "scripts\\10-stations.sql",
+        "name": "sync_order_from_items"
+      },
+      {
+        "file": "scripts\\11-delivery-tracking.sql",
+        "name": "fn_dt_touch_updated_at"
+      },
+      {
+        "file": "scripts\\11-delivery-tracking.sql",
+        "name": "fn_drivers_touch_updated_at"
+      },
+      {
+        "file": "scripts\\13-digital-menu-and-stock.sql",
+        "name": "decrement_stock_for_order"
+      },
+      {
+        "file": "scripts\\23-client-profiles-confirm.sql",
+        "name": "set_profiles_updated_at"
+      },
+      {
+        "file": "scripts\\23-client-profiles-confirm.sql",
+        "name": "handle_profile_after_email_confirmed"
+      },
+      {
+        "file": "scripts\\29-station-acceptance-and-availability.sql",
+        "name": "log_station_availability_change"
+      },
+      {
+        "file": "scripts\\29-station-acceptance-and-availability.sql",
+        "name": "sync_order_item_billable"
+      },
+      {
+        "file": "scripts\\29-station-acceptance-and-availability.sql",
+        "name": "refuse_order_items_bulk"
+      },
+      {
+        "file": "scripts\\30-purchases-to-plan.sql",
+        "name": "generate_purchase_recommendations"
+      },
+      {
+        "file": "scripts\\30-purchases-to-plan.sql",
+        "name": "reorder_requests_apply_received"
+      },
+      {
+        "file": "scripts\\31-client-credit-and-station-revenue.sql",
+        "name": "auto_dispatch_invoice_item_station"
+      },
+      {
+        "file": "scripts\\31-client-credit-and-station-revenue.sql",
+        "name": "recompute_invoice_credit_state"
+      },
+      {
+        "file": "scripts\\31-client-credit-and-station-revenue.sql",
+        "name": "mark_overdue_credit_invoices"
+      },
+      {
+        "file": "scripts\\35-table-session-consistency.sql",
+        "name": "ensure_table_session"
+      },
+      {
+        "file": "scripts\\63-public-rls-hardening.sql",
+        "name": "is_staff_or_admin"
+      },
+      {
+        "file": "scripts\\64-sensitive-data-lockdown.sql",
+        "name": "is_staff_or_admin"
+      },
+      {
+        "file": "scripts\\68-qr-order-checkout.sql",
+        "name": "insert_table_order_with_items"
+      },
+      {
+        "file": "scripts\\APPLY-ALL-NEW.sql",
+        "name": "update_updated_at_column"
+      },
+      {
+        "file": "scripts\\APPLY-ALL-NEW.sql",
+        "name": "sync_user_role_from_role_id"
+      },
+      {
+        "file": "scripts\\APPLY-ROLE-HARDENING.sql",
+        "name": "enforce_client_role_on_signup"
+      },
+      {
+        "file": "scripts\\APPLY-TODAY.sql",
+        "name": "auto_dispatch_station"
+      },
+      {
+        "file": "scripts\\APPLY-TODAY.sql",
+        "name": "track_station_status_change"
+      },
+      {
+        "file": "scripts\\APPLY-TODAY.sql",
+        "name": "sync_order_from_items"
+      },
+      {
+        "file": "scripts\\APPLY-TODAY.sql",
+        "name": "fn_dt_touch_updated_at"
+      },
+      {
+        "file": "scripts\\APPLY-TODAY.sql",
+        "name": "fn_drivers_touch_updated_at"
+      },
+      {
+        "file": "scripts\\fix-signup-database-error-updating-user.sql",
+        "name": "log_audit_event"
+      },
+      {
+        "file": "scripts\\fix-signup-database-error-updating-user.sql",
+        "name": "sync_auth_user_to_public"
+      },
+      {
+        "file": "scripts\\fix-signup-database-error-updating-user.sql",
+        "name": "handle_profile_after_email_confirmed"
+      },
+      {
+        "file": "scripts\\fix-signup-database-error-updating-user.sql",
+        "name": "enforce_client_role_on_signup"
+      },
+      {
+        "file": "docs\\DATABASE_SCHEMA.sql",
+        "name": "update_updated_at_column"
+      }
+    ],
+    "indexes": [
+      {
+        "file": "scripts\\01-create-database-schema.sql",
+        "name": "idx_products_category"
+      },
+      {
+        "file": "scripts\\01-create-database-schema.sql",
+        "name": "idx_products_available"
+      },
+      {
+        "file": "scripts\\01-create-database-schema.sql",
+        "name": "idx_orders_status"
+      },
+      {
+        "file": "scripts\\01-create-database-schema.sql",
+        "name": "idx_orders_user"
+      },
+      {
+        "file": "scripts\\01-create-database-schema.sql",
+        "name": "idx_orders_date"
+      },
+      {
+        "file": "scripts\\01-create-database-schema.sql",
+        "name": "idx_order_items_order"
+      },
+      {
+        "file": "scripts\\01-create-database-schema.sql",
+        "name": "idx_event_reservations_event"
+      },
+      {
+        "file": "scripts\\01-create-database-schema.sql",
+        "name": "idx_table_reservations_date"
+      },
+      {
+        "file": "scripts\\04-qr-flow-and-ai-schema.sql",
+        "name": "idx_tables_status"
+      },
+      {
+        "file": "scripts\\04-qr-flow-and-ai-schema.sql",
+        "name": "idx_sessions_table"
+      },
+      {
+        "file": "scripts\\04-qr-flow-and-ai-schema.sql",
+        "name": "idx_sessions_open"
+      },
+      {
+        "file": "scripts\\04-qr-flow-and-ai-schema.sql",
+        "name": "idx_orders_table"
+      },
+      {
+        "file": "scripts\\04-qr-flow-and-ai-schema.sql",
+        "name": "idx_orders_session"
+      },
+      {
+        "file": "scripts\\04-qr-flow-and-ai-schema.sql",
+        "name": "idx_orders_source"
+      },
+      {
+        "file": "scripts\\04-qr-flow-and-ai-schema.sql",
+        "name": "idx_alerts_table"
+      },
+      {
+        "file": "scripts\\04-qr-flow-and-ai-schema.sql",
+        "name": "idx_alerts_type"
+      },
+      {
+        "file": "scripts\\04-qr-flow-and-ai-schema.sql",
+        "name": "idx_event_tickets_event"
+      },
+      {
+        "file": "scripts\\04-qr-flow-and-ai-schema.sql",
+        "name": "idx_event_tickets_status"
+      },
+      {
+        "file": "scripts\\04-qr-flow-and-ai-schema.sql",
+        "name": "idx_chat_sessions_client"
+      },
+      {
+        "file": "scripts\\04-qr-flow-and-ai-schema.sql",
+        "name": "idx_agent_decisions_agent"
+      },
+      {
+        "file": "scripts\\04-qr-flow-and-ai-schema.sql",
+        "name": "idx_agent_decisions_date"
+      },
+      {
+        "file": "scripts\\05-roles-and-auth-alignment.sql",
+        "name": "idx_users_role"
+      },
+      {
+        "file": "scripts\\05-roles-and-auth-alignment.sql",
+        "name": "idx_staff_job_role"
+      },
+      {
+        "file": "scripts\\05-roles-and-auth-alignment.sql",
+        "name": "idx_staff_status"
+      },
+      {
+        "file": "scripts\\06-commercial-ready.sql",
+        "name": "idx_staff_user_id"
+      },
+      {
+        "file": "scripts\\06-commercial-ready.sql",
+        "name": "idx_staff_position"
+      },
+      {
+        "file": "scripts\\06-commercial-ready.sql",
+        "name": "idx_staff_status"
+      },
+      {
+        "file": "scripts\\06-commercial-ready.sql",
+        "name": "idx_invoices_order"
+      },
+      {
+        "file": "scripts\\06-commercial-ready.sql",
+        "name": "idx_invoices_status"
+      },
+      {
+        "file": "scripts\\06-commercial-ready.sql",
+        "name": "idx_invoices_date"
+      },
+      {
+        "file": "scripts\\06-commercial-ready.sql",
+        "name": "idx_invoice_items_invoice"
+      },
+      {
+        "file": "scripts\\06-commercial-ready.sql",
+        "name": "idx_payments_invoice"
+      },
+      {
+        "file": "scripts\\06-commercial-ready.sql",
+        "name": "idx_payments_order"
+      },
+      {
+        "file": "scripts\\06-commercial-ready.sql",
+        "name": "idx_payments_status"
+      },
+      {
+        "file": "scripts\\06-commercial-ready.sql",
+        "name": "idx_payments_method"
+      },
+      {
+        "file": "scripts\\06-commercial-ready.sql",
+        "name": "idx_payments_provider"
+      },
+      {
+        "file": "scripts\\06-commercial-ready.sql",
+        "name": "idx_ingredients_low"
+      },
+      {
+        "file": "scripts\\06-commercial-ready.sql",
+        "name": "idx_stock_movements_ingredient"
+      },
+      {
+        "file": "scripts\\06-commercial-ready.sql",
+        "name": "idx_stock_movements_date"
+      },
+      {
+        "file": "scripts\\06-commercial-ready.sql",
+        "name": "idx_stock_movements_type"
+      },
+      {
+        "file": "scripts\\06-commercial-ready.sql",
+        "name": "idx_reorder_status"
+      },
+      {
+        "file": "scripts\\06-commercial-ready.sql",
+        "name": "idx_notifications_recipient"
+      },
+      {
+        "file": "scripts\\06-commercial-ready.sql",
+        "name": "idx_notifications_unread"
+      },
+      {
+        "file": "scripts\\06-commercial-ready.sql",
+        "name": "idx_notifications_type"
+      },
+      {
+        "file": "scripts\\06-commercial-ready.sql",
+        "name": "idx_loyalty_tx_user"
+      },
+      {
+        "file": "scripts\\06-commercial-ready.sql",
+        "name": "idx_reviews_user"
+      },
+      {
+        "file": "scripts\\06-commercial-ready.sql",
+        "name": "idx_reviews_rating"
+      },
+      {
+        "file": "scripts\\06-commercial-ready.sql",
+        "name": "idx_reviews_sentiment"
+      },
+      {
+        "file": "scripts\\06-commercial-ready.sql",
+        "name": "idx_promos_active"
+      },
+      {
+        "file": "scripts\\06-commercial-ready.sql",
+        "name": "idx_reservation_reminders_res"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "idx_event_requests_status"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "idx_event_requests_date"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "idx_event_requests_user"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "idx_event_quotes_request"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "idx_event_quotes_status"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "idx_event_assignments_request"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "idx_event_assignments_staff"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "idx_expenses_date"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "idx_expenses_category"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "idx_expenses_vendor"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "idx_budgets_month"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "idx_shifts_staff"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "idx_shifts_date"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "idx_attendance_staff"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "idx_attendance_shift"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "idx_attendance_date"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "idx_audit_user"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "idx_audit_entity"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "idx_audit_action"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "idx_audit_date"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "idx_cme_user"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "idx_cme_embedding"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "idx_cme_embedding"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "idx_mv_model"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "idx_mv_current"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "idx_ae_agent"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "idx_ae_user"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "idx_ae_date"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "idx_ae_trace"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "idx_af_exec"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "idx_af_agent"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "idx_abr_test"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "idx_abr_variant"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "idx_abr_user"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "idx_cje_user"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "idx_cje_session"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "idx_cje_event"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "idx_cje_date"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "idx_anomalies_status"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "idx_anomalies_severity"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "idx_anomalies_date"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "idx_daily_metrics_day"
+      },
+      {
+        "file": "scripts\\10-stations.sql",
+        "name": "idx_products_station"
+      },
+      {
+        "file": "scripts\\10-stations.sql",
+        "name": "idx_order_items_station_status"
+      },
+      {
+        "file": "scripts\\10-stations.sql",
+        "name": "idx_order_items_station_order"
+      },
+      {
+        "file": "scripts\\11-delivery-tracking.sql",
+        "name": "idx_dt_driver"
+      },
+      {
+        "file": "scripts\\11-delivery-tracking.sql",
+        "name": "idx_dt_order"
+      },
+      {
+        "file": "scripts\\11-delivery-tracking.sql",
+        "name": "idx_dt_status"
+      },
+      {
+        "file": "scripts\\11-delivery-tracking.sql",
+        "name": "idx_dt_created_at"
+      },
+      {
+        "file": "scripts\\11-delivery-tracking.sql",
+        "name": "idx_drivers_online"
+      },
+      {
+        "file": "scripts\\12-supplier-invoices.sql",
+        "name": "idx_suppliers_name"
+      },
+      {
+        "file": "scripts\\12-supplier-invoices.sql",
+        "name": "idx_supplier_invoices_status"
+      },
+      {
+        "file": "scripts\\12-supplier-invoices.sql",
+        "name": "idx_supplier_invoices_date"
+      },
+      {
+        "file": "scripts\\12-supplier-invoices.sql",
+        "name": "idx_supplier_invoices_supplier"
+      },
+      {
+        "file": "scripts\\12-supplier-invoices.sql",
+        "name": "idx_supplier_invoice_items_invoice"
+      },
+      {
+        "file": "scripts\\12-supplier-invoices.sql",
+        "name": "idx_expenses_supplier_invoice"
+      },
+      {
+        "file": "scripts\\13-cash-register-movements.sql",
+        "name": "idx_cash_reg_mov_date"
+      },
+      {
+        "file": "scripts\\13-cash-register-movements.sql",
+        "name": "idx_cash_reg_mov_kind"
+      },
+      {
+        "file": "scripts\\13-cash-register-movements.sql",
+        "name": "idx_cash_reg_mov_user"
+      },
+      {
+        "file": "scripts\\13-digital-menu-and-stock.sql",
+        "name": "idx_categories_section"
+      },
+      {
+        "file": "scripts\\14-caisse-intelligence-complete.sql",
+        "name": "idx_expenses_cash_mov_unique"
+      },
+      {
+        "file": "scripts\\14-caisse-intelligence-complete.sql",
+        "name": "idx_employee_advances_staff"
+      },
+      {
+        "file": "scripts\\14-caisse-intelligence-complete.sql",
+        "name": "idx_employee_advances_date"
+      },
+      {
+        "file": "scripts\\14-caisse-intelligence-complete.sql",
+        "name": "idx_caisse_alert_date"
+      },
+      {
+        "file": "scripts\\14-caisse-intelligence-complete.sql",
+        "name": "idx_caisse_alert_resolved"
+      },
+      {
+        "file": "scripts\\16-translation-cache.sql",
+        "name": "translation_cache_lang_idx"
+      },
+      {
+        "file": "scripts\\17-sortie-caisse-trace.sql",
+        "name": "idx_cash_reg_mov_movement_at"
+      },
+      {
+        "file": "scripts\\18-advanced-table-pos.sql",
+        "name": "idx_guest_sessions_parent"
+      },
+      {
+        "file": "scripts\\18-advanced-table-pos.sql",
+        "name": "idx_guest_sessions_open"
+      },
+      {
+        "file": "scripts\\18-advanced-table-pos.sql",
+        "name": "idx_table_session_transfer_session"
+      },
+      {
+        "file": "scripts\\18-advanced-table-pos.sql",
+        "name": "idx_table_session_transfer_created"
+      },
+      {
+        "file": "scripts\\18-advanced-table-pos.sql",
+        "name": "idx_invoice_items_status"
+      },
+      {
+        "file": "scripts\\18-advanced-table-pos.sql",
+        "name": "idx_payments_batch"
+      },
+      {
+        "file": "scripts\\18-advanced-table-pos.sql",
+        "name": "idx_promotional_offers_active"
+      },
+      {
+        "file": "scripts\\18-advanced-table-pos.sql",
+        "name": "idx_invoice_offer_red_invoice"
+      },
+      {
+        "file": "scripts\\19-private-events-calendar.sql",
+        "name": "idx_event_prep_req"
+      },
+      {
+        "file": "scripts\\19-private-events-calendar.sql",
+        "name": "idx_private_event_hist_req"
+      },
+      {
+        "file": "scripts\\19-private-events-calendar.sql",
+        "name": "idx_event_rem_log_sent"
+      },
+      {
+        "file": "scripts\\20-events-professional.sql",
+        "name": "idx_event_waitlist_event_status"
+      },
+      {
+        "file": "scripts\\20-events-professional.sql",
+        "name": "idx_event_waitlist_created"
+      },
+      {
+        "file": "scripts\\21-promotions-module.sql",
+        "name": "idx_promotional_offers_visibility"
+      },
+      {
+        "file": "scripts\\22-categories-menu-columns.sql",
+        "name": "idx_categories_section"
+      },
+      {
+        "file": "scripts\\23-client-profiles-confirm.sql",
+        "name": "idx_profiles_email"
+      },
+      {
+        "file": "scripts\\24-restaurant-tables-qr-admin.sql",
+        "name": "uq_restaurant_tables_table_code"
+      },
+      {
+        "file": "scripts\\27-table-session-merges.sql",
+        "name": "idx_table_session_merge_main"
+      },
+      {
+        "file": "scripts\\27-table-session-merges.sql",
+        "name": "idx_table_session_merge_merged"
+      },
+      {
+        "file": "scripts\\27-table-session-merges.sql",
+        "name": "idx_table_session_merge_created"
+      },
+      {
+        "file": "scripts\\28-external-cash-incomes.sql",
+        "name": "idx_ext_inc_business_date"
+      },
+      {
+        "file": "scripts\\28-external-cash-incomes.sql",
+        "name": "idx_ext_inc_source"
+      },
+      {
+        "file": "scripts\\28-external-cash-incomes.sql",
+        "name": "idx_ext_inc_method"
+      },
+      {
+        "file": "scripts\\28-external-cash-incomes.sql",
+        "name": "idx_ext_inc_user"
+      },
+      {
+        "file": "scripts\\29-station-acceptance-and-availability.sql",
+        "name": "idx_order_items_refused_at"
+      },
+      {
+        "file": "scripts\\29-station-acceptance-and-availability.sql",
+        "name": "idx_order_items_replacement_of"
+      },
+      {
+        "file": "scripts\\29-station-acceptance-and-availability.sql",
+        "name": "idx_station_avail_log_station_date"
+      },
+      {
+        "file": "scripts\\29-station-acceptance-and-availability.sql",
+        "name": "idx_oir_order"
+      },
+      {
+        "file": "scripts\\29-station-acceptance-and-availability.sql",
+        "name": "idx_oir_station_date"
+      },
+      {
+        "file": "scripts\\30-purchases-to-plan.sql",
+        "name": "idx_reorder_urgency"
+      },
+      {
+        "file": "scripts\\30-purchases-to-plan.sql",
+        "name": "idx_reorder_status_urg"
+      },
+      {
+        "file": "scripts\\30-purchases-to-plan.sql",
+        "name": "idx_reorder_assigned"
+      },
+      {
+        "file": "scripts\\30-purchases-to-plan.sql",
+        "name": "idx_reorder_event"
+      },
+      {
+        "file": "scripts\\30-purchases-to-plan.sql",
+        "name": "idx_reorder_deadline"
+      },
+      {
+        "file": "scripts\\30-purchases-to-plan.sql",
+        "name": "uq_reorder_dedup_open"
+      },
+      {
+        "file": "scripts\\30-purchases-to-plan.sql",
+        "name": "idx_prl_reco"
+      },
+      {
+        "file": "scripts\\30-purchases-to-plan.sql",
+        "name": "idx_prl_action_date"
+      },
+      {
+        "file": "scripts\\30-purchases-to-plan.sql",
+        "name": "uq_pns_day_role_digest"
+      },
+      {
+        "file": "scripts\\31-client-credit-and-station-revenue.sql",
+        "name": "idx_invoices_payment_state"
+      },
+      {
+        "file": "scripts\\31-client-credit-and-station-revenue.sql",
+        "name": "idx_invoices_credit_due"
+      },
+      {
+        "file": "scripts\\31-client-credit-and-station-revenue.sql",
+        "name": "idx_invoices_credit_client"
+      },
+      {
+        "file": "scripts\\31-client-credit-and-station-revenue.sql",
+        "name": "idx_ccp_invoice"
+      },
+      {
+        "file": "scripts\\31-client-credit-and-station-revenue.sql",
+        "name": "idx_ccp_client"
+      },
+      {
+        "file": "scripts\\31-client-credit-and-station-revenue.sql",
+        "name": "idx_ccp_date"
+      },
+      {
+        "file": "scripts\\31-client-credit-and-station-revenue.sql",
+        "name": "idx_ccr_invoice"
+      },
+      {
+        "file": "scripts\\31-client-credit-and-station-revenue.sql",
+        "name": "idx_ccr_client"
+      },
+      {
+        "file": "scripts\\31-client-credit-and-station-revenue.sql",
+        "name": "idx_ccr_date"
+      },
+      {
+        "file": "scripts\\31-client-credit-and-station-revenue.sql",
+        "name": "idx_invoice_items_station"
+      },
+      {
+        "file": "scripts\\33-jannat-bloudan-menu.sql",
+        "name": "idx_product_modifier_groups_product"
+      },
+      {
+        "file": "scripts\\33-jannat-bloudan-menu.sql",
+        "name": "idx_product_modifiers_group"
+      },
+      {
+        "file": "scripts\\33-jannat-bloudan-menu.sql",
+        "name": "idx_product_variant_groups_product"
+      },
+      {
+        "file": "scripts\\33-jannat-bloudan-menu.sql",
+        "name": "idx_product_variants_group"
+      },
+      {
+        "file": "scripts\\34-menu-cms.sql",
+        "name": "idx_products_display_order"
+      },
+      {
+        "file": "scripts\\34-menu-cms.sql",
+        "name": "idx_products_archived"
+      },
+      {
+        "file": "scripts\\34-menu-cms.sql",
+        "name": "idx_product_recommendations_product"
+      },
+      {
+        "file": "scripts\\34-menu-cms.sql",
+        "name": "idx_product_recommendations_order"
+      },
+      {
+        "file": "scripts\\35-table-session-consistency.sql",
+        "name": "idx_table_sessions_one_open_per_table"
+      },
+      {
+        "file": "scripts\\37-invoice-order-item-link.sql",
+        "name": "idx_invoice_items_order_item_id"
+      },
+      {
+        "file": "scripts\\37-invoice-order-item-link.sql",
+        "name": "idx_invoice_items_invoice_id"
+      },
+      {
+        "file": "scripts\\58-menu-homepage-sections.sql",
+        "name": "idx_menu_homepage_sections_key"
+      },
+      {
+        "file": "scripts\\60-service-request-alerts.sql",
+        "name": "idx_alerts_pending_type"
+      },
+      {
+        "file": "scripts\\61-table-cleaning-lifecycle.sql",
+        "name": "idx_restaurant_tables_cleaning"
+      },
+      {
+        "file": "scripts\\62-order-item-options-snapshot.sql",
+        "name": "idx_order_items_options_snapshot"
+      },
+      {
+        "file": "scripts\\69-menu-unified-catalog.sql",
+        "name": "idx_categories_active_menu"
+      },
+      {
+        "file": "scripts\\69-menu-unified-catalog.sql",
+        "name": "idx_products_active_menu"
+      },
+      {
+        "file": "scripts\\APPLY-ALL-NEW.sql",
+        "name": "idx_tables_status"
+      },
+      {
+        "file": "scripts\\APPLY-ALL-NEW.sql",
+        "name": "idx_sessions_table"
+      },
+      {
+        "file": "scripts\\APPLY-ALL-NEW.sql",
+        "name": "idx_sessions_open"
+      },
+      {
+        "file": "scripts\\APPLY-ALL-NEW.sql",
+        "name": "idx_orders_table"
+      },
+      {
+        "file": "scripts\\APPLY-ALL-NEW.sql",
+        "name": "idx_orders_session"
+      },
+      {
+        "file": "scripts\\APPLY-ALL-NEW.sql",
+        "name": "idx_orders_source"
+      },
+      {
+        "file": "scripts\\APPLY-ALL-NEW.sql",
+        "name": "idx_alerts_table"
+      },
+      {
+        "file": "scripts\\APPLY-ALL-NEW.sql",
+        "name": "idx_alerts_type"
+      },
+      {
+        "file": "scripts\\APPLY-ALL-NEW.sql",
+        "name": "idx_event_tickets_event"
+      },
+      {
+        "file": "scripts\\APPLY-ALL-NEW.sql",
+        "name": "idx_event_tickets_status"
+      },
+      {
+        "file": "scripts\\APPLY-ALL-NEW.sql",
+        "name": "idx_chat_sessions_client"
+      },
+      {
+        "file": "scripts\\APPLY-ALL-NEW.sql",
+        "name": "idx_agent_decisions_agent"
+      },
+      {
+        "file": "scripts\\APPLY-ALL-NEW.sql",
+        "name": "idx_agent_decisions_date"
+      },
+      {
+        "file": "scripts\\APPLY-ALL-NEW.sql",
+        "name": "idx_users_role"
+      },
+      {
+        "file": "scripts\\APPLY-ALL-NEW.sql",
+        "name": "idx_staff_job_role"
+      },
+      {
+        "file": "scripts\\APPLY-ALL-NEW.sql",
+        "name": "idx_staff_status"
+      },
+      {
+        "file": "scripts\\APPLY-MENU-MIGRATIONS-69-79.sql",
+        "name": "idx_categories_active_menu"
+      },
+      {
+        "file": "scripts\\APPLY-MENU-MIGRATIONS-69-79.sql",
+        "name": "idx_products_active_menu"
+      },
+      {
+        "file": "scripts\\APPLY-TODAY.sql",
+        "name": "idx_products_station"
+      },
+      {
+        "file": "scripts\\APPLY-TODAY.sql",
+        "name": "idx_order_items_station_status"
+      },
+      {
+        "file": "scripts\\APPLY-TODAY.sql",
+        "name": "idx_order_items_station_order"
+      },
+      {
+        "file": "scripts\\APPLY-TODAY.sql",
+        "name": "idx_dt_driver"
+      },
+      {
+        "file": "scripts\\APPLY-TODAY.sql",
+        "name": "idx_dt_order"
+      },
+      {
+        "file": "scripts\\APPLY-TODAY.sql",
+        "name": "idx_dt_status"
+      },
+      {
+        "file": "scripts\\APPLY-TODAY.sql",
+        "name": "idx_dt_created_at"
+      },
+      {
+        "file": "scripts\\APPLY-TODAY.sql",
+        "name": "idx_drivers_online"
+      },
+      {
+        "file": "docs\\DATABASE_SCHEMA.sql",
+        "name": "idx_users_email"
+      },
+      {
+        "file": "docs\\DATABASE_SCHEMA.sql",
+        "name": "idx_users_role"
+      },
+      {
+        "file": "docs\\DATABASE_SCHEMA.sql",
+        "name": "idx_orders_user"
+      },
+      {
+        "file": "docs\\DATABASE_SCHEMA.sql",
+        "name": "idx_orders_restaurant"
+      },
+      {
+        "file": "docs\\DATABASE_SCHEMA.sql",
+        "name": "idx_orders_status"
+      },
+      {
+        "file": "docs\\DATABASE_SCHEMA.sql",
+        "name": "idx_orders_created"
+      },
+      {
+        "file": "docs\\DATABASE_SCHEMA.sql",
+        "name": "idx_menu_items_restaurant"
+      },
+      {
+        "file": "docs\\DATABASE_SCHEMA.sql",
+        "name": "idx_menu_items_category"
+      },
+      {
+        "file": "docs\\DATABASE_SCHEMA.sql",
+        "name": "idx_reservations_date"
+      },
+      {
+        "file": "docs\\DATABASE_SCHEMA.sql",
+        "name": "idx_reservations_user"
+      },
+      {
+        "file": "docs\\DATABASE_SCHEMA.sql",
+        "name": "idx_tables_restaurant"
+      },
+      {
+        "file": "docs\\DATABASE_SCHEMA.sql",
+        "name": "idx_events_date"
+      },
+      {
+        "file": "docs\\DATABASE_SCHEMA.sql",
+        "name": "idx_inventory_restaurant"
+      },
+      {
+        "file": "docs\\DATABASE_SCHEMA.sql",
+        "name": "idx_user_addresses_user"
+      },
+      {
+        "file": "docs\\DATABASE_SCHEMA.sql",
+        "name": "idx_notifications_user"
+      },
+      {
+        "file": "docs\\DATABASE_SCHEMA.sql",
+        "name": "idx_user_addresses_location"
+      },
+      {
+        "file": "docs\\DATABASE_SCHEMA.sql",
+        "name": "idx_restaurants_location"
+      },
+      {
+        "file": "docs\\DATABASE_SCHEMA.sql",
+        "name": "idx_delivery_zones_polygon"
+      }
+    ],
+    "views": [
+      {
+        "file": "scripts\\04-qr-flow-and-ai-schema.sql",
+        "name": "v_tables_to_cashout"
+      },
+      {
+        "file": "scripts\\05-roles-and-auth-alignment.sql",
+        "name": "v_users_with_role"
+      },
+      {
+        "file": "scripts\\06-commercial-ready.sql",
+        "name": "v_daily_revenue"
+      },
+      {
+        "file": "scripts\\06-commercial-ready.sql",
+        "name": "v_low_stock"
+      },
+      {
+        "file": "scripts\\06-commercial-ready.sql",
+        "name": "v_top_products"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "v_daily_pnl"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "v_agent_stats"
+      },
+      {
+        "file": "scripts\\08-advanced.sql",
+        "name": "v_pending_event_requests"
+      },
+      {
+        "file": "scripts\\10-stations.sql",
+        "name": "ne"
+      },
+      {
+        "file": "scripts\\10-stations.sql",
+        "name": "v_station_queue"
+      },
+      {
+        "file": "scripts\\10-stations.sql",
+        "name": "v_station_stats"
+      },
+      {
+        "file": "scripts\\11-delivery-tracking.sql",
+        "name": "v_active_deliveries"
+      },
+      {
+        "file": "scripts\\11-delivery-tracking.sql",
+        "name": "v_driver_stats"
+      },
+      {
+        "file": "scripts\\29-station-acceptance-and-availability.sql",
+        "name": "v_station_availability"
+      },
+      {
+        "file": "scripts\\30-purchases-to-plan.sql",
+        "name": "v_purchase_recommendations"
+      },
+      {
+        "file": "scripts\\30-purchases-to-plan.sql",
+        "name": "v_urgent_purchases"
+      },
+      {
+        "file": "scripts\\31-client-credit-and-station-revenue.sql",
+        "name": "v_client_credit_summary"
+      },
+      {
+        "file": "scripts\\31-client-credit-and-station-revenue.sql",
+        "name": "v_station_daily_revenue"
+      },
+      {
+        "file": "scripts\\31-client-credit-and-station-revenue.sql",
+        "name": "v_station_top_items"
+      },
+      {
+        "file": "scripts\\35-table-session-consistency.sql",
+        "name": "ne"
+      },
+      {
+        "file": "scripts\\35-table-session-consistency.sql",
+        "name": "v_station_queue"
+      },
+      {
+        "file": "scripts\\35-table-session-consistency.sql",
+        "name": "v_station_stats"
+      },
+      {
+        "file": "scripts\\APPLY-ALL-NEW.sql",
+        "name": "v_tables_to_cashout"
+      },
+      {
+        "file": "scripts\\APPLY-ALL-NEW.sql",
+        "name": "v_users_with_role"
+      },
+      {
+        "file": "scripts\\APPLY-TODAY.sql",
+        "name": "v_station_queue"
+      },
+      {
+        "file": "scripts\\APPLY-TODAY.sql",
+        "name": "v_station_stats"
+      },
+      {
+        "file": "scripts\\APPLY-TODAY.sql",
+        "name": "v_active_deliveries"
+      },
+      {
+        "file": "scripts\\APPLY-TODAY.sql",
+        "name": "v_driver_stats"
+      }
+    ]
+  },
+  "microservices": [
+    "api-gateway:8080",
+    "auth-service:3001",
+    "menu-service:3002",
+    "order-service:3003",
+    "reservation-service:3004"
+  ]
+}

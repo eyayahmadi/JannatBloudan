@@ -1,0 +1,465 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2020" height="1340" viewBox="0 0 2020 1340">
+  <defs>
+    <marker id="compDiamond" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="9" orient="auto">
+      <polygon points="1,6 8,1 15,6 8,11" fill="#1f2937" stroke="#1f2937" stroke-width="1"/>
+    </marker>
+    <marker id="compDiamondRed" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="9" orient="auto">
+      <polygon points="1,6 8,1 15,6 8,11" fill="#9b1c26" stroke="#9b1c26" stroke-width="1"/>
+    </marker>
+  </defs>
+
+  <rect width="2020" height="1340" fill="#ffffff"/>
+
+  <!-- Official Academic Title (NO SQL table count!) -->
+  <text x="1010" y="34" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-size="22" font-weight="700" fill="#111827">
+    Diagramme de classes général — Jannat Bloudan End-to-End
+  </text>
+  <line x1="360" y1="47" x2="1660" y2="47" stroke="#9b1c26" stroke-width="2.2"/>
+
+  <!-- Associations drawn behind boxes -->
+  
+  <!-- 1. Category 0..1 --- 0..* Product (simple association: ON DELETE SET NULL, NOT composition!) -->
+  <line x1="572" y1="168" x2="632" y2="168" stroke="#1f2937" stroke-width="1.6"/>
+  <text x="578" y="184" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#111827">0..1</text>
+  <text x="626" y="184" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#111827">0..*</text>
+  <rect x="579.0" y="150.0" width="46.0" height="14" rx="2" fill="#ffffff" fill-opacity="0.95"/>
+  <text x="602" y="160" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.3" font-style="italic" fill="#4b5563">classe</text>
+
+  <!-- 2. Product 1 --- 0..* ProductIngredient (recette réelle product_ingredients) -->
+  <line x1="887" y1="168" x2="958" y2="168" stroke="#1f2937" stroke-width="1.6"/>
+  <text x="895" y="184" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#111827">1</text>
+  <text x="952" y="184" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#111827">0..*</text>
+  <rect x="896.5" y="150.0" width="52.0" height="14" rx="2" fill="#ffffff" fill-opacity="0.95"/>
+  <text x="922.5" y="160" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.3" font-style="italic" fill="#4b5563">recette</text>
+
+  <!-- 3. ProductIngredient 0..* --- 1 Ingredient (straight vertical!) -->
+  <line x1="1075.5" y1="200.5" x2="1076" y2="440" stroke="#1f2937" stroke-width="1.6"/>
+  <text x="1083.5" y="215.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#111827">0..*</text>
+  <text x="1084" y="432" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#111827">1</text>
+  <rect x="1091.5" y="305.0" width="52.0" height="14" rx="2" fill="#ffffff" fill-opacity="0.95"/>
+  <text x="1117.5" y="315" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.3" font-style="italic" fill="#4b5563">utilise</text>
+
+  <!-- 4. RestaurantTable 1 --- 0..* TableSession -->
+  <line x1="1525" y1="168" x2="1605" y2="168" stroke="#1f2937" stroke-width="1.6"/>
+  <text x="1533" y="184" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#111827">1</text>
+  <text x="1599" y="184" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#111827">0..*</text>
+  <rect x="1542.0" y="150.0" width="46.0" height="14" rx="2" fill="#ffffff" fill-opacity="0.95"/>
+  <text x="1565" y="160" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.3" font-style="italic" fill="#4b5563">ouvre</text>
+
+  <!-- 5. User 0..1 --- 0..* Order (stops cleanly at y=362 above DeliveryTracking -> ZERO crossing!) -->
+  <path d="M 284 210 L 315 210 L 315 362 L 407.5 362 L 407.5 440" fill="none" stroke="#1f2937" stroke-width="1.6"/>
+  <text x="290" y="202" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#111827">0..1</text>
+  <text x="414.5" y="432" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#111827">0..*</text>
+  <rect x="292.0" y="285.0" width="46.0" height="14" rx="2" fill="#ffffff" fill-opacity="0.95"/>
+  <text x="315" y="295" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.3" font-style="italic" fill="#4b5563">passe</text>
+
+  <!-- 6. User 0..1 --- 0..* TableSession (clean top corridor y=72, zero crossing!) -->
+  <path d="M 164 95 L 164 72 L 1732.5 72 L 1732.5 95" fill="none" stroke="#4b5563" stroke-width="1.4"/>
+  <text x="172" y="89" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#111827">0..1</text>
+  <text x="1740.5" y="89" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#111827">0..*</text>
+  <rect x="984.0" y="58.0" width="112.0" height="14" rx="2" fill="#ffffff" fill-opacity="0.95"/>
+  <text x="1040" y="68" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.3" font-style="italic" fill="#4b5563">client de session</text>
+
+  <!-- 7. DeliveryTracking 0..1 --- 1 Order (simple association, NOT composition) -->
+  <line x1="284" y1="540" x2="340" y2="540" stroke="#1f2937" stroke-width="1.6"/>
+  <text x="290" y="558" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#111827">0..1</text>
+  <text x="334" y="558" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#111827">1</text>
+  <rect x="289.0" y="520.0" width="46.0" height="14" rx="2" fill="#ffffff" fill-opacity="0.95"/>
+  <text x="312" y="530" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.3" font-style="italic" fill="#4b5563">suit</text>
+
+  <!-- 8. Order 1 ◆--- 1..* OrderItem (TRUE existential composition) -->
+  <line x1="585" y1="540" x2="645" y2="540" stroke="#9b1c26" stroke-width="1.7" marker-start="url(#compDiamondRed)"/>
+  <text x="601" y="558" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#111827">1</text>
+  <text x="639" y="558" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#111827">1..*</text>
+  <rect x="586.0" y="520.0" width="58.0" height="14" rx="2" fill="#ffffff" fill-opacity="0.95"/>
+  <text x="615" y="530" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.3" font-style="italic" fill="#4b5563">comporte</text>
+
+  <!-- 9. Product 0..1 --- 0..* OrderItem (straight vertical!) -->
+  <line x1="759.5" y1="257.5" x2="766" y2="445" stroke="#1f2937" stroke-width="1.6"/>
+  <text x="767.5" y="272.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#111827">0..1</text>
+  <text x="774" y="437" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#111827">0..*</text>
+  <rect x="773.5" y="335.0" width="64.0" height="14" rx="2" fill="#ffffff" fill-opacity="0.95"/>
+  <text x="805.5" y="345" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.3" font-style="italic" fill="#4b5563">référence</text>
+
+  <!-- 10. TableSession 0..1 --- 0..* Order (corridor y=395) -->
+  <path d="M 1667.5 257.5 L 1667.5 395 L 497.5 395 L 497.5 440" fill="none" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="1674.5" y="272.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#111827">0..1</text>
+  <text x="505.5" y="432" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#111827">0..*</text>
+  <rect x="1039.0" y="379.0" width="142.0" height="14" rx="2" fill="#ffffff" fill-opacity="0.95"/>
+  <text x="1110" y="389" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.3" font-style="italic" fill="#4b5563">regroupe les commandes</text>
+
+  <!-- 11. TableSession 0..1 --- 0..* Invoice (corridor y=414) -->
+  <path d="M 1707.5 257.5 L 1707.5 414 L 1379 414 L 1379 435" fill="none" stroke="#92400e" stroke-width="1.5"/>
+  <text x="1715.5" y="272.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#111827">0..1</text>
+  <text x="1387" y="427" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#111827">0..*</text>
+  <rect x="1475.0" y="400.0" width="100.0" height="14" rx="2" fill="#ffffff" fill-opacity="0.95"/>
+  <text x="1525" y="410" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.3" font-style="italic" fill="#4b5563">facture session</text>
+
+  <!-- 12. Order 0..1 --- 0..* Invoice (clean corridor below Row 2 y=742) -->
+  <path d="M 462.5 618 L 462.5 742 L 1354 742 L 1354 628.5" fill="none" stroke="#92400e" stroke-width="1.6"/>
+  <text x="470.5" y="633" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#111827">0..1</text>
+  <text x="1362" y="643.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#111827">0..*</text>
+  <rect x="788.0" y="726.0" width="94.0" height="14" rx="2" fill="#ffffff" fill-opacity="0.95"/>
+  <text x="835" y="736" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.3" font-style="italic" fill="#4b5563">génère facture</text>
+
+  <!-- 13. Invoice 0..1 --- 0..* Payment (SQL: payments.invoice_id nullable SET NULL) -->
+  <line x1="1503" y1="540" x2="1558" y2="540" stroke="#92400e" stroke-width="1.7"/>
+  <text x="1508" y="558" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#111827">0..1</text>
+  <text x="1553" y="558" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#111827">0..*</text>
+  <rect x="1507.5" y="520.0" width="46.0" height="14" rx="2" fill="#ffffff" fill-opacity="0.95"/>
+  <text x="1530.5" y="530" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.3" font-style="italic" fill="#4b5563">règle</text>
+
+  <!-- 14. User 0..1 --- 0..* AuditLog (clean outer left margin x=18) -->
+  <path d="M 44 168 L 18 168 L 18 945 L 44 945" fill="none" stroke="#4b5563" stroke-width="1.5"/>
+  <text x="22" y="160" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#111827">0..1</text>
+  <text x="22" y="937" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#111827">0..*</text>
+  <rect x="-5.0" y="755.0" width="46.0" height="14" rx="2" fill="#ffffff" fill-opacity="0.95"/>
+  <text x="18" y="765" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.3" font-style="italic" fill="#4b5563">trace</text>
+
+  <!-- 15. User 0..1 --- 0..* EventBooking (routed cleanly below DeliveryTracking at y=795 -> ZERO crossing!) -->
+  <path d="M 18 795 L 310 795 L 310 945 L 335 945" fill="none" stroke="#4b5563" stroke-width="1.4"/>
+  <text x="329" y="937" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#111827">0..*</text>
+  <rect x="179.0" y="779.0" width="52.0" height="14" rx="2" fill="#ffffff" fill-opacity="0.95"/>
+  <text x="205" y="789" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.3" font-style="italic" fill="#4b5563">réserve</text>
+
+  <!-- 16. EventBooking 0..* --- 1 Event (separate entities, simple association!) -->
+  <line x1="580" y1="945" x2="645" y2="945" stroke="#1f2937" stroke-width="1.6"/>
+  <text x="586" y="963" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#111827">0..*</text>
+  <text x="637" y="963" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#111827">1</text>
+  <rect x="583.5" y="925.0" width="58.0" height="14" rx="2" fill="#ffffff" fill-opacity="0.95"/>
+  <text x="612.5" y="935" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.3" font-style="italic" fill="#4b5563">concerne</text>
+
+  <!-- 17. Ingredient 0..1 --- 0..* SupplierInvoiceItem (straight vertical!) -->
+  <line x1="1076" y1="618" x2="1069.5" y2="865" stroke="#1f2937" stroke-width="1.6"/>
+  <text x="1084" y="633" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#111827">0..1</text>
+  <text x="1077.5" y="857" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#111827">0..*</text>
+  <rect x="1096.0" y="795.0" width="52.0" height="14" rx="2" fill="#ffffff" fill-opacity="0.95"/>
+  <text x="1122" y="805" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.3" font-style="italic" fill="#4b5563">apparie</text>
+
+  <!-- 18. SupplierInvoiceItem 1..* ---◆ 1 SupplierInvoice (TRUE existential composition!) -->
+  <line x1="1265" y1="945" x2="1197" y2="945" stroke="#1f2937" stroke-width="1.7" marker-start="url(#compDiamond)"/>
+  <text x="1249" y="963" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#111827">1</text>
+  <text x="1203" y="963" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#111827">1..*</text>
+  <rect x="1202.0" y="925.0" width="58.0" height="14" rx="2" fill="#ffffff" fill-opacity="0.95"/>
+  <text x="1231" y="935" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.3" font-style="italic" fill="#4b5563">détaille</text>
+
+  <!-- 19. SupplierInvoice 0..* --- 0..1 Supplier (SQL: supplier_id nullable SET NULL) -->
+  <line x1="1513" y1="945" x2="1568" y2="945" stroke="#1f2937" stroke-width="1.6"/>
+  <text x="1518" y="963" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#111827">0..*</text>
+  <text x="1563" y="963" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#111827">0..1</text>
+  <rect x="1517.5" y="925.0" width="46.0" height="14" rx="2" fill="#ffffff" fill-opacity="0.95"/>
+  <text x="1540.5" y="935" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.3" font-style="italic" fill="#4b5563">émet</text>
+
+  <!-- 20. ModelVersion 0..1 --- 0..* AgentExecution (REAL SQL FK: agent_executions.model_version_id!) -->
+  <line x1="1900.5" y1="607.5" x2="1895.5" y2="865" stroke="#9b1c26" stroke-width="1.7"/>
+  <text x="1908.5" y="622.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#111827">0..1</text>
+  <text x="1903.5" y="857" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#111827">0..*</text>
+  <rect x="1804.5" y="770.0" width="100.0" height="14" rx="2" fill="#ffffff" fill-opacity="0.95"/>
+  <text x="1854.5" y="780" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.3" font-style="italic" fill="#4b5563">exécute version</text>
+
+  <!-- 21. User 0..1 --- 0..* AgentExecution (clean outer bottom corridor y=1178, zero crossing!) -->
+  <path d="M 18 945 L 18 1178 L 1895.5 1178 L 1895.5 1027.5" fill="none" stroke="#4b5563" stroke-width="1.4"/>
+  <text x="1903.5" y="1043.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#111827">0..*</text>
+  <rect x="958.0" y="1162.0" width="124.0" height="14" rx="2" fill="#ffffff" fill-opacity="0.95"/>
+  <text x="1020" y="1172" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.3" font-style="italic" fill="#4b5563">sollicite (user_id)</text>
+
+  <!-- 22. User 0..1 --- 0..* Payment (processed_by via clean top-right corridor -> ZERO crossing!) -->
+  <path d="M 1732.5 72 L 1915 72 L 1915 370 L 1754 370 L 1754 445" fill="none" stroke="#4b5563" stroke-width="1.4"/>
+  <text x="1758" y="437" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#111827">0..*</text>
+  <rect x="1794.0" y="355.0" width="82.0" height="14" rx="2" fill="#ffffff" fill-opacity="0.95"/>
+  <text x="1835" y="365" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.3" font-style="italic" fill="#4b5563">encaissé par</text>
+
+
+  <!-- Class Boxes (20 verified business entities) -->
+  <g>
+  <rect x="44" y="95" width="240" height="119.5" rx="3" fill="#ffffff" stroke="#1f2937" stroke-width="1.8"/>
+  <rect x="44" y="95" width="240" height="30" rx="3" fill="#f1f5f9" stroke="#1f2937" stroke-width="1.8"/>
+  <text x="164" y="115" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827">User</text>
+  <text x="53" y="141" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- id : uuid {PK}</text>
+  <text x="53" y="156.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- email : varchar {UK}</text>
+  <text x="53" y="172" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- full_name : varchar</text>
+  <text x="53" y="187.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- role : varchar</text>
+  <text x="53" y="203" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- is_active : boolean</text>
+</g>
+
+  <g>
+  <rect x="340" y="95" width="232" height="135" rx="3" fill="#ffffff" stroke="#1f2937" stroke-width="1.8"/>
+  <rect x="340" y="95" width="232" height="30" rx="3" fill="#f1f5f9" stroke="#1f2937" stroke-width="1.8"/>
+  <text x="456" y="115" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827">Category</text>
+  <text x="349" y="141" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- id : uuid {PK}</text>
+  <text x="349" y="156.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- slug : varchar {UK}</text>
+  <text x="349" y="172" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- name : varchar</text>
+  <text x="349" y="187.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- name_ar : varchar</text>
+  <text x="349" y="203" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- display_order : int</text>
+  <text x="349" y="218.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- is_active : boolean</text>
+</g>
+
+  <g>
+  <rect x="632" y="95" width="255" height="162.5" rx="3" fill="#ffffff" stroke="#1f2937" stroke-width="1.8"/>
+  <rect x="632" y="95" width="255" height="30" rx="3" fill="#f1f5f9" stroke="#1f2937" stroke-width="1.8"/>
+  <text x="759.5" y="115" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827">Product</text>
+  <text x="641" y="141" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- id : uuid {PK}</text>
+  <text x="641" y="156.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- name : varchar</text>
+  <text x="641" y="172" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- price : decimal(10,2)</text>
+  <text x="641" y="187.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- stock_quantity : int</text>
+  <text x="641" y="203" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- station : station_type</text>
+  <text x="641" y="218.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- is_available : boolean</text>
+  <line x1="632" y1="230" x2="887" y2="230" stroke="#1f2937" stroke-width="1.25"/>
+  <text x="641" y="246" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#9b1c26">+ isAvailable() : boolean</text>
+</g>
+
+  <g>
+  <rect x="958" y="112" width="235" height="88.5" rx="3" fill="#ffffff" stroke="#374151" stroke-width="1.8"/>
+  <rect x="958" y="112" width="235" height="30" rx="3" fill="#f9fafb" stroke="#374151" stroke-width="1.8"/>
+  <text x="1075.5" y="132" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827">ProductIngredient</text>
+  <text x="967" y="158" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- product_id : uuid {PK, FK}</text>
+  <text x="967" y="173.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- ingredient_id : uuid {PK, FK}</text>
+  <text x="967" y="189" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- quantity : decimal(12,3)</text>
+</g>
+
+  <g>
+  <rect x="1270" y="95" width="255" height="162.5" rx="3" fill="#ffffff" stroke="#1f2937" stroke-width="1.8"/>
+  <rect x="1270" y="95" width="255" height="30" rx="3" fill="#f1f5f9" stroke="#1f2937" stroke-width="1.8"/>
+  <text x="1397.5" y="115" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827">RestaurantTable</text>
+  <text x="1279" y="141" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- id : int {PK}</text>
+  <text x="1279" y="156.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- table_number : int {UK}</text>
+  <text x="1279" y="172" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- zone : varchar</text>
+  <text x="1279" y="187.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- capacity : int</text>
+  <text x="1279" y="203" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- status : varchar</text>
+  <text x="1279" y="218.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- qr_token : varchar {UK}</text>
+  <line x1="1270" y1="230" x2="1525" y2="230" stroke="#1f2937" stroke-width="1.25"/>
+  <text x="1279" y="246" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#9b1c26">+ markCleaned() : void</text>
+</g>
+
+  <g>
+  <rect x="1605" y="95" width="255" height="162.5" rx="3" fill="#ffffff" stroke="#1f2937" stroke-width="1.8"/>
+  <rect x="1605" y="95" width="255" height="30" rx="3" fill="#f1f5f9" stroke="#1f2937" stroke-width="1.8"/>
+  <text x="1732.5" y="115" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827">TableSession</text>
+  <text x="1614" y="141" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- id : uuid {PK}</text>
+  <text x="1614" y="156.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- status : varchar</text>
+  <text x="1614" y="172" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- paid : boolean</text>
+  <text x="1614" y="187.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- total : decimal(10,2)</text>
+  <text x="1614" y="203" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- opened_at : timestamptz</text>
+  <text x="1614" y="218.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- closed_at : timestamptz</text>
+  <line x1="1605" y1="230" x2="1860" y2="230" stroke="#1f2937" stroke-width="1.25"/>
+  <text x="1614" y="246" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#9b1c26">+ close() : void</text>
+</g>
+
+  <g>
+  <rect x="44" y="455" width="240" height="162.5" rx="3" fill="#ffffff" stroke="#92400e" stroke-width="1.8"/>
+  <rect x="44" y="455" width="240" height="30" rx="3" fill="#fffbeb" stroke="#92400e" stroke-width="1.8"/>
+  <text x="164" y="475" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827">DeliveryTracking</text>
+  <text x="53" y="501" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- id : uuid {PK}</text>
+  <text x="53" y="516.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- driver_id : uuid {FK}</text>
+  <text x="53" y="532" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- delivery_address : text</text>
+  <text x="53" y="547.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- driver_lat : double</text>
+  <text x="53" y="563" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- driver_lng : double</text>
+  <text x="53" y="578.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- status : delivery_status</text>
+  <line x1="44" y1="590" x2="284" y2="590" stroke="#92400e" stroke-width="1.25"/>
+  <text x="53" y="606" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#9b1c26">+ updatePosition(lat, lng)</text>
+</g>
+
+  <g>
+  <rect x="340" y="440" width="245" height="178" rx="3" fill="#ffffff" stroke="#9b1c26" stroke-width="1.8"/>
+  <rect x="340" y="440" width="245" height="30" rx="3" fill="#fef2f2" stroke="#9b1c26" stroke-width="1.8"/>
+  <text x="462.5" y="460" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827">Order</text>
+  <text x="349" y="486" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- id : uuid {PK}</text>
+  <text x="349" y="501.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- order_number : varchar {UK}</text>
+  <text x="349" y="517" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- order_type : varchar</text>
+  <text x="349" y="532.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- status : varchar</text>
+  <text x="349" y="548" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- subtotal : decimal(10,2)</text>
+  <text x="349" y="563.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- tax : decimal(10,2)</text>
+  <text x="349" y="579" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- total : decimal(10,2)</text>
+  <line x1="340" y1="590.5" x2="585" y2="590.5" stroke="#9b1c26" stroke-width="1.25"/>
+  <text x="349" y="606.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#9b1c26">+ validateItems() : boolean</text>
+</g>
+
+  <g>
+  <rect x="645" y="445" width="242" height="162.5" rx="3" fill="#ffffff" stroke="#9b1c26" stroke-width="1.8"/>
+  <rect x="645" y="445" width="242" height="30" rx="3" fill="#fef2f2" stroke="#9b1c26" stroke-width="1.8"/>
+  <text x="766" y="465" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827">OrderItem</text>
+  <text x="654" y="491" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- id : uuid {PK}</text>
+  <text x="654" y="506.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- quantity : int</text>
+  <text x="654" y="522" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- unit_price : decimal(10,2)</text>
+  <text x="654" y="537.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- subtotal : decimal(10,2)</text>
+  <text x="654" y="553" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- station : station_type</text>
+  <text x="654" y="568.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- station_status : status</text>
+  <line x1="645" y1="580" x2="887" y2="580" stroke="#9b1c26" stroke-width="1.25"/>
+  <text x="654" y="596" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#9b1c26">+ advanceStationStatus()</text>
+</g>
+
+  <g>
+  <rect x="955" y="440" width="242" height="178" rx="3" fill="#ffffff" stroke="#374151" stroke-width="1.8"/>
+  <rect x="955" y="440" width="242" height="30" rx="3" fill="#f9fafb" stroke="#374151" stroke-width="1.8"/>
+  <text x="1076" y="460" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827">Ingredient</text>
+  <text x="964" y="486" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- id : uuid {PK}</text>
+  <text x="964" y="501.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- name : varchar {UK}</text>
+  <text x="964" y="517" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- unit : varchar</text>
+  <text x="964" y="532.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- stock_quantity : decimal</text>
+  <text x="964" y="548" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- threshold_low : decimal</text>
+  <text x="964" y="563.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- threshold_critical : decimal</text>
+  <text x="964" y="579" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- cost_per_unit : decimal</text>
+  <line x1="955" y1="590.5" x2="1197" y2="590.5" stroke="#374151" stroke-width="1.25"/>
+  <text x="964" y="606.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#9b1c26">+ isBelowThreshold() : bool</text>
+</g>
+
+  <g>
+  <rect x="1255" y="435" width="248" height="193.5" rx="3" fill="#ffffff" stroke="#92400e" stroke-width="1.8"/>
+  <rect x="1255" y="435" width="248" height="30" rx="3" fill="#fffbeb" stroke="#92400e" stroke-width="1.8"/>
+  <text x="1379" y="455" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827">Invoice</text>
+  <text x="1264" y="481" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- id : varchar(40) {PK}</text>
+  <text x="1264" y="496.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- subtotal : decimal(10,2)</text>
+  <text x="1264" y="512" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- tva_rate : decimal(5,4)</text>
+  <text x="1264" y="527.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- tva_amount : decimal(10,2)</text>
+  <text x="1264" y="543" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- discount_amount : decimal</text>
+  <text x="1264" y="558.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- total : decimal(10,2)</text>
+  <text x="1264" y="574" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- status : varchar</text>
+  <line x1="1255" y1="585.5" x2="1503" y2="585.5" stroke="#92400e" stroke-width="1.25"/>
+  <text x="1264" y="601.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#9b1c26">+ calculateTax(rate)</text>
+  <text x="1264" y="617" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#9b1c26">+ calculateRemaining()</text>
+</g>
+
+  <g>
+  <rect x="1558" y="445" width="210" height="162.5" rx="3" fill="#ffffff" stroke="#92400e" stroke-width="1.8"/>
+  <rect x="1558" y="445" width="210" height="30" rx="3" fill="#fffbeb" stroke="#92400e" stroke-width="1.8"/>
+  <text x="1663" y="465" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827">Payment</text>
+  <text x="1567" y="491" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- id : uuid {PK}</text>
+  <text x="1567" y="506.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- amount : decimal(10,2)</text>
+  <text x="1567" y="522" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- currency : varchar</text>
+  <text x="1567" y="537.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- method : varchar</text>
+  <text x="1567" y="553" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- status : varchar</text>
+  <text x="1567" y="568.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- processed_at : timestamptz</text>
+  <line x1="1558" y1="580" x2="1768" y2="580" stroke="#92400e" stroke-width="1.25"/>
+  <text x="1567" y="596" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#9b1c26">+ processPayment()</text>
+</g>
+
+  <g>
+  <rect x="1808" y="445" width="185" height="162.5" rx="3" fill="#ffffff" stroke="#9b1c26" stroke-width="1.8"/>
+  <rect x="1808" y="445" width="185" height="30" rx="3" fill="#fef2f2" stroke="#9b1c26" stroke-width="1.8"/>
+  <text x="1900.5" y="465" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827">ModelVersion</text>
+  <text x="1817" y="491" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- id : uuid {PK}</text>
+  <text x="1817" y="506.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- version : varchar</text>
+  <text x="1817" y="522" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- algorithm : varchar</text>
+  <text x="1817" y="537.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- metrics : jsonb</text>
+  <text x="1817" y="553" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- training_data_hash : text</text>
+  <text x="1817" y="568.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- is_current : boolean</text>
+  <line x1="1808" y1="580" x2="1993" y2="580" stroke="#9b1c26" stroke-width="1.25"/>
+  <text x="1817" y="596" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#9b1c26">+ evaluateForecast()</text>
+</g>
+
+  <g>
+  <rect x="44" y="865" width="240" height="135" rx="3" fill="#ffffff" stroke="#374151" stroke-width="1.8"/>
+  <rect x="44" y="865" width="240" height="30" rx="3" fill="#f9fafb" stroke="#374151" stroke-width="1.8"/>
+  <text x="164" y="885" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827">AuditLog</text>
+  <text x="53" y="911" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- id : bigserial {PK}</text>
+  <text x="53" y="926.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- action : varchar</text>
+  <text x="53" y="942" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- entity_type : varchar</text>
+  <text x="53" y="957.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- entity_id : varchar</text>
+  <text x="53" y="973" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- old_values / new_values : jsonb</text>
+  <text x="53" y="988.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- metadata : jsonb</text>
+</g>
+
+  <g>
+  <rect x="335" y="865" width="245" height="162.5" rx="3" fill="#ffffff" stroke="#374151" stroke-width="1.8"/>
+  <rect x="335" y="865" width="245" height="30" rx="3" fill="#f9fafb" stroke="#374151" stroke-width="1.8"/>
+  <text x="457.5" y="885" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827">EventBooking</text>
+  <text x="344" y="911" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- id : uuid {PK}</text>
+  <text x="344" y="926.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- guest_count : int</text>
+  <text x="344" y="942" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- total_amount : decimal</text>
+  <text x="344" y="957.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- status : varchar</text>
+  <text x="344" y="973" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- payment_status : varchar</text>
+  <text x="344" y="988.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- confirmed_at : timestamp</text>
+  <line x1="335" y1="1000" x2="580" y2="1000" stroke="#374151" stroke-width="1.25"/>
+  <text x="344" y="1016" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#9b1c26">+ confirm() : void</text>
+</g>
+
+  <g>
+  <rect x="645" y="865" width="232" height="162.5" rx="3" fill="#ffffff" stroke="#374151" stroke-width="1.8"/>
+  <rect x="645" y="865" width="232" height="30" rx="3" fill="#f9fafb" stroke="#374151" stroke-width="1.8"/>
+  <text x="761" y="885" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827">Event</text>
+  <text x="654" y="911" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- id : uuid {PK}</text>
+  <text x="654" y="926.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- title : varchar</text>
+  <text x="654" y="942" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- event_date : date</text>
+  <text x="654" y="957.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- start_time : time</text>
+  <text x="654" y="973" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- capacity : int</text>
+  <text x="654" y="988.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- price_per_person : decimal</text>
+  <line x1="645" y1="1000" x2="877" y2="1000" stroke="#374151" stroke-width="1.25"/>
+  <text x="654" y="1016" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#9b1c26">+ checkAvailability() : int</text>
+</g>
+
+  <g>
+  <rect x="942" y="865" width="255" height="162.5" rx="3" fill="#ffffff" stroke="#374151" stroke-width="1.8"/>
+  <rect x="942" y="865" width="255" height="30" rx="3" fill="#f9fafb" stroke="#374151" stroke-width="1.8"/>
+  <text x="1069.5" y="885" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827">SupplierInvoiceItem</text>
+  <text x="951" y="911" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- id : uuid {PK}</text>
+  <text x="951" y="926.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- raw_name : varchar</text>
+  <text x="951" y="942" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- quantity : decimal(14,3)</text>
+  <text x="951" y="957.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- unit : varchar</text>
+  <text x="951" y="973" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- unit_price : decimal</text>
+  <text x="951" y="988.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- line_status : varchar</text>
+  <line x1="942" y1="1000" x2="1197" y2="1000" stroke="#374151" stroke-width="1.25"/>
+  <text x="951" y="1016" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#9b1c26">+ matchIngredient() : void</text>
+</g>
+
+  <g>
+  <rect x="1265" y="865" width="248" height="162.5" rx="3" fill="#ffffff" stroke="#374151" stroke-width="1.8"/>
+  <rect x="1265" y="865" width="248" height="30" rx="3" fill="#f9fafb" stroke="#374151" stroke-width="1.8"/>
+  <text x="1389" y="885" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827">SupplierInvoice</text>
+  <text x="1274" y="911" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- id : uuid {PK}</text>
+  <text x="1274" y="926.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- invoice_number : varchar</text>
+  <text x="1274" y="942" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- invoice_date : date</text>
+  <text x="1274" y="957.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- total_ht / tva / ttc : numeric</text>
+  <text x="1274" y="973" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- extraction_confidence : num</text>
+  <text x="1274" y="988.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- status : varchar</text>
+  <line x1="1265" y1="1000" x2="1513" y2="1000" stroke="#374151" stroke-width="1.25"/>
+  <text x="1274" y="1016" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#9b1c26">+ validate() : void</text>
+</g>
+
+  <g>
+  <rect x="1568" y="882" width="195" height="119.5" rx="3" fill="#ffffff" stroke="#374151" stroke-width="1.8"/>
+  <rect x="1568" y="882" width="195" height="30" rx="3" fill="#f9fafb" stroke="#374151" stroke-width="1.8"/>
+  <text x="1665.5" y="902" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827">Supplier</text>
+  <text x="1577" y="928" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- id : uuid {PK}</text>
+  <text x="1577" y="943.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- name : varchar</text>
+  <text x="1577" y="959" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- email : varchar</text>
+  <text x="1577" y="974.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- phone : varchar</text>
+  <text x="1577" y="990" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- address : text</text>
+</g>
+
+  <g>
+  <rect x="1798" y="865" width="195" height="162.5" rx="3" fill="#ffffff" stroke="#9b1c26" stroke-width="1.8"/>
+  <rect x="1798" y="865" width="195" height="30" rx="3" fill="#fef2f2" stroke="#9b1c26" stroke-width="1.8"/>
+  <text x="1895.5" y="885" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827">AgentExecution</text>
+  <text x="1807" y="911" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- id : uuid {PK}</text>
+  <text x="1807" y="926.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- agent_name : varchar</text>
+  <text x="1807" y="942" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- status : varchar</text>
+  <text x="1807" y="957.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- latency_ms : int</text>
+  <text x="1807" y="973" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- trace_id : varchar</text>
+  <text x="1807" y="988.5" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#1f2937">- created_at : timestamptz</text>
+  <line x1="1798" y1="1000" x2="1993" y2="1000" stroke="#9b1c26" stroke-width="1.25"/>
+  <text x="1807" y="1016" font-family="Consolas, Segoe UI, monospace" font-size="10.3" fill="#9b1c26">+ logExecution() : void</text>
+</g>
+
+
+  <!-- Clear Academic UML Legend -->
+  <g transform="translate(44, 1255)">
+    <rect x="0" y="0" width="1932" height="56" rx="6" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.2"/>
+    <text x="20" y="33" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#111827">Légende UML :</text>
+
+    <line x1="145" y1="28" x2="205" y2="28" stroke="#1f2937" stroke-width="1.8"/>
+    <text x="218" y="33" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#374151">Association simple (multiplicités vérifiées sur le schéma SQL)</text>
+
+    <line x1="645" y1="28" x2="710" y2="28" stroke="#9b1c26" stroke-width="1.8" marker-start="url(#compDiamondRed)"/>
+    <text x="724" y="33" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#374151">Composition existentielle (cycle de vie dépendant)</text>
+
+    <rect x="1115" y="18" width="18" height="18" rx="2" fill="#fef2f2" stroke="#9b1c26" stroke-width="1.5"/>
+    <text x="1142" y="33" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#374151">Cœur Commandes, IA &amp; ML</text>
+
+    <rect x="1355" y="18" width="18" height="18" rx="2" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+    <text x="1382" y="33" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#374151">Finance, Encaissement &amp; Livraison</text>
+
+    <rect x="1665" y="18" width="18" height="18" rx="2" fill="#f1f5f9" stroke="#1f2937" stroke-width="1.5"/>
+    <text x="1692" y="33" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#374151">Catalogue, Salle, Achats &amp; Audit</text>
+  </g>
+</svg>

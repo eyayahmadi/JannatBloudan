@@ -4,7 +4,13 @@ import { getRestaurantOperationalContext } from "@/lib/agent-context/context"
 import { vectorBackendLabel } from "@/lib/agent-memory/pinecone"
 import { formatRagBlock, getClientMemory, ingestUserMessage } from "@/lib/agent-memory/store"
 import { logAgentExecution } from "@/lib/ai/observability"
-import { PROMPT_REGISTRY, guardAgentInput, validateAgentOutput } from "@/lib/ai/agentops"
+import {
+  PROMPT_REGISTRY,
+  authorizeAgentTool,
+  guardAgentInput,
+  sanitizeUntrustedContextData,
+  validateAgentOutput,
+} from "@/lib/ai/agentops"
 import { requireAdmin } from "@/lib/auth/admin-api"
 import { chatCompletion, isLlmConfigured } from "@/lib/llm/chat"
 import { appendChatTurns, loadChatHistory } from "@/lib/redis/chat-session"
@@ -527,6 +533,10 @@ export async function POST(request: NextRequest) {
     const opCtx = getRestaurantOperationalContext()
 
     if (role === "admin") {
+      const toolAuth = authorizeAgentTool("read_admin_kpi_snapshot", "ADMIN")
+      if (!toolAuth.authorized) {
+        return NextResponse.json({ error: toolAuth.reason }, { status: 403 })
+      }
       const adminIntent = detectAdminIntent(message)
       const snapshot = await fetchAdminLiveSnapshot()
       const fallback = buildAdminFallbackReply(adminIntent, snapshot, opCtx.rushLevel)
@@ -624,7 +634,7 @@ export async function POST(request: NextRequest) {
       const contextBlock = `\n--- Contexte opérationnel ---\nCharge: ${opCtx.rushLevel} (${opCtx.loadIndex}/100), créneau: ${opCtx.timeSlot}. ${opCtx.hints.join(" ")}`
       const ragBlock =
         memBefore && clientKey !== "anonymous"
-          ? `\n--- Mémoire client (RAG / ${vectorBackendLabel()}) ---\n${formatRagBlock(memBefore, message)}`
+          ? `\n--- Mémoire client (RAG / ${vectorBackendLabel()}) ---\n${sanitizeUntrustedContextData(formatRagBlock(memBefore, message)).sanitized}`
           : ""
 
       const llmText = await chatCompletion(

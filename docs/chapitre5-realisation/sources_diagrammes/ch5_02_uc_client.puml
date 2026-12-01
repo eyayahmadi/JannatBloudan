@@ -1,0 +1,21 @@
+@startuml
+title Cas d'utilisation — Portail public et espace client
+left to right direction
+actor "Visiteur" as vis
+actor "Client" as cli
+cli --|> vis
+rectangle "Jannat Bloudan End-to-End — Portail Public & Espace Client" {
+  usecase "Découvrir l'établissement\n& consulter les promotions" as u1
+  usecase "Parcourir le menu multilingue\n(filtres, allergènes, variantes)" as u2
+  usecase "Créer un compte client" as u3
+  usecase "Gérer son profil & consulter\nl'historique des commandes" as u4
+  usecase "Suivre ses points de fidélité\n& récompenses" as u5
+  usecase "Publier un avis sur sa visite" as u6
+}
+vis -- u1
+vis -- u2
+vis -- u3
+cli -- u4
+cli -- u5
+cli -- u6
+@enduml

@@ -1,0 +1,259 @@
+% Sections 5.1 à 5.8 — Opérationnel client, commande, salle, production, caisse, finance, livraison
+% Fusion technique intégrale issue de chapitre_realisation.tex — métriques de tests : chapitre~6.
+
+\section{Environnement de réalisation et organisation du développement}
+\label{sec:51-env}
+
+Le dépôt \textbf{Jannat Bloudan End-to-End} constitue le support unique de conception, d'implémentation et de validation de l'ensemble du système d'information de l'établissement \textbf{Jannat Bloudan} (Mainzer Str.~35, 99089 Erfurt, Allemagne). Le code a évolué de manière \textbf{incrémentale et continue} sur la branche \texttt{main} (état documenté au commit \texttt{85398e9}, totalisant 95~commits d'évolution progressive), sans découpage artificiel en sprints nommés ni cérémonies formalisées : les priorités ont suivi les besoins du responsable, l'observation du service en heures de pointe et les retours des utilisateurs internes et clients.
+
+\paragraph{Pilotage en flux continu.} L'organisation du travail repose sur une démarche \textbf{Kanban} implicite : quatre états de carte (\textit{À spécifier}, \textit{En cours}, \textit{Validation technique}, \textit{Livré}) ont permis de faire avancer de front les modules transactionnels de restauration, la couche analytique et les exigences de sécurité, sans bloquer la livraison continue ni créer de goulets d'étranglement documentaires. Cette posture est volontairement distincte d'un cycle Scrum strict ; elle reflète la réalité d'un restaurant en exploitation où les urgences opérationnelles (carte, caisse, KDS) alternent avec les chantiers à horizon moyen (BI, MLOps, microservices).
+
+\paragraph{Organisation du code.} Le cœur applicatif est un \textbf{monolithe modulaire Next.js} (répertoires \texttt{app/}, \texttt{lib/}, 167 fichiers de routes API exposant 227 gestionnaires HTTP), complété par un \textbf{cluster microservices Fastify} (\texttt{services/}) et des scripts d'exploitation (\texttt{scripts/}, \texttt{docker-compose.yml}). La séparation des responsabilités suit les domaines métier (catalogue, commande, caisse, BI, IA) plutôt qu'une stack technique homogène : chaque module métier possède ses pages App Router, ses composants React et ses points d'entrée API cohérents.
+
+\paragraph{Socle technique.} Sur le plan technique, la plateforme s'appuie sur \textbf{Next.js 16.4.6} (App Router, rendu hybride serveur/client), \textbf{TypeScript} en mode strict, \textbf{React} et \textbf{Tailwind CSS} pour les 108 pages et 198 composants d'interface, ainsi que \textbf{PostgreSQL managé sur Supabase} (114 tables uniques, 212 clés étrangères, 27 fonctions RPC, 50 déclencheurs, 18 vues et 60 politiques \textit{Row Level Security} réparties sur 35 tables). Les capacités analytiques et intelligentes mobilisent \textbf{Recharts 2.15.4}, l'extension vectorielle \textbf{pgvector} (1\,536 dimensions), l'API \textbf{OpenAI} avec mécanisme de repli déterministe hors-ligne, \textbf{DeepL} pour la traduction du catalogue, \textbf{Stripe 20.1.0} pour l'encaissement en ligne et \textbf{Leaflet 1.9.4} pour le suivi cartographique des livraisons.
+
+\paragraph{Environnements cible et local.} Une séparation nette est maintenue entre la boucle de développement locale (exécution Node.js 22, tests automatisés isolés, cluster microservices Fastify local) et la \textbf{cible de production} hébergée sur \textbf{Vercel} et \textbf{Supabase Cloud UE}. L'ensemble des contrôles d'autorisation repose sur un référentiel unique de \textbf{8 rôles canoniques} (\texttt{ADMIN}, \texttt{SERVER}, \texttt{KITCHEN}, \texttt{BAR}, \texttt{SHISHA}, \texttt{CASHIER}, \texttt{DELIVERY}, \texttt{CLIENT}) complété par deux alias historiques normalisés côté serveur (\texttt{STAFF} $\rightarrow$ \texttt{SERVER} et \texttt{CUSTOMER} $\rightarrow$ \texttt{CLIENT}) dans \texttt{lib/auth/roles.ts}.
+
+\paragraph{Trame de lecture du chapitre.} Pour chaque espace fonctionnel traité dans les sections~5.2 à 5.23, l'exposé suit une trame homogène héritée de la conception détaillée : un \textbf{diagramme de cas d'utilisation dédié}, l'extrait pertinent du \textbf{diagramme de classes}, un \textbf{diagramme d'activité} illustrant les règles métier critiques, puis l'explication des choix techniques d'implémentation appuyée par les captures d'écran de l'application. Les campagnes de mesure (couverture, E2E, charge, audit npm) sont consolidées au chapitre~6 afin de ne pas mélanger récit de réalisation et évaluation.
+
+\diagrammeUnifie{diag-00-uc-global.png}{Vue globale des cas d'utilisation métier (référence chapitre~4, figure de synthèse opérationnelle).}{fig:ch5-uc-global}
+
+\paragraph{Cartographie technologique consolidée.} Le tableau~\ref{tab:ch5-stack} regroupe les composants majeurs effectivement utilisés dans \emph{Jannat Bloudan End-to-End}. Il ne remplace pas l'inventaire détaillé des routes et modules (reporté par domaine dans les sections suivantes), mais fixe un socle de lecture commun pour l'ensemble du chapitre~5.
+
+\begin{table}[H]
+  \centering
+  \caption{Socle technologique de réalisation (état gelé commit \texttt{85398e9}).}
+  \label{tab:ch5-stack}
+  \small
+  \renewcommand{\arraystretch}{1.18}
+  \begin{tabularx}{\textwidth}{l X}
+    \toprule
+    \textbf{Couche} & \textbf{Technologies et volumétrie retenues} \\
+    \midrule
+    Présentation & Next.js~16.4.6 App Router, React, Tailwind ; 108~pages, 198~composants \\
+    API BFF & 167~routes, 227~gestionnaires ; TypeScript strict, middleware RBAC \\
+    Données & PostgreSQL Supabase : 114~tables, 212~FK, 27~RPC, 50~triggers, 18~vues, 60~RLS \\
+    IA / BI & Recharts, \texttt{pgvector} 1\,536d, OpenAI + repli, 14~agents orchestrés \\
+    Paiements & Stripe~20.1.0 durci, caisse multi-moyens, audit SHA-256 \\
+    Option micro & 5~services Fastify, RabbitMQ~3.13, gateway :8080 \\
+    Qualité (ch.~6) & Tests multi-niveaux, SBOM, pipelines Jenkins / GitHub Actions \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Réalisation du portail public et du parcours client}
+\label{sec:52-portail}
+
+\subsection{Présentation du module et périmètre utilisateur}
+
+Le premier contact avec l'établissement passe par le portail public, conçu pour une clientèle internationale à Erfurt. Le module adresse à la fois le \textbf{visiteur anonyme} et le \textbf{client authentifié} (\texttt{CLIENT}) : vitrine identitaire, carte interactive multilingue, promotions, inscription et espace personnel. Un visiteur peut parcourir la carte en quatre langues (\textbf{allemand, français, anglais et arabe avec bascule native \texttt{dir="rtl"}}), filtrer les plats selon les allergènes ou préférences alimentaires, consulter les offres ou initier une réservation de table. Le scan QR à table et le tunnel de commande omnicanal sont détaillés au \S\ref{sec:53-omni} ; ici nous nous concentrons sur la découverte, l'internationalisation et l'accompagnement du client après connexion.
+
+Une fois authentifié, le client accède à son historique de commandes, à son cumul de points de fidélité, à la réservation de billets événementiels munis d'un QR Code de contrôle, aux demandes de privatisation sur devis ainsi qu'à un assistant conversationnel multilingue doté d'une mémoire sémantique RAG (implémentation approfondie aux \S\ref{sec:517-rag} et \ref{sec:518-agents}).
+
+\subsection{Cas d'utilisation et modèle objet}
+
+\diagrammeUnifie{diag-01-uc-client.png}{Diagramme de cas d'utilisation dédié à l'espace Visiteur et Client.}{fig:uc-client}
+
+Le diagramme centre la consultation multilingue, l'authentification, la fidélité, les événements et l'assistant conversationnel, sans y figurer les détails d'encodage technique des routes API --- ceux-ci sont explicités dans les sous-sections de réalisation.
+
+La modélisation objet de cet espace articule le catalogue multilingue (\texttt{Category}, \texttt{Product}, \texttt{ProductOption}) autour du profil \texttt{User}, tout en reliant directement les réservations de tables, la billetterie événementielle (\texttt{Event}, \texttt{EventBooking}) et la table vectorielle \texttt{client\_memory\_embeddings} exploitée par l'assistant client.
+
+\diagrammeUnifie{diag-01-class-client.png}{Diagramme de classes dédié à l'espace Visiteur et Client.}{fig:class-client}
+
+\subsection{Scénarios transverses et politique d'accès}
+
+\diagrammeUnifie{diag-01-act-client.png}{Diagramme d'activité du parcours client (consultation, authentification, fidélité --- hors détail QR au \S\ref{sec:53-omni}).}{fig:act-client}
+
+Lors de la navigation catalogue, le serveur d'application ne laisse jamais le navigateur décider du prix affiché : les montants proviennent exclusivement des réponses API recalculées côté serveur. Côté authentification, \texttt{@supabase/ssr} repose sur des cookies gérés côté serveur et sur la vérification systématique \texttt{getUser()} plutôt que sur la simple lecture d'un jeton local ; toute tentative d'accès direct d'un client à une page interne du personnel est redirigée proprement vers l'écran \texttt{/forbidden} (HTTP \texttt{403}), illustré au \S\ref{sec:521-securite}.
+
+\subsection{Réalisation technique de l'internationalisation et du catalogue}
+
+Sur le plan de l'implémentation, la bibliothèque \texttt{lib/menu/menu-i18n.ts} applique un mécanisme de repli hiérarchique déterministe entre traductions afin qu'aucun libellé ne s'affiche jamais vide, même lorsqu'un plat fraîchement ajouté n'a pas encore été traduit dans les quatre langues. Le catalogue public est servi par \texttt{GET /api/menu} avec en-tête \texttt{Cache-Control: no-store} pour éliminer tout risque d'affichage périmé après une modification administrateur. Les pages \texttt{app/menu/}, \texttt{app/page.tsx} et les composants \texttt{components/menu/*} gèrent filtres, allergènes et bascule RTL pour l'arabe. Les traductions automatiques complémentaires transitent par \texttt{POST /api/translate} (DeepL / Google Cloud Translation), avec repli contrôlé si le fournisseur SaaS est indisponible.
+
+\paragraph{Composants front et routage.} L'App Router segmente clairement les routes publiques (\texttt{/}, \texttt{/menu}, \texttt{/events}, \texttt{/reservation}) des routes protégées (\texttt{/account}). Le middleware d'autorisation s'applique avant le rendu des segments sensibles ; les pages client consomment des hooks React partagés pour la langue active et la persistance des préférences utilisateur dans le stockage session sécurisé lorsque nécessaire.
+
+\subsection{Interfaces réalisées}
+
+\captureOuPlaceholder{cap-01-vitrine-accueil.png}{Page d'accueil vitrine de Jannat Bloudan présentant l'identité culinaire et les points d'entrée rapides.}{Capture de la page d'accueil / en résolution Desktop 1440x900.}{fig:cap-vitrine}
+
+\captureOuPlaceholder{cap-02-menu-multilingue.png}{Catalogue public multilingue avec filtrage par catégorie, allergènes et synchronisation sans cache obsolète.}{Capture de la page /menu (bascule de langue visible).}{fig:cap-menu}
+
+\captureOuPlaceholder{cap-04-authentification-ssr.png}{Portail d'authentification unifié adossé à Supabase Auth SSR et au routage automatique par rôle.}{Capture de la page /login.}{fig:cap-login}
+
+\captureOuPlaceholder{cap-05-compte-client.png}{Espace personnel client regroupant le profil, l'historique des commandes et le suivi fidélité.}{Capture de la page /account connecté en CLIENT.}{fig:cap-account}
+
+\captureOuPlaceholder{cap-07-evenements-reservations.png}{Parcours de réservation de table et billetterie événementielle avec contrôle de capacité et liste d'attente automatique.}{Ouvrir /events ou /reservation (données propres) montrant une soirée avec places disponibles, bouton de réservation QR ou formulaire de privatisation.}{fig:cap-events-pub}
+
+\subsection{Apport fonctionnel}
+
+Ce module assure la couverture omnicanale du premier contact, la cohérence des prix avec la source unique administrateur (\S\ref{sec:510-admin}) et le support natif de quatre langues dont l'arabe en RTL --- exigences structurantes pour un restaurant à forte clientèle diverse à Erfurt.
+
+\subsection{Artefacts logiciels du portail}
+
+Les artefacts suivants constituent l'épine dorsale du portail public ; ils ont été co-construits avec les retours du responsable sur la lisibilité de la carte et la rapidité d'accès aux réservations :
+\begin{itemize}
+  \item \textbf{Pages} : \texttt{app/page.tsx} (vitrine), \texttt{app/menu/**}, \texttt{app/login}, \texttt{app/account/**}, \texttt{app/events/**}, \texttt{app/reservation/**}.
+  \item \textbf{Services métier} : \texttt{lib/menu/menu-catalog-service.ts} (orchestration catalogue), \texttt{lib/menu/menu-i18n.ts} (repli linguistique), composants \texttt{components/menu/*}.
+  \item \textbf{API publiques} : \texttt{GET /api/menu}, \texttt{POST /api/translate}, \texttt{GET /api/public/promotions}, routes événements et réservations (\S\ref{sec:59-reservations}).
+  \item \textbf{Sécurité} : cookies SSR Supabase, redirection \texttt{/forbidden} pour tout rôle non habilité, politiques RLS sur les données client.
+\end{itemize}
+
+\section{Réalisation de la commande omnicanale et du système QR Code}
+\label{sec:53-omni}
+
+\subsection{Présentation et objectifs}
+
+Ce module isole le parcours de \textbf{commande depuis smartphone} activé par le QR Code posé sur chaque table : construction du panier avec variantes et options, validation serveur stricte des prix et disponibilités, persistance transactionnelle atomique et synchronisation immédiate des files KDS et de la facture de session caisse. Il matérialise l'exigence métier selon laquelle \emph{le navigateur ne décide jamais du prix final}.
+
+\subsection{Modélisation des sessions et des commandes}
+
+Les tables \texttt{restaurant\_tables}, \texttt{table\_sessions}, \texttt{guest\_sessions}, \texttt{orders} et \texttt{order\_items} séparent volontairement la table physique, la session d'occupation, les convives individuels et les lignes commandées (voir figure~\ref{fig:class-client}). Ce découpage permet à plusieurs convives d'une même table de commander depuis leurs smartphones respectifs tout en consolidant leurs lignes dans une facture commune de session --- modèle repris et exploité côté salle au \S\ref{sec:54-salle}.
+
+\subsection{Séquence technique commande QR}
+
+Lors d'une commande QR à table, l'API \texttt{POST /api/orders/qr} résout d'abord la table active via \texttt{GET /api/public/table-resolve}, charge le catalogue avec l'en-tête \texttt{Cache-Control: no-store}, vérifie les stocks disponibles, puis invoque la fonction PostgreSQL atomique \texttt{insert\_table\_order\_with\_items}. En amont, le module \texttt{lib/orders/validate-order-items.ts} recalcule chaque ligne à partir du catalogue courant. En cas de rupture simultanée sur un article, une réponse HTTP \texttt{409} invite le client à ajuster son panier ; dans le cas nominal, les déclencheurs SQL dispatchent aussitôt les articles vers les stations KDS concernées (\S\ref{sec:55-kds}) et synchronisent la facture de session pour la caisse (\S\ref{sec:56-caisse}).
+
+\diagrammeUnifie{diag-01-act-client.png}{Diagramme d'activité du parcours client QR, de la validation serveur et du suivi temps réel.}{fig:act-client-qr}
+
+\paragraph{Interface mobile et ergonomie.} La route \texttt{/table/[id]/menu} est optimisée pour des terminaux ~375~px de large : panier persistant, retours visuels sur ruptures stock et messages d'erreur localisés dans les quatre langues supportées par le portail.
+
+\captureOuPlaceholder[0.42\textwidth]{cap-03-commande-qr-mobile.png}{Interface mobile de commande QR à table (\texttt{/table/[id]/menu}, format smartphone 375~px sans débordement).}{Capture mobile 375x812 de la page /table/1/menu avec panier actif.}{fig:cap-qr-mobile}
+
+\subsection{Apport}
+
+Élimination de la décision prix côté navigateur, atomicité des écritures en base et réduction mesurable des erreurs de saisie en salle ; alignement temps réel avec la production et l'encaissement sans ressaisie manuelle.
+
+\subsection{Contrats d'API et invariants de commande}
+
+Le contrat \texttt{POST /api/orders/qr} impose un corps JSON normalisé (identifiant de table ou session, lignes avec \texttt{product\_id}, quantités, options) recalculé intégralement côté serveur. Les invariants suivants sont garantis par conception : (i)~aucune ligne ne peut être persistée avec un prix hors catalogue courant ; (ii)~les ruptures stock concurrentes produisent une réponse explicite \texttt{409} plutôt qu'une commande partielle silencieuse ; (iii)~les déclencheurs PostgreSQL assurent la propagation vers les files KDS sans appel complémentaire depuis le client. Les détails de validation de charge et de concurrence sont évalués au chapitre~6.
+
+\section{Réalisation de l'espace Salle et Service}
+\label{sec:54-salle}
+
+\subsection{Présentation}
+
+Pendant les pics d'affluence du soir et du week-end, le personnel de salle (\texttt{SERVER}) doit pouvoir absorber des changements rapides : accueil de groupes nécessitant la fusion de deux tables, déplacement d'une tablée vers une autre zone, saisie rapide d'une commande à emporter (\textit{walk-in}) ou déclenchement de l'addition. L'espace serveur unifie le plan de salle interactif (\texttt{/server/tables}) et l'interface de prise de commande rapide (\texttt{/pos}), complétés par le rôle \texttt{CASHIER} et \texttt{ADMIN} pour les opérations sensibles de fusion et transfert.
+
+\diagrammeUnifie{diag-02-uc-serveur.png}{Diagramme de cas d'utilisation dédié à l'espace Salle et Service.}{fig:uc-serveur}
+
+\subsection{Modèle métier tables, sessions et convives}
+
+Le modèle métier distingue volontairement l'entité physique \texttt{RestaurantTable} de la session d'occupation \texttt{TableSession} et des sous-sessions mobiles \texttt{GuestSession}. Ce découpage permet à plusieurs convives d'une même table de commander depuis leurs smartphones respectifs tout en consolidant leurs lignes d'articles (\texttt{OrderItem}) dans une facture commune de session.
+
+\diagrammeUnifie{diag-02-class-serveur.png}{Diagramme de classes dédié au pilotage de salle, aux sessions et aux commandes.}{fig:class-serveur}
+
+\subsection{Machine à états et opérations critiques}
+
+Le cycle de vie d'une table obéit à une machine à états stricte implémentée dans \texttt{lib/table-lifecycle.ts} : \texttt{free} $\rightarrow$ \texttt{occupied} $\rightarrow$ \texttt{billing} $\rightarrow$ \texttt{needs\_cleaning} $\rightarrow$ \texttt{free}. Les opérations sensibles de fusion (\texttt{/api/caisse/merge-tables}) et de transfert (\texttt{/api/caisse/transfer-table}) sont protégées côté serveur par \texttt{requireRoles(["ADMIN", "SERVER", "CASHIER"])} et réconcilient en une seule transaction les commandes et factures rattachées afin qu'aucune ligne consommée ne devienne orpheline.
+
+\diagrammeUnifie{diag-02-act-serveur.png}{Diagramme d'activité du service en salle, des opérations de fusion/transfert et de libération des tables.}{fig:act-serveur}
+
+\captureOuPlaceholder{cap-08-salle-plan-tables.png}{Plan de salle interactif du serveur (\texttt{/server/tables}) affichant en direct les badges d'état des tables et l'accès rapide à la commande.}{Se connecter avec un compte SERVER ou ADMIN, ouvrir /server/tables (ou /pos) en montrant des tables aux statuts free, occupied, billing et needs\_cleaning.}{fig:cap-salle}
+
+\subsection{Apport}
+
+Dissociation table physique / session : évite la confusion entre rotations successives de convives sur un même QR Code, tout en offrant une vision temps réel du plan de salle exploitable en rush.
+
+\section{Réalisation du système de production multi-stations KDS}
+\label{sec:55-kds}
+
+\subsection{Contexte métier et séparation des stations}
+
+Une commande de restaurant combine fréquemment des grillades chaudes, des boissons fraîches et une chicha. Les préparer sur un écran unique crée rapidement des goulets d'étranglement. L'architecture sépare donc la production en trois écrans KDS dédiés (\texttt{/kitchen/orders}, \texttt{/bar/orders}, \texttt{/shisha/orders}), correspondant aux trois rôles spécialisés \texttt{KITCHEN}, \texttt{BAR} et \texttt{SHISHA}, généralisés dans la modélisation par l'acteur abstrait \textit{Préparateur KDS}.
+
+\diagrammeUnifie{diag-03-uc-kds.png}{Diagramme de cas d'utilisation dédié à l'espace Production Multi-Stations (KDS).}{fig:uc-kds}
+
+\subsection{Files d'attente, vues SQL et impression}
+
+La vue SQL \texttt{v\_station\_queue} et la vue de statistiques \texttt{v\_station\_stats} alimentent chaque poste en temps réel sans exposer les articles des autres stations. En complément, la table \texttt{station\_availability} permet à un chef de poste de signaler une surcharge ou une mise en pause temporaire, tandis que le module \texttt{lib/print/kitchen-ticket.ts} met en forme les bons thermiques 80~mm.
+
+\diagrammeUnifie{diag-03-class-kds.png}{Diagramme de classes dédié au routage multi-stations KDS et à l'impression thermique.}{fig:class-kds}
+
+\subsection{Routage parallèle, refus et ticket bilingue}
+
+Dès qu'une commande est enregistrée, le routage s'effectue en parallèle (\textit{Fork}) vers les stations concernées. Chaque ligne progresse selon les états \texttt{new} $\rightarrow$ \texttt{accepted} $\rightarrow$ \texttt{preparing} $\rightarrow$ \texttt{ready}. En cas d'indisponibilité d'un ingrédient, le préparateur dispose d'une action de refus unitaire ou par lot (\texttt{refuse-bulk}) accompagnée d'une proposition de remplacement. Le bon imprimé sur rouleau thermique 80~mm est volontairement généré en \textbf{bilingue français/arabe}, \textbf{sans affichage de prix} (confidentialité en cuisine et gain de lisibilité) et avec échappement HTML systématique contre les injections XSS.
+
+\diagrammeUnifie{diag-03-act-kds.png}{Diagramme d'activité du routage parallèle KDS, de l'impression bilingue et de la gestion des refus.}{fig:act-kds}
+
+\captureOuPlaceholder{cap-09-kds-ticket-bilingue.png}{Écran KDS Cuisine (\texttt{/kitchen/orders}) affichant la file par statut et l'aperçu d'un ticket thermique bilingue FR/AR sans prix.}{Se connecter en KITCHEN ou ADMIN, ouvrir /kitchen/orders avec 2 ou 3 commandes actives (statuts new/preparing/ready) et, si possible, la fenêtre d'aperçu d'impression thermique bilingue.}{fig:cap-kds}
+
+\subsection{Surfaces API station et supervision}
+
+Les routes \texttt{app/api/stations/**} exposent la mutation d'état des lignes (\texttt{accept}, \texttt{prepare}, \texttt{ready}, \texttt{refuse-bulk}) et la consultation des files filtrées par rôle. Elles s'appuient sur les vues matérialisées en lecture \texttt{v\_station\_queue} et \texttt{v\_station\_stats} pour éviter des jointures coûteuses en pic de service. Le durcissement RBAC de certaines lectures \texttt{GET /api/stations/*} est documenté comme axe d'amélioration au \S\ref{sec:521-securite}.
+
+\section{Réalisation du système d'encaissement et de gestion de la caisse}
+\label{sec:56-caisse}
+
+\subsection{Présentation et périmètre critique}
+
+L'espace caisse (\texttt{/caisse} et interfaces liées) constitue le pôle le plus critique sur le plan de l'intégrité comptable. Réservé exclusivement aux rôles \texttt{CASHIER} et \texttt{ADMIN} (l'ensemble des routes \texttt{/api/caisse/*} vérifient l'autorisation côté serveur), il couvre l'encaissement simple, le paiement fractionné multi-moyens (espèces, carte, virement, crédit), le règlement par lot (\texttt{batch-pay}), les factures d'hospitalité à 0~EUR, les remises plafonnées, les comptes de crédits clients (\textit{ardoises}), les mouvements de tiroir-caisse et la clôture journalière interne (rapport~Z).
+
+\diagrammeUnifie{diag-04-uc-caisse.png}{Diagramme de cas d'utilisation dédié à l'espace Encaissement et Gouvernance Financière.}{fig:uc-caisse}
+
+\subsection{Modélisation facture, paiements et crédits}
+
+Sur le plan de la modélisation, la facture (\texttt{Invoice}) fédère un ou plusieurs règlements (\texttt{Payment}) et peut être imputée partiellement ou totalement sur un compte crédit (\texttt{CustomerCreditAccount} / \texttt{CreditTransaction}). Le calcul fiscal est isolé dans le moteur pur \texttt{TaxEngine} (\texttt{lib/tax/calculate-tax.ts}), tandis que chaque action financière sensible est consignée dans \texttt{AuditLog} et évaluée au regard de la matrice de préparation fiscale allemande (\texttt{DeFiscalReadiness}, détaillée au \S\ref{sec:57-finance}).
+
+\diagrammeUnifie{diag-04-class-caisse.png}{Diagramme de classes dédié à l'encaissement, aux crédits clients, à la clôture et à l'audit.}{fig:class-caisse}
+
+\subsection{Calcul monétaire en centimes et invariants TVA}
+
+Pour éliminer les erreurs d'arrondi en virgule flottante inhérentes à JavaScript, le moteur \texttt{calculateTaxFromTtc} opère intégralement en \textbf{centimes entiers} aux taux allemands de \textbf{19~\%} (consommation sur place) et \textbf{7~\%} (vente à emporter / livraison), en garantissant mathématiquement l'invariant $\text{HT} + \text{TVA} \equiv \text{TTC}$ au centime près :
+\begin{equation}
+  \text{TVA}_{c} = \left\lfloor \frac{\text{TTC}_{c} \times t}{100 + t} \right\rceil,\quad
+  \text{HT}_{c} = \text{TTC}_{c} - \text{TVA}_{c},\quad
+  \text{HT}_{c} + \text{TVA}_{c} = \text{TTC}_{c}.
+\end{equation}
+La conformité algorithmique de ce module est évaluée objectivement au chapitre~6 ; ici nous retenons le choix de conception : aucun montant monétaire critique ne transite par des flottants non arrondis en dehors du moteur fiscal.
+
+\subsection{Encaissement fractionné, idempotence et audit}
+
+Lors d'un encaissement fractionné, \texttt{processInvoicePayment} garantit trois verrous : (1)~l'idempotence absolue (un second appel sur une facture déjà soldée renvoie un statut \texttt{200} sans créer de doublon de paiement), (2)~le rejet (\texttt{409}) sur une facture annulée ou remboursée, et (3)~une tolérance de réconciliation plafonnée à $|\sum p_i - \text{TTC}| \leq 0{,}03\,\text{EUR}$. Chaque opération génère une empreinte cryptographique \textbf{SHA-256} (\texttt{lib/caisse/audit.ts}, fonction \texttt{insertCaisseAudit()}) couplée à un \texttt{correlation\_id}, puis bascule automatiquement la table en état \texttt{needs\_cleaning} lorsque la session est réglée.
+
+\diagrammeUnifie{diag-04-act-caisse.png}{Diagramme d'activité de l'encaissement résilient, du calcul TVA en centimes et de l'audit SHA-256.}{fig:act-caisse}
+
+\captureOuPlaceholder{cap-10-caisse-split-tva.png}{Interface Caisse (\texttt{/caisse}) illustrant un paiement fractionné (espèces + carte), la ventilation HT/TVA 19~\%/7~\% et l'onglet crédits clients.}{Se connecter en CASHIER ou ADMIN, ouvrir /caisse sur une facture ouverte et afficher le panneau d'encaissement fractionné avec décomposition TVA (ou l'onglet Crédits clients / Clôture Z).}{fig:cap-caisse}
+
+\subsection{Positionnement réglementaire allemand}
+
+Par souci de rigueur réglementaire en Allemagne (\textit{KassenSichV} / \textit{GoBD}), le module \texttt{lib/compliance/de-fiscal-readiness.ts} expose de manière transparente ce qui est opérationnel (calcul TVA exact, audit SHA-256 par événement, aperçu d'export \texttt{DSFinV-K v0}) et ce qui relève d'un connecteur certifié externe hors périmètre académique (\texttt{tseSignature: null}, sans jamais simuler de fausse signature matérielle BSI). La caisse n'est donc \textbf{pas présentée comme certifiée KassenSichV} dans le rapport.
+
+\section{Réalisation de la gestion financière et du suivi des dépenses}
+\label{sec:57-finance}
+
+\subsection{Complémentarité avec la caisse opérationnelle}
+
+L'espace \texttt{/admin/finance} complète la caisse opérationnelle décrite au \S\ref{sec:56-caisse} : synthèse recettes et dépenses, avances employés, charges récurrentes, rapports périodiques et exports comptables, sans répéter les algorithmes d'encaissement transactionnel. L'objectif est d'offrir au gérant une vue consolidée \textbf{après passage par la caisse}, alimentée par les mêmes écritures immutables journalisées.
+
+\subsection{Écritures, audit et traçabilité}
+
+Les écritures sensibles alimentent les tables \texttt{expenses}, \texttt{cash\_register\_movements} et \texttt{audit\_logs}. Toute modification ou annulation traverse les mêmes garde-fous d'autorisation que les routes caisse ; les montants agrégés dans les tableaux de bord finance sont recalculés à partir des paiements validés et des dépenses approuvées, et non à partir de caches client volatils.
+
+\subsection{Préparation fiscale et console Ops}
+
+La matrice \texttt{DeFiscalReadiness}, exposée dans la console Ops Hub (\S\ref{sec:514-dataops}), croise la préparation à l'export \texttt{DSFinV-K v0}, l'audit SHA-256 par opération et les éléments encore externes (signature TSE BSI). Cette transparence évite toute ambiguïté entre un prototype académique conforme sur le calcul TVA et une caisse enregistreuse certifiée prête pour un contrôle fiscal allemand complet.
+
+\captureOuPlaceholder{cap-15-ops-hub-dataops.png}{Console Ops Hub : extrait matrice fiscale allemande et synthèse transverse (cohérence finance / DataOps).}{Se connecter en ADMIN, ouvrir /admin/ops-hub en affichant la section conformité DE (tseSignature: null).}{fig:cap-finance-ops}
+
+\section{Réalisation du module de livraison et de suivi géolocalisé}
+\label{sec:58-livraison}
+
+\subsection{Motivation et périmètre}
+
+Afin de proposer un canal de vente directe sans dépendre des commissions élevées des plateformes tierces, \emph{Jannat Bloudan End-to-End} intègre un tunnel complet de commande en livraison (\texttt{/delivery}), un tableau de bord dédié aux livreurs (\texttt{/delivery/dashboard}, rôle \texttt{DELIVERY}) et une vue client de suivi en direct sur carte \textbf{Leaflet / OpenStreetMap} (\texttt{/delivery/track/[id]}).
+
+\diagrammeUnifie{diag-05-uc-livraison.png}{Diagramme de cas d'utilisation dédié à l'espace Livraison et au suivi géolocalisé.}{fig:uc-livraison}
+
+\subsection{Modèle commande, livraison et passerelle Stripe}
+
+Le schéma de classes relie la commande en ligne (\texttt{Order}, canal \texttt{delivery}) à l'entité \texttt{Delivery} (adresse, coordonnées GPS \texttt{current\_lat}/\texttt{current\_lng}, cycle \texttt{assigned} $\rightarrow$ \texttt{picked} $\rightarrow$ \texttt{delivered}) et au livreur assigné. La passerelle de paiement en ligne est encapsulée derrière \texttt{StripeHardeningGuard} (\texttt{lib/security/hardening.ts}).
+
+\diagrammeUnifie{diag-05-class-livraison.png}{Diagramme de classes dédié au module de livraison, au suivi GPS et au durcissement Stripe.}{fig:class-livraison}
+
+\subsection{Durcissement des paiements et suivi cartographique}
+
+La route \texttt{POST /api/payments/stripe} a fait l'objet d'un durcissement ciblé contre les attaques par test automatisé de cartes (\textit{card-testing}) : contrôle de débit par fenêtre glissante FIFO (\texttt{checkSlidingWindowRateLimit}, renvoyant \texttt{429 Too Many Requests} en cas d'abus), verrouillage strict de la devise en \texttt{EUR}, vérification des bornes de montant, transmission systématique d'une clé \texttt{Idempotency-Key} à Stripe et validation cryptographique de la signature sur le webhook \texttt{/api/payments/stripe/webhook} avant le déclenchement de la tournée livreur.
+
+\diagrammeUnifie{diag-05-act-livraison.png}{Diagramme d'activité du tunnel de livraison, du paiement Stripe durci et du suivi cartographique.}{fig:act-livraison}
+
+\captureOuPlaceholder{cap-11-livraison-gps-leaflet.png}{Portail livreur (\texttt{/delivery/dashboard}) et suivi géolocalisé sur carte Leaflet (\texttt{/delivery/track/[id]}).}{Ouvrir /delivery/dashboard (rôle DELIVERY/ADMIN) ou /delivery/track/[id] montrant le statut de course et la carte Leaflet centrée sur Erfurt.}{fig:cap-livraison}

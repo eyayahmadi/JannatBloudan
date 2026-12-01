@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="605" viewBox="0 0 1220 605">
+  <defs>
+    <marker id="arr-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+    </marker>
+    <marker id="arr-crimson" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9B1C26"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="arr-open" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="8.5" markerHeight="8.5" orient="auto">
+      <path d="M 1 1 L 10 5 L 1 9" fill="none" stroke="#475569" stroke-width="1.6"/>
+    </marker>
+    <marker id="arr-inherit" viewBox="0 0 14 12" refX="12" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1 L 12 6 L 1 11 z" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.6"/>
+    </marker>
+    <marker id="arr-diamond-fill" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 7 1 L 13 5 L 7 9 z" fill="#1E293B"/>
+    </marker>
+    <filter id="soft-shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Pure White Academic Canvas -->
+  <rect x="0" y="0" width="1220" height="605" fill="#FFFFFF"/>
+  <rect x="8" y="8" width="1204" height="589" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+
+  <!-- Unified Header Band -->
+  <path d="M 8 16 Q 8 8 16 8 L 1204 8 Q 1212 8 1212 16 L 1212 64 L 8 64 Z" fill="#F8FAFC"/>
+  <rect x="8" y="8" width="6" height="56" rx="2" fill="#9B1C26"/>
+  <line x1="8" y1="64" x2="1212" y2="64" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <text x="28" y="33" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Diagramme d'activité — Numérisation OCR &amp; Gestion Intelligente des Stocks</text>
+  <text x="28" y="53" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">Extraction structurée des factures fournisseurs, validation humaine obligatoire et mise à jour des coûts matières</text>
+
+  <!-- Unified Category Badge -->
+  <rect x="984" y="20" width="212" height="28" rx="14" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.1"/>
+  <text x="1090" y="38.5" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.5" fill="#9B1C26">UML · DIAGRAMME D'ACTIVITÉ</text>
+
+  <rect x="24" y="82" width="380" height="501" fill="#FAFBFC" stroke="#CBD5E1" stroke-width="1.3"/>
+<rect x="24" y="82" width="380" height="34" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="214" y="103.5" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Administrateur (/admin/supplier-invoices)</text>
+<rect x="404" y="82" width="420" height="501" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+<rect x="404" y="82" width="420" height="34" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="614" y="103.5" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Moteur OCR &amp; Appariement (API)</text>
+<rect x="824" y="82" width="372" height="501" fill="#FAFBFC" stroke="#CBD5E1" stroke-width="1.3"/>
+<rect x="824" y="82" width="372" height="34" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="1010" y="103.5" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Stocks Intelligents &amp; Base SQL</text>
+<path d="M 214 153 L 214 184" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<path d="M 322 205 L 506 205" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<path d="M 614 226 L 614 274" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<path d="M 614 316 L 614 358" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<path d="M 588 380 L 322 380" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<rect x="386.7" y="361" width="90.60000000000001" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="432" y="371" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#475569">Revue requise</text>
+<path d="M 614 400 L 614 440 L 322 440 L 322 475" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<rect x="605.9" y="415" width="78.2" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="645" y="425" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#475569">Haute conf.</text>
+<path d="M 214 401 L 214 454" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<path d="M 322 475 L 902 475" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<path d="M 1010 496 L 1010 534" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<path d="M 902 555 L 628 555" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<circle cx="214" cy="142" r="10" fill="#9B1C26"/>
+<g filter="url(#soft-shadow)">
+  <rect x="106.5" y="183" width="215" height="44" rx="12" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.5"/>
+  <text x="214" y="201.75" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Téléverser facture fournisseur</text>
+  <text x="214" y="216.25" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">(image / PDF sécurisé magic bytes)</text>
+</g>
+<g filter="url(#soft-shadow)">
+  <rect x="506.5" y="183" width="215" height="44" rx="12" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+  <text x="614" y="201.75" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Extraction OCR structurée JSON</text>
+  <text x="614" y="216.25" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">(fournisseur, lignes, quantités, TVA)</text>
+</g>
+<g filter="url(#soft-shadow)">
+  <rect x="506.5" y="273" width="215" height="44" rx="12" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+  <text x="614" y="291.75" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Appariement flou libellés ↔</text>
+  <text x="614" y="306.25" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">public.ingredients + score confiance</text>
+</g>
+<polygon points="614,360 640,380 614,400 588,380" fill="#FFFBEB" stroke="#B45309" stroke-width="1.8"/>
+<text x="614" y="383.5" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#0F172A">Conf.?</text>
+<g filter="url(#soft-shadow)">
+  <rect x="106.5" y="358" width="215" height="44" rx="12" fill="#FFFBEB" stroke="#B45309" stroke-width="1.5"/>
+  <text x="214" y="376.75" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Revue &amp; correction manuelle</text>
+  <text x="214" y="391.25" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">(validation humaine obligatoire)</text>
+</g>
+<g filter="url(#soft-shadow)">
+  <rect x="106.5" y="453" width="215" height="44" rx="12" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.5"/>
+  <text x="214" y="471.75" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Approuver la facture</text>
+  <text x="214" y="486.25" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">(statut approved)</text>
+</g>
+<g filter="url(#soft-shadow)">
+  <rect x="902.5" y="453" width="215" height="44" rx="12" fill="#ECFDF5" stroke="#047857" stroke-width="1.5"/>
+  <text x="1010" y="471.75" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Incrément stock_quantity,</text>
+  <text x="1010" y="486.25" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">stock_movements &amp; coût matière</text>
+</g>
+<g filter="url(#soft-shadow)">
+  <rect x="902.5" y="533" width="215" height="44" rx="12" fill="#ECFDF5" stroke="#047857" stroke-width="1.5"/>
+  <text x="1010" y="551.75" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Recalcul seuils min_stock_level</text>
+  <text x="1010" y="566.25" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">&amp; recommandations réappro. IA</text>
+</g>
+<circle cx="614" cy="555" r="12" fill="#FFFFFF" stroke="#9B1C26" stroke-width="2"/>
+<circle cx="614" cy="555" r="7" fill="#9B1C26"/>
+
+</svg>

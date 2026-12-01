@@ -1,0 +1,14 @@
+@startuml
+title Organisation applicative en couches — Jannat Bloudan End-to-End
+rectangle "Portail Public & QR" as p1
+rectangle "Portails Exploitation" as p2
+rectangle "Back-Office & Stocks" as p3
+rectangle "Pilotage BI & IA" as p4
+rectangle "Contrôle d'accès & Sécurité" as b1
+rectangle "Cœur Opérationnel & Finance" as b2
+rectangle "Achats, OCR & Traduction" as b3
+rectangle "BI, DataOps, MLOps & AgentOps" as b4
+rectangle "Supabase Cloud (PostgreSQL + pgvector)" as d1
+rectangle "Cluster Microservices Complémentaire" as d2
+rectangle "Services Externes & Bibliothèques" as d3
+@enduml

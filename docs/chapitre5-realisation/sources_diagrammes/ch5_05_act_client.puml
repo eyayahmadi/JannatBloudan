@@ -1,0 +1,11 @@
+@startuml
+title Diagramme d'activité — Parcours client sur le portail public
+start
+:Accéder au site vitrine (/) et choisir la langue (FR/EN/DE/AR);
+:Appliquer locale & dir='rtl' (si AR) + charger GET /api/menu (no-store);
+:Filtrer par catégorie, allergènes et consulter variantes / promotions;
+:Inscription (/signup) ou connexion (/login);
+:Créer session cookie SSR & attribuer rôle CLIENT;
+:Accéder à /account : historique, points de fidélité et avis;
+stop
+@enduml

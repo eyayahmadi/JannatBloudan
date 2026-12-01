@@ -1,0 +1,45 @@
+{
+  "schema": "mlflow-run-export-v1",
+  "experiment_name": "jannat_sales_forecast",
+  "run_name": "seasonal-ols-2.1.0-977a3d0c2e7e",
+  "run_id": "jannat-977a3d0c2e7e-2026-11-29",
+  "status": "FINISHED",
+  "start_time_iso": "2026-11-29T15:49:50.678Z",
+  "artifact_uri": "file:./data/ml-artifacts/sales-forecast-latest.json",
+  "tags": {
+    "data_origin": "synthetic_benchmark_90d",
+    "champion": "sales-forecast-seasonal-ols-v2.1",
+    "leakage_check": "true",
+    "project": "jannat-bloudan-pfe"
+  },
+  "params": {
+    "model_version": "2.1.0",
+    "ridge_lambda": 2,
+    "train_days": 58,
+    "validation_days": 14,
+    "test_days": 18,
+    "rolling_folds": 4
+  },
+  "metrics": {
+    "test_mae_eur_ols": 43.61,
+    "test_mae_eur_naive": 85.79,
+    "test_wape_pct_ols": 3.42,
+    "test_rmse_eur_ols": 50.7,
+    "mae_improvement_pct": 49.17,
+    "drift_mean_shift_pct": 13.97,
+    "cv_mean_ols_mae": 57.71,
+    "cv_ols_win_rate_pct": 50
+  },
+  "models": [
+    {
+      "name": "sales-forecast-seasonal-ols-v2.1",
+      "version": "2.1.0",
+      "stage": "Production"
+    },
+    {
+      "name": "seasonal-naive-j7-v1.0",
+      "version": "1.0.0",
+      "stage": "Archived"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+@startuml
+title Diagramme de séquence — Gouvernance AgentOps v2.2 et blocage d'attaque
+participant "Utilisateur" as u
+participant "guardAgentInput()" as ig
+participant "Tool Registry" as tr
+participant "LLM / Fallback" as llm
+participant "Output & Audit" as og
+u -> ig : 1. Soumettre message ou requête d'orchestration
+ig -> ig : 2. Inspecter injection prompt, exfiltration secrets, escalade
+ig -> og : 2b. Refus sûr + logAgentExecution(status='blocked')
+ig -> tr : 3. authorizeAgentTool(toolId, role) — politique deny-by-default
+tr -> llm : 4. sanitizeUntrustedContextData() -> <untrusted_data>
+llm -> og : 5. Réponse générée sous prompt versionné (empreinte sha12)
+og -> og : 6. validateAgentOutput() : masquage clés API/JWT/PEM + limite taille
+og --> u : 7. Réponse filtrée + trace persistée dans agent_executions
+@enduml

@@ -1,0 +1,20 @@
+@startuml UC-BI-IA-001
+title UC-BI-IA-001 — Décisionnel et assistants (ADMIN)
+
+actor Administrateur as ADMIN
+
+rectangle "Système" {
+  usecase "Consulter KPI BI Studio" as UC_BI
+  usecase "Exécuter contrôle DataOps" as UC_DO
+  usecase "Lancer prévision ventes" as UC_ML
+  usecase "Dialoguer copilot admin" as UC_AI
+}
+
+ADMIN --> UC_BI
+ADMIN --> UC_DO
+ADMIN --> UC_ML
+ADMIN --> UC_AI
+UC_BI ..> UC_DO : <<include>>\nconfiance données
+UC_ML ..> UC_BI : <<include>>\nmêmes faits
+
+@enduml

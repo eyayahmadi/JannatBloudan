@@ -1,0 +1,45 @@
+@startuml UML-DSO-02-commande-qr-kds-ticket
+title Diagramme de Séquence Objet (DSO) — Commande QR -> RPC Atomique -> KDS 3 Stations -> Ticket Bilingue
+actor "Client QR" as CLI
+participant "QrMenuUI
+(/table/[id]/menu)" as QR
+participant "POST /api/orders/qr" as API
+participant "PostgreSQL RPC
+insert_table_order_with_items" as RPC
+participant "Triggers SQL
+(auto_dispatch + stock)" as TRG
+participant "KDS UI
+(/kitchen, /bar, /shisha)" as KDS
+participant "POST /api/stations/items/[id]/advance" as ADV
+participant "lib/print/kitchen-ticket.ts" as PRT
+
+CLI -> QR : Sélectionne plats, variantes, notes & valide panier
+QR -> API : POST /api/orders/qr (tableId, items, locale)
+API -> API : validateOrderItems() (prix serveur, dispo, stock)
+alt Article indisponible ou stock insuffisant
+  API --> QR : 400/409 Erreur disponibilité
+else Panier valide
+  API -> RPC : CALL insert_table_order_with_items(...)
+  RPC -> TRG : INSERT orders & order_items
+  TRG -> TRG : Routage automatique station (KITCHEN / BAR / SHISHA)
+  TRG -> TRG : Décrément stock_quantity + synchro facture session
+  RPC --> API : orderId + items routés
+  API --> QR : 201 Created + suivi temps réel
+
+  par Diffusion parallèle 3 stations
+    KDS -> API : GET /api/stations/KITCHEN (v_station_queue)
+  else
+    KDS -> API : GET /api/stations/BAR (v_station_queue)
+  else
+    KDS -> API : GET /api/stations/SHISHA (v_station_queue)
+  end
+
+  KDS -> PRT : POST /api/stations/print-ticket (requireRoles)
+  PRT --> KDS : Ticket HTML thermique 80mm bilingue FR/AR (sans prix)
+
+  loop Cycle de préparation (new -> accepted -> preparing -> ready)
+    KDS -> ADV : POST /api/stations/items/[id]/advance (requireRoles)
+    ADV --> KDS : Nouveau station_status
+  end
+end
+@enduml

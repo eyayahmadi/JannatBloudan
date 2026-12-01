@@ -1,0 +1,24 @@
+\label{ch:conception}
+
+\section{Vue d'ensemble}
+
+Architecture \textbf{modulaire monolithique} : canaux (site, QR, staff, admin) $\rightarrow$ pages Next.js + 167 API $\rightarrow$ \texttt{lib/}. Persistance Supabase/PostgreSQL ; option microservices (gateway, menu, order, RabbitMQ) pour résilience sans remplacer le monolithe courant.
+
+\section{Architecture logique}
+Monolithe Next.js + BFF API ; persistance Supabase ; temps réel KDS via \fichier{realtime-orders-store.ts}.
+
+\begin{figure}[H]
+  \centering
+  \fbox{\parbox{0.9\textwidth}{\centering\vspace{2.5cm}
+  \textbf{[FIGURE 5.1]} Architecture logique --- \fichier{components-nextjs.mmd}\vspace{2.5cm}}}
+  \caption{Architecture logique (placeholder figure)}
+\end{figure}
+
+\section{Modèle de données}
+MCD : \fichier{mcd-erp-core.mmd}. MPD décrit dans \fichier{diagrammes/mpd-notes.md}. Triggers : \texttt{sync\_order\_from\_items}, \texttt{auto\_dispatch\_station} \confiance{C}.
+
+\section{Séquence système commande QR}
+\fichier{sequence-commande-qr-paiement.mmd} : validation, RPC \texttt{insert\_table\_order\_with\_items}, KDS, TVA.
+
+\section{Architecture BI}
+\fichier{architecture-bi.mmd} : ERP $\rightarrow$ DataOps $\rightarrow$ BI $\rightarrow$ MLOps.

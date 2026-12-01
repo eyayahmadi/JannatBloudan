@@ -1,0 +1,18 @@
+@startuml SEQ-KDS-001
+title SEQ-KDS-001 — Avancement statut article station
+
+actor "Staff station" as ST
+participant "POST .../stations/items/[id]/advance" as API
+participant "lib/orders/kds-sync" as KDS
+participant "realtime-orders-store" as Store
+database "PostgreSQL" as DB
+
+ST -> API : item id, action
+API -> API : requireRoles STAFF_ROLES
+API -> KDS : vérif transition (pas arrière)
+KDS -> DB : UPDATE station_status
+DB --> KDS : ok
+KDS -> Store : notify subscribers
+Store --> ST : UI KDS rafraîchie
+
+@enduml

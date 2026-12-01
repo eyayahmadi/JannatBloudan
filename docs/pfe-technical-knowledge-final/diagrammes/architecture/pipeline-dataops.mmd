@@ -1,0 +1,30 @@
+flowchart LR
+  subgraph Sources["Sources ERP PostgreSQL"]
+    O[orders]
+    OI[order_items]
+    P[payments]
+    PR[products]
+    INV[invoices]
+  end
+
+  subgraph DataOps["lib/dataops/lineage.ts"]
+    D1[Déduplication par ID]
+    D2[Nettoyage montants/dates]
+    D3[Réconciliation commandes-paiements]
+    D4[Score qualité 4D]
+    D5[Issues remédiation]
+    FS[Feature Store normalisé]
+  end
+
+  subgraph Consumers
+    BI[BI Studio]
+    ML[MLOps forecast]
+    AG[Agents read_only]
+    OH[Ops Hub]
+  end
+
+  O & OI & P & PR & INV --> D1 --> D2 --> D3 --> D4 --> FS
+  D4 --> D5 --> OH
+  D4 --> BI
+  FS --> ML
+  FS & D4 --> AG

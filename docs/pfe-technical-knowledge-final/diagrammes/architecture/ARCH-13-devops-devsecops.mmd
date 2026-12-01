@@ -1,0 +1,12 @@
+flowchart LR
+  DEV["Code Git (main @ 85398e9 · 95 commits)"]
+  CI1["Stage 1-3 : Checkout · npm ci · tsc --noEmit (0 err)"]
+  CI2["Stage 4 DevSecOps : test:devsecops · test:financial · test:security
+SBOM CycloneDX 1.5 (435 comp.) · npm audit (0 Crit / 0 High)"]
+  CI3["Stage 5 Métier/BI/IA : test:tax · invoice · ticket · menu-i18n
+test:bi · test:ops · test:dataops · test:mlops · test:agentops (76/76 PASS)"]
+  CI4["Stage 6-7 Build & Résilience : next build (202 routes)
+5/5 Microservices tsc + test:microservices:fault (PASS 2,43s)"]
+  CI5["Stage 8 Infra : docker compose config (Dev & Prod) + Dependabot"]
+  QA["QA Avancée : V8 Coverage (97,56%) · Playwright 5 profils (96/100) · Load 10 461 req"]
+  DEV --> CI1 --> CI2 --> CI3 --> CI4 --> CI5 --> QA

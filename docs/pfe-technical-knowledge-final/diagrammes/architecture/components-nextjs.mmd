@@ -1,0 +1,17 @@
+flowchart TB
+  subgraph Presentation
+    Pages[app/**/page.tsx]
+    Comp[components/**]
+  end
+  subgraph Application
+    API[app/api/**/route.ts]
+    Lib[lib/** domain]
+  end
+  subgraph Data
+    SB[(Supabase)]
+  end
+  Pages --> Comp
+  Pages --> API
+  API --> Lib
+  Lib --> SB
+  Comp --> Lib

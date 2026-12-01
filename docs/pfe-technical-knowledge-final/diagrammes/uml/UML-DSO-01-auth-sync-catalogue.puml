@@ -1,0 +1,47 @@
+@startuml UML-DSO-01-auth-sync-catalogue
+title Diagramme de Séquence Objet (DSO) — Authentification RBAC & Synchronisation Temps Réel Catalogue
+actor "Administrateur" as ADM
+participant "AdminProductsUI
+(/admin/menu/products)" as UI
+participant "PATCH /api/admin/products/[id]" as API
+participant "requireAdmin()
+(lib/auth/admin-api.ts)" as GUARD
+participant "validateImageMagicBytes()
+(lib/security/hardening.ts)" as IMG
+participant "PostgreSQL
+(products, audit_logs)" as DB
+participant "BroadcastChannel
+(lib/realtime/bus.ts)" as BUS
+participant "QrMenuClient
+(/table/[id]/menu)" as QR
+
+ADM -> UI : Modifie prix / disponibilité / image & clique Enregistrer
+opt Nouvelle image fournie
+  UI -> IMG : POST /api/admin/upload (binaire + Content-Type)
+  alt Magic bytes PNG/JPEG/WebP invalides (ex: SVG masqué)
+    IMG --> UI : 400 Bad Request (Rejet OWASP)
+  else Image binaire valide
+    IMG --> UI : URL Supabase Storage
+  end
+end
+
+UI -> API : PATCH /api/admin/products/[id] (Cookie JWT)
+API -> GUARD : requireAdmin() -> supabase.auth.getUser() + normalizeRole()
+alt Non authentifié
+  GUARD --> API : 401 unauthenticated
+  API --> UI : 401
+else Rôle != ADMIN
+  GUARD --> API : 403 forbidden
+  API --> UI : 403
+else ADMIN vérifié
+  API -> DB : UPDATE public.products SET ... WHERE id=$1
+  API -> DB : INSERT public.audit_logs (old/new values)
+  DB --> API : 200 OK
+  API -> API : invalidateMenuCache()
+  API --> UI : 200 Produit mis à jour
+  UI -> BUS : publishMenuInvalidation()
+  BUS --> QR : Event "menu:updated"
+  QR -> DB : GET /api/menu?locale=ar&_=ts (Cache-Control: no-store)
+  DB --> QR : Catalogue à jour (< 1s)
+end
+@enduml

@@ -1,58 +1,53 @@
-# Implémentation MLOps — Prévision des Ventes & Détection d'Anomalies
+# Implémentation MLOps — Prévision des Ventes v2.1 (Split 3-Way, Validation Glissante & Persistance)
 
-## 1. Problématique identifiée et correction majeure
+## 1. Distinction explicite des origines de données
 
-Lors de l'audit initial, l'endpoint `/api/ai/forecast/route.ts` présentait deux faiblesses critiques incompatibles avec un projet d'ingénierie en Business Intelligence :
-1. Il simulait un historique via `Math.random()` sans entraînement réel ni mesure d'erreur.
-2. Il n'était protégé par aucun contrôle d'accès serveur RBAC.
-
-Nous l'avons entièrement refondu autour d'un module ML dédié, déterministe, évaluable et gouverné : [`lib/ml/sales-forecast-model.ts`](file:///c:/Users/MSI/Downloads/pfe-main/pfe-main/lib/ml/sales-forecast-model.ts), exposé de manière sécurisée par [`app/api/ai/forecast/route.ts`](file:///c:/Users/MSI/Downloads/pfe-main/pfe-main/app/api/ai/forecast/route.ts) (`requireRoles(["ADMIN", "STAFF"])`).
-
----
-
-## 2. Formulation du modèle de prévision des ventes
-
-### 2.1 Préparation de la série temporelle
-La fonction `aggregateOrdersToDailySeries()` :
-- Filtre les commandes annulées (`cancelled`, `canceled`, `void`, `refunded`) et les montants invalides.
-- Agrège le chiffre d'affaires journalier (EUR) et le volume de commandes sur une grille calendaire continue (jours sans vente complétés à `0 €`), sans aucun regard vers le futur (*zero lookahead*).
-
-### 2.2 Protocole de validation chronologique strict (anti-fuite)
-La série ordonnée est découpée chronologiquement en **80 % entraînement** et **20 % validation hors échantillon** (*out-of-sample*), avec vérification explicite de l'invariant :
-$$\max(\text{date}_{\text{train}}) < \min(\text{date}_{\text{validation}})$$
-Le drapeau `split.leakageCheckPassed` confirme cet invariant dans chaque artefact de prévision.
-
-### 2.3 Modèle entraîné vs Baseline
-- **Baseline de référence (`seasonal-naive-j7-v1.0`)** : prédiction saisonnière naïve à 7 jours ($\hat{y}_t = y_{t-7}$).
-- **Modèle candidat (`sales-forecast-seasonal-ols-v2.0`)** :
-  1. **Tendance linéaire régularisée (Ridge OLS, $\lambda = 2{,}0$)** ajustée exclusivement sur la fenêtre d'entraînement : $\text{trend}(t) = \beta_0 + \beta_1 t$.
-  2. **Facteurs saisonniers par jour de la semaine** ($d \in \{0,\dots,6\}$) estimés sur l'entraînement avec lissage bayésien empirique (*shrinkage* vers $1{,}0$ avec force a priori $= 2$) pour éviter le sur-apprentissage sur les petits historiques :
-     $$\hat{y}_t = \max\left(0,\; (\beta_0 + \beta_1 t)\cdot s_{d(t)}\right)$$
-  3. **Intervalles de prédiction empiriques à 90 %** : calculés à partir de l'écart-type des résidus de validation ($\pm 1{,}645\,\sigma_{\text{res}} \cdot (1 + 0{,}02 h)$).
+Afin d'éviter toute ambiguïté scientifique, [`lib/ml/sales-forecast-model.ts`](file:///c:/Users/MSI/Downloads/pfe-main/pfe-main/lib/ml/sales-forecast-model.ts) impose un typage explicite `ForecastDataOrigin` dans chaque artefact généré :
+- **`live_supabase_orders`** : série journalière réelle agrégée depuis la table Supabase `public.orders` (nécessite ≥ 28 jours d'historique pour le split 3-way et la validation glissante).
+- **`synthetic_benchmark_90d`** : jeu de benchmark **synthétique déterministe de 90 jours** (`buildOfflineBenchmarkDailySeries(90, "2026-11-28")`) modélisant une saisonnalité hebdomadaire de restauration (pic ven/sam, creux lun) et une tendance progressive. **Ce jeu n'est PAS issu de la base réelle du restaurant** ; il sert à valider objectivement la méthodologie MLOps tant que la base Supabase locale est indisponible (`NXDOMAIN`).
+- **`isolated_test_fixture`** : fixtures unitaires isolées (ex. simulation de dérive +60 %).
 
 ---
 
-## 3. Mécanismes MLOps intégrés
+## 2. Protocole méthodologique rigoureux (anti-fuite & anti-biais de sélection)
 
-| Capacité MLOps | Implémentation concrète |
-|---|---|
-| **Versioning & Traçabilité** | `modelId: "sales-forecast-seasonal-ols"`, `modelVersion: "2.0.0"`, `datasetHash` (SHA-256 16 hex), `trainedAt` |
-| **Champion / Challenger & Rollback automatique** | Promotion automatique de `sales-forecast-seasonal-ols-v2.0` uniquement si $\text{MAE}_{\text{OLS}} \le \text{MAE}_{\text{Naive}}$ ; sinon **rollback automatique** sur `seasonal-naive-j7-v1.0` |
-| **Surveillance de dérive (Drift)** | Comparaison de la moyenne des 7 derniers jours vs moyenne d'entraînement (`meanShiftPct`) : `stable` (< 12 %), `watch` (12–25 %), `drift_detected` (≥ 25 %) |
-| **Transparence de l'origine des données** | Champ explicite `dataOrigin`: `"live_supabase"` lorsque ≥ 14 jours réels existent dans Supabase, ou `"benchmark_insufficient_live_history"` (avec note explicative) si la base locale est hors ligne ou contient < 14 jours |
-| **Observabilité** | Journalisation non bloquante de chaque exécution dans `agent_executions` (`agentName: "ml_sales_forecast"`) |
+### 2.1 Séparation chronologique stricte en 3 jeux disjoints (`chronological_3way_train_val_test`)
+Pour éviter que la sélection du modèle champion et son évaluation finale ne reposent sur le même jeu de données :
+1. **Train (65 % — 58 jours : `2026-08-31` → `2026-10-27`)** : ajustement exclusif des paramètres (tendance linéaire Ridge OLS $\lambda = 2{,}0$ + facteurs saisonniers par jour de la semaine avec régularisation bayésienne douce $\text{prior} = 0{,}5$).
+2. **Validation (15 % — 14 jours : `2026-10-28` → `2026-11-10`)** : utilisée **uniquement** pour la décision **Champion (`sales-forecast-seasonal-ols-v2.1`) vs Rollback (`seasonal-naive-j7-v1.0`)**.
+3. **Test isolé (20 % — 18 jours : `2026-11-11` → `2026-11-28`)** : jamais vu durant l'entraînement ni durant la sélection du champion ; fournit les métriques finales non biaisées (`MAE`, `RMSE`, `WAPE`).
+
+Invariant vérifié automatiquement dans chaque exécution :
+$$\max(\text{Train}) < \min(\text{Validation}) \quad \text{et} \quad \max(\text{Validation}) < \min(\text{Test}) \quad (\texttt{leakageCheckPassed = true})$$
+
+### 2.2 Validation temporelle glissante (`runRollingOriginValidation`)
+En complément du split 3-way, le pipeline exécute une **validation glissante à fenêtre croissante** (*Expanding-Window Rolling-Origin CV*) sur **4 plis consécutifs de 7 jours** (`trainSize = 62, 69, 76, 83` jours) afin de mesurer la stabilité temporelle du modèle face à la baseline **Seasonal Naive (J-7)**.
 
 ---
 
-## 4. Résultats mesurés sur le benchmark chronologique (90 jours)
+## 3. Résultats mesurés sur le benchmark synthétique 90 jours (`npm run test:mlops`)
 
-Exécution réelle via `npm run test:mlops` (`72` jours d'entraînement / `18` jours de validation hors échantillon) :
+| Phase d'évaluation | Seasonal OLS Ridge v2.1 | Seasonal Naive (J-7) *(Baseline)* | Gain relatif OLS vs Baseline |
+|---|---:|---:|---:|
+| **Validation (14 j — Sélection Champion)** | MAE **42,90 €** · RMSE 49,08 € · WAPE **3,58 %** | MAE 73,39 € · RMSE 86,55 € · WAPE 6,13 % | **-41,55 % MAE** *(Champion promu)* |
+| **Test Isolé (18 j — Évaluation finale)** | MAE **43,61 €** · RMSE **50,70 €** · WAPE **3,42 %** | MAE 85,79 € · RMSE 98,42 € · WAPE 6,72 % | **-49,17 % MAE · -48,49 % RMSE** |
+| **Rolling-Origin CV (Moyenne 4 plis × 7 j)** | MAE **57,71 €** · RMSE **62,93 €** · WAPE **4,81 %** | MAE 74,61 € · RMSE 87,30 € · WAPE 6,10 % | **-22,65 % MAE** *(Win-rate plis : 50 %)* |
 
-| Modèle | MAE (€) | RMSE (€) | WAPE (%) | Statut |
-|---|---:|---:|---:|---|
-| **Baseline Seasonal Naive (J-7)** | 85,79 € | 98,42 € | 6,72 % | Modèle de rollback (`seasonal-naive-j7-v1.0`) |
-| **Seasonal OLS Ridge + Shrinkage** | **65,37 €** | **82,49 €** | **5,12 %** | **Champion promu (`sales-forecast-seasonal-ols-v2.0`)** |
-| **Gain relatif vs Baseline** | **-23,8 % d'erreur** | **-16,2 % d'erreur** | **-1,60 pt** | Validation réussie (`5/5 PASS`) |
+### Détail pli par pli de la validation glissante (transparence sur la variance)
+| Pli | Fenêtre d'entraînement | Fenêtre évaluée (7 j) | OLS MAE / WAPE | Naive J-7 MAE / WAPE | Vainqueur |
+|---:|---|---|---:|---:|---|
+| 1 | 62 j (`→ 2026-10-31`) | `2026-11-01 → 2026-11-07` | 90,32 € / 7,72 % | **64,97 € / 5,56 %** | Naive J-7 |
+| 2 | 69 j (`→ 2026-11-07`) | `2026-11-08 → 2026-11-14` | **30,96 € / 2,49 %** | 82,96 € / 6,67 % | Seasonal OLS |
+| 3 | 76 j (`→ 2026-11-14`) | `2026-11-15 → 2026-11-21` | 79,75 € / 6,67 % | **66,07 € / 5,53 %** | Naive J-7 |
+| 4 | 83 j (`→ 2026-11-21`) | `2026-11-22 → 2026-11-28` | **29,81 € / 2,34 %** | 84,43 € / 6,63 % | Seasonal OLS |
 
-> [!IMPORTANT]
-> Ces métriques correspondent exactement à l'exécution du jeu de benchmark reproductible de 90 jours (`buildOfflineBenchmarkDailySeries(90, "2026-11-28")`), l'accès réseau local à Supabase renvoyant `ENOTFOUND` sur ce poste. Dès que l'application est connectée à une base contenant ≥ 14 jours de commandes réelles, le même pipeline s'entraîne automatiquement sur les données live et bascule `dataOrigin` sur `"live_supabase"`.
+*Analyse BI* : L'alternance observée sur les plis 1/3 vs 2/4 provient d'une onde bi-hebdomadaire présente dans le jeu synthétique ; même sur des régimes défavorables, la MAE moyenne agrégée reste nettement inférieure de **-22,65 %** pour Seasonal OLS, ce qui confirme la valeur d'une évaluation multi-plis plutôt qu'un unique découpage.
+
+---
+
+## 4. Persistance, reproductibilité, monitoring de dérive et évaluation de MLflow
+
+- **Persistance & versionnement** : `persistForecastArtifact()` écrit des manifestes JSON auditables dans `data/ml-artifacts/sales-forecast-latest.json` et `data/ml-artifacts/sales-forecast-v2.1.0-<datasetHash>.json` (paramètres, hash SHA-256 du dataset, dates des 3 partitions, métriques validation/test/rolling CV, statut drift).
+- **Reproductibilité** : vérifiée en test (`run1.datasetHash === run2.datasetHash`, couverture V8 **99,49 % lignes**, **100 % fonctions**).
+- **Monitoring de dérive** : décalage de +60 % sur 7 jours détecté automatiquement (`drift.status = "drift_detected"`).
+- **Évaluation architecturale de MLflow** : l'intégration d'un serveur **MLflow** dédié a été évaluée puis **écartée volontairement** : la plateforme cible fonctionne en TypeScript/Node.js (Next.js + Vercel + 5 microservices Fastify) sans runtime Python en production. Déployer un serveur MLflow + backend SQL/S3 aurait introduit une lourdeur d'exploitation disproportionnée pour un seul modèle de séries temporelles léger. La persistance versionnée JSON (`data/ml-artifacts/`) couplée à la table `agent_executions` (Supabase) offre le même niveau de traçabilité académique sans complexité artificielle.

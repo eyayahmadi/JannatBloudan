@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="430" viewBox="0 0 1240 430">
+  <defs>
+    <marker id="arr-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+    </marker>
+    <marker id="arr-crimson" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9B1C26"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+    </marker>
+    <marker id="arr-open" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="8.5" markerHeight="8.5" orient="auto">
+      <path d="M 1 1 L 10 5 L 1 9" fill="none" stroke="#475569" stroke-width="1.6"/>
+    </marker>
+    <marker id="arr-inherit" viewBox="0 0 14 12" refX="12" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1 L 12 6 L 1 11 z" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.6"/>
+    </marker>
+    <marker id="arr-comp" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 7 1 L 13 5 L 7 9 z" fill="#9B1C26"/>
+    </marker>
+    <filter id="sh" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="1.4" stdDeviation="1.8" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect width="1240" height="430" fill="#FFFFFF"/>
+  <rect x="8" y="8" width="1224" height="414" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <path d="M 8 16 Q 8 8 16 8 L 1224 8 Q 1232 8 1232 16 L 1232 62 L 8 62 Z" fill="#F8FAFC"/>
+  <rect x="8" y="8" width="6" height="54" rx="2" fill="#9B1C26"/>
+  <line x1="8" y1="62" x2="1232" y2="62" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="26" y="31" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16.8" font-weight="700" fill="#0F172A">Cycle d'états d'un article KDS et synchronisation multi-stations</text>
+  <text x="26" y="50" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#475569">Transitions autorisées dans order_items.station_status et gestion des exceptions de préparation</text>
+  <rect x="1006" y="18" width="210" height="26" rx="13" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.1"/>
+  <text x="1111" y="35" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.5" fill="#9B1C26">UML · ÉTATS KDS</text>
+  <path d="M 74 195 L 126 195" fill="none" stroke="#1E293B" stroke-width="1.65" marker-end="url(#arr-solid)"/>
+<path d="M 291 195 L 365 195" fill="none" stroke="#1E293B" stroke-width="1.65" marker-end="url(#arr-solid)"/>
+<rect x="305" y="178" width="46" height="14" rx="2" fill="#fff" fill-opacity="0.95"/><text x="328" y="188" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#1E293B">accept</text>
+<path d="M 540 195 L 615 195" fill="none" stroke="#1E293B" stroke-width="1.65" marker-end="url(#arr-solid)"/>
+<rect x="551.85" y="178" width="51.300000000000004" height="14" rx="2" fill="#fff" fill-opacity="0.95"/><text x="577.5" y="188" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#1E293B">advance</text>
+<path d="M 790 195 L 865 195" fill="none" stroke="#047857" stroke-width="1.65" marker-end="url(#arr-emerald)"/>
+<rect x="801.85" y="178" width="51.300000000000004" height="14" rx="2" fill="#fff" fill-opacity="0.95"/><text x="827.5" y="188" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#047857">advance</text>
+<path d="M 1040 195 L 1113 195" fill="none" stroke="#1E293B" stroke-width="1.65" marker-end="url(#arr-solid)"/>
+<path d="M 208.5 235 L 208.5 331 L 485 331" fill="none" stroke="#9B1C26" stroke-width="1.65" marker-end="url(#arr-crimson)"/>
+<rect x="251" y="315" width="128" height="14" rx="2" fill="#fff" fill-opacity="0.95"/><text x="315" y="325" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#9B1C26">refuse / refuse-bulk</text>
+<path d="M 452.5 235 L 452.5 275 L 562.5 275 L 562.5 295" fill="none" stroke="#9B1C26" stroke-width="1.65" marker-end="url(#arr-crimson)"/>
+<path d="M 710 331 L 952 331 L 952 235" fill="none" stroke="#1D4ED8" stroke-width="1.65" marker-end="url(#arr-blue)"/>
+<rect x="764.2" y="315" width="151.60000000000002" height="14" rx="2" fill="#fff" fill-opacity="0.95"/><text x="840" y="325" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#1D4ED8">replace (nouvel article)</text>
+<circle cx="64" cy="195" r="10" fill="#9B1C26"/>
+<g filter="url(#sh)"><rect x="126" y="155" width="165" height="80" rx="14" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.6" /><text x="208.5" y="177" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">new</text><text x="208.5" y="195" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">Routé vers station</text><text x="208.5" y="210" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">En attente prise en charge</text></g>
+<g filter="url(#sh)"><rect x="365" y="155" width="175" height="80" rx="14" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6" /><text x="452.5" y="177" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">accepted</text><text x="452.5" y="195" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">Pris en compte</text><text x="452.5" y="210" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">Ticket FR/AR imprimable</text></g>
+<g filter="url(#sh)"><rect x="615" y="155" width="175" height="80" rx="14" fill="#FFFBEB" stroke="#B45309" stroke-width="1.6" /><text x="702.5" y="177" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">preparing</text><text x="702.5" y="195" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">En cours de cuisson</text><text x="702.5" y="210" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">ou assemblage</text></g>
+<g filter="url(#sh)"><rect x="865" y="155" width="175" height="80" rx="14" fill="#ECFDF5" stroke="#047857" stroke-width="1.6" /><text x="952.5" y="177" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">ready</text><text x="952.5" y="195" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">Prêt à servir</text><text x="952.5" y="210" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">Salle notifiée</text></g>
+<circle cx="1125" cy="195" r="12" fill="#fff" stroke="#9B1C26" stroke-width="2"/><circle cx="1125" cy="195" r="7" fill="#9B1C26"/>
+<g filter="url(#sh)"><rect x="485" y="295" width="225" height="72" rx="14" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.6" /><text x="597.5" y="317" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">refused / replaced</text><text x="597.5" y="335" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">Rupture signalée (order_item_refusals)</text><text x="597.5" y="350" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1E293B">Remplacement ou ajustement facture</text></g>
+<rect x="24" y="388" width="1192" height="26" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/><text x="620" y="405" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#475569">Les articles d'une même commande avancent indépendamment par station ; la commande globale passe prête dès que toutes ses lignes actives sont ready.</text>
+
+</svg>

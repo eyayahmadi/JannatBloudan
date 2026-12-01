@@ -1,0 +1,18 @@
+flowchart LR
+  O["Commandes Actives (hors cancelled/void/refunded)"]
+  P["Paiements Valides (hors failed/cancelled)"]
+  DIFF["Delta unitaire : Δ_i = order.total - sum(payments_i)"]
+  CHECK1{"|Δ_i| <= 0,02 € ?"}
+  OK["Commande réconciliée
+Cumul : drift += Δ_i"]
+  KO["Anomalie unitaire enregistrée
+(unmatchedOrdersCount++)"]
+  GUARD{"|∑ Δ_i| > max(0,50 €, 0,005 × N) ?"}
+  ALERT["Alerte Dérive Cumulée (cumulativeDriftAlert = true)
+Anti-masquage de fuites systématiques"]
+  SAFE["Statut Réconciliation OK"]
+  O & P --> DIFF --> CHECK1
+  CHECK1 -->|Oui| OK --> GUARD
+  CHECK1 -->|Non| KO
+  GUARD -->|Oui| ALERT
+  GUARD -->|Non| SAFE

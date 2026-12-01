@@ -1,0 +1,23 @@
+flowchart TB
+  COORD["Agent Coordinator (/api/ai/coordinator — requireAdmin)
+Algorithme : multi_agent_orchestrator_v2_live"]
+  subgraph Live["8 Agents LIVE (Connectés Supabase/Données Réelles)"]
+    A1["Chatbot & Copilot (/api/chatbot)"]
+    A2["Stock Prédictif (/api/ai/stock)"]
+    A3["Analytics & BI (/api/ai/analytics)"]
+    A4["Anomalies & Audit (/api/ai/anomalies)"]
+    A5["Réservations & Évts (/api/ai/reservation)"]
+    A6["Recommandation (/api/ai/recommendations)"]
+    A7["Mémoire & RAG (/api/ai/memory)"]
+  end
+  subgraph Poc["6 Agents POC / Spécialisés"]
+    P1["Cuisine (/api/ai/kitchen)"]
+    P2["Pricing (/api/ai/pricing)"]
+    P3["Forecast MLOps v2.1 (/api/ai/forecast)"]
+    P4["Sentiment (/api/ai/sentiment)"]
+    P5["Menu Eng. (/api/ai/menu-engineering)"]
+    P6["Vision (/api/ai/vision)"]
+  end
+  GUARD["AgentOps v2.2 : 8 Outils read_only + Anti-Injection + Prompt Registry + agent_executions"]
+  COORD --> Live & Poc
+  GUARD -.-> COORD & Live & Poc

@@ -1,0 +1,15 @@
+@startuml
+title Diagramme de séquence — Fusion / transfert de tables et demande d'addition
+participant "Serveur" as srv
+participant "/server/tables" as ui
+participant "/api/caisse/*" as api
+participant "PostgreSQL" as db
+srv -> ui : 1. Sélectionner tables source & cible (fusion/transfert)
+ui -> api : 2. POST /api/caisse/merge-tables (ou transfer-table)
+api -> api : 3. requireRoles(['ADMIN', 'SERVER', 'CASHIER'])
+api -> db : 4. Rattacher orders & invoices + journaliser merge/transfer
+db --> ui : 5. 200 OK : plan de salle et facture consolidés
+api --> ui : 5b. 409 Conflict : état de table incompatible
+srv -> ui : 6. Déclencher demande d'addition (table -> billing)
+ui -> db : 7. Mise à jour statut billing + alerte caisse temps réel
+@enduml

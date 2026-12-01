@@ -1,0 +1,16 @@
+flowchart TB
+  LAY["12 Layouts Next.js (Root, Admin, Server, Kitchen, Bar, Shisha, Caisse, Delivery)"]
+  CTX["Contextes & Hooks
+(contexts/ + 2 hooks + lib/realtime/bus.ts BroadcastChannel)"]
+  UI_KIT["198 Composants React 19
+(Radix UI · Tailwind CSS · Recharts 2.15 · Leaflet 1.9)"]
+  subgraph Portals["Portails Frontend (108 Pages)"]
+    P_PUB["Public & Client (/ , /menu, /delivery, /reservation, /events, /account)"]
+    P_QR["QR Table (/table/[id]/menu — 4 langues + RTL)"]
+    P_OPS["Exploitation (/server/*, /kitchen/*, /bar/*, /shisha/*, /caisse, /pos, /delivery/dashboard)"]
+    P_ADM["Admin & BI/IA (/admin/*, /admin/bi, /admin/ops-hub, /admin/ai/*)"]
+  end
+  LAY --> Portals
+  CTX --> Portals
+  UI_KIT --> Portals
+  Portals --> FETCH["Fetch API (no-store sur /api/menu) + Supabase Realtime"]

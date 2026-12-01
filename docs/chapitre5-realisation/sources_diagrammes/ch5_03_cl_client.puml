@@ -1,0 +1,67 @@
+@startuml
+title Diagramme de classes — Catalogue multilingue, client, fidélité et avis
+class "User" as U {
+  - id : uuid {PK}
+  - email : varchar {UK}
+  - full_name : varchar
+  - role : varchar
+  - is_active : boolean
+}
+class "Category" as C {
+  - id : uuid {PK}
+  - slug : varchar {UK}
+  - name / name_ar : varchar
+  - display_order : int
+  - is_active : boolean
+}
+class "Product" as P {
+  - id : uuid {PK}
+  - category_id : uuid {FK}
+  - name / name_ar : varchar
+  - price : decimal(10,2)
+  - allergens : text[]
+  - is_available : boolean
+}
+class "ProductVariant" as V {
+  - id : uuid {PK}
+  - group_id : uuid {FK}
+  - name : varchar
+  - price_delta : decimal
+  - is_available : boolean
+}
+class "LoyaltyAccount" as L {
+  - user_id : uuid {PK, FK}
+  - points_balance : int
+  - tier : bronze|silver|gold
+  - total_spent : decimal
+  - visits_count : int
+}
+class "Review" as R {
+  - id : uuid {PK}
+  - user_id : uuid {FK}
+  - order_id : uuid {FK}
+  - rating : int (1..5)
+  - comment : text
+}
+class "Promotion" as Pr {
+  - id : uuid {PK}
+  - title : varchar
+  - discount_type : pct|fixed
+  - discount_value : decimal
+  - valid_from / until : ts
+  - is_active : boolean
+}
+class "MenuI18nService" as I18 {
+  - locales : fr|en|de|ar
+  - rtlLocales : ['ar']
+  --
+  + resolveLocalizedLabel()
+  + translatePageBatch()
+}
+C "0..1" -- "0..*" P : classe
+P "1" *-- "0..*" V : variantes
+U "1" -- "0..1" L : fidélité
+U "0..1" -- "0..*" R : publie
+P "0..*" -- "0..*" Pr : éligible
+I18 ..> P : traduit
+@enduml

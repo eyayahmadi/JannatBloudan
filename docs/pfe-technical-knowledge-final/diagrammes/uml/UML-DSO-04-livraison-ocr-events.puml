@@ -1,0 +1,39 @@
+@startuml UML-DSO-04-livraison-ocr-events
+title Diagramme de Séquence Objet (DSO) — Livraison Stripe/GPS, OCR Facture Fournisseur & Scan Billet
+actor "Client / Admin" as ACT
+participant "POST /api/payments/stripe" as STR_API
+participant "Stripe API" as STRIPE
+participant "POST /api/admin/supplier-invoices/extract" as OCR_API
+participant "OpenAI Vision/JSON
+(lib/supplier-invoices/extract.ts)" as OCR
+participant "POST /api/admin/events/[id]/scan" as SCAN_API
+participant "PostgreSQL" as DB
+
+== Flux A : Paiement Livraison Stripe Durci ==
+ACT -> STR_API : POST (orderId, amountEur, idempotencyKey)
+STR_API -> STR_API : checkSlidingWindowRateLimit() + bornes EUR (0.50..5000)
+alt Rate limit dépassé
+  STR_API --> ACT : 429 Too Many Requests
+else Valide
+  STR_API -> STRIPE : paymentIntents.create({currency:'eur'}, {idempotencyKey})
+  STRIPE --> STR_API : client_secret
+  STR_API --> ACT : 200 client_secret
+end
+
+== Flux B : OCR IA Facture Fournisseur ==
+ACT -> OCR_API : Upload image/PDF facture (requireAdmin)
+OCR_API -> OCR : extractSupplierInvoice() -> JSON structuré + extraction_confidence
+OCR -> DB : matchIngredients() sur public.ingredients
+OCR_API -> DB : INSERT supplier_invoices (status='pending_review') + items
+OCR_API --> ACT : Aperçu OCR pour validation humaine
+
+== Flux C : Scan Billet QR Événement ==
+ACT -> SCAN_API : Scan qr_code_token (requireRoles)
+SCAN_API -> DB : SELECT event_bookings WHERE qr_code_token=$1
+alt Déjà scanné ou invalide
+  SCAN_API --> ACT : 409 / 404 Alerte scan
+else Billet valide
+  SCAN_API -> DB : UPDATE event_bookings SET checked_in_at=now()
+  SCAN_API --> ACT : 200 Entrée validée
+end
+@enduml

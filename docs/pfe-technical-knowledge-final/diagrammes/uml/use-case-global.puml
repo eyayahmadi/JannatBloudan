@@ -1,0 +1,37 @@
+@startuml UC-GLOBAL-001
+left to right direction
+skinparam packageStyle rectangle
+title UC-GLOBAL-001 — Système ERP restaurant Jannat Bloudan (vue globale)
+
+actor "Client\n(CLIENT / anon)" as Client
+actor "Serveur\n(SERVER)" as Server
+actor "Cuisine / Bar / Chicha\n(KITCHEN, BAR, SHISHA)" as Station
+actor "Caissier\n(CASHIER)" as Cashier
+actor "Livreur\n(DELIVERY)" as Delivery
+actor "Administrateur\n(ADMIN)" as Admin
+
+rectangle "Système Jannat Bloudan" {
+  usecase "Consulter menu multilingue" as UC1
+  usecase "Commander via QR table" as UC2
+  usecase "Gérer commandes salle" as UC3
+  usecase "Traiter file KDS station" as UC4
+  usecase "Encaisser et facturer\n(TVA)" as UC5
+  usecase "Gérer livraison" as UC6
+  usecase "Administrer catalogue\net personnel" as UC7
+  usecase "Piloter BI / DataOps\n/ MLOps" as UC8
+  usecase "Utiliser assistants IA\n(encadrés)" as UC9
+}
+
+Client --> UC1
+Client --> UC2
+Server --> UC3
+Server --> UC3
+Station --> UC4
+Cashier --> UC5
+Delivery --> UC6
+Admin --> UC7
+Admin --> UC8
+Admin --> UC9
+Cashier ..> UC5 : <<include>>\ncalcul TVA
+
+@enduml

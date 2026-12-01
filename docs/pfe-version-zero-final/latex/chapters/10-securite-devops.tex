@@ -1,0 +1,17 @@
+\label{ch:securite}
+
+\section{RBAC}
+
+Huit rôles canoniques : ADMIN, SERVER, KITCHEN, BAR, SHISHA, CASHIER, DELIVERY, CLIENT (alias legacy dans \texttt{lib/auth/roles.ts}). Chaque shell UI restreint les actions au périmètre métier.
+
+\section{Sécurité API}
+
+JWT via gateway pour microservices ; \texttt{requireAdmin} sur routes sensibles ; rate limiting sur paiements ; validation schémas côté serveur.
+
+\section{DevOps et exploitation}
+
+Déploiement Vercel ; migrations SQL versionnées ; Docker Compose pour stack distribuée locale ; CI et campagne \texttt{final-validation} documentée (DevSecOps en \textbf{[D]}).
+
+\section{Ops Hub}
+
+Tableau de bord qualité données, readiness fiscale DE, exports MLflow-compatible --- exploitation unifiée pour l'administrateur.

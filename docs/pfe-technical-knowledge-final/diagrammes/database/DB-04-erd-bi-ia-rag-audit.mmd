@@ -1,0 +1,44 @@
+erDiagram
+  USERS {
+    uuid id PK
+    text email UK
+    text role
+  }
+  AUDIT_LOGS {
+    uuid id PK
+    uuid user_id FK
+    text action
+    text entity_type
+    text entity_id
+    jsonb old_values
+    jsonb new_values
+    jsonb metadata
+    timestamptz created_at
+  }
+  AGENT_EXECUTIONS {
+    uuid id PK
+    uuid user_id FK
+    text agent_name
+    text status
+    int latency_ms
+    jsonb input
+    jsonb output
+    timestamptz created_at
+  }
+  CLIENT_MEMORY_EMBEDDINGS {
+    uuid id PK
+    text session_id
+    text content
+    vector embedding_1536
+    timestamptz created_at
+  }
+  REVIEWS {
+    uuid id PK
+    uuid user_id FK
+    int rating
+    text comment
+    timestamptz created_at
+  }
+  USERS ||--o{ AUDIT_LOGS : performs
+  USERS ||--o{ AGENT_EXECUTIONS : triggers
+  USERS ||--o{ REVIEWS : writes

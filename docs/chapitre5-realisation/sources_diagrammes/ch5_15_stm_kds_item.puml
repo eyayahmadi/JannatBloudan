@@ -1,0 +1,14 @@
+@startuml
+title Cycle d'états d'un article KDS et synchronisation multi-stations
+rectangle "new" as n
+rectangle "accepted" as a
+rectangle "preparing" as p
+rectangle "ready" as r
+rectangle "refused / replaced" as rf
+n --> a : accept
+a --> p : advance
+p --> r : advance
+n --> rf : refuse / refuse-bulk
+a --> rf
+rf --> n : replace (nouvel article)
+@enduml

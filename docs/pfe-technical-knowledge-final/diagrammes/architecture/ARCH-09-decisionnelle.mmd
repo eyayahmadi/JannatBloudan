@@ -1,0 +1,20 @@
+flowchart LR
+  ERP["8 Tables ERP Sources
+orders · order_items · payments · products
+categories · reservations · reviews · expenses"]
+  DOPS["Pipeline DataOps (lib/dataops/lineage.ts v2.1)
+Déduplication · Nettoyage · FK · Réconciliation ±0,02€"]
+  QUAL["Contrôle Qualité 4D & Feature Store Mémoire
+(lib/ops/devops-dataops-mlops.ts)"]
+  BI["Moteur BI Studio (lib/bi/bi-engine.ts)
+5 KPI × 8 Dimensions × 10 Graphiques Recharts
+Matrice BCG Menu Engineering · Heatmap 7×6 · NLG"]
+  ML["Moteur MLOps (lib/ml/sales-forecast-model.ts v2.1)
+Seasonal OLS Ridge λ=2.0 · Split 3-Way · Rolling CV 4 plis
+Champion/Rollback · Drift · Export MLflow JSON"]
+  UI["Consoles Direction
+/admin/bi · /admin/ops-hub · /admin/ai/forecast · /admin/reports"]
+  ERP --> DOPS --> QUAL
+  DOPS --> BI --> UI
+  QUAL --> UI
+  DOPS --> ML --> UI

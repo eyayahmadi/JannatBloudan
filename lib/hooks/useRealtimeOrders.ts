@@ -77,6 +77,9 @@ export type KitchenOrderInput = Omit<KitchenOrder, "items"> & {
   items: OrderItemInput[]
 }
 
+/** Stable SSR snapshot for useSyncExternalStore (must not allocate per call). */
+const SERVER_EMPTY_ORDERS: KitchenOrder[] = []
+
 /** Subscribe only to pending state for one item — avoids full-board rerenders. */
 export function useItemPending(itemId: string): boolean {
   return useSyncExternalStore(
@@ -94,7 +97,7 @@ export function useRealtimeOrders() {
   const orders = useSyncExternalStore(
     realtimeOrdersStore.subscribe,
     realtimeOrdersStore.getOrders,
-    () => [] as KitchenOrder[],
+    () => SERVER_EMPTY_ORDERS,
   )
 
   const lastEvent = useSyncExternalStore(

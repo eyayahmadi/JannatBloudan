@@ -24,7 +24,7 @@ export const DATAOPS_LINEAGE_GRAPH: {
   nodes: LineageNode[]
   edges: LineageEdge[]
 } = {
-  version: "2.0.0",
+  version: "2.1.0",
   nodes: [
     {
       id: "src_orders",
@@ -109,10 +109,10 @@ export const DATAOPS_LINEAGE_GRAPH: {
     {
       id: "tf_quality_reconcile",
       layer: "dataops_transform",
-      label: "Nettoyage, Déduplication & Réconciliation Financière",
+      label: "Nettoyage, Déduplication, Intégrité & Réconciliation Financière",
       tableOrModule: "lib/dataops/lineage.ts + lib/ops/devops-dataops-mlops.ts",
       pii: "low",
-      accessPolicy: "RBAC ADMIN/STAFF",
+      accessPolicy: "RBAC ADMIN/STAFF (lecture seule sur données ERP)",
       freshnessSla: "À la demande / CI-CD",
       owner: "DataOps Pipeline",
     },
@@ -149,7 +149,7 @@ export const DATAOPS_LINEAGE_GRAPH: {
     {
       id: "cons_ml_forecast",
       layer: "ml_agent_consumer",
-      label: "Modèle ML Prévision Ventes (Seasonal OLS vs Naive J-7)",
+      label: "Modèle ML Prévision Ventes (Seasonal OLS + Validation Glissante)",
       tableOrModule: "lib/ml/sales-forecast-model.ts -> /api/ai/forecast",
       pii: "none",
       accessPolicy: "RBAC ADMIN/STAFF",
@@ -162,7 +162,7 @@ export const DATAOPS_LINEAGE_GRAPH: {
       label: "Coordinateur Multi-Agents IA & Copilote Exécutif",
       tableOrModule: "app/api/ai/coordinator/route.ts + app/api/chatbot/route.ts",
       pii: "low",
-      accessPolicy: "RBAC ADMIN (Copilote/Coordinateur), Guardrails AgentOps (Client)",
+      accessPolicy: "RBAC Outils + API + RLS + Guardrails AgentOps",
       freshnessSla: "Temps réel + traces agent_executions",
       owner: "AgentOps / LLMOps",
     },
@@ -170,11 +170,11 @@ export const DATAOPS_LINEAGE_GRAPH: {
   edges: [
     { from: "src_orders", to: "tf_quality_reconcile", transformation: "Déduplication ID + filtrage montants négatifs/statuts" },
     { from: "src_order_items", to: "tf_quality_reconcile", transformation: "Contrôle intégrité référentielle produit/commande" },
-    { from: "src_payments", to: "tf_quality_reconcile", transformation: "Réconciliation commandes payées vs encaissements (±0,02 €)" },
+    { from: "src_payments", to: "tf_quality_reconcile", transformation: "Réconciliation commandes payées vs encaissements (±0,02 € + contrôle dérive cumulée)" },
     { from: "src_products", to: "tf_quality_reconcile", transformation: "Vérification prix >= 0, stock >= 0, catégories valides" },
     { from: "src_categories", to: "store_bi_studio", transformation: "Agrégation CA par catégorie et canal" },
     { from: "src_reservations", to: "store_feature_store", transformation: "Calcul taux de remplissage et no-show" },
-    { from: "src_reviews", to: "tf_rag_embeddings", transformation: "Extraction sentiment et vectorisation sémantique" },
+    { from: "src_reviews", to: "tf_rag_embeddings", transformation: "Assainissement anti-injection indirecte + vectorisation sémantique" },
     { from: "src_audit_logs", to: "cons_multi_agent", transformation: "Surveillance anomalies caisse, remises et annulations" },
     { from: "tf_quality_reconcile", to: "store_bi_studio", transformation: "Alimentation KPI financiers, BCG et décisions temps réel" },
     { from: "tf_quality_reconcile", to: "store_feature_store", transformation: "Calcul des features horaires, stocks et anomalies Z-score" },
@@ -197,6 +197,20 @@ export interface RawPaymentRecord {
   order_id: string
   amount: number
   status?: string | null
+}
+
+export interface RawOrderItemRecord {
+  id: string
+  order_id: string
+  product_id?: string | null
+  quantity?: number | null
+  unit_price?: number | null
+}
+
+export interface RawProductRecord {
+  id: string
+  price?: number | null
+  category_id?: string | null
 }
 
 export interface DeduplicationResult<T> {
@@ -272,6 +286,57 @@ export function cleanAndValidateOrders(rows: RawOrderRecord[]): CleaningReport {
   return { validOrders, rejectedCount, reasons }
 }
 
+export interface ReferentialIntegrityReport {
+  status: "OK" | "WARNING" | "CRITICAL"
+  orphanOrderItemsCount: number
+  missingProductRefsCount: number
+  orphanPaymentsCount: number
+  checkedItems: number
+  checkedPayments: number
+}
+
+export function checkReferentialIntegrity(input: {
+  orders: RawOrderRecord[]
+  orderItems?: RawOrderItemRecord[]
+  payments: RawPaymentRecord[]
+  products?: RawProductRecord[]
+}): ReferentialIntegrityReport {
+  const orderIds = new Set(input.orders.map((o) => o.id))
+  const productIds = new Set((input.products ?? []).map((p) => p.id))
+  const items = input.orderItems ?? []
+
+  let orphanOrderItemsCount = 0
+  let missingProductRefsCount = 0
+  for (const item of items) {
+    if (!orderIds.has(item.order_id)) orphanOrderItemsCount++
+    if (productIds.size > 0 && item.product_id && !productIds.has(item.product_id)) {
+      missingProductRefsCount++
+    }
+  }
+
+  let orphanPaymentsCount = 0
+  for (const payment of input.payments) {
+    if (!orderIds.has(payment.order_id)) orphanPaymentsCount++
+  }
+
+  const totalViolations = orphanOrderItemsCount + missingProductRefsCount + orphanPaymentsCount
+  const status: "OK" | "WARNING" | "CRITICAL" =
+    orphanPaymentsCount > 0 || orphanOrderItemsCount > 2
+      ? "CRITICAL"
+      : totalViolations > 0
+        ? "WARNING"
+        : "OK"
+
+  return {
+    status,
+    orphanOrderItemsCount,
+    missingProductRefsCount,
+    orphanPaymentsCount,
+    checkedItems: items.length,
+    checkedPayments: input.payments.length,
+  }
+}
+
 export interface FinancialReconciliationReport {
   status: "OK" | "WARNING" | "CRITICAL"
   activeOrdersCount: number
@@ -282,9 +347,22 @@ export interface FinancialReconciliationReport {
   paymentsTotalEur: number
   deltaEur: number
   matchRatePct: number
+  perOrderToleranceEur: number
+  roundingWithinToleranceCount: number
+  cumulativeRoundingDriftEur: number
+  cumulativeDriftThresholdEur: number
+  cumulativeDriftAlert: boolean
+  toleranceJustification: string
   discrepancies: Array<{ orderId: string; orderTotal: number; paidTotal: number; delta: number }>
 }
 
+/**
+ * Réconciliation financière en lecture seule (ne modifie JAMAIS les données ERP).
+ * - Tolérance unitaire de ±0,02 € justifiée uniquement par les arrondis au centime
+ *   lors des ventilations TVA Allemagne (19 % / 7 %) et paiements fractionnés (espèces + carte).
+ * - Garde-fou anti-masquage : la dérive cumulée des micro-écarts <= 0,02 € est agrégée
+ *   et déclenche une alerte dès qu'elle dépasse max(0,50 €, 0,005 € × N commandes).
+ */
 export function reconcileOrdersVsPayments(
   orders: RawOrderRecord[],
   payments: RawPaymentRecord[],
@@ -311,6 +389,8 @@ export function reconcileOrdersVsPayments(
   const activeOrders = orders.filter((o) => !CANCELLED_STATUSES.has((o.status ?? "").toLowerCase()))
   let ordersTotalEur = 0
   let reconciledOrdersCount = 0
+  let roundingWithinToleranceCount = 0
+  let cumulativeRoundingDriftRaw = 0
   const discrepancies: Array<{ orderId: string; orderTotal: number; paidTotal: number; delta: number }> = []
 
   for (const order of activeOrders) {
@@ -319,6 +399,10 @@ export function reconcileOrdersVsPayments(
     const delta = Math.round((order.total - paid) * 100) / 100
     if (Math.abs(delta) <= toleranceEur) {
       reconciledOrdersCount++
+      if (Math.abs(delta) > 0) {
+        roundingWithinToleranceCount++
+        cumulativeRoundingDriftRaw += delta
+      }
     } else {
       discrepancies.push({
         orderId: order.id,
@@ -333,10 +417,16 @@ export function reconcileOrdersVsPayments(
   const matchRatePct =
     activeOrdersCount === 0 ? 100 : Math.round((reconciledOrdersCount / activeOrdersCount) * 1000) / 10
   const deltaEur = Math.round((ordersTotalEur - paymentsTotalEur) * 100) / 100
+  const cumulativeRoundingDriftEur = Math.round(cumulativeRoundingDriftRaw * 100) / 100
+  const cumulativeDriftThresholdEur = Math.round(Math.max(0.5, activeOrdersCount * 0.005) * 100) / 100
+  const cumulativeDriftAlert = Math.abs(cumulativeRoundingDriftEur) > cumulativeDriftThresholdEur
 
   let status: "OK" | "WARNING" | "CRITICAL" = "OK"
-  if (matchRatePct < 85 || orphanPaymentsCount > 2) status = "CRITICAL"
-  else if (matchRatePct < 98 || orphanPaymentsCount > 0 || Math.abs(deltaEur) > toleranceEur) status = "WARNING"
+  if (matchRatePct < 85 || orphanPaymentsCount > 0 || Math.abs(cumulativeRoundingDriftEur) > cumulativeDriftThresholdEur * 2) {
+    status = "CRITICAL"
+  } else if (matchRatePct < 98 || cumulativeDriftAlert || Math.abs(deltaEur) > toleranceEur * Math.max(1, roundingWithinToleranceCount)) {
+    status = "WARNING"
+  }
 
   return {
     status,
@@ -348,12 +438,20 @@ export function reconcileOrdersVsPayments(
     paymentsTotalEur: Math.round(paymentsTotalEur * 100) / 100,
     deltaEur,
     matchRatePct,
+    perOrderToleranceEur: toleranceEur,
+    roundingWithinToleranceCount,
+    cumulativeRoundingDriftEur,
+    cumulativeDriftThresholdEur,
+    cumulativeDriftAlert,
+    toleranceJustification:
+      "Tolérance unitaire ±0,02 € réservée aux arrondis centimes TVA (19 %/7 %) et paiements fractionnés, doublée d'un plafond d'alerte sur la dérive cumulée.",
     discrepancies: discrepancies.slice(0, 20),
   }
 }
 
 export interface DataOpsPipelineSummary {
   executedAt: string
+  durationMs: number
   lineageVersion: string
   nodesCount: number
   edgesCount: number
@@ -368,6 +466,7 @@ export interface DataOpsPipelineSummary {
     rejectedOrders: number
     reasons: string[]
   }
+  referentialIntegrity: ReferentialIntegrityReport
   reconciliation: FinancialReconciliationReport
   datasetFingerprint: string
   gatePassed: boolean
@@ -376,10 +475,19 @@ export interface DataOpsPipelineSummary {
 export function runDataOpsLineagePipeline(input: {
   orders: RawOrderRecord[]
   payments: RawPaymentRecord[]
+  orderItems?: RawOrderItemRecord[]
+  products?: RawProductRecord[]
 }): DataOpsPipelineSummary {
+  const startedAt = Date.now()
   const dedupOrders = deduplicateById(input.orders)
   const dedupPayments = deduplicateById(input.payments)
   const cleaned = cleanAndValidateOrders(dedupOrders.uniqueRows)
+  const referentialIntegrity = checkReferentialIntegrity({
+    orders: cleaned.validOrders,
+    orderItems: input.orderItems,
+    payments: dedupPayments.uniqueRows,
+    products: input.products,
+  })
   const reconciliation = reconcileOrdersVsPayments(cleaned.validOrders, dedupPayments.uniqueRows)
 
   const fingerprintPayload = JSON.stringify({
@@ -392,10 +500,14 @@ export function runDataOpsLineagePipeline(input: {
     .digest("hex")
     .slice(0, 16)
 
-  const gatePassed = cleaned.rejectedCount === 0 && reconciliation.status !== "CRITICAL"
+  const gatePassed =
+    cleaned.rejectedCount === 0 &&
+    referentialIntegrity.status !== "CRITICAL" &&
+    reconciliation.status !== "CRITICAL"
 
   return {
     executedAt: new Date().toISOString(),
+    durationMs: Math.max(0, Date.now() - startedAt),
     lineageVersion: DATAOPS_LINEAGE_GRAPH.version,
     nodesCount: DATAOPS_LINEAGE_GRAPH.nodes.length,
     edgesCount: DATAOPS_LINEAGE_GRAPH.edges.length,
@@ -410,6 +522,7 @@ export function runDataOpsLineagePipeline(input: {
       rejectedOrders: cleaned.rejectedCount,
       reasons: cleaned.reasons.slice(0, 10),
     },
+    referentialIntegrity,
     reconciliation,
     datasetFingerprint,
     gatePassed,

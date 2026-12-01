@@ -10,6 +10,9 @@
  *  3. DevOps : santé des microservices, statut CI/CD, traçabilité build/commit et SLA.
  */
 
+import type { DeFiscalReadinessReport } from "@/lib/compliance/de-fiscal-readiness"
+import type { MlflowCompatibleRun } from "@/lib/mlops/mlflow-compatible"
+
 export type QualityDimension = {
   id: "completeness" | "freshness" | "consistency" | "validity"
   label: string
@@ -130,6 +133,10 @@ export type OpsHubPayload = {
     consensusDecisions: OpsConsensusDecision[]
   }
   lastPipelineTrace: OpsPipelineStageTrace[]
+  /** Dernier run prévision ventes exportable (format MLflow JSON, sans serveur MLflow). */
+  mlflowRunExport: MlflowCompatibleRun | null
+  /** Matrice honnête conformité caisse DE (sans TSE factice). */
+  fiscalDe: DeFiscalReadinessReport
 }
 
 export type RawErpAuditMetrics = {

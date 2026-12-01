@@ -1,0 +1,30 @@
+flowchart LR
+  subgraph L1["Couche 1 : Sources ERP (8 nœuds)"]
+    N1["src_orders"]
+    N2["src_order_items"]
+    N3["src_payments"]
+    N4["src_products"]
+    N5["src_categories"]
+    N6["src_reservations"]
+    N7["src_reviews"]
+    N8["src_audit_logs"]
+  end
+  subgraph L2["Couche 2 : Transformations (2 nœuds)"]
+    N9["tf_quality_reconcile"]
+    N10["tf_rag_embeddings (pgvector 1536d)"]
+  end
+  subgraph L3["Couche 3 : Analytique & Features (2 nœuds)"]
+    N11["store_bi_studio"]
+    N12["store_feature_store (4D)"]
+  end
+  subgraph L4["Couche 4 : Consommateurs ML & IA (2 nœuds)"]
+    N13["cons_ml_forecast"]
+    N14["cons_multi_agent"]
+  end
+  N1 & N2 & N3 & N4 --> N9
+  N5 --> N11
+  N6 --> N12
+  N7 --> N10
+  N8 --> N14
+  N9 --> N11 & N12 & N13
+  N12 & N10 --> N14

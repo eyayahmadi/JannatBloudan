@@ -1,0 +1,51 @@
+@startuml
+title Diagramme de classes — Commandes, articles, produits et sessions
+class "RestaurantTable" as T {
+  - id : int {PK}
+  - table_number : int {UK}
+  - zone : varchar
+  - status : varchar
+  - qr_token : varchar {UK}
+}
+class "TableSession" as S {
+  - id : uuid {PK}
+  - table_id : int {FK}
+  - status : open|billing|closed
+  - paid : boolean
+  - opened_at / closed_at : ts
+}
+class "GuestSession" as G {
+  - id : uuid {PK}
+  - session_id : uuid {FK}
+  - guest_label : varchar
+  - created_at : timestamptz
+}
+class "Product" as P {
+  - id : uuid {PK}
+  - name : varchar
+  - price : decimal(10,2)
+  - stock_quantity : int
+  - station : station_type
+}
+class "Order" as O {
+  - id : uuid {PK}
+  - order_number : varchar {UK}
+  - order_type : qr|server|walk_in|delivery
+  - session_id / table_id : FK
+  - status : varchar
+  - subtotal / tax / total : decimal
+}
+class "OrderItem" as I {
+  - id : uuid {PK}
+  - order_id : uuid {FK}
+  - product_id : uuid {FK}
+  - quantity : int
+  - unit_price / subtotal : decimal
+  - station / station_status : enum
+}
+T "1" -- "0..*" S : ouvre
+S "1" -- "0..*" G : convives
+S "0..1" -- "0..*" O : regroupe
+O "1" *-- "1..*" I : comporte
+P "0..1" -- "0..*" I : référence
+@enduml

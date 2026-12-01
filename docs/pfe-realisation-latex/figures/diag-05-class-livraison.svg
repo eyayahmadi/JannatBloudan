@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="540" viewBox="0 0 1260 540">
+  <defs>
+    <marker id="arr-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+    </marker>
+    <marker id="arr-crimson" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9B1C26"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="arr-open" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="8.5" markerHeight="8.5" orient="auto">
+      <path d="M 1 1 L 10 5 L 1 9" fill="none" stroke="#475569" stroke-width="1.6"/>
+    </marker>
+    <marker id="arr-inherit" viewBox="0 0 14 12" refX="12" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1 L 12 6 L 1 11 z" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.6"/>
+    </marker>
+    <marker id="arr-diamond-fill" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 7 1 L 13 5 L 7 9 z" fill="#1E293B"/>
+    </marker>
+    <filter id="soft-shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Pure White Academic Canvas -->
+  <rect x="0" y="0" width="1260" height="540" fill="#FFFFFF"/>
+  <rect x="8" y="8" width="1244" height="524" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+
+  <!-- Unified Header Band -->
+  <path d="M 8 16 Q 8 8 16 8 L 1244 8 Q 1252 8 1252 16 L 1252 64 L 8 64 Z" fill="#F8FAFC"/>
+  <rect x="8" y="8" width="6" height="56" rx="2" fill="#9B1C26"/>
+  <line x1="8" y1="64" x2="1252" y2="64" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <text x="28" y="33" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Diagramme de classes — Livraison, Paiement Stripe &amp; Tracking GPS</text>
+  <text x="28" y="53" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">Commandes livraison, géolocalisation livreur et garde-fous anti-card-testing sur Stripe</text>
+
+  <!-- Unified Category Badge -->
+  <rect x="1024" y="20" width="212" height="28" rx="14" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.1"/>
+  <text x="1130" y="38.5" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.5" fill="#9B1C26">UML · DIAGRAMME DE CLASSES</text>
+
+  <path d="M 315 206 L 395 212" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+<path d="M 695 212 L 785 198" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+<path d="M 177.5 287 L 177.5 330 L 382.5 330 L 382.5 360" fill="none" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arr-open)"/>
+<path d="M 565 433 L 675 441" fill="none" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arr-open)"/>
+<g filter="url(#soft-shadow)">
+  <rect x="40" y="125" width="275" height="162" rx="4" fill="#FFFFFF" stroke="#9B1C26" stroke-width="1.6"/>
+  <rect x="40" y="125" width="275" height="42" rx="4" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.6"/>
+  <text x="177.5" y="140" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" font-style="italic" fill="#475569">«entity: public.orders»</text>
+  <text x="177.5" y="158" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Order</text>
+  <text x="50" y="183" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ id : uuid {PK}</text>
+  <text x="50" y="199" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ user_id : uuid {FK}</text>
+  <text x="50" y="215" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ channel : 'delivery'</text>
+  <text x="50" y="231" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ status : OrderStatus</text>
+  <text x="50" y="247" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ total : numeric(10,2)</text>
+  <line x1="40" y1="259" x2="315" y2="259" stroke="#9B1C26" stroke-width="1.2"/>
+  <text x="50" y="275" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#9B1C26">+ confirmOnlineOrder()</text>
+</g>
+<g filter="url(#soft-shadow)">
+  <rect x="395" y="115" width="300" height="194" rx="4" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.6"/>
+  <rect x="395" y="115" width="300" height="42" rx="4" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6"/>
+  <text x="545" y="130" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" font-style="italic" fill="#475569">«entity: public.deliveries»</text>
+  <text x="545" y="148" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Delivery</text>
+  <text x="405" y="173" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ id : uuid {PK}</text>
+  <text x="405" y="189" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ order_id : uuid {FK}</text>
+  <text x="405" y="205" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ driver_id : uuid {FK}</text>
+  <text x="405" y="221" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ delivery_address : text</text>
+  <text x="405" y="237" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ current_lat / lng : double</text>
+  <text x="405" y="253" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ status : assigned|picked|delivered</text>
+  <line x1="395" y1="265" x2="695" y2="265" stroke="#1D4ED8" stroke-width="1.2"/>
+  <text x="405" y="281" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#9B1C26">+ updateCoordinates(lat, lng)</text>
+  <text x="405" y="297" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#9B1C26">+ markDelivered()</text>
+</g>
+<g filter="url(#soft-shadow)">
+  <rect x="785" y="125" width="250" height="146" rx="4" fill="#FFFFFF" stroke="#047857" stroke-width="1.6"/>
+  <rect x="785" y="125" width="250" height="42" rx="4" fill="#ECFDF5" stroke="#047857" stroke-width="1.6"/>
+  <text x="910" y="140" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" font-style="italic" fill="#475569">«role: DELIVERY»</text>
+  <text x="910" y="158" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">User (Livreur)</text>
+  <text x="795" y="183" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ id : uuid {PK}</text>
+  <text x="795" y="199" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ full_name : text</text>
+  <text x="795" y="215" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ phone : text</text>
+  <text x="795" y="231" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ role : DELIVERY</text>
+  <line x1="785" y1="243" x2="1035" y2="243" stroke="#047857" stroke-width="1.2"/>
+  <text x="795" y="259" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#9B1C26">+ acceptAssignment()</text>
+</g>
+<g filter="url(#soft-shadow)">
+  <rect x="200" y="360" width="365" height="146" rx="4" fill="#FFFFFF" stroke="#B45309" stroke-width="1.6"/>
+  <rect x="200" y="360" width="365" height="42" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="1.6"/>
+  <text x="382.5" y="375" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" font-style="italic" fill="#475569">«lib: security/hardening.ts»</text>
+  <text x="382.5" y="393" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">StripeHardeningGuard</text>
+  <text x="210" y="418" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ currency : 'EUR' {strict}</text>
+  <text x="210" y="434" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ minAmount / maxAmount : bounds</text>
+  <text x="210" y="450" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ windowAlgorithm : Sliding FIFO</text>
+  <line x1="200" y1="462" x2="565" y2="462" stroke="#B45309" stroke-width="1.2"/>
+  <text x="210" y="478" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#9B1C26">+ checkSlidingWindowRateLimit()</text>
+  <text x="210" y="494" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#9B1C26">+ verifyWebhookSignature(sig)</text>
+</g>
+<g filter="url(#soft-shadow)">
+  <rect x="675" y="360" width="345" height="162" rx="4" fill="#FFFFFF" stroke="#9B1C26" stroke-width="1.6"/>
+  <rect x="675" y="360" width="345" height="42" rx="4" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.6"/>
+  <text x="847.5" y="375" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" font-style="italic" fill="#475569">«entity: public.payments»</text>
+  <text x="847.5" y="393" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Payment</text>
+  <text x="685" y="418" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ id : uuid {PK}</text>
+  <text x="685" y="434" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ order_id : uuid {FK}</text>
+  <text x="685" y="450" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ provider : 'stripe' | 'cod'</text>
+  <text x="685" y="466" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ idempotency_key : text</text>
+  <text x="685" y="482" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ status : pending|succeeded</text>
+  <line x1="675" y1="494" x2="1020" y2="494" stroke="#9B1C26" stroke-width="1.2"/>
+  <text x="685" y="510" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#9B1C26">+ reconcileWebhookEvent()</text>
+</g>
+<rect x="311.2" y="190.0" width="87.6" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
+<text x="355.0" y="200.0" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#475569">expédiée par</text>
+<text x="323" y="221" text-anchor="start" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#9B1C26">1</text>
+<text x="387" y="227" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#9B1C26">0..1</text>
+<rect x="702.5" y="186.0" width="75.0" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
+<text x="740.0" y="196.0" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#475569">assignée à</text>
+<text x="703" y="227" text-anchor="start" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#9B1C26">0..*</text>
+<text x="777" y="213" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#9B1C26">0..1</text>
+<rect x="248.8" y="311.0" width="62.4" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
+<text x="280.0" y="321.0" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#475569">sécurise</text>
+<rect x="569.9" y="418.0" width="100.2" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
+<text x="620.0" y="428.0" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#475569">crée intention</text>
+
+</svg>

@@ -1,0 +1,22 @@
+\label{ch:tests}
+
+\section{Stratégie}
+
+La qualité repose sur tests unitaires/intégration Node (76 scénarios documentés) et campagne E2E (80 scénarios). Les domaines critiques : TVA, crédit, RBAC admin, DataOps, prévision.
+
+\section{Exemples de couverture métier}
+
+\begin{itemize}
+  \item \texttt{test:tax}, \texttt{test:financial} --- décomposition TTC, double taux.
+  \item \texttt{test:dataops} --- score qualité 4D.
+  \item Tests RBAC --- échantillon routes admin/BI.
+  \item E2E i18n RTL --- cohérence interface arabe.
+\end{itemize}
+
+\section{Limites}
+
+Couverture non exhaustive sur 167 routes ; microservices testés en mode fault isolé (\textbf{[D]}). Le mémoire cite les campagnes sans prétendre à 100\,\% de branches.
+
+\section{Conclusion}
+
+Les tests renforcent la crédibilité des chapitres finance et BI : chaque formule du chapitre~\ref{ch:bi} doit pouvoir renvoyer à un test \textbf{[D]} quand il existe.

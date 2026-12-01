@@ -1,0 +1,324 @@
+% Sections 5.11 à 5.23 — Stocks, BI/IA, architecture, sécurité, DevOps, déploiement
+% Fusion technique intégrale issue de chapitre_realisation.tex — métriques de tests : chapitre~6.
+
+\section{Réalisation du système intelligent de gestion des stocks et des approvisionnements}
+\label{sec:511-stocks}
+
+\subsection{Référentiel matière et mouvements}
+
+Le référentiel \texttt{ingredients}, les fiches recettes, la table \texttt{stock\_movements}, les seuils \texttt{min\_stock\_level} et les fournisseurs (\texttt{suppliers}, \texttt{purchase\_orders}) sont exposés sur \texttt{/admin/inventory} et \texttt{/admin/purchases}. Chaque mouvement trace entrées (réceptions OCR ou manuelles), sorties (consommation liée aux commandes lorsque les déclencheurs SQL sont actifs) et ajustements inventaire ; l'historique complet alimente à la fois les alertes opérationnelles et l'agent prédictif stock.
+
+\paragraph{Croisement temps réel et agent \texttt{/api/ai/stock}.} Au-delà d'un inventaire déclaratif classique, le système croise en continu les niveaux d'ingrédients, les seuils critiques, l'historique des mouvements et les signaux de l'agent stock afin de suggérer des bons de commande fournisseurs \textbf{avant rupture}, sous contrôle humain sur \texttt{/admin/purchases}. Aucune commande fournisseur n'est déclenchée de manière totalement autonome dans le périmètre académique documenté.
+
+\subsection{Lien avec les prévisions de ventes}
+
+Le moteur de prévision des ventes (§\ref{sec:515-ml}) existe et fournit des horizons 7/14/30~jours ; le couplage automatique \emph{prévision}$\rightarrow$\emph{besoins en ingrédients} n'est pas une chaîne fermée dans le dépôt \emph{Jannat Bloudan End-to-End} : les alertes reposent principalement sur seuils, historique de consommation issu des commandes et recommandations textuelles de l'agent. Cette frontière est assumée explicitement pour éviter une sur-promesse d'automatisation d'achats.
+
+\diagrammeUnifie{diag-06-class-admin-ops.png}{Modèle stocks, fournisseurs et achats (extrait figure~\ref{fig:class-admin-ops}).}{fig:ch5-class-stocks}
+
+\captureOuPlaceholder{cap-13-admin-ocr-stocks.png}{Interface de suivi intelligent des niveaux de stocks (\texttt{/admin/inventory}) avec alertes de seuil critique.}{Se connecter en ADMIN, ouvrir /admin/inventory montrant les alertes de seuil critique.}{fig:cap-stocks}
+
+\captureOuPlaceholder{ch5_stock_agent.png}{Interface ou réponse agent Stock : recommandations d'achat contextualisées.}{Route \texttt{/admin/ai/stock} ou réponse coordinator — rôle \texttt{ADMIN}.}{fig:ch5-stock-agent}
+
+\section{Réalisation de la numérisation intelligente des factures fournisseurs}
+\label{sec:512-ocr}
+
+\subsection{Pipeline OCR et appariement}
+
+Sur \texttt{/admin/supplier-invoices}, le téléversement d'une facture (photo ou PDF) déclenche une extraction JSON structurée (\texttt{lib/supplier-invoices/extract.ts} : fournisseur, numéro, lignes, quantités, prix unitaires, TVA et score \texttt{extraction\_confidence}), suivie d'un appariement flou automatique avec le référentiel d'ingrédients (\texttt{match.ts}). Les modèles d'IA utilisés pour l'OCR et l'extraction respectent les garde-fous AgentOps lorsque le contexte transite par les routes \texttt{/api/ai/*} (\S\ref{sec:519-agentops}).
+
+\subsection{Validation humaine obligatoire}
+
+Par prudence comptable, aucune écriture de stock n'est validée à l'aveugle : le document passe obligatoirement par l'état \texttt{pending\_review} pour validation humaine avant incrémentation des stocks et recalcul des coûts matières. Ce choix protège contre les hallucinations d'extraction sur des factures floues ou multilingues.
+
+\diagrammeUnifie{diag-06-act-admin-ops.png}{Diagramme d'activité de la numérisation OCR des factures fournisseurs et de la mise à jour intelligente des stocks.}{fig:act-ocr}
+
+\captureOuPlaceholder{cap-13-admin-ocr-stocks.png}{Interface de numérisation OCR des factures fournisseurs (\texttt{/admin/supplier-invoices}) avec score de confiance et lignes appariées.}{Se connecter en ADMIN, ouvrir /admin/supplier-invoices avec une facture extraite (score de confiance + lignes appariées).}{fig:cap-ocr}
+
+\section{Réalisation de la plateforme décisionnelle BI Studio}
+\label{sec:513-bi}
+
+\subsection{Positionnement dans la spécialité BI}
+
+Ce septième pilier constitue le c\oe{}ur de notre spécialité \textbf{Business Intelligence}. Dans \emph{Jannat Bloudan End-to-End}, il fédère une brique \textbf{BI Studio décisionnel interactif} construite directement sur les données de l'ERP, sans dépendre d'un outil décisionnel externe payant ni d'un entrepôt physique préagrégé.
+
+\subsection{Moteur analytique et interface \texttt{/admin/bi}}
+
+Le moteur \texttt{lib/bi/bi-engine.ts} agrège huit tables opérationnelles pour exposer des indicateurs actionnables ; l'interface \texttt{/admin/bi} s'appuie sur \texttt{GET /api/admin/bi}, expose des filtres temporels (\texttt{today}/\texttt{7d}/\texttt{30d}/\texttt{90d}), six préréglages (\texttt{BI\_PRESETS}), des recommandations managériales (\texttt{generateBiDecisions}) et un export CSV. Le calcul est \textbf{à la demande} sur la base opérationnelle ; un repli \texttt{demo-fallback} étiqueté est utilisé si la base est injoignable lors d'une démonstration hors ligne.
+
+\paragraph{KPI, dimensions et visualisations.} Le tableau~\ref{tab:ch5-bi-inventory} condense l'inventaire vérifié dans le code source (\texttt{BI\_METRICS}, dimensions et types de graphiques). Une heuristique de recommandation (\texttt{recommendChartType}) adapte automatiquement le graphique optimal à la paire (dimension, métrique).
+
+\begin{table}[H]
+  \centering
+  \caption{Inventaire vérifié BI Studio (\texttt{lib/bi/bi-engine.ts}, \texttt{lib/bi/chart-recommendation.ts}).}
+  \label{tab:ch5-bi-inventory}
+  \small
+  \begin{tabular}{p{0.22\textwidth}p{0.72\textwidth}}
+    \toprule
+    \textbf{5 KPI} & \texttt{revenue}, \texttt{orders}, \texttt{avgBasket}, \texttt{quantity}, \texttt{estimatedMargin} (\texttt{BI\_METRICS}). \\
+    \textbf{8 dimensions} & \texttt{day}, \texttt{hour}, \texttt{weekday}, \texttt{category}, \texttt{product}, \texttt{channel}, \texttt{station}, \texttt{paymentMethod}. \\
+    \textbf{10 graphiques} & \texttt{area}, \texttt{line}, \texttt{bar}, \texttt{horizontalBar}, \texttt{donut}, \texttt{composed}, \texttt{scatter}, \texttt{radar}, \texttt{heatmap}, \texttt{table}. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Menu Engineering, heatmap et narration NLG}
+
+L'interface intègre une \textbf{matrice BCG de \textit{Menu Engineering}} (\texttt{classifyMenuEngineering}) classant chaque plat selon sa popularité et sa contribution à la marge (\textit{Stars}, \textit{Plowhorses}, \textit{Puzzles}, \textit{Dogs}), une \textbf{carte thermique 7$\times$6} (jours $\times$ tranches horaires), des recommandations managériales priorisées et un bloc de \textbf{narration automatique (NLG)} déterministe (\texttt{buildExecutiveNarrative}). Les performances de calcul et la couverture de tests unitaires du moteur BI sont reportées au chapitre~6.
+
+\diagrammeUnifie{diag-07-uc-admin-bi-ia.png}{Diagramme de cas d'utilisation dédié au pilotage décisionnel BI, DataOps, MLOps et IA gouvernée.}{fig:uc-admin-bi}
+
+\diagrammeUnifie{diag-07-class-admin-bi-ia.png}{Diagramme de classes des moteurs BI Studio, DataOps, MLOps v2.1 et AgentOps v2.2.}{fig:class-admin-bi}
+
+\diagrammeUnifie{diag-07-act-admin-bi-ia.png}{Diagramme d'activité de la chaîne décisionnelle complète : DataOps anti-dérive, MLOps anti-fuite, BI Studio et garde-fous AgentOps.}{fig:act-admin-bi}
+
+\captureOuPlaceholder{cap-14-bi-studio-bcg.png}{BI Studio (\texttt{/admin/bi}) : sélecteur dynamique KPI $\times$ Dimension, matrice BCG \textit{Menu Engineering}, carte thermique 7$\times$6 et synthèse narrative NLG.}{Se connecter en ADMIN, ouvrir /admin/bi et capturer la vue principale montrant les cartes KPI, un graphique Recharts, la matrice BCG et la synthèse NLG.}{fig:cap-bi}
+
+\section{Réalisation de la gouvernance des données et du DataOps}
+\label{sec:514-dataops}
+
+\subsection{Lignage et prévention \textit{Garbage In, Garbage Out}}
+
+\textbf{Gouvernance DataOps et Ops Hub (\texttt{/admin/ops-hub})} : pour éviter le biais \textit{Garbage In, Garbage Out}, \texttt{lib/dataops/lineage.ts} cartographie un \textbf{lignage complet de 14 n\oe{}uds et 13 flux} annotés en sensibilité PII et SLA. Cette cartographie est consultable depuis la console Ops Hub et sert de référence lors de l'ajout de nouvelles tables ou flux ETL légers.
+
+\subsection{Pipeline de qualité et réconciliation financière}
+
+Le pipeline en lecture seule exécute la déduplication par identifiant, la vérification d'intégrité référentielle des clés étrangères et une \textbf{réconciliation financière commandes/paiements} à $\pm 0{,}02\,\text{EUR}$ assortie d'un garde-fou contre la dérive cumulée (empêchant que de nombreux petits écarts ne se masquent mutuellement). Un \textbf{score de qualité 4D} (\textit{Complétude} 28~\%, \textit{Validité} 24~\%, \textit{Cohérence} 28~\%, \textit{Fraîcheur} 20~\%, noté de \texttt{A} à \texttt{D}) synthétise l'état global :
+\begin{equation}
+  Q = 0{,}28\,C_{\text{complétude}} + 0{,}24\,V_{\text{validité}} + 0{,}28\,Co_{\text{cohérence}} + 0{,}20\,F_{\text{fraîcheur}}.
+\end{equation}
+Un \textbf{Feature Store calculé à la demande en mémoire} (\texttt{buildAiFeatureStore}) alimente ensuite les modèles prédictifs sans persister un entrepôt de features séparé.
+
+\captureOuPlaceholder{cap-15-ops-hub-dataops.png}{Console Ops Hub (\texttt{/admin/ops-hub}) : score de qualité DataOps 4D, lignage 14 n\oe{}uds, santé des services et matrice de préparation fiscale allemande.}{Se connecter en ADMIN, ouvrir /admin/ops-hub en affichant le score qualité 4D (A..D), le graphe/résumé de lignage et la matrice fiscale DE (tseSignature: null).}{fig:cap-ops-hub}
+
+\section{Réalisation du modèle prédictif de Machine Learning}
+\label{sec:515-ml}
+
+\subsection{Problème, variable cible et démarche CRISP-DM}
+
+\textbf{Pipeline prédictif MLOps v2.1 (\texttt{/admin/ai/forecast})} : conçu selon la démarche \textbf{CRISP-DM} (compréhension métier, préparation temporelle journalière, modélisation, évaluation anti-fuite et déploiement traçable), le module \texttt{lib/ml/sales-forecast-model.ts} implémente une \textbf{régression OLS Ridge saisonnière} ($\lambda = 2{,}0$) couplée à un lissage bayésien par jour de semaine ($p = 0{,}5$). La variable cible est le chiffre d'affaires journalier agrégé à partir des commandes payées ; les volumes dérivés peuvent être déduits par post-traitement à des fins d'affichage.
+
+Pour chaque jour $t$, le modèle s'écrit :
+\begin{equation}
+  \hat{y}_t = \beta_0 + \beta_1 t + \sum_{d=1}^{6} \beta_{d+1}\,\mathbb{1}_{\text{weekday}(t)=d} + \epsilon_t,\quad
+  \min_{\beta}\ \sum_t (y_t - x_t^\top \beta)^2 + \lambda \|\beta\|_2^2.
+\end{equation}
+La référence compétitive intégrée est \textbf{Naive J-7} (valeur du même jour la semaine précédente).
+
+\subsection{Protocole anti-fuite temporelle}
+
+Pour éliminer toute fuite de données temporelles, le protocole applique un \textbf{découpage chronologique 3-way (58~j entraînement / 14~j validation / 18~j test isolé)} complété par une \textbf{validation croisée à origine glissante (\textit{Rolling-Origin CV}, 4 plis $\times$ 7~j)}. Le sélectionneur compare automatiquement le candidat Ridge à la référence saisonnière \texttt{Naive J-7} sur la fenêtre de validation uniquement et déclenche un \textit{rollback} vers le modèle naïf si celui-ci performe mieux. Les jeux \texttt{synthetic\_benchmark\_90d} utilisés pour la validation reproductible hors connexion base de production sont explicitement étiquetés : les métriques chiffrées (MAE, WAPE, amélioration relative) sont consolidées au \textbf{chapitre~6}, afin de séparer réalisation du code et évaluation objective.
+
+\captureOuPlaceholder{cap-16-mlops-forecast.png}{Tableau de bord prédictif MLOps v2.1 (\texttt{/admin/ai/forecast}) : courbe prévisionnelle avec IC 90~\%, horizons 7/14/30~j, tableau Rolling CV et badge \texttt{dataOrigin}.}{Se connecter en ADMIN, ouvrir /admin/ai/forecast montrant le graphique de prévision, le badge d'origine des données et le bouton d'export MLflow.}{fig:cap-mlops}
+
+\section{Réalisation du cycle MLOps et de la supervision des modèles}
+\label{sec:516-mlops}
+
+\subsection{Distinct du cœur algorithmique}
+
+Le cycle MLOps \emph{Jannat Bloudan End-to-End} prolonge le modèle Ridge (§\ref{sec:515-ml}) par la gouvernance opérationnelle : versionnement dans \texttt{data/ml-artifacts/sales-forecast-latest.json}, métriques de validation persistées, règles de promotion et de \textit{rollback} vers Naive J-7, surveillance de dérive des résidus et export JSON compatible \textbf{format} MLflow (\texttt{mlflow-run-export-v1}) --- \textbf{sans} instance MLflow déployée comme service autonome.
+
+\subsection{Étapes du cycle documenté}
+
+\begin{enumerate}
+  \item \textbf{Entraînement et gel des hyperparamètres} ($\lambda$, $p$) documentés dans le code ;
+  \item \textbf{Sélection du champion} sur le jeu de validation strictement antérieur au test ;
+  \item \textbf{Promotion} de l'artefact JSON et exposition sur \texttt{/admin/ai/forecast} ;
+  \item \textbf{Surveillance} périodique (dérive, stabilité saisonnière) via scripts \texttt{lib/mlops/} ;
+  \item \textbf{Rollback automatique} vers Naive J-7 si le champion ne bat plus la baseline sur une fenêtre glissante configurée.
+\end{enumerate}
+
+Le module génère des intervalles de confiance à 90~\% et une traçabilité d'origine des données (\texttt{dataOrigin}) affichée à l'administrateur.
+
+\section{Réalisation des assistants intelligents et du système RAG}
+\label{sec:517-rag}
+
+\subsection{Chatbot client multilingue}
+
+Le chatbot client (\texttt{/api/chatbot}) adresse les visiteurs et clients authentifiés en multilingue. Il s'appuie sur la recherche sémantique dans \texttt{client\_memory\_embeddings} (\texttt{pgvector}, 1\,536~dimensions), conserve un historique conversationnel court et bascule sur un \textbf{repli déterministe} lorsque la clé OpenAI est absente --- garantissant une démonstration stable en soutenance sans dépendance réseau vers les LLM.
+
+\subsection{Copilot administrateur}
+
+\texttt{/admin/copilot} expose un assistant décisionnel réservé aux administrateurs : le contexte ERP est filtré après \texttt{requireAdmin()}, les outils invocables sont strictement en lecture seule (\S\ref{sec:519-agentops}) et les sources documentaires sont distinctes du chatbot client (pas d'identité mécanique RAG commune, afin d'éviter la fuite d'informations internes vers le canal public).
+
+\section{Réalisation du système multi-agents et de l'orchestration intelligente}
+\label{sec:518-agents}
+
+\subsection{Orchestrateur et maturité \texttt{live} / \texttt{poc}}
+
+\textbf{Système Multi-Agents (14 agents) et gouvernance AgentOps v2.2 (\texttt{/admin/ai/coordinator}, \texttt{/admin/copilot})} : l'orchestrateur \texttt{/api/ai/coordinator} supervise 14 agents spécialisés en affichant explicitement leur maturité technique réelle : \textbf{8 agents \texttt{live}} connectés aux données et signaux réels (\texttt{coordinator}, \texttt{chatbot}, \texttt{stock}, \texttt{analytics}, \texttt{anomaly}, \texttt{reservation}, \texttt{recommendation}, \texttt{memory}) et \textbf{6 agents étiquetés \texttt{poc}} (\texttt{kitchen}, \texttt{pricing}, \texttt{sentiment}, \texttt{menuEng}, \texttt{vision}, ainsi que \texttt{forecast} dont le moteur sous-jacent est pourtant déjà promu en v2.1).
+
+Le tableau~\ref{tab:ch5-agents} condense responsabilités et niveau de maturité (vérification \texttt{app/api/ai/coordinator/route.ts}).
+
+\begin{table}[H]
+  \centering
+  \caption{Inventaire des agents (maturité \texttt{live} / \texttt{poc}).}
+  \label{tab:ch5-agents}
+  \scriptsize
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabularx}{\textwidth}{l X l l}
+    \toprule
+    \textbf{Agent} & \textbf{Responsabilité} & \textbf{Données} & \textbf{Niveau} \\
+    \midrule
+    coordinator & Routage et consolidation des réponses & Métadonnées agents & live \\
+    chatbot & Assistance client multilingue & Menu, FAQ, embeddings & live \\
+    stock & Alertes et achats suggérés & ingredients, mouvements & live \\
+    analytics & Signaux BI résumés & Tables ERP & live \\
+    anomaly & Écarts commandes/paiements & Ops / finance & live \\
+    reservation & Capacité et files d'attente & events, reservations & live \\
+    recommendation & Suggestions menu/client & Historique commandes & live \\
+    memory & Mémoire sémantique client & embeddings & live \\
+    kitchen, pricing, sentiment, menuEng, vision, forecast & Expérimentations ciblées & Variables selon agent & poc \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\captureOuPlaceholder{cap-17-agents-agentops.png}{Supervision des 14 agents IA (\texttt{/admin/ai/coordinator}) et démonstration du Copilote Exécutif sous garde-fous AgentOps v2.2 (\texttt{/admin/copilot}).}{Se connecter en ADMIN, ouvrir /admin/ai/coordinator (statuts live/poc visibles) ou /admin/copilot avec une question décisionnelle.}{fig:cap-agents}
+
+\section{Réalisation de la gouvernance AgentOps et de la sécurité de l'IA}
+\label{sec:519-agentops}
+
+\subsection{Socle AgentOps v2.2}
+
+Le socle \textbf{AgentOps v2.2} (\texttt{lib/ai/agentops.ts}) applique les exigences de l'OWASP LLM Top~10 dans \emph{Jannat Bloudan End-to-End} : versionnement des prompts signé par empreinte SHA-256 (\texttt{PROMPT\_REGISTRY}), registre de \textbf{8 outils strictement \texttt{read\_only}} en politique \textit{deny-by-default}, neutralisation des injections indirectes dissimulées dans les avis clients (\texttt{sanitizeUntrustedContextData}), masquage des secrets en sortie (\texttt{validateAgentOutput}) et traçabilité complète dans \texttt{public.agent\_executions}.
+
+\paragraph{Entrées et sorties gardées.} Les fonctions \texttt{guardAgentInput} et \texttt{validateAgentOutput} encadrent chaque appel outil ; les tentatives d'injection directe et d'exfiltration sont bloquées par conception (résultats quantitatifs des campagnes de test au chapitre~6).
+
+\captureOuPlaceholder{ch5_agentops_console.png}{Historique d'exécution agent (succès / requête bloquée) avec latence et empreinte de prompt.}{Route \texttt{/admin/copilot} ou consultation logs agent — détail statut visible.}{fig:ch5-agentops}
+
+\section{Réalisation de l'architecture microservices hybride}
+\label{sec:520-microservices}
+
+\subsection{Monolithe production et couche Fastify complémentaire}
+
+En parallèle du monolithe modulaire Next.js exploité en production sur Vercel, nous avons conçu et validé une \textbf{couche microservices hybride} isolant quatre domaines transactionnels à forte criticité dans des services \textbf{Fastify + TypeScript strict} indépendants, placés derrière une passerelle dédiée et interconnectés par un courtier de messages \textbf{RabbitMQ 3.13}.
+
+\diagrammeUnifie{diag-08-microservices.png}{Architecture microservices hybride : API Gateway (:8080), 4 services Fastify (:3001--:3004), PostgreSQL et RabbitMQ avec DLQ.}{fig:arch-microservices}
+
+Le tableau~\ref{tab:microservices} synthétise les responsabilités réelles, les ports d'écoute vérifiés dans \texttt{docker-compose.yml} et les mécanismes de sécurité embarqués dans chacun des cinq services (totalisant 28 endpoints HTTP documentés).
+
+\begin{table}[H]
+  \centering
+  \caption{Inventaire vérifié du cluster microservices Fastify et du broker RabbitMQ.}
+  \label{tab:microservices}
+  \renewcommand{\arraystretch}{1.22}
+  \small
+  \begin{tabularx}{\textwidth}{l l X l}
+    \toprule
+    \textbf{Service} & \textbf{Port} & \textbf{Responsabilités et garde-fous vérifiés} & \textbf{Sonde santé} \\
+    \midrule
+    \texttt{api-gateway} & \texttt{:8080} & Reverse proxy Fastify, gestion des timeouts, injection \texttt{x-internal-token}, isolation panne \texttt{503} & \texttt{/health} (15~s) \\
+    \texttt{auth-service} & \texttt{:3001} & Validation JWT \texttt{verifyBearer}, protection anti-IDOR sur les profils & \texttt{/health} (15~s) \\
+    \texttt{menu-service} & \texttt{:3002} & Exposition et mise à jour du catalogue avec \textit{allowlist} SQL stricte & \texttt{/health} (15~s) \\
+    \texttt{order-service} & \texttt{:3003} & Création de commandes et publication AMQP persistante sur \texttt{jannat.orders} & \texttt{/health} (15~s) \\
+    \texttt{reservation-service} & \texttt{:3004} & Gestion des réservations de tables et contrôle de disponibilité & \texttt{/health} (15~s) \\
+    \texttt{rabbitmq} & \texttt{:5672 / :15672} & Broker AMQP 3.13 (réseau \texttt{jannat\_net}), exchange \texttt{jannat.orders} et DLQ \texttt{order.events.dlq} & \texttt{ping} (10~s) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Résilience et files mortes}
+
+La résilience de cette topologie a été vérifiée par un test d'injection de panne documenté au chapitre~6 (\texttt{npm run test:microservices:fault}) : l'arrêt brutal du processus \texttt{reservation-service:3004} provoque le renvoi propre d'une erreur \texttt{503 UPSTREAM\_UNAVAILABLE} par \texttt{api-gateway:8080}, tandis que \texttt{auth-service:3001} continue de répondre \texttt{200 OK} sans dégradation en cascade. Côté messagerie asynchrone, tout message non traitable par un consommateur est redirigé vers la file de lettres mortes \texttt{order.events.dlq} afin d'éviter toute perte silencieuse de commande.
+
+\section{Réalisation de la sécurité applicative et du contrôle d'accès}
+\label{sec:521-securite}
+
+\subsection{Assurance qualité et durcissement (aperçu réalisation)}
+
+La fiabilité du système a été conçue selon une \textbf{pyramide de tests multi-niveaux} exécutée sur l'état gelé du dépôt \emph{Jannat Bloudan End-to-End}, sans jamais altérer la base de production pendant les campagnes automatisées. La commande \texttt{npm run test:all} enchaîne 13~suites métier (TVA, caisse fractionnée, tickets KDS bilingues, RBAC, internationalisation RTL, moteurs BI/DataOps/MLOps/AgentOps, garde-fous DevSecOps). Les bilans chiffrés (nombre de tests validés, couverture V8 des moteurs critiques, campagne Playwright multi-navigateurs, charge locale, isolation de panne microservices) sont \textbf{exclusivement} consolidés au chapitre~6. La présente section décrit les mécanismes de sécurité et de gouvernance \textbf{implémentés} durant la réalisation.
+
+\paragraph{Familles de routes sensibles.} Les préfixes \texttt{/api/admin/*}, \texttt{/api/caisse/*} et \texttt{/api/payments/*} concentrent les contrôles les plus stricts : vérification de rôle côté serveur avant tout accès aux données financières ou personnelles, journalisation SHA-256 des opérations caisse, et durcissement Stripe sur la livraison (\S\ref{sec:58-livraison}).
+
+\subsection{Durcissement issu de l'audit de sécurité (DevSecOps)}
+
+Un audit de sécurité interne mené avant la clôture du dépôt a permis d'identifier puis de corriger plusieurs surfaces d'exposition critiques :
+
+\begin{itemize}
+  \item \textbf{Correction de la chaîne d'approvisionnement (\textit{Supply Chain})} : la montée de version ciblée de \texttt{next@16.2.6} vers \texttt{next@16.4.6}, d'\texttt{axios} et de \texttt{zod} (sans recourir à \texttt{--force}) a ramené les vulnérabilités \texttt{npm audit --omit=dev} de \textbf{1 Critical et 14 High} à \textbf{0 Critical et 0 High}. Les alertes \textit{Moderate} restantes proviennent de la dépendance transitive \texttt{@google-cloud/translate} $\rightarrow$ \texttt{google-gax} et sont documentées comme risque résiduel accepté. Une nomenclature logicielle \textbf{SBOM CycloneDX 1.5} recensant \textbf{435 composants} a été générée (\texttt{docs/final-validation/sbom-cyclonedx.json}) et complétée par \texttt{.github/dependabot.yml}.
+  \item \textbf{En-têtes HTTP de défense en profondeur} : \texttt{next.config.mjs} applique \textbf{7 en-têtes de sécurité} sur toutes les routes, incluant \texttt{Strict-Transport-Security} (HSTS), \texttt{Content-Security-Policy} (CSP) et \texttt{Permissions-Policy}.
+  \item \textbf{Verrouillage RBAC et sécurité applicative} : l'ensemble des routes \texttt{/api/admin/*} et \texttt{/api/caisse/*} imposent un contrôle serveur (\texttt{requireAdmin()} ou \texttt{requireRoles()}), combiné à 60 politiques RLS sur 35 tables PostgreSQL. Les uploads d'images sont filtrés par octets magiques binaires et les métadonnées d'audit sont assainies avant hachage SHA-256.
+  \item \textbf{Transparence sur les points résiduels identifiés} : l'audit exhaustif des 167 routes API a également mis en évidence trois axes d'amélioration clairement consignés pour une phase d'industrialisation ultérieure : (a)~20 routes expérimentales \texttt{/api/ai/*} et 2 routes de lecture \texttt{GET /api/stations/*} ne portent pas encore de garde \texttt{requireRoles} explicite, (b)~la normalisation \texttt{STAFF} $\rightarrow$ \texttt{SERVER} restreint de fait à \texttt{ADMIN} les 9 routes déclarant \texttt{requireRoles(["ADMIN", "STAFF"])}, et (c)~la conformité fiscale allemande complète nécessitera le raccordement d'un module TSE certifié BSI.
+\end{itemize}
+
+\captureOuPlaceholder{cap-06-rbac-refus-403.png}{Écran de refus d'accès (\texttt{/forbidden}) illustrant le cloisonnement RBAC côté serveur.}{Capture de la page /forbidden après tentative d'accès non autorisé.}{fig:cap-403-bis}
+
+\section{Réalisation de la chaîne DevOps et DevSecOps}
+\label{sec:522-devops}
+
+\subsection{Double pipeline CI/CD versionné}
+
+La livraison du système s'appuie sur une double définition de pipeline CI/CD versionnée dans le dépôt : un \texttt{Jenkinsfile} à \textbf{8 étapes bloquantes} et un workflow \textbf{GitHub Actions} (\texttt{.github/workflows/ci-cd.yml}) structuré en \textbf{3 jobs}. Les exécutions distantes dépendent de l'environnement runner ; les preuves d'exécution locale et cloud sont archivées au chapitre~6.
+
+\diagrammeUnifie{diag-09-devops-hebergement.png}{Chaîne DevOps/DevSecOps (Jenkins 8 stages, GitHub Actions, SBOM) et topologie d'hébergement cloud multi-couches.}{fig:devops-hebergement}
+
+Le tableau~\ref{tab:cicd-gates} récapitule les portes qualité et sécurité \textbf{configurées} dans les pipelines CI/CD. Les colonnes de statut d'exécution renvoient au chapitre~6 pour les campagnes mesurées sur l'état gelé \emph{Jannat Bloudan End-to-End}.
+
+\begin{table}[H]
+  \centering
+  \caption{Portes qualité et sécurité configurées dans \texttt{Jenkinsfile} et \texttt{ci-cd.yml}.}
+  \label{tab:cicd-gates}
+  \renewcommand{\arraystretch}{1.2}
+  \small
+  \begin{tabularx}{\textwidth}{l l X l}
+    \toprule
+    \textbf{Étape CI/CD} & \textbf{Job GitHub Actions} & \textbf{Commandes exécutées} & \textbf{Objectif} \\
+    \midrule
+    1--2. Checkout \& Install & \texttt{checkout} + \texttt{npm ci} & Node~22, installation reproductible \texttt{npm ci} & Environnement déterministe \\
+    3. Analyse statique & \texttt{typecheck} & \texttt{tsc --noEmit} sur Next.js et les 5 microservices & Typage strict \\
+    4. Porte DevSecOps & \texttt{security-sbom} & \texttt{test:devsecops}, \texttt{test:security}, \texttt{security:sbom}, \texttt{npm audit --audit-level=high} & Supply chain \\
+    5. Suites métier \& BI/IA & \texttt{unit-tests} & Suites TVA, Caisse, BI, DataOps, MLOps, AgentOps & Régressions métier \\
+    6. Build production & \texttt{build} & \texttt{next build} (routes production) & Compilabilité \\
+    7. Microservices \& Fault & \texttt{microservices} & Compilation 5 services Fastify + \texttt{test:microservices:fault} & Résilience \\
+    8. Validation Docker & \texttt{docker-compose-validation} & \texttt{docker compose config} (dev \& prod) & Cohérence conteneurs \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\paragraph{Artefacts de conformité.} Le script \texttt{scripts/generate-sbom.mjs} produit le SBOM CycloneDX ; Dependabot surveille les mises à jour de dépendances. Ces artefacts accompagnent la chaîne de livraison sans constituer à eux seuls une certification de sécurité.
+
+\section{Réalisation du déploiement et de l'hébergement cloud}
+\label{sec:523-deploy}
+
+\subsection{Topologie d'hébergement et exploitation cloud}
+
+L'hébergement a été pensé pour concilier faible latence pour les terminaux du restaurant à Erfurt, coûts d'exploitation maîtrisés et portabilité conteneurisée. La figure~\ref{fig:vue-deploiement} présente la vue de déploiement UML complète reliant les terminaux physiques sur site, l'hébergement cloud actif, la grappe microservices conteneurisée et l'extension fiscale cible.
+
+\diagrammeUnifie{diag-10-vue-deploiement.png}{Diagramme de vue de déploiement UML~2.5 du système Jannat Bloudan (production active, hybride Docker/Render et extension fiscale cible).}{fig:vue-deploiement}
+
+\begin{itemize}
+  \item \textbf{Hébergement Web et BFF sur Vercel Cloud (Production active)} : l'application Next.js est déployée en continu depuis la branche \texttt{main} sur \texttt{https://jannat-bloudan.vercel.app}. Le réseau \textit{Edge} assure la terminaison TLS~1.3, l'application du middleware RBAC et la distribution rapide des actifs statiques, tandis que les 167 routes API s'exécutent en fonctions \textit{Serverless} élastiques. Les endpoints de catalogue forcent l'en-tête \texttt{no-store} afin de garantir la fraîcheur immédiate des prix.
+  \item \textbf{Hébergement Données, Authentification et Stockage sur Supabase Cloud} : la base PostgreSQL (114 tables, \texttt{pgvector}, 60 politiques RLS), le service d'authentification SSR et les compartiments de stockage des images produits et factures fournisseurs sont managés sur Supabase Cloud (hôte pooler configuré sur \texttt{eu-west-1}, région effective à confirmer dans le tableau de bord avant mise en conformité RGPD définitive).
+  \item \textbf{Hébergement conteneurisé hybride (Docker Compose et Render)} : le fichier \texttt{next.config.mjs} active automatiquement le mode \texttt{output: "standalone"} lorsque la variable \texttt{DOCKER\_BUILD=1} est positionnée, permettant de packager l'application en conteneur léger sans casser la compatibilité Turbopack sur Vercel. Les fichiers \texttt{docker-compose.yml} et \texttt{render.yaml} orchestrent le déploiement des 5 microservices Fastify et de RabbitMQ dans un réseau isolé \texttt{jannat\_net} avec sondes de santé automatiques et redémarrage \texttt{unless-stopped} (configurations prêtes et services Fastify testés localement, non déployés en production à ce stade).
+  \item \textbf{Services SaaS externes et cible fiscale} : les paiements en ligne transitent par \textbf{Stripe API}, l'OCR et l'assistance générative par \textbf{OpenAI} (avec repli déterministe en cas d'indisponibilité), la traduction par \textbf{Google Cloud Translation} et \textbf{DeepL}, tandis que la bibliothèque frontend \textbf{Leaflet 1.9.4} consomme les tuiles externes d'\textbf{OpenStreetMap}. Le raccordement d'un module certifié \textbf{TSE BSI} est documenté comme perspective d'évolution de l'architecture d'hébergement.
+\end{itemize}
+
+\captureOuPlaceholder{cap-18-preuves-terminal-qa-devsecops.png}{Preuves d'exécution en ligne de commande (aperçu : suite \texttt{npm run test:all}, \texttt{npm audit}, test d'isolation microservices).}{Capturer un terminal propre affichant la sortie réussie des commandes de validation — détail chapitre~6.}{fig:cap-terminal-qa}
+
+\captureOuPlaceholder{ch5_vercel_dashboard.png}{Tableau de bord Vercel du déploiement actif \emph{Jannat Bloudan End-to-End}.}{Capture manuelle dashboard projet — masquer secrets et variables d'environnement.}{fig:ch5-vercel}
+
+\subsection{Lecture transversale : modules \texttt{lib/} décisionnels}
+
+Le tableau~\ref{tab:ch5-lib-decision} synthétise les briques logicielles hors interface qui matérialisent la spécialité BI et l'IA gouvernée au sein du monolithe. Chaque module possède des tests unitaires dédiés ; leurs résultats quantitatifs figurent au chapitre~6.
+
+\begin{table}[H]
+  \centering
+  \caption{Modules décisionnels et IA — chemins sources vérifiés.}
+  \label{tab:ch5-lib-decision}
+  \small
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabularx}{\textwidth}{l X l}
+    \toprule
+    \textbf{Module} & \textbf{Responsabilité} & \textbf{Section} \\
+    \midrule
+    \texttt{lib/bi/bi-engine.ts} & Agrégations KPI, Menu Engineering, NLG & \S\ref{sec:513-bi} \\
+    \texttt{lib/dataops/lineage.ts} & Lignage 14 nœuds / 13 flux, score 4D & \S\ref{sec:514-dataops} \\
+    \texttt{lib/ml/sales-forecast-model.ts} & Ridge saisonnier, rolling CV & \S\ref{sec:515-ml} \\
+    \texttt{lib/mlops/*} & Promotion, rollback, export MLflow JSON & \S\ref{sec:516-mlops} \\
+    \texttt{lib/ai/agentops.ts} & Garde-fous OWASP LLM, outils lecture seule & \S\ref{sec:519-agentops} \\
+    \texttt{app/api/ai/coordinator/route.ts} & Orchestration 14 agents live/poc & \S\ref{sec:518-agents} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\paragraph{Boucle opérationnelle complète.} En synthèse, une commande initiée sur le portail public ou via QR traverse successivement la validation serveur (\S\ref{sec:53-omni}), les files KDS (\S\ref{sec:55-kds}), la facturation caisse (\S\ref{sec:56-caisse}), les écritures financières (\S\ref{sec:57-finance}), puis alimente en temps différé les agrégats BI (\S\ref{sec:513-bi}) et les contrôles DataOps (\S\ref{sec:514-dataops}). Cette continuité, unique dans \emph{Jannat Bloudan End-to-End}, évite les ruptures de chaîne observées lorsque POS, site web et reporting décisionnel proviennent de fournisseurs distincts.

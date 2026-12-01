@@ -1,0 +1,2283 @@
+[
+  {
+    "file": "lib/account/concierge-insights.ts",
+    "lines": 379,
+    "exports": [
+      "fn:buildConciergeInsights",
+      "fn:filterOrdersByEmail",
+      "fn:filterReservationsByEmail",
+      "type:ConciergeInsight",
+      "type:ConciergeOrderRow",
+      "type:ConciergeContextInput"
+    ]
+  },
+  {
+    "file": "lib/account/dashboard-nav.ts",
+    "lines": 18,
+    "exports": [
+      "type:AccountDashboardNavigateId"
+    ]
+  },
+  {
+    "file": "lib/admin/image-upload-scope.ts",
+    "lines": 5,
+    "exports": [
+      "const:ADMIN_IMAGE_SCOPES",
+      "type:AdminImageScope"
+    ]
+  },
+  {
+    "file": "lib/admin/jannat-tables-data.ts",
+    "lines": 181,
+    "exports": [
+      "fn:buildJannatTables",
+      "fn:menuQrUrl",
+      "const:JANNAT_ZONE_LABELS",
+      "const:JANNAT_SITE_URL",
+      "const:JANNAT_TABLES",
+      "const:JANNAT_TABLE_COUNT",
+      "type:JannatZone",
+      "type:JannatTableDef"
+    ]
+  },
+  {
+    "file": "lib/admin/restaurant-tables.ts",
+    "lines": 122,
+    "exports": [
+      "fn:isJannatZone",
+      "fn:publicTableUrl",
+      "fn:publicTableMenuUrl",
+      "fn:qrImageUrlForTable",
+      "fn:resolveClientPreviewUrl",
+      "const:JANNAT_TABLE_ZONES",
+      "const:LEGACY_BUSINESS_ZONES",
+      "const:TABLE_BUSINESS_ZONES",
+      "const:TABLE_PLAN_ZONES",
+      "const:TABLE_CAPACITIES",
+      "const:TABLE_ADMIN_STATUSES",
+      "const:ZONE_LABELS_FR",
+      "const:PLAN_ZONE_LABELS_FR",
+      "const:STATUS_LABELS_FR",
+      "type:JannatTableZone",
+      "type:TableBusinessZone",
+      "type:TablePlanZone",
+      "type:TableAdminStatus"
+    ]
+  },
+  {
+    "file": "lib/agent-context/context.ts",
+    "lines": 65,
+    "exports": [
+      "fn:getRestaurantOperationalContext",
+      "type:RushLevel",
+      "type:RestaurantOperationalContext"
+    ]
+  },
+  {
+    "file": "lib/agent-memory/pinecone.ts",
+    "lines": 14,
+    "exports": [
+      "fn:isVectorDbConfigured",
+      "fn:vectorBackendLabel"
+    ]
+  },
+  {
+    "file": "lib/agent-memory/store.ts",
+    "lines": 140,
+    "exports": [
+      "fn:retrieveRelevantChunks",
+      "fn:formatRagBlock",
+      "fn:getClientMemory",
+      "fn:ingestUserMessage",
+      "fn:recordOrderSummary"
+    ]
+  },
+  {
+    "file": "lib/agent-memory/tag-extract.ts",
+    "lines": 33,
+    "exports": [
+      "fn:extractTagsFromText",
+      "fn:mergeTasteVector"
+    ]
+  },
+  {
+    "file": "lib/agent-memory/types.ts",
+    "lines": 19,
+    "exports": [
+      "type:MemoryChunk",
+      "type:ClientAgentMemory"
+    ]
+  },
+  {
+    "file": "lib/ai/agentops.ts",
+    "lines": 387,
+    "exports": [
+      "fn:authorizeAgentTool",
+      "fn:guardAgentInput",
+      "fn:sanitizeUntrustedContextData",
+      "fn:validateAgentOutput",
+      "const:PROMPT_REGISTRY",
+      "const:AGENT_TOOL_REGISTRY",
+      "type:AgentRoleScope",
+      "type:CanonicalUserRole",
+      "type:PromptVersionEntry",
+      "type:AgentToolDefinition",
+      "type:InputGuardResult",
+      "type:OutputValidationResult"
+    ]
+  },
+  {
+    "file": "lib/ai/observability.ts",
+    "lines": 168,
+    "exports": [
+      "fn:logAgentExecution",
+      "fn:logAgentFeedback",
+      "fn:withAgentTracking",
+      "fn:genTraceId",
+      "fn:estimateOpenAICost",
+      "type:AgentExecutionLog",
+      "type:AgentFeedback"
+    ]
+  },
+  {
+    "file": "lib/audit/audit-display.ts",
+    "lines": 322,
+    "exports": [
+      "fn:sanitizeAuditSnapshot",
+      "fn:computeAuditDiff",
+      "fn:deriveElementLabel",
+      "fn:computeAuditSummary",
+      "fn:toAuditListRow",
+      "fn:sanitizeDetailPayload",
+      "type:AuditDiffRow",
+      "type:AuditListRow"
+    ]
+  },
+  {
+    "file": "lib/audit/log.ts",
+    "lines": 3,
+    "exports": []
+  },
+  {
+    "file": "lib/auth/admin-api.ts",
+    "lines": 106,
+    "exports": [
+      "fn:createServiceRoleClient",
+      "fn:getCurrentSessionUser",
+      "fn:requireAdmin",
+      "fn:requireRoles"
+    ]
+  },
+  {
+    "file": "lib/auth/roles.ts",
+    "lines": 110,
+    "exports": [
+      "fn:normalizeRole",
+      "fn:dashboardPathForRole",
+      "fn:isStaffRole",
+      "fn:isClientRole",
+      "const:ROLES",
+      "const:INTERNAL_ROLES",
+      "const:ASSIGNABLE_ROLES",
+      "type:AppRole"
+    ]
+  },
+  {
+    "file": "lib/auth/staff-nav.ts",
+    "lines": 43,
+    "exports": [
+      "fn:getStaffPortalBackNav"
+    ]
+  },
+  {
+    "file": "lib/bi/bi-engine.ts",
+    "lines": 916,
+    "exports": [
+      "fn:recommendChartType",
+      "fn:round2",
+      "fn:pctDelta",
+      "fn:classifyMenuEngineering",
+      "fn:generateBiDecisions",
+      "fn:buildExecutiveNarrative",
+      "fn:buildDemoBiPayload",
+      "const:BI_METRICS",
+      "const:BI_DIMENSIONS",
+      "const:BI_CHARTS",
+      "const:BI_PRESETS",
+      "type:BiPeriod",
+      "type:BiMetricId",
+      "type:BiDimensionId",
+      "type:BiChartType",
+      "type:BiMetricMeta",
+      "type:BiDimensionMeta",
+      "type:BiChartMeta",
+      "type:BiPreset",
+      "type:ChartRecommendation",
+      "type:BiRow",
+      "type:BiHeatmapCell",
+      "type:ErpCollectionSource",
+      "type:BiDecision",
+      "type:BiKpiSummary",
+      "type:BiPayload"
+    ]
+  },
+  {
+    "file": "lib/caisse/audit.ts",
+    "lines": 70,
+    "exports": [
+      "fn:insertCaisseAudit"
+    ]
+  },
+  {
+    "file": "lib/caisse/cash-movements.ts",
+    "lines": 16,
+    "exports": [
+      "fn:netSortieCaisseFromRows"
+    ]
+  },
+  {
+    "file": "lib/caisse/friendly-payment-error.ts",
+    "lines": 37,
+    "exports": [
+      "fn:friendlyPaymentError"
+    ]
+  },
+  {
+    "file": "lib/caisse/invoice-remaining.ts",
+    "lines": 25,
+    "exports": [
+      "fn:invoiceAmountPaid",
+      "fn:invoiceRemaining",
+      "type:InvoicePaymentFields"
+    ]
+  },
+  {
+    "file": "lib/caisse/offer-math.ts",
+    "lines": 68,
+    "exports": [
+      "fn:discountAmountForOffer"
+    ]
+  },
+  {
+    "file": "lib/caisse/process-payment.ts",
+    "lines": 206,
+    "exports": [
+      "fn:processInvoicePayment",
+      "type:PayPart"
+    ]
+  },
+  {
+    "file": "lib/caisse/recalc-invoice.ts",
+    "lines": 86,
+    "exports": [
+      "fn:round2",
+      "fn:sumActiveSubtotal",
+      "fn:recomputeTotalsFromSubtotal",
+      "fn:deriveInvoiceTotalsFromItems",
+      "fn:invoiceTotalsNeedRefresh",
+      "const:NON_BILLABLE_LINE_STATUSES",
+      "type:InvoiceItemRow",
+      "type:InvoiceTotalsFields"
+    ]
+  },
+  {
+    "file": "lib/caisse/resolve-staff-user-id.ts",
+    "lines": 125,
+    "exports": [
+      "fn:staffPaymentCtxFromAuth",
+      "fn:resolveStaffUserId",
+      "fn:ensureStaffUserId",
+      "fn:ensureStaffUserIdFromCtx",
+      "type:StaffAuthProfile",
+      "type:StaffPaymentCtx"
+    ]
+  },
+  {
+    "file": "lib/caisse/sanitize-payment-refs.ts",
+    "lines": 38,
+    "exports": [
+      "fn:sanitizePaymentRefs",
+      "type:PaymentRefInput",
+      "type:SanitizedPaymentRefs"
+    ]
+  },
+  {
+    "file": "lib/caisse/session-financials.ts",
+    "lines": 219,
+    "exports": [
+      "fn:buildSessionFinancials"
+    ]
+  },
+  {
+    "file": "lib/caisse/split-vat.ts",
+    "lines": 65,
+    "exports": [
+      "fn:aggregateElectronicVatFromPaidInvoiceRows",
+      "fn:electronicShareOfInvoiceTva",
+      "type:PayLine"
+    ]
+  },
+  {
+    "file": "lib/caisse/sync-order-invoice.ts",
+    "lines": 681,
+    "exports": [
+      "fn:syncOrderInvoice",
+      "type:SyncOrderInvoiceReason",
+      "type:SyncOrderInvoiceInput",
+      "type:SyncOrderInvoiceStatus",
+      "type:SyncOrderInvoiceResult"
+    ]
+  },
+  {
+    "file": "lib/caisse/vat.ts",
+    "lines": 83,
+    "exports": [
+      "fn:htFromTtcInclusive",
+      "fn:vatFromTtc",
+      "fn:vatFromHt",
+      "fn:isElectronicPaymentMethod",
+      "fn:isCashPaymentMethod",
+      "fn:sumTaxesToPayFromInvoiceRows",
+      "type:VatScope",
+      "type:InvoiceRow"
+    ]
+  },
+  {
+    "file": "lib/client/compress-product-image.ts",
+    "lines": 65,
+    "exports": [
+      "fn:validateMenuImageForUpload",
+      "fn:compressMenuImageBlob",
+      "const:MENU_IMAGE_MAX_ORIGINAL_BYTES"
+    ]
+  },
+  {
+    "file": "lib/client/translate-page.ts",
+    "lines": 44,
+    "exports": [
+      "fn:translatePage",
+      "type:TranslatePageResponse"
+    ]
+  },
+  {
+    "file": "lib/compliance/de-fiscal-readiness.ts",
+    "lines": 189,
+    "exports": [
+      "fn:buildDeFiscalReadinessReport",
+      "type:FiscalCheckStatus",
+      "type:FiscalReadinessItem",
+      "type:DsfinvkLinePreview",
+      "type:DeFiscalReadinessReport"
+    ]
+  },
+  {
+    "file": "lib/config/api.config.ts",
+    "lines": 19,
+    "exports": [
+      "const:API_CONFIG",
+      "const:WS_CONFIG",
+      "const:STRIPE_CONFIG"
+    ]
+  },
+  {
+    "file": "lib/config/maps.config.ts",
+    "lines": 12,
+    "exports": [
+      "fn:getGoogleMapsApiKey",
+      "const:GOOGLE_MAPS_CONFIG"
+    ]
+  },
+  {
+    "file": "lib/config/portal-demo.ts",
+    "lines": 24,
+    "exports": [
+      "fn:isPortalDemoEnabled"
+    ]
+  },
+  {
+    "file": "lib/context/AuthContext.tsx",
+    "lines": 451,
+    "exports": [
+      "class:AuthEmailConfirmationRequired",
+      "const:AuthProvider",
+      "const:useAuth"
+    ]
+  },
+  {
+    "file": "lib/credit/process-credit.ts",
+    "lines": 412,
+    "exports": [
+      "fn:markInvoiceAsCredit",
+      "fn:recordCreditPayment",
+      "fn:recordCreditReminder",
+      "type:MarkAsCreditInput",
+      "type:CreditOperationResult",
+      "type:RecordCreditPaymentInput",
+      "type:RecordReminderInput"
+    ]
+  },
+  {
+    "file": "lib/credit/types.ts",
+    "lines": 122,
+    "exports": [
+      "fn:round2",
+      "fn:deriveCreditState",
+      "fn:normalizeCreditState",
+      "const:CREDIT_PAYMENT_STATES",
+      "const:CREDIT_REASONS",
+      "const:CREDIT_PAYMENT_METHODS",
+      "const:REMINDER_CHANNELS",
+      "const:CREDIT_STATE_LABEL",
+      "const:CREDIT_STATE_TONE",
+      "const:CREDIT_REASON_LABEL",
+      "type:CreditPaymentState",
+      "type:CreditReason",
+      "type:CreditPaymentMethod",
+      "type:ReminderChannel"
+    ]
+  },
+  {
+    "file": "lib/dataops/lineage.ts",
+    "lines": 531,
+    "exports": [
+      "fn:deduplicateById",
+      "fn:cleanAndValidateOrders",
+      "fn:checkReferentialIntegrity",
+      "fn:reconcileOrdersVsPayments",
+      "fn:runDataOpsLineagePipeline",
+      "const:DATAOPS_LINEAGE_GRAPH",
+      "type:PiiClassification",
+      "type:LineageNode",
+      "type:LineageEdge",
+      "type:RawOrderRecord",
+      "type:RawPaymentRecord",
+      "type:RawOrderItemRecord",
+      "type:RawProductRecord",
+      "type:DeduplicationResult",
+      "type:CleaningReport",
+      "type:ReferentialIntegrityReport",
+      "type:FinancialReconciliationReport",
+      "type:DataOpsPipelineSummary"
+    ]
+  },
+  {
+    "file": "lib/delivery/types.ts",
+    "lines": 115,
+    "exports": [
+      "fn:haversineKm",
+      "fn:estimateEtaMinutes",
+      "const:DELIVERY_STATUS_FLOW",
+      "const:DELIVERY_STATUS_META",
+      "type:DeliveryStatus",
+      "type:PaymentStatus",
+      "type:GeoPoint",
+      "type:DeliveryTracking",
+      "type:DeliveryStatusMeta"
+    ]
+  },
+  {
+    "file": "lib/events/event-availability.ts",
+    "lines": 83,
+    "exports": [
+      "fn:ticketCountsTowardCapacity",
+      "fn:sumReservedPlaces",
+      "fn:getAvailabilityForEvent",
+      "type:AvailabilityResult"
+    ]
+  },
+  {
+    "file": "lib/events/event-pricing.ts",
+    "lines": 71,
+    "exports": [
+      "fn:adultUnitPrice",
+      "fn:childUnitPrice",
+      "fn:vipUnitPrice",
+      "fn:groupPartySize",
+      "fn:groupUnitPrice",
+      "fn:ticketHeadcount",
+      "fn:computeTicketTotal",
+      "type:EventPricingRow"
+    ]
+  },
+  {
+    "file": "lib/events/event-queries.ts",
+    "lines": 17,
+    "exports": [
+      "fn:fetchEventPublicRow",
+      "type:EventRowPublic"
+    ]
+  },
+  {
+    "file": "lib/events/private-event-filters.ts",
+    "lines": 17,
+    "exports": [
+      "fn:requestMatchesFilter"
+    ]
+  },
+  {
+    "file": "lib/events/tickets-store.ts",
+    "lines": 268,
+    "exports": [
+      "fn:generateTicketCode",
+      "fn:saveTicket",
+      "fn:getTicket",
+      "fn:listTicketsForEvent",
+      "fn:updateTicket",
+      "type:ParticipantTicket"
+    ]
+  },
+  {
+    "file": "lib/events/waitlist-service.ts",
+    "lines": 135,
+    "exports": [
+      "fn:insertWaitlistEntry",
+      "fn:listWaitlistForEvent",
+      "fn:offerNextWaitlistAfterCancellation",
+      "type:WaitlistRow"
+    ]
+  },
+  {
+    "file": "lib/hooks/useBodyScrollLock.ts",
+    "lines": 33,
+    "exports": [
+      "fn:useBodyScrollLock",
+      "type:UseBodyScrollLockOptions"
+    ]
+  },
+  {
+    "file": "lib/hooks/useCreditNotifications.ts",
+    "lines": 66,
+    "exports": [
+      "fn:useCreditNotifications"
+    ]
+  },
+  {
+    "file": "lib/hooks/useDeliveryMenu.ts",
+    "lines": 67,
+    "exports": [
+      "fn:useDeliveryMenu"
+    ]
+  },
+  {
+    "file": "lib/hooks/useDeliveryTracking.ts",
+    "lines": 220,
+    "exports": [
+      "fn:useDeliveryTracking",
+      "const:RESTAURANT_LOCATION"
+    ]
+  },
+  {
+    "file": "lib/hooks/useDriverGeolocation.ts",
+    "lines": 148,
+    "exports": [
+      "fn:useDriverGeolocation",
+      "fn:useSimulatedMovement",
+      "type:GeoStatus",
+      "type:UseDriverGeolocationOptions"
+    ]
+  },
+  {
+    "file": "lib/hooks/useElapsedTicker.ts",
+    "lines": 17,
+    "exports": [
+      "fn:useElapsedTicker"
+    ]
+  },
+  {
+    "file": "lib/hooks/useFloorPlanTables.ts",
+    "lines": 99,
+    "exports": [
+      "fn:useFloorPlanTables",
+      "type:FloorPlanTable"
+    ]
+  },
+  {
+    "file": "lib/hooks/useMenuCatalog.ts",
+    "lines": 94,
+    "exports": [
+      "fn:useMenuCatalog",
+      "type:MenuCatalogData"
+    ]
+  },
+  {
+    "file": "lib/hooks/useMenuModalLifecycle.ts",
+    "lines": 16,
+    "exports": [
+      "fn:useMenuModalLifecycle"
+    ]
+  },
+  {
+    "file": "lib/hooks/useMergeGroups.ts",
+    "lines": 161,
+    "exports": [
+      "fn:useMergeGroups",
+      "type:MergeGroup"
+    ]
+  },
+  {
+    "file": "lib/hooks/useNotifications.ts",
+    "lines": 68,
+    "exports": [
+      "fn:useNotificationUnreadCount",
+      "fn:useNotifications"
+    ]
+  },
+  {
+    "file": "lib/hooks/usePageView.ts",
+    "lines": 23,
+    "exports": [
+      "fn:usePageView"
+    ]
+  },
+  {
+    "file": "lib/hooks/useProductSheetLock.ts",
+    "lines": 32,
+    "exports": [
+      "fn:useProductSheetLock"
+    ]
+  },
+  {
+    "file": "lib/hooks/usePurchaseNotifications.ts",
+    "lines": 78,
+    "exports": [
+      "fn:usePurchaseNotifications"
+    ]
+  },
+  {
+    "file": "lib/hooks/useQrCartSheetLock.ts",
+    "lines": 23,
+    "exports": [
+      "fn:useQrCartSheetLock"
+    ]
+  },
+  {
+    "file": "lib/hooks/useRealtimeOrders.ts",
+    "lines": 147,
+    "exports": [
+      "fn:useItemPending",
+      "fn:useRealtimeOrders",
+      "type:OrderStatus",
+      "type:OrderType",
+      "type:OrderItem",
+      "type:OrderItemInput",
+      "type:KitchenOrder",
+      "type:KitchenOrderInput"
+    ]
+  },
+  {
+    "file": "lib/hooks/useRecommendations.ts",
+    "lines": 69,
+    "exports": [
+      "fn:trackItemView",
+      "fn:useRecommendations"
+    ]
+  },
+  {
+    "file": "lib/hooks/useResolvedRestaurantTable.ts",
+    "lines": 62,
+    "exports": [
+      "fn:useResolvedRestaurantTable"
+    ]
+  },
+  {
+    "file": "lib/hooks/useScrollReveal.ts",
+    "lines": 29,
+    "exports": [
+      "fn:useScrollReveal"
+    ]
+  },
+  {
+    "file": "lib/hooks/useStationAvailability.ts",
+    "lines": 266,
+    "exports": [
+      "fn:useStationAvailability",
+      "type:UseStationAvailabilityResult"
+    ]
+  },
+  {
+    "file": "lib/hooks/useSupabaseRealtime.ts",
+    "lines": 80,
+    "exports": [
+      "fn:useSupabaseRealtime"
+    ]
+  },
+  {
+    "file": "lib/hooks/useTableAlerts.ts",
+    "lines": 305,
+    "exports": [
+      "fn:useTableAlerts",
+      "type:TableAlertType",
+      "type:TableAlert"
+    ]
+  },
+  {
+    "file": "lib/hooks/useTrack.ts",
+    "lines": 19,
+    "exports": [
+      "fn:track"
+    ]
+  },
+  {
+    "file": "lib/hooks/useWorkflowNotifications.ts",
+    "lines": 149,
+    "exports": [
+      "fn:useWorkflowNotifications"
+    ]
+  },
+  {
+    "file": "lib/i18n/auto-translate-dom.tsx",
+    "lines": 423,
+    "exports": [
+      "fn:AutoTranslateDom"
+    ]
+  },
+  {
+    "file": "lib/i18n/config.ts",
+    "lines": 49,
+    "exports": [
+      "fn:isLocale",
+      "const:LOCALES",
+      "const:DEFAULT_LOCALE",
+      "const:LOCALE_META",
+      "const:COOKIE_KEY",
+      "const:STORAGE_KEY",
+      "const:I18N_AUTO_ENABLED",
+      "type:Locale"
+    ]
+  },
+  {
+    "file": "lib/i18n/context.tsx",
+    "lines": 236,
+    "exports": [
+      "fn:I18nProvider",
+      "fn:useI18n",
+      "fn:useT"
+    ]
+  },
+  {
+    "file": "lib/i18n/flatten-messages.ts",
+    "lines": 29,
+    "exports": [
+      "fn:flattenMessages"
+    ]
+  },
+  {
+    "file": "lib/i18n/format-message.ts",
+    "lines": 12,
+    "exports": [
+      "fn:formatMessage"
+    ]
+  },
+  {
+    "file": "lib/i18n/localized-name.ts",
+    "lines": 58,
+    "exports": [
+      "fn:resolveLocalizedName"
+    ]
+  },
+  {
+    "file": "lib/i18n/machine-translate.tsx",
+    "lines": 187,
+    "exports": [
+      "fn:MachineTranslateProvider",
+      "fn:useMachineTranslateConsumer",
+      "fn:useMt",
+      "fn:Mt"
+    ]
+  },
+  {
+    "file": "lib/i18n/messages/admin/ar.ts",
+    "lines": 275,
+    "exports": [
+      "const:adminMessages"
+    ]
+  },
+  {
+    "file": "lib/i18n/messages/admin/de.ts",
+    "lines": 277,
+    "exports": [
+      "const:adminMessages"
+    ]
+  },
+  {
+    "file": "lib/i18n/messages/admin/en.ts",
+    "lines": 277,
+    "exports": [
+      "const:adminMessages"
+    ]
+  },
+  {
+    "file": "lib/i18n/messages/admin/fr.ts",
+    "lines": 286,
+    "exports": [
+      "const:adminMessages",
+      "type:AdminMessages"
+    ]
+  },
+  {
+    "file": "lib/i18n/messages/admin/index.ts",
+    "lines": 16,
+    "exports": [
+      "const:adminMessagesByLocale"
+    ]
+  },
+  {
+    "file": "lib/i18n/messages/ar.ts",
+    "lines": 559,
+    "exports": [
+      "const:ar"
+    ]
+  },
+  {
+    "file": "lib/i18n/messages/caisse/ar.ts",
+    "lines": 101,
+    "exports": [
+      "const:caisseMessages"
+    ]
+  },
+  {
+    "file": "lib/i18n/messages/caisse/de.ts",
+    "lines": 101,
+    "exports": [
+      "const:caisseMessages"
+    ]
+  },
+  {
+    "file": "lib/i18n/messages/caisse/en.ts",
+    "lines": 101,
+    "exports": [
+      "const:caisseMessages"
+    ]
+  },
+  {
+    "file": "lib/i18n/messages/caisse/fr.ts",
+    "lines": 109,
+    "exports": [
+      "const:caisseMessages",
+      "type:CaisseMessages"
+    ]
+  },
+  {
+    "file": "lib/i18n/messages/caisse/index.ts",
+    "lines": 16,
+    "exports": [
+      "const:caisseMessagesByLocale"
+    ]
+  },
+  {
+    "file": "lib/i18n/messages/de.ts",
+    "lines": 560,
+    "exports": [
+      "const:de"
+    ]
+  },
+  {
+    "file": "lib/i18n/messages/en.ts",
+    "lines": 560,
+    "exports": [
+      "const:en"
+    ]
+  },
+  {
+    "file": "lib/i18n/messages/fr.ts",
+    "lines": 574,
+    "exports": [
+      "const:fr",
+      "type:Messages"
+    ]
+  },
+  {
+    "file": "lib/i18n/messages/landing/landing.ar.ts",
+    "lines": 305,
+    "exports": [
+      "const:landing"
+    ]
+  },
+  {
+    "file": "lib/i18n/messages/landing/landing.de.ts",
+    "lines": 305,
+    "exports": [
+      "const:landing"
+    ]
+  },
+  {
+    "file": "lib/i18n/messages/landing/landing.en.ts",
+    "lines": 305,
+    "exports": [
+      "const:landing"
+    ]
+  },
+  {
+    "file": "lib/i18n/messages/landing/landing.fr.ts",
+    "lines": 303,
+    "exports": [
+      "const:landing"
+    ]
+  },
+  {
+    "file": "lib/i18n/messages/workspace/ar.ts",
+    "lines": 73,
+    "exports": [
+      "const:workspaceMessages"
+    ]
+  },
+  {
+    "file": "lib/i18n/messages/workspace/de.ts",
+    "lines": 73,
+    "exports": [
+      "const:workspaceMessages"
+    ]
+  },
+  {
+    "file": "lib/i18n/messages/workspace/en.ts",
+    "lines": 73,
+    "exports": [
+      "const:workspaceMessages"
+    ]
+  },
+  {
+    "file": "lib/i18n/messages/workspace/fr.ts",
+    "lines": 81,
+    "exports": [
+      "const:workspaceMessages",
+      "type:WorkspaceMessages"
+    ]
+  },
+  {
+    "file": "lib/i18n/messages/workspace/index.ts",
+    "lines": 16,
+    "exports": [
+      "const:workspaceMessagesByLocale"
+    ]
+  },
+  {
+    "file": "lib/i18n/seed-dictionary.ts",
+    "lines": 536,
+    "exports": [
+      "fn:getSeedDictionary",
+      "fn:lookupSeed",
+      "fn:listSeedFrenchSources",
+      "fn:hasSeedTranslation",
+      "type:SeedEntry"
+    ]
+  },
+  {
+    "file": "lib/i18n/source-version.ts",
+    "lines": 3,
+    "exports": [
+      "const:I18N_SOURCE_VERSION"
+    ]
+  },
+  {
+    "file": "lib/insights/ops-rules.ts",
+    "lines": 182,
+    "exports": [
+      "fn:buildWeekdayStats",
+      "fn:insightsFromWeekdays",
+      "fn:aggregateProductLines",
+      "fn:insightSlowProducts",
+      "fn:ingredientInsights",
+      "fn:buildCopilotSuggestions",
+      "type:InsightSeverity",
+      "type:OpsInsight",
+      "type:WeekdayStat",
+      "type:ProductAgg",
+      "type:IngredientRow"
+    ]
+  },
+  {
+    "file": "lib/llm/chat.ts",
+    "lines": 112,
+    "exports": [
+      "fn:isLlmConfigured",
+      "fn:chatCompletion",
+      "type:ChatMessage",
+      "type:ChatCompletionOptions"
+    ]
+  },
+  {
+    "file": "lib/menu/availability.ts",
+    "lines": 67,
+    "exports": [
+      "fn:computeMaxServings",
+      "fn:productTags",
+      "type:StockAvailability",
+      "type:IngRow",
+      "type:RecipeLine"
+    ]
+  },
+  {
+    "file": "lib/menu/build-pairs.ts",
+    "lines": 40,
+    "exports": [
+      "fn:buildOftenOrderedWith"
+    ]
+  },
+  {
+    "file": "lib/menu/build-qr-nav-from-db.ts",
+    "lines": 191,
+    "exports": [
+      "fn:qrSectionDomId",
+      "fn:buildQrCategoryNavItemsFromDb",
+      "fn:resolveQrNavCategorySlugFromDb",
+      "fn:categoryCardGradient",
+      "fn:categoriesInNavGroup",
+      "fn:standaloneCategories",
+      "fn:buildQrCategoryNavCardsFromDb",
+      "fn:defaultQrCategorySlug",
+      "fn:navMetaFromSlug",
+      "const:QR_VIRTUAL_NAV_GROUPS",
+      "type:QrCategoryNavItem",
+      "type:QrCategoryNavCard"
+    ]
+  },
+  {
+    "file": "lib/menu/cart-line.ts",
+    "lines": 68,
+    "exports": [
+      "fn:buildCartLineId",
+      "fn:formatVariantLabel",
+      "fn:formatExtraLabel",
+      "fn:formatKitchenTicketNotes",
+      "fn:calcUnitPrice",
+      "fn:minVariantPrice",
+      "type:CartExtra",
+      "type:CartVariant"
+    ]
+  },
+  {
+    "file": "lib/menu/category-display-icon.ts",
+    "lines": 33,
+    "exports": [
+      "fn:isShishaCategorySlug",
+      "fn:resolveCategoryDisplayIcon",
+      "const:SHISHA_CATEGORY_ICON"
+    ]
+  },
+  {
+    "file": "lib/menu/delivery-menu-item.ts",
+    "lines": 63,
+    "exports": [
+      "fn:mapApiToDeliveryMenuItem",
+      "fn:buildDeliveryCategories",
+      "const:DELIVERY_CATEGORY_CHIPS",
+      "type:DeliveryMenuItem"
+    ]
+  },
+  {
+    "file": "lib/menu/digital-menu-product.ts",
+    "lines": 124,
+    "exports": [
+      "fn:mergeDigitalMenuProducts",
+      "fn:mergeShowcaseProducts",
+      "type:ProductModifier",
+      "type:ProductVariant",
+      "type:DigitalMenuProduct",
+      "type:MenuSectionId",
+      "type:MenuSortId",
+      "type:MenuClientFilters"
+    ]
+  },
+  {
+    "file": "lib/menu/filter-menu-client.ts",
+    "lines": 96,
+    "exports": [
+      "fn:filterMenuProducts",
+      "fn:sortMenuProducts",
+      "fn:similarProducts"
+    ]
+  },
+  {
+    "file": "lib/menu/invalidate-menu-cache-client.ts",
+    "lines": 35,
+    "exports": [
+      "fn:invalidateMenuCacheClient"
+    ]
+  },
+  {
+    "file": "lib/menu/menu-catalog-service.ts",
+    "lines": 348,
+    "exports": [
+      "fn:getActiveCategories",
+      "fn:getActiveProducts",
+      "fn:getLiveMenuCatalog",
+      "fn:filterCategoriesWithListedProducts",
+      "fn:getAdminMenuCatalog",
+      "fn:getProductsByCategoryId",
+      "fn:deleteCategorySafe",
+      "fn:deleteProductSafe",
+      "fn:invalidateMenuCache",
+      "const:MENU_CATALOG_CACHE_TAG",
+      "const:MENU_PRODUCTS_SELECT"
+    ]
+  },
+  {
+    "file": "lib/menu/menu-catalog-types.ts",
+    "lines": 33,
+    "exports": [
+      "type:MenuSection",
+      "type:MenuNavGroup",
+      "type:MenuCategoryRow",
+      "type:MenuCatalogLoadOptions",
+      "type:SafeDeleteResult"
+    ]
+  },
+  {
+    "file": "lib/menu/menu-category-groups.ts",
+    "lines": 314,
+    "exports": [
+      "fn:resolveGroupedSection",
+      "fn:groupMenuItemsByDbCategories",
+      "fn:groupProductsForAdminMenu",
+      "fn:groupCategoriesBySectionForAdmin",
+      "fn:groupMenuItemsByCategory",
+      "const:DRINKS_CATEGORY_GROUPS",
+      "const:DESSERTS_CATEGORY_GROUPS",
+      "const:ADMIN_MENU_SECTIONS",
+      "type:MenuCategoryGroupDef",
+      "type:GroupedMenuItems",
+      "type:MenuCategoryRow",
+      "type:AdminMenuSectionId",
+      "type:AdminMenuSectionFilter",
+      "type:AdminMenuSectionBlock"
+    ]
+  },
+  {
+    "file": "lib/menu/menu-constants.ts",
+    "lines": 3,
+    "exports": [
+      "const:MENU_POPULAR_ORDER_MIN"
+    ]
+  },
+  {
+    "file": "lib/menu/menu-display.ts",
+    "lines": 98,
+    "exports": [
+      "fn:formatMenuPriceLabel",
+      "fn:normalizeMenuSearchText",
+      "fn:matchesProductNameSearch",
+      "fn:matchesMenuSearch",
+      "fn:categoryPlaceholderEmoji",
+      "fn:isPlaceholderImage",
+      "type:MenuPriceDisplayInput"
+    ]
+  },
+  {
+    "file": "lib/menu/menu-homepage-sections.ts",
+    "lines": 87,
+    "exports": [
+      "fn:emptyHomepageSectionsMap",
+      "fn:fetchMenuHomepageSections",
+      "fn:resolveHomepageSectionProducts",
+      "fn:sectionDefByKey",
+      "const:MENU_HOMEPAGE_SECTION_DEFS",
+      "type:MenuHomepageSectionKey",
+      "type:MenuHomepageSectionRow",
+      "type:MenuHomepageSectionsMap"
+    ]
+  },
+  {
+    "file": "lib/menu/menu-i18n.ts",
+    "lines": 185,
+    "exports": [
+      "fn:defaultMenuDescription",
+      "fn:resolveKnownMenuCategoryName",
+      "fn:localizeStationBadge",
+      "type:StationBadgeCode"
+    ]
+  },
+  {
+    "file": "lib/menu/menu-modal-guard.ts",
+    "lines": 14,
+    "exports": [
+      "fn:registerMenuModalOpen",
+      "fn:isMenuModalBlockingRefresh"
+    ]
+  },
+  {
+    "file": "lib/menu/menu-order.ts",
+    "lines": 36,
+    "exports": [
+      "fn:compareMenuCardOrder",
+      "fn:sortByMenuCardOrder",
+      "type:MenuCardOrderFields"
+    ]
+  },
+  {
+    "file": "lib/menu/menu-poll-stable.ts",
+    "lines": 123,
+    "exports": [
+      "fn:isStableQrMenuPayload",
+      "fn:isStableDigitalMenuPayload"
+    ]
+  },
+  {
+    "file": "lib/menu/menu-telemetry.ts",
+    "lines": 23,
+    "exports": [
+      "fn:logMenuTelemetry",
+      "type:MenuTelemetryEvent"
+    ]
+  },
+  {
+    "file": "lib/menu/menu-visibility.ts",
+    "lines": 50,
+    "exports": [
+      "fn:isCategoryVisibleForMenu",
+      "fn:isProductVisibleForMenu",
+      "fn:isProductListedInCatalog",
+      "fn:filterVisibleCategories",
+      "fn:filterListedProducts"
+    ]
+  },
+  {
+    "file": "lib/menu/product-attributes.ts",
+    "lines": 190,
+    "exports": [
+      "fn:getAttributeDef",
+      "fn:normalizeProductTags",
+      "fn:productHasTag",
+      "fn:productHasAnyTag",
+      "fn:visibleProductTags",
+      "fn:attributeBadgeClassName",
+      "fn:attributeBadgeLabel",
+      "fn:attributeSearchHaystack",
+      "fn:toggleAttributeTag",
+      "fn:syncLegacyFieldsFromTags",
+      "fn:tagsFromProductRow",
+      "fn:filterProductsByAttributeTag",
+      "const:MENU_PRODUCT_ATTRIBUTES",
+      "const:MENU_ATTRIBUTE_GROUPS",
+      "const:QR_MENU_ATTRIBUTE_FILTERS",
+      "const:BADGE_GROUP_TAGS",
+      "const:ATTRIBUTE_BADGE_STYLES",
+      "type:MenuAttributeGroup",
+      "type:MenuProductAttributeDef",
+      "type:QrAttributeFilterId"
+    ]
+  },
+  {
+    "file": "lib/menu/product-availability-status.ts",
+    "lines": 36,
+    "exports": [
+      "fn:menuStatusFromRow",
+      "fn:rowFromMenuStatus",
+      "fn:menuStatusLabel",
+      "const:MENU_STATUS_LABELS",
+      "type:ProductMenuStatus"
+    ]
+  },
+  {
+    "file": "lib/menu/product-sheet-scroll.ts",
+    "lines": 36,
+    "exports": [
+      "fn:captureProductSheetScroll",
+      "fn:getSavedProductSheetScroll",
+      "fn:restoreProductSheetScroll",
+      "fn:clearProductSheetScrollCapture",
+      "fn:getSavedProductSheetPathname"
+    ]
+  },
+  {
+    "file": "lib/menu/qr-category-i18n.ts",
+    "lines": 35,
+    "exports": [
+      "fn:resolveQrCategorySidebarLabels",
+      "fn:resolveQrCategoryLabel"
+    ]
+  },
+  {
+    "file": "lib/menu/qr-guest-prefs.ts",
+    "lines": 45,
+    "exports": [
+      "fn:getQrFavorites",
+      "fn:toggleQrFavorite",
+      "fn:isQrFavorite",
+      "fn:getQrRecentlyOrdered",
+      "fn:pushQrRecentlyOrdered"
+    ]
+  },
+  {
+    "file": "lib/menu/qr-menu-fetch.ts",
+    "lines": 43,
+    "exports": [
+      "fn:fetchLiveMenuCatalog",
+      "fn:parseMenuFetchDebug",
+      "type:MenuFetchDebug"
+    ]
+  },
+  {
+    "file": "lib/menu/qr-menu-helpers.ts",
+    "lines": 179,
+    "exports": [
+      "fn:mapApiToQrMenuItem",
+      "fn:canonicalizeMenuItemsForDisplay",
+      "fn:mergeQrMenuItems",
+      "fn:isQrItemSpicy",
+      "fn:isQrItemVegetarian",
+      "fn:isQrItemVegan",
+      "fn:qrDisplayRating"
+    ]
+  },
+  {
+    "file": "lib/menu/qr-menu-types.ts",
+    "lines": 48,
+    "exports": [
+      "type:QrMenuItem",
+      "type:QrCartEntry"
+    ]
+  },
+  {
+    "file": "lib/menu/qr-order-eta.ts",
+    "lines": 34,
+    "exports": [
+      "fn:qrOrderStatusLabel",
+      "fn:qrOrderEtaMinutes",
+      "fn:qrOrderEtaLabel"
+    ]
+  },
+  {
+    "file": "lib/menu/qr-printed-menu.ts",
+    "lines": 227,
+    "exports": [
+      "fn:buildQrCategoryNavItems",
+      "fn:buildQrCategoryNavCards",
+      "fn:qrNavSlugFromSectionId",
+      "fn:isQrDrinkSectionId",
+      "fn:buildQrPrintedMenuSections",
+      "fn:getPrintedBlockForCategory",
+      "fn:isValidQrNavCategorySlug",
+      "fn:resolveQrNavCategorySlug",
+      "fn:navCategoryFromSlug",
+      "fn:pickQrFeaturedProducts",
+      "fn:pickQrHighlightProducts",
+      "fn:productMatchesQrHighlight",
+      "const:QR_DEFAULT_CATEGORY_SLUG",
+      "const:QR_LEGACY_BAR_NAV_SLUG",
+      "const:QR_FEATURED_SECTIONS",
+      "const:QR_PRODUCT_HIGHLIGHTS",
+      "type:QrPrintedMenuBlock",
+      "type:QrFeaturedSectionDef",
+      "type:QrProductHighlight"
+    ]
+  },
+  {
+    "file": "lib/menu/qr-recommendations.ts",
+    "lines": 52,
+    "exports": [
+      "fn:getQrRecommendations"
+    ]
+  },
+  {
+    "file": "lib/menu/qr-table-category-chips.ts",
+    "lines": 65,
+    "exports": [
+      "fn:buildQrTableCategoryChips",
+      "fn:filterQrTableMenuItems",
+      "type:QrMenuCategoryRow",
+      "type:QrTableCategoryChip",
+      "type:QrTableMenuItemFilterable"
+    ]
+  },
+  {
+    "file": "lib/menu/resolve-product-image.ts",
+    "lines": 12,
+    "exports": [
+      "fn:resolveMenuProductImageUrl"
+    ]
+  },
+  {
+    "file": "lib/menu/staff-cart-bridge.ts",
+    "lines": 22,
+    "exports": [
+      "fn:staffCartLineFromQrItem"
+    ]
+  },
+  {
+    "file": "lib/menu/staff-cart.ts",
+    "lines": 64,
+    "exports": [
+      "fn:staffCartLineFromAdd",
+      "fn:mergeStaffCartLine",
+      "fn:staffCartTotal",
+      "fn:staffCartToOrderItems",
+      "type:StaffMenuAddPayload",
+      "type:StaffCartLine"
+    ]
+  },
+  {
+    "file": "lib/menu/station-order-block.ts",
+    "lines": 107,
+    "exports": [
+      "fn:isProductOrderable",
+      "fn:stationBadgeForProduct",
+      "fn:stationBlockMessage",
+      "fn:staffMenuCategories",
+      "fn:filterStaffMenu"
+    ]
+  },
+  {
+    "file": "lib/menu/use-menu-scroll-preservation.ts",
+    "lines": 85,
+    "exports": [
+      "fn:useMenuScrollPreservation",
+      "fn:useSilentScrollRestore",
+      "fn:MenuScrollGuardProvider",
+      "fn:useMenuScrollGuardNotify"
+    ]
+  },
+  {
+    "file": "lib/microservices/bff-proxy.ts",
+    "lines": 51,
+    "exports": [
+      "fn:proxyBusinessApi"
+    ]
+  },
+  {
+    "file": "lib/microservices/catalog-gateway.ts",
+    "lines": 61,
+    "exports": [
+      "fn:fetchCatalogFromMenuService"
+    ]
+  },
+  {
+    "file": "lib/microservices/gateway.ts",
+    "lines": 29,
+    "exports": [
+      "fn:isApiGatewayEnabled",
+      "fn:apiGatewayBaseUrl",
+      "fn:fetchFromGateway"
+    ]
+  },
+  {
+    "file": "lib/microservices/order-gateway.ts",
+    "lines": 21,
+    "exports": [
+      "fn:postQrOrderViaGateway",
+      "fn:shouldUseOrderGateway"
+    ]
+  },
+  {
+    "file": "lib/microservices/primary-mode.ts",
+    "lines": 24,
+    "exports": [
+      "fn:isMicroservicesPrimary",
+      "fn:isApiGatewayEnabled",
+      "fn:allowMonolithFallback"
+    ]
+  },
+  {
+    "file": "lib/ml/sales-forecast-model.ts",
+    "lines": 594,
+    "exports": [
+      "fn:aggregateOrdersToDailySeries",
+      "fn:buildOfflineBenchmarkDailySeries",
+      "fn:runRollingOriginValidation",
+      "fn:trainAndForecastSales",
+      "fn:persistForecastArtifact",
+      "type:ForecastDataOrigin",
+      "type:DailySalesPoint",
+      "type:ForecastPredictionPoint",
+      "type:ModelEvaluationMetrics",
+      "type:RollingFoldResult",
+      "type:RollingOriginEvaluation",
+      "type:DriftMonitorResult",
+      "type:SalesForecastArtifact"
+    ]
+  },
+  {
+    "file": "lib/mlops/load-artifact.ts",
+    "lines": 22,
+    "exports": [
+      "fn:readLatestSalesForecastArtifact",
+      "fn:readLatestMlflowRunExport"
+    ]
+  },
+  {
+    "file": "lib/mlops/mlflow-compatible.ts",
+    "lines": 72,
+    "exports": [
+      "fn:salesForecastArtifactToMlflowRun",
+      "type:MlflowCompatibleRun"
+    ]
+  },
+  {
+    "file": "lib/mlops/registry.ts",
+    "lines": 26,
+    "exports": [
+      "const:ML_MODEL_REGISTRY",
+      "type:MlModelId"
+    ]
+  },
+  {
+    "file": "lib/mlops/trace.ts",
+    "lines": 18,
+    "exports": [
+      "fn:traceMlOperation"
+    ]
+  },
+  {
+    "file": "lib/mobile/body-scroll-lock.ts",
+    "lines": 176,
+    "exports": [
+      "fn:acquireBodyScrollLock",
+      "fn:resetBodyScrollLockForTests",
+      "type:BodyScrollLockMode",
+      "type:BodyScrollLockHandle"
+    ]
+  },
+  {
+    "file": "lib/nav/role-workspace-nav.ts",
+    "lines": 126,
+    "exports": [
+      "fn:workspaceNavForRole",
+      "type:WorkspaceNavItem"
+    ]
+  },
+  {
+    "file": "lib/notifications/audience.ts",
+    "lines": 88,
+    "exports": [
+      "fn:audienceForStation",
+      "fn:audienceForStations",
+      "fn:audienceForStationsFromItems",
+      "fn:cashierAudience",
+      "fn:serverAudience",
+      "fn:deliveryAudience",
+      "fn:adminOnlyAudience",
+      "fn:stationServiceChainAudience"
+    ]
+  },
+  {
+    "file": "lib/notifications/event-waitlist-notify.ts",
+    "lines": 38,
+    "exports": [
+      "fn:logWaitlistOffer"
+    ]
+  },
+  {
+    "file": "lib/notifications/notifications-store.ts",
+    "lines": 194,
+    "exports": [
+      "fn:notificationRoleKey",
+      "const:notificationsStore",
+      "type:NotificationType",
+      "type:AppNotification"
+    ]
+  },
+  {
+    "file": "lib/ops/devops-dataops-mlops.ts",
+    "lines": 695,
+    "exports": [
+      "fn:computeDataQualityReport",
+      "fn:buildAiFeatureStore",
+      "fn:evaluateMlOpsModels",
+      "fn:buildPipelineTrace",
+      "fn:demoRawErpMetrics",
+      "const:DEVOPS_QUALITY_GATES",
+      "type:QualityDimension",
+      "type:DataQualityIssue",
+      "type:DataQualityReport",
+      "type:FeatureStoreEntry",
+      "type:MlOpsModelEntry",
+      "type:DevOpsServiceHealth",
+      "type:DevOpsPipelineGate",
+      "type:OpsPipelineStageTrace",
+      "type:OpsConsensusDecision",
+      "type:OpsHubPayload",
+      "type:RawErpAuditMetrics"
+    ]
+  },
+  {
+    "file": "lib/orders/create-table-order.ts",
+    "lines": 259,
+    "exports": [
+      "fn:createTableOrder",
+      "type:PersistOrderItemInput",
+      "type:CreateTableOrderInput",
+      "type:PersistedOrderItem",
+      "type:CreateTableOrderResult"
+    ]
+  },
+  {
+    "file": "lib/orders/create-walk-in-order.ts",
+    "lines": 138,
+    "exports": [
+      "fn:createWalkInOrder",
+      "type:CreateWalkInOrderInput",
+      "type:CreateWalkInOrderResult"
+    ]
+  },
+  {
+    "file": "lib/orders/customer-display.ts",
+    "lines": 65,
+    "exports": [
+      "fn:tableGuestCustomerName",
+      "fn:parseTableGuestTableNumber",
+      "fn:formatGuestAtTableLabel",
+      "fn:resolveOrderCustomerDisplay",
+      "const:TABLE_GUEST_CUSTOMER_PREFIX"
+    ]
+  },
+  {
+    "file": "lib/orders/guest-tracking.ts",
+    "lines": 71,
+    "exports": [
+      "fn:isLikelyOrderUuid",
+      "fn:mapDbOrderStatusToGuestTracker",
+      "fn:shapeGuestOrderResponse",
+      "type:GuestTrackerStatus"
+    ]
+  },
+  {
+    "file": "lib/orders/kds-board-groups.ts",
+    "lines": 118,
+    "exports": [
+      "fn:kdsRenderLog",
+      "fn:stableBoardGroup",
+      "fn:pruneBoardGroupCache",
+      "fn:sortBoardGroups",
+      "fn:stabilizeGroupsArray",
+      "const:KDS_RENDER_DEBUG",
+      "type:BoardGroupedItem"
+    ]
+  },
+  {
+    "file": "lib/orders/kds-sync.ts",
+    "lines": 569,
+    "exports": [
+      "fn:kdsSyncLog",
+      "fn:linearStatusRank",
+      "fn:isBackwardStatusTransition",
+      "fn:itemStatusTimestamp",
+      "fn:bumpItemVersion",
+      "fn:mapStationApiItemRow",
+      "fn:mergeOrderItems",
+      "fn:applyItemPatchToOrders",
+      "fn:applyServerItemToOrders",
+      "fn:mergeKitchenOrders",
+      "const:KDS_SYNC_DEBUG",
+      "type:KdsSyncSource",
+      "type:PendingItemMutation"
+    ]
+  },
+  {
+    "file": "lib/orders/live-order-mapper.ts",
+    "lines": 171,
+    "exports": [
+      "fn:mapDbRowsToKitchenOrders"
+    ]
+  },
+  {
+    "file": "lib/orders/order-item-fields.ts",
+    "lines": 68,
+    "exports": [
+      "fn:enrichOrderItemsWithProductArabic",
+      "fn:enrichSingleOrderItemRow",
+      "const:ORDER_ITEM_KDS_SELECT"
+    ]
+  },
+  {
+    "file": "lib/orders/order-item-options.ts",
+    "lines": 238,
+    "exports": [
+      "fn:formatBilingualPair",
+      "fn:splitBilingualPair",
+      "fn:emptyOptionsSnapshot",
+      "fn:optionsSnapshotFromNotes",
+      "fn:parseOptionsSnapshotJson",
+      "fn:resolveOrderItemOptions",
+      "fn:hasOrderItemOptions",
+      "fn:groupModifiersByGroup",
+      "fn:optionsSnapshotFromCart",
+      "const:CUSTOMER_NOTE_LABEL",
+      "type:BilingualName",
+      "type:OrderItemOptionGroup",
+      "type:OrderItemVariantSnapshot",
+      "type:OrderItemModifierSnapshot",
+      "type:OrderItemOptionsSnapshot"
+    ]
+  },
+  {
+    "file": "lib/orders/order-product-name.ts",
+    "lines": 124,
+    "exports": [
+      "fn:resolveOrderProductNames",
+      "fn:formatOrderProductNamePlain",
+      "fn:escapeOrderProductHtml",
+      "fn:buildOrderProductNameHtml",
+      "fn:buildPrepTicketItemHtml",
+      "fn:buildTicketItemNameHtml",
+      "fn:orderProductNameClassNames",
+      "const:ORDER_PRODUCT_NAME_STYLES",
+      "type:BilingualOrderProduct"
+    ]
+  },
+  {
+    "file": "lib/orders/realtime-orders-store.ts",
+    "lines": 754,
+    "exports": [
+      "const:realtimeOrdersStore"
+    ]
+  },
+  {
+    "file": "lib/orders/sanitize-display-text.ts",
+    "lines": 29,
+    "exports": [
+      "fn:stripMarkupText",
+      "fn:normalizeOrderNumber",
+      "fn:normalizeProductLabel"
+    ]
+  },
+  {
+    "file": "lib/orders/validate-order-items.ts",
+    "lines": 446,
+    "exports": [
+      "fn:validateAndEnrichOrderItems",
+      "type:ValidatedOrderItem"
+    ]
+  },
+  {
+    "file": "lib/payments/online-provider.ts",
+    "lines": 10,
+    "exports": [
+      "fn:isOnlinePaymentProviderConfigured",
+      "fn:isOnlinePaymentProviderConfiguredClient"
+    ]
+  },
+  {
+    "file": "lib/print/kitchen-ticket.ts",
+    "lines": 636,
+    "exports": [
+      "fn:buildStationTicketHTML",
+      "fn:buildKitchenTicketHTML",
+      "fn:printStationTicket",
+      "fn:printKitchenTicket",
+      "const:TICKET_LAYOUT_VERSION",
+      "type:PrintOptions"
+    ]
+  },
+  {
+    "file": "lib/print/ticket-notes.ts",
+    "lines": 101,
+    "exports": [
+      "fn:escapeTicketHtml",
+      "fn:buildTicketOptionsHtml",
+      "fn:buildTicketOptionsHtmlFromItem"
+    ]
+  },
+  {
+    "file": "lib/promotions/admin-payload.ts",
+    "lines": 99,
+    "exports": [
+      "fn:parsePromotionalOfferBody"
+    ]
+  },
+  {
+    "file": "lib/promotions/filter-active.ts",
+    "lines": 44,
+    "exports": [
+      "fn:offerIsActiveNow",
+      "fn:visibilityMatches",
+      "fn:filterPublicPromotions",
+      "type:PromoChannel"
+    ]
+  },
+  {
+    "file": "lib/promotions/serialize.ts",
+    "lines": 64,
+    "exports": [
+      "fn:toPublicPromotion",
+      "fn:formatPromoBadge",
+      "type:PublicPromotion"
+    ]
+  },
+  {
+    "file": "lib/promotions/site-hour.ts",
+    "lines": 21,
+    "exports": [
+      "fn:getSiteHourOfDay",
+      "fn:isWithinHappyHourWindow",
+      "const:SITE_BUSINESS_TIMEZONE"
+    ]
+  },
+  {
+    "file": "lib/promotions/types.ts",
+    "lines": 63,
+    "exports": [
+      "fn:offerMatchesHub",
+      "const:PROMOTION_TYPES",
+      "const:VISIBILITY_OPTIONS",
+      "type:PromotionTypeValue",
+      "type:PromotionRowMeta"
+    ]
+  },
+  {
+    "file": "lib/purchases/rules.ts",
+    "lines": 138,
+    "exports": [
+      "fn:computeRecommendation",
+      "fn:todayDigestKey",
+      "type:IngredientSnapshot",
+      "type:ComputedRecommendation"
+    ]
+  },
+  {
+    "file": "lib/purchases/types.ts",
+    "lines": 158,
+    "exports": [
+      "fn:isPurchaseUrgency",
+      "fn:isPurchaseStatus",
+      "fn:isPurchaseReasonCode",
+      "const:PURCHASE_URGENCIES",
+      "const:PURCHASE_STATUSES",
+      "const:PURCHASE_REASON_CODES",
+      "const:URGENCY_RANK",
+      "const:URGENCY_META",
+      "const:REASON_META",
+      "const:STATUS_META",
+      "type:PurchaseUrgency",
+      "type:PurchaseStatus",
+      "type:PurchaseReasonCode",
+      "type:PurchaseRecommendation",
+      "type:PurchaseFilter"
+    ]
+  },
+  {
+    "file": "lib/realtime/bus.ts",
+    "lines": 109,
+    "exports": [
+      "fn:setRealtimeStatus",
+      "fn:getRealtimeStatus",
+      "fn:onRealtimeStatus",
+      "fn:dispatchRealtimeRefresh",
+      "fn:onRealtimeRefresh",
+      "fn:scopeMatches",
+      "const:REALTIME_REFRESH",
+      "const:REALTIME_STATUS",
+      "type:RealtimeScope",
+      "type:RealtimeConnectionStatus"
+    ]
+  },
+  {
+    "file": "lib/redis/chat-session.ts",
+    "lines": 50,
+    "exports": [
+      "fn:loadChatHistory",
+      "fn:appendChatTurns",
+      "type:StoredTurn"
+    ]
+  },
+  {
+    "file": "lib/redis/client.ts",
+    "lines": 24,
+    "exports": [
+      "fn:getRedis"
+    ]
+  },
+  {
+    "file": "lib/restaurant/resolve-table.ts",
+    "lines": 46,
+    "exports": [
+      "fn:resolveRestaurantTableFromRef"
+    ]
+  },
+  {
+    "file": "lib/revenue/daily-breakdown.ts",
+    "lines": 421,
+    "exports": [
+      "fn:buildDailyBreakdown",
+      "fn:breakdownToCsv",
+      "type:StationKey",
+      "type:TopItem",
+      "type:StationRevenue",
+      "type:DailyBreakdown"
+    ]
+  },
+  {
+    "file": "lib/security/hardening.ts",
+    "lines": 177,
+    "exports": [
+      "fn:validateImageMagicBytes",
+      "fn:checkSlidingWindowRateLimit",
+      "fn:resetRateLimitBucketsForTests",
+      "fn:sanitizeAuditMetadata",
+      "fn:computeAuditChainHash",
+      "fn:verifyAuditChain",
+      "type:AuditChainEntry"
+    ]
+  },
+  {
+    "file": "lib/server/admin-public-image-upload.ts",
+    "lines": 55,
+    "exports": [
+      "fn:normalizeAdminImageScope",
+      "fn:uploadAdminPublicImage",
+      "const:ADMIN_PUBLIC_IMAGE_BUCKET"
+    ]
+  },
+  {
+    "file": "lib/server/deepl-node-translate.ts",
+    "lines": 49,
+    "exports": [
+      "fn:translateWithDeepLNode"
+    ]
+  },
+  {
+    "file": "lib/server/env-providers.ts",
+    "lines": 161,
+    "exports": [
+      "fn:resolveOcrRuntime",
+      "fn:resolveTranslationRuntime",
+      "fn:resolveMapsReviewsRuntime",
+      "type:OcrProviderId",
+      "type:TranslationProviderId",
+      "type:OcrRuntime",
+      "type:TranslationRuntime",
+      "type:MapsRuntime"
+    ]
+  },
+  {
+    "file": "lib/server/mymemory-translate.ts",
+    "lines": 92,
+    "exports": [
+      "fn:translateWithMyMemory"
+    ]
+  },
+  {
+    "file": "lib/server/translate-page-batch.ts",
+    "lines": 209,
+    "exports": [
+      "fn:parseTranslatePageBody",
+      "fn:runTranslatePage",
+      "const:TRANSLATE_PAGE_MAX_ITEMS",
+      "const:TRANSLATE_PAGE_MAX_STRING_LEN",
+      "type:TranslatePageInput"
+    ]
+  },
+  {
+    "file": "lib/server/translation-guards.ts",
+    "lines": 36,
+    "exports": [
+      "fn:shouldBypassMachineTranslation"
+    ]
+  },
+  {
+    "file": "lib/server/translation-service.ts",
+    "lines": 342,
+    "exports": [
+      "fn:translationApiConfigured",
+      "fn:translationConfigureHint",
+      "fn:translateStrings",
+      "type:TranslateStringsOptions"
+    ]
+  },
+  {
+    "file": "lib/services/axios.config.ts",
+    "lines": 74,
+    "exports": []
+  },
+  {
+    "file": "lib/services/websocket.service.ts",
+    "lines": 120,
+    "exports": [
+      "const:wsService"
+    ]
+  },
+  {
+    "file": "lib/site/public-url.ts",
+    "lines": 109,
+    "exports": [
+      "fn:isValidPublicSiteUrl",
+      "fn:getPublicSiteUrl",
+      "fn:getPublicSiteUrlSource",
+      "fn:getClientPublicSiteUrl"
+    ]
+  },
+  {
+    "file": "lib/site-config.ts",
+    "lines": 96,
+    "exports": [
+      "const:SITE",
+      "const:SITE_MAIN_NAV",
+      "const:SITE_DISCOVER_NAV",
+      "const:SITE_NAV"
+    ]
+  },
+  {
+    "file": "lib/site-layout.ts",
+    "lines": 3,
+    "exports": [
+      "const:SITE_CONTAINER_CLASS"
+    ]
+  },
+  {
+    "file": "lib/stations/availability.ts",
+    "lines": 132,
+    "exports": [
+      "fn:isAcceptingOrders",
+      "fn:shouldHideInMenu",
+      "fn:defaultStationAvailability",
+      "fn:isValidAvailabilityStatus",
+      "fn:clientBlockedMessageKey",
+      "const:STATION_AVAILABILITY_STATUSES",
+      "const:AVAILABILITY_META",
+      "type:StationAvailabilityStatus",
+      "type:StationAvailability",
+      "type:StationAvailabilityMeta"
+    ]
+  },
+  {
+    "file": "lib/stations/config.ts",
+    "lines": 150,
+    "exports": [
+      "fn:isActiveItemStatus",
+      "fn:isBillableItemStatus",
+      "fn:computeStationStatus",
+      "const:STATIONS",
+      "const:NEXT_ITEM_STATUS",
+      "const:ACTIVE_ITEM_STATUSES",
+      "const:TERMINAL_ITEM_STATUSES",
+      "const:NON_BILLABLE_ITEM_STATUSES",
+      "const:STATION_META",
+      "const:ITEM_STATUS_META",
+      "type:Station",
+      "type:ItemStatus",
+      "type:StationMeta"
+    ]
+  },
+  {
+    "file": "lib/stations/inference.ts",
+    "lines": 76,
+    "exports": [
+      "fn:inferStation"
+    ]
+  },
+  {
+    "file": "lib/stations/refusal-reasons.ts",
+    "lines": 73,
+    "exports": [
+      "fn:isRefusalReasonCode",
+      "fn:autoReasonForStatus",
+      "const:REFUSAL_REASON_CODES",
+      "const:REFUSAL_REASON_META",
+      "type:RefusalReasonCode"
+    ]
+  },
+  {
+    "file": "lib/stock/validate-order.ts",
+    "lines": 31,
+    "exports": [
+      "fn:canFulfillLine"
+    ]
+  },
+  {
+    "file": "lib/stripe.ts",
+    "lines": 8,
+    "exports": [
+      "const:stripe"
+    ]
+  },
+  {
+    "file": "lib/supabase/client.ts",
+    "lines": 13,
+    "exports": [
+      "fn:createClient"
+    ]
+  },
+  {
+    "file": "lib/supabase/config.ts",
+    "lines": 108,
+    "exports": [
+      "fn:hasBrowserSupabaseEnv",
+      "fn:hasServerSupabaseEnv",
+      "fn:getSupabaseBrowserSetupMessage",
+      "fn:getBrowserSupabaseEnv",
+      "fn:getAuthRedirectOrigin",
+      "fn:getServerSupabaseEnv",
+      "fn:getSupabaseProjectRef"
+    ]
+  },
+  {
+    "file": "lib/supabase/server.ts",
+    "lines": 30,
+    "exports": [
+      "fn:createClient"
+    ]
+  },
+  {
+    "file": "lib/supplier-invoices/extract.ts",
+    "lines": 158,
+    "exports": [
+      "fn:extractInvoiceFromText",
+      "fn:extractInvoiceFromImage",
+      "fn:extractTextFromPdfBuffer"
+    ]
+  },
+  {
+    "file": "lib/supplier-invoices/match.ts",
+    "lines": 52,
+    "exports": [
+      "fn:matchIngredient"
+    ]
+  },
+  {
+    "file": "lib/supplier-invoices/spec-lines.ts",
+    "lines": 27,
+    "exports": [
+      "fn:extractedLineToSpec",
+      "fn:invoiceLinesToProductSpec",
+      "type:InvoiceLineProductSpec"
+    ]
+  },
+  {
+    "file": "lib/supplier-invoices/types.ts",
+    "lines": 35,
+    "exports": [
+      "type:SupplierInvoiceStatus",
+      "type:SupplierInvoiceInputMode",
+      "type:InvoiceItemLineStatus",
+      "type:ExtractedLine",
+      "type:ExtractedInvoice",
+      "type:IngredientRow"
+    ]
+  },
+  {
+    "file": "lib/table/guest-service-alerts.ts",
+    "lines": 72,
+    "exports": [
+      "fn:buildGuestServiceAlertMessage",
+      "fn:parseGuestServiceAlertMessage",
+      "fn:staffServiceNotificationBody",
+      "type:GuestServiceKind",
+      "type:GuestServiceAlertMeta"
+    ]
+  },
+  {
+    "file": "lib/table/service-requests.ts",
+    "lines": 141,
+    "exports": [
+      "fn:alertTypeToRequestType",
+      "fn:requestTypeToAlertType",
+      "fn:deriveServiceRequestStatus",
+      "fn:elapsedSince",
+      "fn:formatServiceRequestElapsed",
+      "fn:isServiceRequestOverdue",
+      "fn:pickServiceRequestPriority",
+      "fn:resolveServiceRequestCardTone",
+      "fn:canAcknowledgeServiceRequest",
+      "const:SERVICE_REQUEST_OVERDUE_SECS",
+      "const:SERVICE_REQUEST_LABELS",
+      "const:SERVICE_REQUEST_CARD_RING",
+      "const:SERVICE_REQUEST_BADGE",
+      "const:SERVICE_REQUEST_BADGE_OVERDUE",
+      "type:ServiceRequestType",
+      "type:ServiceRequestStatus",
+      "type:ServiceRequestRow",
+      "type:ServiceRequestVisualPriority",
+      "type:ServiceRequestCardTone"
+    ]
+  },
+  {
+    "file": "lib/table-lifecycle.ts",
+    "lines": 133,
+    "exports": [
+      "fn:isNeedsCleaningStatus",
+      "fn:isTableAvailableForNewSession",
+      "fn:transitionSessionToNeedsCleaning",
+      "fn:markTablesNeedCleaningForSession",
+      "fn:markTableCleaned",
+      "fn:elapsedCleaningWait",
+      "fn:formatCleaningElapsed",
+      "const:NEEDS_CLEANING_STATUS",
+      "const:CLEANING_LABELS",
+      "const:MARK_CLEANED_LABELS"
+    ]
+  },
+  {
+    "file": "lib/table-sessions/ensure-session.ts",
+    "lines": 118,
+    "exports": [
+      "fn:ensureTableSession",
+      "fn:releaseTablesForSession",
+      "type:EnsureSessionResult"
+    ]
+  },
+  {
+    "file": "lib/table-status/unified.ts",
+    "lines": 67,
+    "exports": [
+      "fn:mapOverviewToUnifiedStatus",
+      "const:UNIFIED_TABLE_STATUS_META",
+      "type:UnifiedTableStatus"
+    ]
+  },
+  {
+    "file": "lib/table-status.ts",
+    "lines": 162,
+    "exports": [
+      "fn:computeTableSnapshot",
+      "const:TABLE_STATUS_META",
+      "const:TONE_CARD",
+      "const:TONE_BADGE",
+      "type:TableStatus",
+      "type:TableTone",
+      "type:TableSnapshot",
+      "type:TableSnapshotOpts"
+    ]
+  },
+  {
+    "file": "lib/tax/calculate-tax.test.ts",
+    "lines": 58,
+    "exports": []
+  },
+  {
+    "file": "lib/tax/calculate-tax.ts",
+    "lines": 95,
+    "exports": [
+      "fn:roundMoney",
+      "fn:normalizeVatRatePercent",
+      "fn:calculateTaxFromTtc",
+      "fn:calculateInvoiceTotalsFromGrossTtc",
+      "const:DEFAULT_VAT_RATE_PERCENT",
+      "const:DEFAULT_VAT_RATE_FRACTION",
+      "type:TaxBreakdown"
+    ]
+  },
+  {
+    "file": "lib/types/common.ts",
+    "lines": 21,
+    "exports": [
+      "type:ApiResponse",
+      "type:PaginatedResponse",
+      "type:ApiError"
+    ]
+  },
+  {
+    "file": "lib/ui/motion.ts",
+    "lines": 87,
+    "exports": [
+      "const:SPRING_SOFT",
+      "const:SPRING_BOUNCE",
+      "const:EASE_SILK",
+      "const:EASE_QUICK",
+      "const:fadeUp",
+      "const:fadeDown",
+      "const:fadeIn",
+      "const:scaleIn",
+      "const:slideInLeft",
+      "const:slideInRight",
+      "const:staggerContainer",
+      "const:cardHover",
+      "const:buttonPress",
+      "const:pageEnter"
+    ]
+  },
+  {
+    "file": "lib/utils.ts",
+    "lines": 7,
+    "exports": [
+      "fn:cn"
+    ]
+  }
+]

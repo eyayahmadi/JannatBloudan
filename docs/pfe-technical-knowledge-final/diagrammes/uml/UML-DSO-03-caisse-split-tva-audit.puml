@@ -1,0 +1,50 @@
+@startuml UML-DSO-03-caisse-split-tva-audit
+title Diagramme de Séquence Objet (DSO) — Encaissement Fractionné Idempotent, TVA Centimes & Audit SHA-256
+actor "Caissier (CASHIER)" as CAI
+participant "CaisseUI (/caisse)" as UI
+participant "POST /api/caisse/payment" as API
+participant "requireRoles([ADMIN, CASHIER])" as GUARD
+participant "processInvoicePayment()
+(lib/caisse/process-payment.ts)" as PROC
+participant "calculateTaxFromTtc()
+(lib/tax/calculate-tax.ts)" as TAX
+participant "insertCaisseAudit()
+(lib/caisse/audit.ts)" as AUD
+participant "PostgreSQL
+(invoices, payments, table_sessions, audit_logs)" as DB
+
+CAI -> UI : Saisit ventilation (ex: 20€ cash + 16,40€ card) & valide
+UI -> API : POST /api/caisse/payment (invoice_id, payments[])
+API -> GUARD : Vérification session & rôle
+alt Non autorisé
+  GUARD --> UI : 401 / 403
+else Autorisé
+  API -> PROC : processInvoicePayment(supabase, ctx, invoiceId, parts)
+  PROC -> DB : SELECT * FROM invoices WHERE id = invoiceId
+  alt Facture cancelled ou refunded
+    PROC --> UI : 409 Conflict
+  else Facture déjà paid (Idempotence)
+    PROC --> UI : 200 OK (retour facture existante sans doublon)
+  else Facture ouverte
+    PROC -> PROC : Contrôle |sum(parts) - totalDue| <= 0.03 EUR
+    alt Somme incohérente
+      PROC --> UI : 400 Bad Request
+    else Somme valide
+      note over TAX : Calcul amont en centimes entiers :
+HT_c = round(TTC_c / (1 + r/100)), TVA_c = TTC_c - HT_c
+      loop Pour chaque part de paiement
+        PROC -> DB : INSERT INTO payments (amount, method, status='succeeded', currency='EUR')
+      end
+      PROC -> DB : UPDATE invoices SET status='paid', payment_stage='split', payment_split=...
+      PROC -> AUD : insertCaisseAudit(action='payment_validated')
+      AUD -> AUD : sanitizeAuditMetadata() + computeAuditChainHash('EVENT', ...)
+      AUD -> DB : INSERT INTO audit_logs (correlation_id, integrity_sha256)
+      opt Toutes les factures de la session sont payées
+        PROC -> DB : UPDATE table_sessions SET paid=true, status='closed'
+        PROC -> DB : UPDATE restaurant_tables SET status='needs_cleaning'
+      end
+      PROC --> UI : 200 OK (invoice, payment_stage, split=true)
+    end
+  end
+end
+@enduml

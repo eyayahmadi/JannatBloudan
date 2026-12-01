@@ -1,0 +1,64 @@
+erDiagram
+  CATEGORIES {
+    uuid id PK
+    text slug UK
+    text name_fr
+    text name_de
+    text name_ar
+    int display_order
+  }
+  PRODUCTS {
+    uuid id PK
+    uuid category_id FK
+    text name
+    numeric price
+    int stock_quantity
+    text station
+    boolean is_available
+  }
+  RESTAURANT_TABLES {
+    uuid id PK
+    text table_number UK
+    int capacity
+    text status
+    text qr_token
+  }
+  TABLE_SESSIONS {
+    uuid id PK
+    uuid table_id FK
+    text status
+    boolean paid
+    timestamptz opened_at
+  }
+  ORDERS {
+    uuid id PK
+    uuid user_id FK
+    uuid table_id FK
+    uuid session_id FK
+    text channel
+    text status
+    numeric total
+  }
+  ORDER_ITEMS {
+    uuid id PK
+    uuid order_id FK
+    uuid product_id FK
+    int quantity
+    numeric unit_price
+    text station
+    text station_status
+  }
+  DELIVERIES {
+    uuid id PK
+    uuid order_id FK
+    uuid driver_id FK
+    text status
+    double lat
+    double lng
+  }
+  CATEGORIES ||--o{ PRODUCTS : has
+  RESTAURANT_TABLES ||--o{ TABLE_SESSIONS : has
+  TABLE_SESSIONS ||--o{ ORDERS : contains
+  ORDERS ||--|{ ORDER_ITEMS : has
+  PRODUCTS ||--o{ ORDER_ITEMS : ordered_as
+  ORDERS ||--o| DELIVERIES : delivered_by

@@ -37,7 +37,7 @@ Généré par \`scripts/export-validation-report.mjs\` (reproductible).
 
 ## Suites incluses dans test:all
 
-DevSecOps, taxes, factures, tickets cuisine, RBAC, menu/i18n, BI, Ops hub, DataOps, MLOps, AgentOps, isolation microservices.
+DevSecOps, **intégrité financière (6)**, taxes, factures, tickets cuisine, RBAC, menu/i18n, BI, Ops hub, DataOps, MLOps, AgentOps, isolation microservices — **76 tests Node** (voir \`TEST-CAMPAIGN-INVENTORY.md\`).
 
 ## Journal (extrait)
 

@@ -1,0 +1,25 @@
+@startuml UC-CAISSIER-001
+title UC-CAISSIER-001 — Espace caissier
+
+actor Caissier as CASHIER
+actor Administrateur as ADMIN
+
+rectangle "Système" {
+  usecase "Vue plan tables" as UC1
+  usecase "Encaisser table" as UC2
+  usecase "Paiement fractionné" as UC3
+  usecase "Gérer crédit client" as UC4
+  usecase "Clôture journée" as UC5
+  usecase "Appliquer offre / remise" as UC6
+}
+
+CASHIER --> UC1
+CASHIER --> UC2
+CASHIER --> UC3
+CASHIER --> UC4
+CASHIER --> UC5
+UC2 ..> UC6 : <<extend>>
+ADMIN --> UC2
+ADMIN --> UC5
+
+@enduml

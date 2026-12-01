@@ -1,0 +1,1288 @@
+{
+  "sqlDeepAudit": {
+    "rlsEnabledTableCount": 35,
+    "rlsEnabledTables": [
+      "agent_executions",
+      "agent_feedback",
+      "anomalies_detected",
+      "attendance",
+      "audit_logs",
+      "chat_sessions",
+      "client_credit_limits",
+      "client_credit_payments",
+      "client_credit_reminders",
+      "client_memory",
+      "client_memory_embeddings",
+      "customer_journey_events",
+      "event_preparation_items",
+      "event_quotes",
+      "event_reminder_log",
+      "event_requests",
+      "event_tickets",
+      "expenses",
+      "integrations",
+      "invoice_items",
+      "invoices",
+      "loyalty_accounts",
+      "loyalty_transactions",
+      "notifications",
+      "payments",
+      "private_event_status_history",
+      "profiles",
+      "restaurant_settings",
+      "reviews",
+      "shifts",
+      "supplier_invoice_items",
+      "supplier_invoices",
+      "suppliers",
+      "table_alerts",
+      "translation_cache"
+    ],
+    "policiesRawCount": 63,
+    "policiesUniqueCount": 60,
+    "policiesUnique": [
+      {
+        "name": "invoices_own_read",
+        "table": "invoices",
+        "cmd": "SELECT",
+        "to": "public",
+        "expr": "FOR SELECT USING ( auth.uid() = customer_id OR (auth.jwt() ->> 'role') IN ('STAFF', 'ADMIN') )",
+        "file": "scripts/06-commercial-ready.sql"
+      },
+      {
+        "name": "notif_own_read",
+        "table": "notifications",
+        "cmd": "SELECT",
+        "to": "public",
+        "expr": "FOR SELECT USING ( auth.uid() = recipient_id OR (auth.jwt() ->> 'role') IN ('STAFF', 'ADMIN') OR recipient_role = 'broadcast' )",
+        "file": "scripts/06-commercial-ready.sql"
+      },
+      {
+        "name": "notif_own_update",
+        "table": "notifications",
+        "cmd": "UPDATE",
+        "to": "public",
+        "expr": "FOR UPDATE USING (auth.uid() = recipient_id)",
+        "file": "scripts/06-commercial-ready.sql"
+      },
+      {
+        "name": "loyalty_acc_own",
+        "table": "loyalty_accounts",
+        "cmd": "SELECT",
+        "to": "public",
+        "expr": "FOR SELECT USING ( auth.uid() = user_id OR (auth.jwt() ->> 'role') IN ('STAFF', 'ADMIN') )",
+        "file": "scripts/06-commercial-ready.sql"
+      },
+      {
+        "name": "loyalty_tx_own",
+        "table": "loyalty_transactions",
+        "cmd": "SELECT",
+        "to": "public",
+        "expr": "FOR SELECT USING ( auth.uid() = user_id OR (auth.jwt() ->> 'role') IN ('STAFF', 'ADMIN') )",
+        "file": "scripts/06-commercial-ready.sql"
+      },
+      {
+        "name": "reviews_public_read",
+        "table": "reviews",
+        "cmd": "SELECT",
+        "to": "public",
+        "expr": "FOR SELECT USING (published = true)",
+        "file": "scripts/06-commercial-ready.sql"
+      },
+      {
+        "name": "reviews_own_insert",
+        "table": "reviews",
+        "cmd": "INSERT",
+        "to": "public",
+        "expr": "FOR INSERT WITH CHECK (auth.uid() = user_id)",
+        "file": "scripts/06-commercial-ready.sql"
+      },
+      {
+        "name": "memory_own",
+        "table": "client_memory",
+        "cmd": "ALL",
+        "to": "public",
+        "expr": "FOR ALL USING ( client_id = auth.uid()::text OR (auth.jwt() ->> 'role') IN ('STAFF', 'ADMIN') )",
+        "file": "scripts/06-commercial-ready.sql"
+      },
+      {
+        "name": "chat_own",
+        "table": "chat_sessions",
+        "cmd": "ALL",
+        "to": "public",
+        "expr": "FOR ALL USING ( client_id = auth.uid()::text OR (auth.jwt() ->> 'role') IN ('STAFF', 'ADMIN') )",
+        "file": "scripts/06-commercial-ready.sql"
+      },
+      {
+        "name": "tickets_own_read",
+        "table": "event_tickets",
+        "cmd": "SELECT",
+        "to": "public",
+        "expr": "FOR SELECT USING ( (auth.jwt() ->> 'email') = guest_email OR (auth.jwt() ->> 'role') IN ('STAFF', 'ADMIN') )",
+        "file": "scripts/06-commercial-ready.sql"
+      },
+      {
+        "name": "alerts_staff_only",
+        "table": "table_alerts",
+        "cmd": "ALL",
+        "to": "public",
+        "expr": "FOR ALL USING ((auth.jwt() ->> 'role') IN ('STAFF', 'ADMIN'))",
+        "file": "scripts/06-commercial-ready.sql"
+      },
+      {
+        "name": "event_requests_self_or_staff",
+        "table": "event_requests",
+        "cmd": "SELECT",
+        "to": "public",
+        "expr": "FOR SELECT USING ( user_id = auth.uid() OR is_staff_or_admin() )",
+        "file": "scripts/08-advanced.sql"
+      },
+      {
+        "name": "event_requests_create_self",
+        "table": "event_requests",
+        "cmd": "INSERT",
+        "to": "public",
+        "expr": "FOR INSERT WITH CHECK ( user_id IS NULL OR user_id = auth.uid() OR is_staff_or_admin() )",
+        "file": "scripts/08-advanced.sql"
+      },
+      {
+        "name": "event_requests_update_staff",
+        "table": "event_requests",
+        "cmd": "UPDATE",
+        "to": "public",
+        "expr": "FOR UPDATE USING (is_staff_or_admin())",
+        "file": "scripts/08-advanced.sql"
+      },
+      {
+        "name": "event_quotes_self_or_staff",
+        "table": "event_quotes",
+        "cmd": "SELECT",
+        "to": "public",
+        "expr": "FOR SELECT USING ( EXISTS ( SELECT 1 FROM event_requests er WHERE er.id = event_quotes.request_id AND (er.user_id = auth.uid() OR is_staff_or_admin()) ) )",
+        "file": "scripts/08-advanced.sql"
+      },
+      {
+        "name": "expenses_staff_only",
+        "table": "expenses",
+        "cmd": "ALL",
+        "to": "public",
+        "expr": "FOR ALL USING (is_staff_or_admin())",
+        "file": "scripts/08-advanced.sql"
+      },
+      {
+        "name": "shifts_staff_view",
+        "table": "shifts",
+        "cmd": "SELECT",
+        "to": "public",
+        "expr": "FOR SELECT USING (is_staff_or_admin() OR staff_id = auth.uid())",
+        "file": "scripts/08-advanced.sql"
+      },
+      {
+        "name": "shifts_staff_modify",
+        "table": "shifts",
+        "cmd": "ALL",
+        "to": "public",
+        "expr": "FOR ALL USING (is_staff_or_admin())",
+        "file": "scripts/08-advanced.sql"
+      },
+      {
+        "name": "attendance_self_or_staff",
+        "table": "attendance",
+        "cmd": "SELECT",
+        "to": "public",
+        "expr": "FOR SELECT USING (staff_id = auth.uid() OR is_staff_or_admin())",
+        "file": "scripts/08-advanced.sql"
+      },
+      {
+        "name": "attendance_staff_modify",
+        "table": "attendance",
+        "cmd": "ALL",
+        "to": "public",
+        "expr": "FOR ALL USING (is_staff_or_admin())",
+        "file": "scripts/08-advanced.sql"
+      },
+      {
+        "name": "anomalies_staff_only",
+        "table": "anomalies_detected",
+        "cmd": "ALL",
+        "to": "public",
+        "expr": "FOR ALL USING (is_staff_or_admin())",
+        "file": "scripts/08-advanced.sql"
+      },
+      {
+        "name": "audit_admin_only",
+        "table": "audit_logs",
+        "cmd": "SELECT",
+        "to": "public",
+        "expr": "FOR SELECT USING (is_staff_or_admin())",
+        "file": "scripts/08-advanced.sql"
+      },
+      {
+        "name": "integrations_admin_only",
+        "table": "integrations",
+        "cmd": "ALL",
+        "to": "public",
+        "expr": "FOR ALL USING (is_staff_or_admin())",
+        "file": "scripts/08-advanced.sql"
+      },
+      {
+        "name": "settings_staff_read",
+        "table": "restaurant_settings",
+        "cmd": "SELECT",
+        "to": "public",
+        "expr": "FOR SELECT USING (is_staff_or_admin())",
+        "file": "scripts/08-advanced.sql"
+      },
+      {
+        "name": "agent_exec_staff_only",
+        "table": "agent_executions",
+        "cmd": "ALL",
+        "to": "public",
+        "expr": "FOR ALL USING (is_staff_or_admin())",
+        "file": "scripts/08-advanced.sql"
+      },
+      {
+        "name": "agent_fb_staff_only",
+        "table": "agent_feedback",
+        "cmd": "SELECT",
+        "to": "public",
+        "expr": "FOR SELECT USING (is_staff_or_admin())",
+        "file": "scripts/08-advanced.sql"
+      },
+      {
+        "name": "cme_self_or_staff",
+        "table": "client_memory_embeddings",
+        "cmd": "SELECT",
+        "to": "public",
+        "expr": "FOR SELECT USING (user_id = auth.uid() OR is_staff_or_admin())",
+        "file": "scripts/08-advanced.sql"
+      },
+      {
+        "name": "cje_self_or_staff",
+        "table": "customer_journey_events",
+        "cmd": "SELECT",
+        "to": "public",
+        "expr": "FOR SELECT USING (user_id = auth.uid() OR is_staff_or_admin())",
+        "file": "scripts/08-advanced.sql"
+      },
+      {
+        "name": "suppliers_staff_only",
+        "table": "suppliers",
+        "cmd": "ALL",
+        "to": "public",
+        "expr": "FOR ALL USING (is_staff_or_admin())",
+        "file": "scripts/12-supplier-invoices.sql"
+      },
+      {
+        "name": "supplier_invoices_staff_only",
+        "table": "supplier_invoices",
+        "cmd": "ALL",
+        "to": "public",
+        "expr": "FOR ALL USING (is_staff_or_admin())",
+        "file": "scripts/12-supplier-invoices.sql"
+      },
+      {
+        "name": "supplier_invoice_items_staff_only",
+        "table": "supplier_invoice_items",
+        "cmd": "ALL",
+        "to": "public",
+        "expr": "FOR ALL USING (is_staff_or_admin())",
+        "file": "scripts/12-supplier-invoices.sql"
+      },
+      {
+        "name": "menu_images_public_read",
+        "table": "storage.objects",
+        "cmd": "SELECT",
+        "to": "public",
+        "expr": "FOR SELECT USING (bucket_id = 'menu-product-images') $policy$",
+        "file": "scripts/20-menu-product-images-storage.sql"
+      },
+      {
+        "name": "profiles_select_own",
+        "table": "profiles",
+        "cmd": "SELECT",
+        "to": "authenticated",
+        "expr": "FOR SELECT TO authenticated USING (auth.uid() = id)",
+        "file": "scripts/23-client-profiles-confirm.sql"
+      },
+      {
+        "name": "profiles_update_own",
+        "table": "profiles",
+        "cmd": "UPDATE",
+        "to": "authenticated",
+        "expr": "FOR UPDATE TO authenticated USING (auth.uid() = id) WITH CHECK (auth.uid() = id)",
+        "file": "scripts/23-client-profiles-confirm.sql"
+      },
+      {
+        "name": "ccp_staff_only",
+        "table": "client_credit_payments",
+        "cmd": "ALL",
+        "to": "public",
+        "expr": "FOR ALL USING (is_staff_or_admin())",
+        "file": "scripts/31-client-credit-and-station-revenue.sql"
+      },
+      {
+        "name": "ccr_staff_only",
+        "table": "client_credit_reminders",
+        "cmd": "ALL",
+        "to": "public",
+        "expr": "FOR ALL USING (is_staff_or_admin())",
+        "file": "scripts/31-client-credit-and-station-revenue.sql"
+      },
+      {
+        "name": "ccl_staff_only",
+        "table": "client_credit_limits",
+        "cmd": "ALL",
+        "to": "public",
+        "expr": "FOR ALL USING (is_staff_or_admin())",
+        "file": "scripts/31-client-credit-and-station-revenue.sql"
+      },
+      {
+        "name": "jb_station_availability_public_read",
+        "table": "station_availability",
+        "cmd": "SELECT",
+        "to": "public",
+        "expr": "FOR SELECT USING (true)",
+        "file": "scripts/63-public-rls-hardening.sql"
+      },
+      {
+        "name": "jb_station_availability_staff_write",
+        "table": "station_availability",
+        "cmd": "ALL",
+        "to": "public",
+        "expr": "FOR ALL USING (is_staff_or_admin()) WITH CHECK (is_staff_or_admin())",
+        "file": "scripts/63-public-rls-hardening.sql"
+      },
+      {
+        "name": "jb_events_public_read",
+        "table": "events",
+        "cmd": "SELECT",
+        "to": "public",
+        "expr": "FOR SELECT USING (is_available = true OR is_staff_or_admin())",
+        "file": "scripts/63-public-rls-hardening.sql"
+      },
+      {
+        "name": "jb_events_staff_write",
+        "table": "events",
+        "cmd": "ALL",
+        "to": "public",
+        "expr": "FOR ALL USING (is_staff_or_admin()) WITH CHECK (is_staff_or_admin())",
+        "file": "scripts/63-public-rls-hardening.sql"
+      },
+      {
+        "name": "jb_promotional_offers_public_read",
+        "table": "promotional_offers",
+        "cmd": "SELECT",
+        "to": "public",
+        "expr": "FOR SELECT USING (active = true OR is_staff_or_admin())",
+        "file": "scripts/63-public-rls-hardening.sql"
+      },
+      {
+        "name": "jb_promotional_offers_staff_write",
+        "table": "promotional_offers",
+        "cmd": "ALL",
+        "to": "public",
+        "expr": "FOR ALL USING (is_staff_or_admin()) WITH CHECK (is_staff_or_admin())",
+        "file": "scripts/63-public-rls-hardening.sql"
+      },
+      {
+        "name": "jb_invoice_items_staff_all",
+        "table": "invoice_items",
+        "cmd": "ALL",
+        "to": "public",
+        "expr": "FOR ALL USING (is_staff_or_admin()) WITH CHECK (is_staff_or_admin())",
+        "file": "scripts/63-public-rls-hardening.sql"
+      },
+      {
+        "name": "jb_payments_staff_all",
+        "table": "payments",
+        "cmd": "ALL",
+        "to": "public",
+        "expr": "FOR ALL USING (is_staff_or_admin()) WITH CHECK (is_staff_or_admin())",
+        "file": "scripts/63-public-rls-hardening.sql"
+      },
+      {
+        "name": "jb_users_self_read",
+        "table": "users",
+        "cmd": "SELECT",
+        "to": "authenticated",
+        "expr": "FOR SELECT TO authenticated USING (id = auth.uid() OR is_staff_or_admin())",
+        "file": "scripts/64-sensitive-data-lockdown.sql"
+      },
+      {
+        "name": "jb_users_self_update",
+        "table": "users",
+        "cmd": "UPDATE",
+        "to": "authenticated",
+        "expr": "FOR UPDATE TO authenticated USING (id = auth.uid() OR is_staff_or_admin()) WITH CHECK (id = auth.uid() OR is_staff_or_admin())",
+        "file": "scripts/64-sensitive-data-lockdown.sql"
+      },
+      {
+        "name": "jb_users_staff_insert",
+        "table": "users",
+        "cmd": "INSERT",
+        "to": "authenticated",
+        "expr": "FOR INSERT TO authenticated WITH CHECK (is_staff_or_admin() OR id = auth.uid())",
+        "file": "scripts/64-sensitive-data-lockdown.sql"
+      },
+      {
+        "name": "jb_event_reservations_self",
+        "table": "event_reservations",
+        "cmd": "ALL",
+        "to": "public",
+        "expr": "FOR ALL USING (user_id = auth.uid() OR is_staff_or_admin()) WITH CHECK (user_id = auth.uid() OR is_staff_or_admin())",
+        "file": "scripts/63-public-rls-hardening.sql"
+      },
+      {
+        "name": "jb_table_reservations_self",
+        "table": "table_reservations",
+        "cmd": "ALL",
+        "to": "public",
+        "expr": "FOR ALL USING (user_id = auth.uid() OR is_staff_or_admin()) WITH CHECK (user_id IS NULL OR user_id = auth.uid() OR is_staff_or_admin())",
+        "file": "scripts/63-public-rls-hardening.sql"
+      },
+      {
+        "name": "jb_users_staff_delete",
+        "table": "users",
+        "cmd": "DELETE",
+        "to": "authenticated",
+        "expr": "FOR DELETE TO authenticated USING (is_staff_or_admin())",
+        "file": "scripts/64-sensitive-data-lockdown.sql"
+      },
+      {
+        "name": "jb_profiles_deny_anon_select",
+        "table": "profiles",
+        "cmd": "ALL",
+        "to": "anon",
+        "expr": "AS RESTRICTIVE FOR ALL TO anon USING (false) WITH CHECK (false)",
+        "file": "scripts/64-sensitive-data-lockdown.sql"
+      },
+      {
+        "name": "jb_profiles_select_own",
+        "table": "profiles",
+        "cmd": "SELECT",
+        "to": "authenticated",
+        "expr": "FOR SELECT TO authenticated USING (auth.uid() = id OR is_staff_or_admin())",
+        "file": "scripts/64-sensitive-data-lockdown.sql"
+      },
+      {
+        "name": "jb_profiles_update_own",
+        "table": "profiles",
+        "cmd": "UPDATE",
+        "to": "authenticated",
+        "expr": "FOR UPDATE TO authenticated USING (auth.uid() = id OR is_staff_or_admin()) WITH CHECK (auth.uid() = id OR is_staff_or_admin())",
+        "file": "scripts/64-sensitive-data-lockdown.sql"
+      },
+      {
+        "name": "jb_orders_qr_guest_insert",
+        "table": "orders",
+        "cmd": "INSERT",
+        "to": "anon, authenticated",
+        "expr": "FOR INSERT TO anon, authenticated WITH CHECK ( source = 'qr_self_service' AND table_id IS NOT NULL AND session_id IS NOT NULL )",
+        "file": "scripts/68-qr-order-checkout.sql"
+      },
+      {
+        "name": "jb_orders_qr_guest_read",
+        "table": "orders",
+        "cmd": "SELECT",
+        "to": "anon, authenticated",
+        "expr": "FOR SELECT TO anon, authenticated USING (source = 'qr_self_service')",
+        "file": "scripts/68-qr-order-checkout.sql"
+      },
+      {
+        "name": "jb_order_items_qr_guest_insert",
+        "table": "order_items",
+        "cmd": "INSERT",
+        "to": "anon, authenticated",
+        "expr": "FOR INSERT TO anon, authenticated WITH CHECK ( EXISTS ( SELECT 1 FROM orders o WHERE o.id = order_id AND o.source = 'qr_self_service' ) )",
+        "file": "scripts/68-qr-order-checkout.sql"
+      },
+      {
+        "name": "jb_order_items_qr_guest_read",
+        "table": "order_items",
+        "cmd": "SELECT",
+        "to": "anon, authenticated",
+        "expr": "FOR SELECT TO anon, authenticated USING ( EXISTS ( SELECT 1 FROM orders o WHERE o.id = order_id AND o.source = 'qr_self_service' ) )",
+        "file": "scripts/68-qr-order-checkout.sql"
+      },
+      {
+        "name": "jb_table_sessions_qr_guest_read",
+        "table": "table_sessions",
+        "cmd": "SELECT",
+        "to": "anon, authenticated",
+        "expr": "FOR SELECT TO anon, authenticated USING (closed_at IS NULL)",
+        "file": "scripts/68-qr-order-checkout.sql"
+      },
+      {
+        "name": "jb_table_alerts_qr_guest_insert",
+        "table": "table_alerts",
+        "cmd": "INSERT",
+        "to": "anon, authenticated",
+        "expr": "FOR INSERT TO anon, authenticated WITH CHECK (table_id IS NOT NULL)",
+        "file": "scripts/68-qr-order-checkout.sql"
+      }
+    ],
+    "functionsRawCount": 41,
+    "functionsUniqueCount": 27,
+    "functionsUnique": [
+      {
+        "name": "update_updated_at_column",
+        "args": "",
+        "returns": "TRIGGER",
+        "securityDefiner": false,
+        "file": "docs/DATABASE_SCHEMA.sql",
+        "files": [
+          "docs/DATABASE_SCHEMA.sql",
+          "scripts/01-create-database-schema.sql",
+          "scripts/APPLY-ALL-NEW.sql"
+        ]
+      },
+      {
+        "name": "decrement_stock",
+        "args": "product_id UUID, quantity INTEGER",
+        "returns": "VOID",
+        "securityDefiner": false,
+        "file": "scripts/03-create-rpc-functions.sql",
+        "files": [
+          "scripts/03-create-rpc-functions.sql"
+        ]
+      },
+      {
+        "name": "get_dashboard_stats",
+        "args": "start_date DATE DEFAULT CURRENT_DATE, end_date DATE DEFAULT CURRENT_DATE",
+        "returns": "JSON",
+        "securityDefiner": false,
+        "file": "scripts/03-create-rpc-functions.sql",
+        "files": [
+          "scripts/03-create-rpc-functions.sql"
+        ]
+      },
+      {
+        "name": "sync_user_role_from_role_id",
+        "args": "",
+        "returns": "TRIGGER",
+        "securityDefiner": false,
+        "file": "scripts/05-roles-and-auth-alignment.sql",
+        "files": [
+          "scripts/05-roles-and-auth-alignment.sql",
+          "scripts/APPLY-ALL-NEW.sql"
+        ]
+      },
+      {
+        "name": "sync_auth_user_to_public",
+        "args": "",
+        "returns": "TRIGGER",
+        "securityDefiner": true,
+        "file": "scripts/06-commercial-ready.sql",
+        "files": [
+          "scripts/06-commercial-ready.sql",
+          "scripts/fix-signup-database-error-updating-user.sql"
+        ]
+      },
+      {
+        "name": "log_audit_event",
+        "args": "",
+        "returns": "TRIGGER",
+        "securityDefiner": true,
+        "file": "scripts/08-advanced.sql",
+        "files": [
+          "scripts/08-advanced.sql",
+          "scripts/fix-signup-database-error-updating-user.sql"
+        ]
+      },
+      {
+        "name": "match_client_memory",
+        "args": "query_embedding vector(1536), match_count INT DEFAULT 5, target_user_id UUID DEFAULT NULL",
+        "returns": "TABLE ( id UUID, user_id UUID, chunk_text TEXT, source VARCHAR(50), source_id VARCHAR(100), similarity FLOAT, metadata JSONB )",
+        "securityDefiner": false,
+        "file": "scripts/08-advanced.sql",
+        "files": [
+          "scripts/08-advanced.sql"
+        ]
+      },
+      {
+        "name": "is_staff_or_admin",
+        "args": "",
+        "returns": "BOOLEAN",
+        "securityDefiner": true,
+        "file": "scripts/08-advanced.sql",
+        "files": [
+          "scripts/08-advanced.sql",
+          "scripts/63-public-rls-hardening.sql",
+          "scripts/64-sensitive-data-lockdown.sql"
+        ]
+      },
+      {
+        "name": "auto_dispatch_station",
+        "args": "",
+        "returns": "TRIGGER",
+        "securityDefiner": false,
+        "file": "scripts/10-stations.sql",
+        "files": [
+          "scripts/10-stations.sql",
+          "scripts/APPLY-TODAY.sql"
+        ]
+      },
+      {
+        "name": "track_station_status_change",
+        "args": "",
+        "returns": "TRIGGER",
+        "securityDefiner": false,
+        "file": "scripts/10-stations.sql",
+        "files": [
+          "scripts/10-stations.sql",
+          "scripts/APPLY-TODAY.sql"
+        ]
+      },
+      {
+        "name": "sync_order_from_items",
+        "args": "",
+        "returns": "TRIGGER",
+        "securityDefiner": false,
+        "file": "scripts/10-stations.sql",
+        "files": [
+          "scripts/10-stations.sql",
+          "scripts/APPLY-TODAY.sql"
+        ]
+      },
+      {
+        "name": "fn_dt_touch_updated_at",
+        "args": "",
+        "returns": "trigger",
+        "securityDefiner": false,
+        "file": "scripts/11-delivery-tracking.sql",
+        "files": [
+          "scripts/11-delivery-tracking.sql",
+          "scripts/APPLY-TODAY.sql"
+        ]
+      },
+      {
+        "name": "fn_drivers_touch_updated_at",
+        "args": "",
+        "returns": "trigger",
+        "securityDefiner": false,
+        "file": "scripts/11-delivery-tracking.sql",
+        "files": [
+          "scripts/11-delivery-tracking.sql",
+          "scripts/APPLY-TODAY.sql"
+        ]
+      },
+      {
+        "name": "decrement_stock_for_order",
+        "args": "p_order_id UUID, p_user_id UUID DEFAULT NULL",
+        "returns": "VOID",
+        "securityDefiner": false,
+        "file": "scripts/13-digital-menu-and-stock.sql",
+        "files": [
+          "scripts/13-digital-menu-and-stock.sql"
+        ]
+      },
+      {
+        "name": "set_profiles_updated_at",
+        "args": "",
+        "returns": "TRIGGER",
+        "securityDefiner": true,
+        "file": "scripts/23-client-profiles-confirm.sql",
+        "files": [
+          "scripts/23-client-profiles-confirm.sql"
+        ]
+      },
+      {
+        "name": "handle_profile_after_email_confirmed",
+        "args": "",
+        "returns": "TRIGGER",
+        "securityDefiner": true,
+        "file": "scripts/23-client-profiles-confirm.sql",
+        "files": [
+          "scripts/23-client-profiles-confirm.sql",
+          "scripts/fix-signup-database-error-updating-user.sql"
+        ]
+      },
+      {
+        "name": "log_station_availability_change",
+        "args": "",
+        "returns": "TRIGGER",
+        "securityDefiner": false,
+        "file": "scripts/29-station-acceptance-and-availability.sql",
+        "files": [
+          "scripts/29-station-acceptance-and-availability.sql"
+        ]
+      },
+      {
+        "name": "sync_order_item_billable",
+        "args": "",
+        "returns": "TRIGGER",
+        "securityDefiner": false,
+        "file": "scripts/29-station-acceptance-and-availability.sql",
+        "files": [
+          "scripts/29-station-acceptance-and-availability.sql"
+        ]
+      },
+      {
+        "name": "refuse_order_items_bulk",
+        "args": "p_station station_type, p_reason_code TEXT, p_reason_note TEXT, p_actor UUID, p_order_id UUID DEFAULT NULL",
+        "returns": "TABLE (refused_count INTEGER)",
+        "securityDefiner": false,
+        "file": "scripts/29-station-acceptance-and-availability.sql",
+        "files": [
+          "scripts/29-station-acceptance-and-availability.sql"
+        ]
+      },
+      {
+        "name": "generate_purchase_recommendations",
+        "args": "p_window_days INTEGER DEFAULT 7",
+        "returns": "TABLE (created_count INTEGER)",
+        "securityDefiner": false,
+        "file": "scripts/30-purchases-to-plan.sql",
+        "files": [
+          "scripts/30-purchases-to-plan.sql"
+        ]
+      },
+      {
+        "name": "reorder_requests_apply_received",
+        "args": "",
+        "returns": "TRIGGER",
+        "securityDefiner": false,
+        "file": "scripts/30-purchases-to-plan.sql",
+        "files": [
+          "scripts/30-purchases-to-plan.sql"
+        ]
+      },
+      {
+        "name": "auto_dispatch_invoice_item_station",
+        "args": "",
+        "returns": "TRIGGER",
+        "securityDefiner": false,
+        "file": "scripts/31-client-credit-and-station-revenue.sql",
+        "files": [
+          "scripts/31-client-credit-and-station-revenue.sql"
+        ]
+      },
+      {
+        "name": "recompute_invoice_credit_state",
+        "args": "p_invoice_id VARCHAR(40)",
+        "returns": "TABLE ( invoice_id VARCHAR(40), payment_state VARCHAR(20), credit_paid DECIMAL(10,2), credit_remaining DECIMAL(10,2) )",
+        "securityDefiner": false,
+        "file": "scripts/31-client-credit-and-station-revenue.sql",
+        "files": [
+          "scripts/31-client-credit-and-station-revenue.sql"
+        ]
+      },
+      {
+        "name": "mark_overdue_credit_invoices",
+        "args": "",
+        "returns": "INTEGER",
+        "securityDefiner": false,
+        "file": "scripts/31-client-credit-and-station-revenue.sql",
+        "files": [
+          "scripts/31-client-credit-and-station-revenue.sql"
+        ]
+      },
+      {
+        "name": "ensure_table_session",
+        "args": "p_table_id INTEGER",
+        "returns": "UUID",
+        "securityDefiner": true,
+        "file": "scripts/35-table-session-consistency.sql",
+        "files": [
+          "scripts/35-table-session-consistency.sql"
+        ]
+      },
+      {
+        "name": "insert_table_order_with_items",
+        "args": "p_order JSONB, p_items JSONB",
+        "returns": "JSONB",
+        "securityDefiner": true,
+        "file": "scripts/68-qr-order-checkout.sql",
+        "files": [
+          "scripts/68-qr-order-checkout.sql"
+        ]
+      },
+      {
+        "name": "enforce_client_role_on_signup",
+        "args": "",
+        "returns": "TRIGGER",
+        "securityDefiner": true,
+        "file": "scripts/APPLY-ROLE-HARDENING.sql",
+        "files": [
+          "scripts/APPLY-ROLE-HARDENING.sql",
+          "scripts/fix-signup-database-error-updating-user.sql"
+        ]
+      }
+    ],
+    "viewsRawCount": 26,
+    "viewsUniqueCount": 18,
+    "viewsUnique": [
+      {
+        "name": "v_tables_to_cashout",
+        "files": [
+          "scripts/04-qr-flow-and-ai-schema.sql",
+          "scripts/APPLY-ALL-NEW.sql"
+        ]
+      },
+      {
+        "name": "v_users_with_role",
+        "files": [
+          "scripts/05-roles-and-auth-alignment.sql",
+          "scripts/APPLY-ALL-NEW.sql"
+        ]
+      },
+      {
+        "name": "v_daily_revenue",
+        "files": [
+          "scripts/06-commercial-ready.sql"
+        ]
+      },
+      {
+        "name": "v_low_stock",
+        "files": [
+          "scripts/06-commercial-ready.sql"
+        ]
+      },
+      {
+        "name": "v_top_products",
+        "files": [
+          "scripts/06-commercial-ready.sql"
+        ]
+      },
+      {
+        "name": "v_daily_pnl",
+        "files": [
+          "scripts/08-advanced.sql"
+        ]
+      },
+      {
+        "name": "v_agent_stats",
+        "files": [
+          "scripts/08-advanced.sql"
+        ]
+      },
+      {
+        "name": "v_pending_event_requests",
+        "files": [
+          "scripts/08-advanced.sql"
+        ]
+      },
+      {
+        "name": "v_station_queue",
+        "files": [
+          "scripts/10-stations.sql",
+          "scripts/35-table-session-consistency.sql",
+          "scripts/APPLY-TODAY.sql"
+        ]
+      },
+      {
+        "name": "v_station_stats",
+        "files": [
+          "scripts/10-stations.sql",
+          "scripts/35-table-session-consistency.sql",
+          "scripts/APPLY-TODAY.sql"
+        ]
+      },
+      {
+        "name": "v_active_deliveries",
+        "files": [
+          "scripts/11-delivery-tracking.sql",
+          "scripts/APPLY-TODAY.sql"
+        ]
+      },
+      {
+        "name": "v_driver_stats",
+        "files": [
+          "scripts/11-delivery-tracking.sql",
+          "scripts/APPLY-TODAY.sql"
+        ]
+      },
+      {
+        "name": "v_station_availability",
+        "files": [
+          "scripts/29-station-acceptance-and-availability.sql"
+        ]
+      },
+      {
+        "name": "v_purchase_recommendations",
+        "files": [
+          "scripts/30-purchases-to-plan.sql"
+        ]
+      },
+      {
+        "name": "v_urgent_purchases",
+        "files": [
+          "scripts/30-purchases-to-plan.sql"
+        ]
+      },
+      {
+        "name": "v_client_credit_summary",
+        "files": [
+          "scripts/31-client-credit-and-station-revenue.sql"
+        ]
+      },
+      {
+        "name": "v_station_daily_revenue",
+        "files": [
+          "scripts/31-client-credit-and-station-revenue.sql"
+        ]
+      },
+      {
+        "name": "v_station_top_items",
+        "files": [
+          "scripts/31-client-credit-and-station-revenue.sql"
+        ]
+      }
+    ],
+    "statusChecks": [
+      {
+        "col": "kind",
+        "vals": [
+          "sortie_caisse",
+          "avance_client",
+          "ajustement"
+        ],
+        "file": "scripts/13-cash-register-movements.sql"
+      },
+      {
+        "col": "vat_scope",
+        "vals": [
+          "online_only",
+          "online_plus_cash_declared"
+        ],
+        "file": "scripts/14-caisse-intelligence-complete.sql"
+      },
+      {
+        "col": "kind",
+        "vals": [
+          "sortie_caisse",
+          "avance_client",
+          "ajustement",
+          "avance_salaire"
+        ],
+        "file": "scripts/14-caisse-intelligence-complete.sql"
+      },
+      {
+        "col": "status",
+        "vals": [
+          "pending",
+          "approved",
+          "rejected",
+          "deducted",
+          "cancelled"
+        ],
+        "file": "scripts/14-caisse-intelligence-complete.sql"
+      },
+      {
+        "col": "severity",
+        "vals": [
+          "info",
+          "warning",
+          "critical"
+        ],
+        "file": "scripts/14-caisse-intelligence-complete.sql"
+      },
+      {
+        "col": "kind",
+        "vals": [
+          "sortie_caisse",
+          "avance_client",
+          "ajustement",
+          "avance_salaire",
+          "annulation_sortie"
+        ],
+        "file": "scripts/17-sortie-caisse-trace.sql"
+      },
+      {
+        "col": "billing_type",
+        "vals": [
+          "normal",
+          "hospitality",
+          "complimentary"
+        ],
+        "file": "scripts/18-advanced-table-pos.sql"
+      },
+      {
+        "col": "line_status",
+        "vals": [
+          "ordered",
+          "sent_station",
+          "preparing",
+          "ready",
+          "served",
+          "paid",
+          "unpaid",
+          "cancelled",
+          "offered",
+          "waste"
+        ],
+        "file": "scripts/18-advanced-table-pos.sql"
+      },
+      {
+        "col": "status",
+        "vals": [
+          "to_buy",
+          "purchased",
+          "cancelled"
+        ],
+        "file": "scripts/19-private-events-calendar.sql"
+      },
+      {
+        "col": "kind",
+        "vals": [
+          "sortie_caisse",
+          "avance_client",
+          "ajustement",
+          "avance_salaire",
+          "annulation_sortie",
+          "entree_externe"
+        ],
+        "file": "scripts/28-external-cash-incomes.sql"
+      },
+      {
+        "col": "source",
+        "vals": [
+          "lieferando",
+          "wolt",
+          "uber_eats",
+          "just_eat",
+          "glovo",
+          "deliveroo",
+          "bank_transfer",
+          "platform_payout",
+          "other"
+        ],
+        "file": "scripts/28-external-cash-incomes.sql"
+      },
+      {
+        "col": "payment_method",
+        "vals": [
+          "cash",
+          "card",
+          "online",
+          "bank_transfer",
+          "platform_payout"
+        ],
+        "file": "scripts/28-external-cash-incomes.sql"
+      },
+      {
+        "col": "status",
+        "vals": [
+          "OPEN",
+          "BUSY",
+          "PAUSED",
+          "CLOSING_SOON",
+          "CLOSED"
+        ],
+        "file": "scripts/29-station-acceptance-and-availability.sql"
+      },
+      {
+        "col": "urgency",
+        "vals": [
+          "LOW",
+          "MEDIUM",
+          "HIGH",
+          "CRITICAL"
+        ],
+        "file": "scripts/30-purchases-to-plan.sql"
+      },
+      {
+        "col": "status",
+        "vals": [
+          "pending",
+          "validated",
+          "assigned",
+          "ordered",
+          "received",
+          "ignored",
+          "cancelled"
+        ],
+        "file": "scripts/30-purchases-to-plan.sql"
+      },
+      {
+        "col": "method",
+        "vals": [
+          "cash",
+          "card",
+          "online",
+          "bank_transfer",
+          "wallet",
+          "other"
+        ],
+        "file": "scripts/31-client-credit-and-station-revenue.sql"
+      },
+      {
+        "col": "channel",
+        "vals": [
+          "manual",
+          "email",
+          "sms",
+          "whatsapp",
+          "phone"
+        ],
+        "file": "scripts/31-client-credit-and-station-revenue.sql"
+      },
+      {
+        "col": "line_status",
+        "vals": [
+          "ordered",
+          "sent_station",
+          "preparing",
+          "ready",
+          "served",
+          "paid",
+          "unpaid",
+          "cancelled",
+          "offered",
+          "waste",
+          "refused",
+          "replaced"
+        ],
+        "file": "scripts/37-invoice-order-item-link.sql"
+      }
+    ]
+  },
+  "keyLibDirs": {
+    "lib/auth": [
+      "lib/auth/admin-api.ts",
+      "lib/auth/roles.ts",
+      "lib/auth/staff-nav.ts"
+    ],
+    "lib/ai": [
+      "lib/ai/agentops.ts",
+      "lib/ai/observability.ts"
+    ],
+    "lib/bi": [
+      "lib/bi/bi-engine.ts"
+    ],
+    "lib/dataops": [
+      "lib/dataops/lineage.ts"
+    ],
+    "lib/ml": [
+      "lib/ml/sales-forecast-model.ts"
+    ],
+    "lib/mlops": [
+      "lib/mlops/load-artifact.ts",
+      "lib/mlops/mlflow-compatible.ts",
+      "lib/mlops/registry.ts",
+      "lib/mlops/trace.ts"
+    ],
+    "lib/tax": [
+      "lib/tax/calculate-tax.test.ts",
+      "lib/tax/calculate-tax.ts"
+    ],
+    "lib/caisse": [
+      "lib/caisse/audit.ts",
+      "lib/caisse/cash-movements.ts",
+      "lib/caisse/friendly-payment-error.ts",
+      "lib/caisse/invoice-remaining.ts",
+      "lib/caisse/offer-math.ts",
+      "lib/caisse/process-payment.ts",
+      "lib/caisse/recalc-invoice.ts",
+      "lib/caisse/resolve-staff-user-id.ts",
+      "lib/caisse/sanitize-payment-refs.ts",
+      "lib/caisse/session-financials.ts",
+      "lib/caisse/split-vat.ts",
+      "lib/caisse/sync-order-invoice.ts",
+      "lib/caisse/vat.ts"
+    ],
+    "lib/credit": [
+      "lib/credit/process-credit.ts",
+      "lib/credit/types.ts"
+    ],
+    "lib/compliance": [
+      "lib/compliance/de-fiscal-readiness.ts"
+    ],
+    "lib/supplier-invoices": [
+      "lib/supplier-invoices/extract.ts",
+      "lib/supplier-invoices/match.ts",
+      "lib/supplier-invoices/spec-lines.ts",
+      "lib/supplier-invoices/types.ts"
+    ],
+    "lib/print": [
+      "lib/print/kitchen-ticket.ts",
+      "lib/print/ticket-notes.ts"
+    ],
+    "lib/realtime": [
+      "lib/realtime/bus.ts"
+    ],
+    "lib/security": [
+      "lib/security/hardening.ts"
+    ],
+    "lib/orders": [
+      "lib/orders/create-table-order.ts",
+      "lib/orders/create-walk-in-order.ts",
+      "lib/orders/customer-display.ts",
+      "lib/orders/guest-tracking.ts",
+      "lib/orders/kds-board-groups.ts",
+      "lib/orders/kds-sync.ts",
+      "lib/orders/live-order-mapper.ts",
+      "lib/orders/order-item-fields.ts",
+      "lib/orders/order-item-options.ts",
+      "lib/orders/order-product-name.ts",
+      "lib/orders/realtime-orders-store.ts",
+      "lib/orders/sanitize-display-text.ts",
+      "lib/orders/validate-order-items.ts"
+    ],
+    "lib/menu": [
+      "lib/menu/availability.ts",
+      "lib/menu/build-pairs.ts",
+      "lib/menu/build-qr-nav-from-db.ts",
+      "lib/menu/cart-line.ts",
+      "lib/menu/category-display-icon.ts",
+      "lib/menu/delivery-menu-item.ts",
+      "lib/menu/digital-menu-product.ts",
+      "lib/menu/filter-menu-client.ts",
+      "lib/menu/invalidate-menu-cache-client.ts",
+      "lib/menu/menu-catalog-service.ts",
+      "lib/menu/menu-catalog-types.ts",
+      "lib/menu/menu-category-groups.ts",
+      "lib/menu/menu-constants.ts",
+      "lib/menu/menu-display.ts",
+      "lib/menu/menu-homepage-sections.ts",
+      "lib/menu/menu-i18n.ts",
+      "lib/menu/menu-modal-guard.ts",
+      "lib/menu/menu-order.ts",
+      "lib/menu/menu-poll-stable.ts",
+      "lib/menu/menu-telemetry.ts",
+      "lib/menu/menu-visibility.ts",
+      "lib/menu/product-attributes.ts",
+      "lib/menu/product-availability-status.ts",
+      "lib/menu/product-sheet-scroll.ts",
+      "lib/menu/qr-category-i18n.ts",
+      "lib/menu/qr-guest-prefs.ts",
+      "lib/menu/qr-menu-fetch.ts",
+      "lib/menu/qr-menu-helpers.ts",
+      "lib/menu/qr-menu-types.ts",
+      "lib/menu/qr-order-eta.ts",
+      "lib/menu/qr-printed-menu.ts",
+      "lib/menu/qr-recommendations.ts",
+      "lib/menu/qr-table-category-chips.ts",
+      "lib/menu/resolve-product-image.ts",
+      "lib/menu/staff-cart-bridge.ts",
+      "lib/menu/staff-cart.ts",
+      "lib/menu/station-order-block.ts",
+      "lib/menu/use-menu-scroll-preservation.ts"
+    ],
+    "lib/delivery": [
+      "lib/delivery/types.ts"
+    ],
+    "lib/events": [
+      "lib/events/event-availability.ts",
+      "lib/events/event-pricing.ts",
+      "lib/events/event-queries.ts",
+      "lib/events/private-event-filters.ts",
+      "lib/events/tickets-store.ts",
+      "lib/events/waitlist-service.ts"
+    ]
+  },
+  "infraFilesPresent": [
+    "docker-compose.yml",
+    "Jenkinsfile",
+    ".github/workflows/ci-cd.yml",
+    ".github/dependabot.yml",
+    "next.config.mjs",
+    "render.yaml"
+  ],
+  "authFilesList": [
+    "lib/auth/admin-api.ts",
+    "lib/auth/roles.ts",
+    "lib/auth/staff-nav.ts"
+  ]
+}

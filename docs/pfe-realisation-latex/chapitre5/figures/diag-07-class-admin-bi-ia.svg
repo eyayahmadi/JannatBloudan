@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="645" viewBox="0 0 1360 645">
+  <defs>
+    <marker id="arr-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+    </marker>
+    <marker id="arr-crimson" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9B1C26"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="arr-open" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="8.5" markerHeight="8.5" orient="auto">
+      <path d="M 1 1 L 10 5 L 1 9" fill="none" stroke="#475569" stroke-width="1.6"/>
+    </marker>
+    <marker id="arr-inherit" viewBox="0 0 14 12" refX="12" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1 L 12 6 L 1 11 z" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.6"/>
+    </marker>
+    <marker id="arr-diamond-fill" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 7 1 L 13 5 L 7 9 z" fill="#1E293B"/>
+    </marker>
+    <filter id="soft-shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Pure White Academic Canvas -->
+  <rect x="0" y="0" width="1360" height="645" fill="#FFFFFF"/>
+  <rect x="8" y="8" width="1344" height="629" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+
+  <!-- Unified Header Band -->
+  <path d="M 8 16 Q 8 8 16 8 L 1344 8 Q 1352 8 1352 16 L 1352 64 L 8 64 Z" fill="#F8FAFC"/>
+  <rect x="8" y="8" width="6" height="56" rx="2" fill="#9B1C26"/>
+  <line x1="8" y1="64" x2="1352" y2="64" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <text x="28" y="33" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Diagramme de classes — BI Studio, DataOps, MLOps &amp; AgentOps</text>
+  <text x="28" y="53" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">Composants analytiques, qualité 4D, modèle Ridge saisonnier traçable et garde-fous multi-agents</text>
+
+  <!-- Unified Category Badge -->
+  <rect x="1124" y="20" width="212" height="28" rx="14" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.1"/>
+  <text x="1230" y="38.5" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.5" fill="#9B1C26">UML · DIAGRAMME DE CLASSES</text>
+
+  <path d="M 395 176 L 302 184" fill="none" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arr-open)"/>
+<path d="M 665 176 L 758 176" fill="none" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arr-open)"/>
+<path d="M 1023 176 L 1118 168" fill="none" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arr-open)"/>
+<path d="M 495 257 L 495 355 L 167 355 L 167 400" fill="none" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arr-open)"/>
+<path d="M 665 473 L 758 481" fill="none" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arr-open)"/>
+<path d="M 1023 481 L 1118 481" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+<path d="M 845.5 257 L 845.5 345 L 565 345 L 565 400" fill="none" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arr-open)"/>
+<g filter="url(#soft-shadow)">
+  <rect x="32" y="95" width="270" height="178" rx="4" fill="#FFFFFF" stroke="#9B1C26" stroke-width="1.6"/>
+  <rect x="32" y="95" width="270" height="42" rx="4" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.6"/>
+  <text x="167" y="110" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" font-style="italic" fill="#475569">«lib: bi/bi-engine.ts»</text>
+  <text x="167" y="128" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">BiEngine</text>
+  <text x="42" y="153" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ kpis : 5 indicateurs</text>
+  <text x="42" y="169" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ dimensions : 8 axes</text>
+  <text x="42" y="185" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ charts : 10 Recharts</text>
+  <text x="42" y="201" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ coverageV8 : 97.27%</text>
+  <line x1="32" y1="213" x2="302" y2="213" stroke="#9B1C26" stroke-width="1.2"/>
+  <text x="42" y="229" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#9B1C26">+ recommendChartType()</text>
+  <text x="42" y="245" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#9B1C26">+ classifyMenuEngineering()</text>
+  <text x="42" y="261" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#9B1C26">+ buildExecutiveNarrative()</text>
+</g>
+<g filter="url(#soft-shadow)">
+  <rect x="395" y="95" width="270" height="162" rx="4" fill="#FFFFFF" stroke="#047857" stroke-width="1.6"/>
+  <rect x="395" y="95" width="270" height="42" rx="4" fill="#ECFDF5" stroke="#047857" stroke-width="1.6"/>
+  <text x="530" y="110" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" font-style="italic" fill="#475569">«lib: dataops/lineage.ts»</text>
+  <text x="530" y="128" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">DataOpsLineage</text>
+  <text x="405" y="153" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ nodes : 14 (PII &amp; SLA)</text>
+  <text x="405" y="169" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ edges : 13 flux</text>
+  <text x="405" y="185" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ toleranceEur : ±0.02 €</text>
+  <text x="405" y="201" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ coverageV8 : 96.60%</text>
+  <line x1="395" y1="213" x2="665" y2="213" stroke="#047857" stroke-width="1.2"/>
+  <text x="405" y="229" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#9B1C26">+ deduplicateById()</text>
+  <text x="405" y="245" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#9B1C26">+ reconcileOrdersVsPayments()</text>
+</g>
+<g filter="url(#soft-shadow)">
+  <rect x="758" y="95" width="265" height="162" rx="4" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.6"/>
+  <rect x="758" y="95" width="265" height="42" rx="4" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6"/>
+  <text x="890.5" y="110" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" font-style="italic" fill="#475569">«lib: sales-forecast-model.ts»</text>
+  <text x="890.5" y="128" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">SalesForecastModel</text>
+  <text x="768" y="153" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ algo : Seasonal OLS Ridge</text>
+  <text x="768" y="169" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ lambda : 2.0 | prior : 0.5</text>
+  <text x="768" y="185" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ split : 58 / 14 / 18 j</text>
+  <text x="768" y="201" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ testMae : 43.61 € (-49.2%)</text>
+  <line x1="758" y1="213" x2="1023" y2="213" stroke="#1D4ED8" stroke-width="1.2"/>
+  <text x="768" y="229" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#9B1C26">+ trainAndForecastSales()</text>
+  <text x="768" y="245" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#9B1C26">+ runRollingOriginCV(4x7j)</text>
+</g>
+<g filter="url(#soft-shadow)">
+  <rect x="1118" y="95" width="210" height="146" rx="4" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.6"/>
+  <rect x="1118" y="95" width="210" height="42" rx="4" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6"/>
+  <text x="1223" y="110" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" font-style="italic" fill="#475569">«schema: mlflow-v1»</text>
+  <text x="1223" y="128" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">MlflowRunExport</text>
+  <text x="1128" y="153" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ run_id : uuid</text>
+  <text x="1128" y="169" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ dataset_hash : sha256</text>
+  <text x="1128" y="185" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ dataOrigin : label</text>
+  <text x="1128" y="201" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ champion : string</text>
+  <line x1="1118" y1="213" x2="1328" y2="213" stroke="#1D4ED8" stroke-width="1.2"/>
+  <text x="1128" y="229" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#9B1C26">+ toMlflowCompatibleRun()</text>
+</g>
+<g filter="url(#soft-shadow)">
+  <rect x="32" y="400" width="270" height="162" rx="4" fill="#FFFFFF" stroke="#047857" stroke-width="1.6"/>
+  <rect x="32" y="400" width="270" height="42" rx="4" fill="#ECFDF5" stroke="#047857" stroke-width="1.6"/>
+  <text x="167" y="415" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" font-style="italic" fill="#475569">«lib: devops-dataops-mlops.ts»</text>
+  <text x="167" y="433" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">QualityReport4D</text>
+  <text x="42" y="458" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ completeness : 0.28</text>
+  <text x="42" y="474" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ validity : 0.24</text>
+  <text x="42" y="490" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ consistency : 0.28</text>
+  <text x="42" y="506" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ freshness : 0.20</text>
+  <text x="42" y="522" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ grade : A | B | C | D</text>
+  <line x1="32" y1="534" x2="302" y2="534" stroke="#047857" stroke-width="1.2"/>
+  <text x="42" y="550" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#9B1C26">+ buildAiFeatureStore()</text>
+</g>
+<g filter="url(#soft-shadow)">
+  <rect x="395" y="400" width="270" height="146" rx="4" fill="#FFFFFF" stroke="#9B1C26" stroke-width="1.6"/>
+  <rect x="395" y="400" width="270" height="42" rx="4" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.6"/>
+  <text x="530" y="415" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" font-style="italic" fill="#475569">«route: ai/coordinator»</text>
+  <text x="530" y="433" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">AgentCoordinator</text>
+  <text x="405" y="458" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ registeredAgents : 14</text>
+  <text x="405" y="474" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ liveAgents : 8 | poc : 6</text>
+  <text x="405" y="490" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ guard : requireAdmin()</text>
+  <line x1="395" y1="502" x2="665" y2="502" stroke="#9B1C26" stroke-width="1.2"/>
+  <text x="405" y="518" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#9B1C26">+ collectLiveSignals()</text>
+  <text x="405" y="534" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#9B1C26">+ orchestrateMission()</text>
+</g>
+<g filter="url(#soft-shadow)">
+  <rect x="758" y="400" width="265" height="162" rx="4" fill="#FFFFFF" stroke="#B45309" stroke-width="1.6"/>
+  <rect x="758" y="400" width="265" height="42" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="1.6"/>
+  <text x="890.5" y="415" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" font-style="italic" fill="#475569">«lib: ai/agentops.ts v2.2»</text>
+  <text x="890.5" y="433" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">AgentOpsGuard</text>
+  <text x="768" y="458" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ tools : 8 read_only</text>
+  <text x="768" y="474" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ policy : deny-by-default</text>
+  <text x="768" y="490" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ blockedAttacks : 12 / 12</text>
+  <line x1="758" y1="502" x2="1023" y2="502" stroke="#B45309" stroke-width="1.2"/>
+  <text x="768" y="518" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#9B1C26">+ guardAgentInput()</text>
+  <text x="768" y="534" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#9B1C26">+ sanitizeUntrustedContext()</text>
+  <text x="768" y="550" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#9B1C26">+ validateAgentOutput()</text>
+</g>
+<g filter="url(#soft-shadow)">
+  <rect x="1118" y="400" width="210" height="162" rx="4" fill="#FFFFFF" stroke="#B45309" stroke-width="1.6"/>
+  <rect x="1118" y="400" width="210" height="42" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="1.6"/>
+  <text x="1223" y="415" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" font-style="italic" fill="#475569">«entity: agent_executions»</text>
+  <text x="1223" y="433" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">AgentExecution</text>
+  <text x="1128" y="458" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ id : uuid {PK}</text>
+  <text x="1128" y="474" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ agent_name : text</text>
+  <text x="1128" y="490" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ status : success|blocked</text>
+  <text x="1128" y="506" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ latency_ms : int</text>
+  <text x="1128" y="522" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ prompt_hash : sha12</text>
+  <line x1="1118" y1="534" x2="1328" y2="534" stroke="#B45309" stroke-width="1.2"/>
+  <text x="1128" y="550" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#9B1C26">+ logAgentExecution()</text>
+</g>
+<rect x="314.1" y="161.0" width="68.7" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
+<text x="348.5" y="171.0" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#475569">fiabilise</text>
+<rect x="680.3" y="157.0" width="62.4" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
+<text x="711.5" y="167.0" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#475569">alimente</text>
+<rect x="1042.5" y="153.0" width="56.1" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
+<text x="1070.5" y="163.0" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#475569">exporte</text>
+<rect x="299.8" y="336.0" width="62.4" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
+<text x="331.0" y="346.0" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#475569">score 4D</text>
+<rect x="683.5" y="458.0" width="56.1" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
+<text x="711.5" y="468.0" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#475569">encadre</text>
+<rect x="1033.0" y="462.0" width="75.0" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
+<text x="1070.5" y="472.0" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#475569">journalise</text>
+<text x="1031" y="496" text-anchor="start" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#9B1C26">1</text>
+<text x="1110" y="496" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#9B1C26">0..*</text>
+<rect x="667.8" y="326.0" width="75.0" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
+<text x="705.3" y="336.0" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#475569">prévisions</text>
+
+</svg>

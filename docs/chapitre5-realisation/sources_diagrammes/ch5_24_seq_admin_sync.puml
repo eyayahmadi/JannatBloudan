@@ -1,0 +1,15 @@
+@startuml
+title Diagramme de séquence — Administration catalogue, upload sécurisé et synchronisation
+participant "Administrateur" as adm
+participant "/api/admin/*" as api
+participant "hardening.ts" as sec
+participant "Supabase DB/Storage" as db
+participant "BroadcastChannel" as bus
+adm -> api : 1. Modifier prix/disponibilité & téléverser image produit
+api -> sec : 2. requireAdmin() + validateImageMagicBytes(buffer)
+sec --> adm : 2b. 400 Bad Request : signature binaire rejetée
+api -> db : 3. Upload bucket Supabase Storage + UPDATE public.products
+api -> db : 4. Journaliser modification dans public.audit_logs
+api -> bus : 5. Invalider cache + diffuser événement menu:updated
+bus --> adm : 6. Rafraîchissement immédiat Public, QR Table et POS
+@enduml

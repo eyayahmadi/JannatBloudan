@@ -1,0 +1,11 @@
+flowchart TB
+  U[Utilisateur] --> RBAC[Session + rôle]
+  RBAC --> IN[guardAgentInput]
+  IN -->|bloqué| X[Refus + log blocked]
+  IN -->|ok| R[Routage intention]
+  R --> T1[Outils read_only registry]
+  R --> T2[Requêtes ERP agrégées]
+  T1 & T2 --> LLM[LLM externe ou fallback]
+  LLM --> OUT[validateAgentOutput]
+  OUT --> OBS[agent_executions]
+  OBS --> BI[Feedback Ops / coût tokens]

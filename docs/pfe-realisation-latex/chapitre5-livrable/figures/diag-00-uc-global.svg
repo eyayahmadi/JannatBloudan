@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1380" height="1365" viewBox="0 0 1380 1365">
+  <defs>
+    <marker id="inheritArrow" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="11" markerHeight="11" orient="auto">
+      <polygon points="1,1 13,7 1,13" fill="#ffffff" stroke="#111827" stroke-width="1.8"/>
+    </marker>
+    <marker id="inheritArrowRed" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="11" markerHeight="11" orient="auto">
+      <polygon points="1,1 13,7 1,13" fill="#ffffff" stroke="#9b1c26" stroke-width="1.8"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1380" height="1365" fill="#ffffff"/>
+
+  <!-- Academic Title -->
+  <text x="690" y="34" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-size="22" font-weight="700" fill="#111827">
+    Diagramme de Cas d'Utilisation Global — Jannat Bloudan End-to-End
+  </text>
+  <line x1="210" y1="47" x2="1170" y2="47" stroke="#9b1c26" stroke-width="2.2"/>
+
+  <!-- System Boundary Rectangle -->
+  <rect x="425" y="68" width="915" height="1216" rx="8" fill="#fcfcfd" stroke="#1f2937" stroke-width="2.4"/>
+  <rect x="425" y="68" width="915" height="36" rx="8" fill="#9b1c26"/>
+  <rect x="425" y="92" width="915" height="12" fill="#9b1c26"/>
+  <text x="882" y="92" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff" letter-spacing="0.03em">
+    Jannat Bloudan End-to-End
+  </text>
+
+  <!-- Visual Domain Bands -->
+  <rect x="448" y="112" width="476" height="334" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="462" y="130" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#475569">ACCÈS PUBLIC &amp; QR TABLE</text>
+
+  <rect x="448" y="458" width="476" height="156" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="462" y="476" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#475569">ESPACE CLIENT AUTHENTIFIÉ {précondition : authentifié}</text>
+
+  <rect x="448" y="626" width="476" height="386" rx="6" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="462" y="644" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#92400e">EXPLOITATION SALLE, KDS, CAISSE &amp; LIVRAISON {précondition : authentifié}</text>
+
+  <rect x="448" y="1024" width="476" height="240" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+  <text x="462" y="1042" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#9b1c26">ADMINISTRATION, PILOTAGE BI &amp; IA {précondition : authentifié}</text>
+
+  <!-- Inheritance, Associations & Precondition Note -->
+  
+  <!-- Client --|> Visiteur -->
+  <path d="M 250 534 L 170 534 L 170 282 L 108 282" fill="none" stroke="#111827" stroke-width="1.9" marker-end="url(#inheritArrow)"/>
+
+  <!-- 5 Staff roles --|> Personnel -->
+  <line x1="170" y1="674" x2="170" y2="1142" stroke="#9b1c26" stroke-width="1.9"/>
+  <line x1="250" y1="674" x2="170" y2="674" stroke="#9b1c26" stroke-width="1.9"/>
+  <line x1="250" y1="770" x2="170" y2="770" stroke="#9b1c26" stroke-width="1.9"/>
+  <line x1="250" y1="866" x2="170" y2="866" stroke="#9b1c26" stroke-width="1.9"/>
+  <line x1="250" y1="962" x2="170" y2="962" stroke="#9b1c26" stroke-width="1.9"/>
+  <line x1="250" y1="1142" x2="170" y2="1142" stroke="#9b1c26" stroke-width="1.9"/>
+  <line x1="170" y1="912" x2="110" y2="912" stroke="#9b1c26" stroke-width="2" marker-end="url(#inheritArrowRed)"/>
+
+  
+  <!-- Visiteur -> UC1..UC5 -->
+  <path d="M 102 248 L 378 248 L 489 164" fill="none" stroke="#374151" stroke-width="1.6"/>
+  <path d="M 102 256 L 386 256 L 489 226" fill="none" stroke="#374151" stroke-width="1.6"/>
+  <path d="M 102 264 L 386 264 L 489 288" fill="none" stroke="#374151" stroke-width="1.6"/>
+  <path d="M 102 272 L 372 272 L 489 348" fill="none" stroke="#374151" stroke-width="1.6"/>
+  <path d="M 102 280 L 352 280 L 489 408" fill="none" stroke="#374151" stroke-width="1.6"/>
+
+  <!-- Client -> UC6, UC7 -->
+  <line x1="290" y1="528" x2="489" y2="508" stroke="#374151" stroke-width="1.6"/>
+  <line x1="290" y1="542" x2="489" y2="574" stroke="#374151" stroke-width="1.6"/>
+
+  <!-- Staff -> UC8..UC11 -->
+  <line x1="290" y1="678" x2="489" y2="684" stroke="#374151" stroke-width="1.6"/>
+  <line x1="290" y1="774" x2="489" y2="780" stroke="#374151" stroke-width="1.6"/>
+  <line x1="290" y1="870" x2="489" y2="876" stroke="#374151" stroke-width="1.6"/>
+  <line x1="290" y1="966" x2="489" y2="972" stroke="#374151" stroke-width="1.6"/>
+
+  <!-- Administrateur -> UC12..UC14 -->
+  <line x1="290" y1="1132" x2="489" y2="1082" stroke="#9b1c26" stroke-width="1.7"/>
+  <line x1="290" y1="1144" x2="489" y2="1152" stroke="#9b1c26" stroke-width="1.7"/>
+  <line x1="290" y1="1156" x2="489" y2="1222" stroke="#9b1c26" stroke-width="1.7"/>
+
+  
+  <path d="M 924 536 L 976 536 L 976 818 L 1014 818" fill="none" stroke="#b45309" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <line x1="924" y1="818" x2="1014" y2="818" stroke="#b45309" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <path d="M 924 1144 L 976 1144 L 976 818" fill="none" stroke="#b45309" stroke-width="1.4" stroke-dasharray="5,4"/>
+
+  
+  <g>
+    <path d="M 1014 738 L 1290 738 L 1304 752 L 1304 898 L 1014 898 Z" fill="#fffbeb" stroke="#b45309" stroke-width="1.6"/>
+    <path d="M 1290 738 L 1290 752 L 1304 752" fill="#fef3c7" stroke="#b45309" stroke-width="1.4"/>
+    <text x="1028" y="759" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#92400e">«précondition» Authentification</text>
+    <text x="1028" y="780" font-family="Segoe UI, Arial, sans-serif" font-size="11.3" fill="#334155">L'accès aux fonctionnalités protégées</text>
+<text x="1028" y="797" font-family="Segoe UI, Arial, sans-serif" font-size="11.3" fill="#334155">(Espace Client, Exploitation et</text>
+<text x="1028" y="814" font-family="Segoe UI, Arial, sans-serif" font-size="11.3" fill="#334155">Administration / BI / IA) requiert</text>
+<text x="1028" y="831" font-family="Segoe UI, Arial, sans-serif" font-size="11.3" fill="#334155">une authentification préalable</text>
+<text x="1028" y="848" font-family="Segoe UI, Arial, sans-serif" font-size="11.3" fill="#334155">conforme au rôle métier de</text>
+<text x="1028" y="865" font-family="Segoe UI, Arial, sans-serif" font-size="11.3" fill="#334155">l'utilisateur concerné.</text>
+  </g>
+
+
+  <!-- Use Case Ovals -->
+  
+  <g>
+    <ellipse cx="685" cy="164" rx="196" ry="25" fill="#ffffff" stroke="#1f2937" stroke-width="1.9"/>
+    <text x="685" y="160" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#111827">Consulter le menu multilingue</text>
+<text x="685" y="176" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#111827">(FR / EN / DE / AR)</text>
+  </g>
+
+  <g>
+    <ellipse cx="685" cy="226" rx="196" ry="25" fill="#ffffff" stroke="#1f2937" stroke-width="1.9"/>
+    <text x="685" y="222" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#111827">Passer commande QR à table</text>
+<text x="685" y="238" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#111827">&amp; suivre la préparation</text>
+  </g>
+
+  <g>
+    <ellipse cx="685" cy="288" rx="196" ry="23" fill="#ffffff" stroke="#1f2937" stroke-width="1.9"/>
+    <text x="685" y="292" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#111827">Réserver une table ou un événement</text>
+  </g>
+
+  <g>
+    <ellipse cx="685" cy="348" rx="196" ry="23" fill="#ffffff" stroke="#1f2937" stroke-width="1.9"/>
+    <text x="685" y="352" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#111827">Dialoguer avec l'assistant conversationnel</text>
+  </g>
+
+  <g>
+    <ellipse cx="685" cy="408" rx="196" ry="23" fill="#ffffff" stroke="#1f2937" stroke-width="1.9"/>
+    <text x="685" y="412" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#111827">Créer un compte</text>
+  </g>
+
+  <g>
+    <ellipse cx="685" cy="508" rx="196" ry="24" fill="#ffffff" stroke="#1f2937" stroke-width="1.9"/>
+    <text x="685" y="512" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#111827">Commander en livraison &amp; suivre la commande</text>
+  </g>
+
+  <g>
+    <ellipse cx="685" cy="574" rx="196" ry="24" fill="#ffffff" stroke="#1f2937" stroke-width="1.9"/>
+    <text x="685" y="578" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#111827">Gérer son compte, fidélité &amp; avis</text>
+  </g>
+
+  <g>
+    <ellipse cx="685" cy="684" rx="196" ry="24" fill="#ffffff" stroke="#1f2937" stroke-width="1.9"/>
+    <text x="685" y="688" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#111827">Gérer la salle, tables &amp; commandes</text>
+  </g>
+
+  <g>
+    <ellipse cx="685" cy="780" rx="196" ry="24" fill="#ffffff" stroke="#1f2937" stroke-width="1.9"/>
+    <text x="685" y="784" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#111827">Traiter la file KDS &amp; tickets FR/AR</text>
+  </g>
+
+  <g>
+    <ellipse cx="685" cy="876" rx="196" ry="24" fill="#ffffff" stroke="#1f2937" stroke-width="1.9"/>
+    <text x="685" y="880" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#111827">Encaisser (fractionné / TVA), crédits &amp; clôture</text>
+  </g>
+
+  <g>
+    <ellipse cx="685" cy="972" rx="196" ry="24" fill="#ffffff" stroke="#1f2937" stroke-width="1.9"/>
+    <text x="685" y="976" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#111827">Livrer les commandes &amp; partager la position</text>
+  </g>
+
+  <g>
+    <ellipse cx="685" cy="1082" rx="196" ry="25" fill="#ffffff" stroke="#1f2937" stroke-width="1.9"/>
+    <text x="685" y="1078" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#111827">Administrer catalogue, stocks,</text>
+<text x="685" y="1094" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#111827">factures fournisseurs &amp; équipe</text>
+  </g>
+
+  <g>
+    <ellipse cx="685" cy="1152" rx="196" ry="25" fill="#ffffff" stroke="#1f2937" stroke-width="1.9"/>
+    <text x="685" y="1148" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#111827">Piloter tableaux de bord BI,</text>
+<text x="685" y="1164" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#111827">rentabilité du menu &amp; qualité données</text>
+  </g>
+
+  <g>
+    <ellipse cx="685" cy="1222" rx="196" ry="24" fill="#ffffff" stroke="#1f2937" stroke-width="1.9"/>
+    <text x="685" y="1226" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#111827">Piloter prévisions des ventes &amp; agents IA</text>
+  </g>
+
+  <!-- Left Human Actors -->
+  
+  <g>
+    <circle cx="82" cy="248" r="10" fill="#ffffff" stroke="#111827" stroke-width="2.1"/>
+    <line x1="82" y1="258" x2="82" y2="279" stroke="#111827" stroke-width="2.1"/>
+    <line x1="68" y1="266" x2="96" y2="266" stroke="#111827" stroke-width="2.1"/>
+    <line x1="82" y1="279" x2="71" y2="293" stroke="#111827" stroke-width="2.1"/>
+    <line x1="82" y1="279" x2="93" y2="293" stroke="#111827" stroke-width="2.1"/>
+    <text x="82" y="308" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111827">Visiteur</text>
+<text x="82" y="322" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#4b5563">(Anonyme / QR)</text>
+  </g>
+
+  <g>
+    <circle cx="270" cy="518" r="10" fill="#ffffff" stroke="#1f2937" stroke-width="2.1"/>
+    <line x1="270" y1="528" x2="270" y2="549" stroke="#1f2937" stroke-width="2.1"/>
+    <line x1="256" y1="536" x2="284" y2="536" stroke="#1f2937" stroke-width="2.1"/>
+    <line x1="270" y1="549" x2="259" y2="563" stroke="#1f2937" stroke-width="2.1"/>
+    <line x1="270" y1="549" x2="281" y2="563" stroke="#1f2937" stroke-width="2.1"/>
+    <text x="270" y="578" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1f2937">Client</text>
+<text x="270" y="592" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#4b5563">(CLIENT)</text>
+  </g>
+
+  <g>
+    <circle cx="82" cy="896" r="10" fill="#ffffff" stroke="#9b1c26" stroke-width="2.1"/>
+    <line x1="82" y1="906" x2="82" y2="927" stroke="#9b1c26" stroke-width="2.1"/>
+    <line x1="68" y1="914" x2="96" y2="914" stroke="#9b1c26" stroke-width="2.1"/>
+    <line x1="82" y1="927" x2="71" y2="941" stroke="#9b1c26" stroke-width="2.1"/>
+    <line x1="82" y1="927" x2="93" y2="941" stroke="#9b1c26" stroke-width="2.1"/>
+    <text x="82" y="956" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#9b1c26">«abstrait»</text>
+<text x="82" y="970" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#4b5563">Personnel</text>
+<text x="82" y="984" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#4b5563">(Staff interne)</text>
+  </g>
+
+  <g>
+    <circle cx="270" cy="658" r="10" fill="#ffffff" stroke="#1f2937" stroke-width="2.1"/>
+    <line x1="270" y1="668" x2="270" y2="689" stroke="#1f2937" stroke-width="2.1"/>
+    <line x1="256" y1="676" x2="284" y2="676" stroke="#1f2937" stroke-width="2.1"/>
+    <line x1="270" y1="689" x2="259" y2="703" stroke="#1f2937" stroke-width="2.1"/>
+    <line x1="270" y1="689" x2="281" y2="703" stroke="#1f2937" stroke-width="2.1"/>
+    <text x="270" y="718" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1f2937">Serveur</text>
+<text x="270" y="732" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#4b5563">(SERVER)</text>
+  </g>
+
+  <g>
+    <circle cx="270" cy="754" r="10" fill="#ffffff" stroke="#1f2937" stroke-width="2.1"/>
+    <line x1="270" y1="764" x2="270" y2="785" stroke="#1f2937" stroke-width="2.1"/>
+    <line x1="256" y1="772" x2="284" y2="772" stroke="#1f2937" stroke-width="2.1"/>
+    <line x1="270" y1="785" x2="259" y2="799" stroke="#1f2937" stroke-width="2.1"/>
+    <line x1="270" y1="785" x2="281" y2="799" stroke="#1f2937" stroke-width="2.1"/>
+    <text x="270" y="814" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1f2937">Préparateur KDS</text>
+<text x="270" y="828" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#4b5563">(KITCHEN / BAR / SHISHA)</text>
+  </g>
+
+  <g>
+    <circle cx="270" cy="850" r="10" fill="#ffffff" stroke="#1f2937" stroke-width="2.1"/>
+    <line x1="270" y1="860" x2="270" y2="881" stroke="#1f2937" stroke-width="2.1"/>
+    <line x1="256" y1="868" x2="284" y2="868" stroke="#1f2937" stroke-width="2.1"/>
+    <line x1="270" y1="881" x2="259" y2="895" stroke="#1f2937" stroke-width="2.1"/>
+    <line x1="270" y1="881" x2="281" y2="895" stroke="#1f2937" stroke-width="2.1"/>
+    <text x="270" y="910" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1f2937">Caissier</text>
+<text x="270" y="924" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#4b5563">(CASHIER)</text>
+  </g>
+
+  <g>
+    <circle cx="270" cy="946" r="10" fill="#ffffff" stroke="#1f2937" stroke-width="2.1"/>
+    <line x1="270" y1="956" x2="270" y2="977" stroke="#1f2937" stroke-width="2.1"/>
+    <line x1="256" y1="964" x2="284" y2="964" stroke="#1f2937" stroke-width="2.1"/>
+    <line x1="270" y1="977" x2="259" y2="991" stroke="#1f2937" stroke-width="2.1"/>
+    <line x1="270" y1="977" x2="281" y2="991" stroke="#1f2937" stroke-width="2.1"/>
+    <text x="270" y="1006" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1f2937">Livreur</text>
+<text x="270" y="1020" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#4b5563">(DELIVERY)</text>
+  </g>
+
+  <g>
+    <circle cx="270" cy="1126" r="10" fill="#ffffff" stroke="#9b1c26" stroke-width="2.1"/>
+    <line x1="270" y1="1136" x2="270" y2="1157" stroke="#9b1c26" stroke-width="2.1"/>
+    <line x1="256" y1="1144" x2="284" y2="1144" stroke="#9b1c26" stroke-width="2.1"/>
+    <line x1="270" y1="1157" x2="259" y2="1171" stroke="#9b1c26" stroke-width="2.1"/>
+    <line x1="270" y1="1157" x2="281" y2="1171" stroke="#9b1c26" stroke-width="2.1"/>
+    <text x="270" y="1186" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#9b1c26">Administrateur</text>
+<text x="270" y="1200" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#4b5563">(ADMIN)</text>
+  </g>
+
+  <!-- Clean Legend -->
+  <g transform="translate(425, 1302)">
+    <rect x="0" y="0" width="915" height="44" rx="6" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.2"/>
+    <text x="18" y="27" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">Légende UML :</text>
+
+    <line x1="125" y1="22" x2="175" y2="22" stroke="#374151" stroke-width="1.8"/>
+    <text x="184" y="27" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#374151">Association Acteur–Cas</text>
+
+    <line x1="355" y1="22" x2="405" y2="22" stroke="#111827" stroke-width="1.9" marker-end="url(#inheritArrow)"/>
+    <text x="415" y="27" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#374151">Héritage / Généralisation d'acteur</text>
+
+    <line x1="652" y1="22" x2="704" y2="22" stroke="#b45309" stroke-width="1.6" stroke-dasharray="5,4"/>
+    <text x="714" y="27" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#92400e">Note de précondition (authentification)</text>
+  </g>
+</svg>

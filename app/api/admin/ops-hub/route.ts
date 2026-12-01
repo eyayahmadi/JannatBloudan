@@ -20,6 +20,8 @@ import {
   type OpsHubPayload,
   type RawErpAuditMetrics,
 } from "@/lib/ops/devops-dataops-mlops"
+import { buildDeFiscalReadinessReport } from "@/lib/compliance/de-fiscal-readiness"
+import { readLatestMlflowRunExport } from "@/lib/mlops/load-artifact"
 
 export const runtime = "nodejs"
 export const dynamic = "force-dynamic"
@@ -271,6 +273,8 @@ async function buildPayload(): Promise<OpsHubPayload> {
     },
     mlops,
     lastPipelineTrace,
+    mlflowRunExport: readLatestMlflowRunExport(),
+    fiscalDe: buildDeFiscalReadinessReport(),
   }
 }
 

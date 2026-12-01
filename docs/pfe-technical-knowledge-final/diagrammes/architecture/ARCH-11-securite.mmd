@@ -1,0 +1,25 @@
+flowchart TB
+  subgraph ZonePub["Zone Non Fiable (Internet / Client QR / Navigateur)"]
+    U["Utilisateurs / Bots / Webhooks Stripe"]
+  end
+  subgraph Edge["Frontière HTTP & En-têtes (next.config.mjs)"]
+    H["7 En-têtes OWASP : HSTS · CSP · X-Frame-Options
+X-Content-Type-Options · Referrer-Policy · Permissions-Policy"]
+  end
+  subgraph AuthZ["Frontière Authentification & Autorisation Serveur"]
+    G_ADM["requireAdmin() — 49 routes"]
+    G_ROL["requireRoles() — 70 routes (8 rôles canoniques)"]
+    G_SEC["Magic Bytes Uploads · Sliding Window Rate Limit · Stripe Sig"]
+    G_AI["AgentOps v2.2 : Anti-Injection Directe/Indirecte + Outils read_only"]
+  end
+  subgraph DataSec["Frontière Base de Données (Supabase PostgreSQL)"]
+    RLS["35 Tables RLS activées · 60 Politiques RLS uniques"]
+    TRG["Trigger enforce_client_role_on_signup (anti-élévation)"]
+    AUD["audit_logs (sanitizeAuditMetadata + SHA-256)"]
+  end
+  subgraph Residual["Zones de Vigilance Documentées"]
+    R1["20 routes /api/ai/* secondaires sans requireRoles"]
+    R2["2 routes GET /api/stations/* sans requireRoles"]
+    R3["normalizeRole('STAFF')->'SERVER' vs requireRoles(['ADMIN','STAFF'])"]
+  end
+  U --> H --> AuthZ --> DataSec

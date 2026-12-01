@@ -1,0 +1,167 @@
+﻿	/api/admin/audit-logs/[id]
+	/api/admin/categories/[id]
+	/api/admin/modifiers/[id]
+	/api/admin/private-events/[id]
+	/api/admin/private-events/[id]/preparation-items
+	/api/admin/private-events/[id]/preparation-items/[itemId]
+	/api/admin/product-ingredients/[productId]
+	/api/admin/product-recommendations/[productId]
+	/api/admin/products/[id]
+	/api/admin/products/[id]/duplicate
+	/api/admin/promotional-offers/[id]
+	/api/admin/promotional-offers/[id]/duplicate
+	/api/admin/purchases/recommendations/[id]
+	/api/admin/restaurant-tables/[id]
+	/api/admin/supplier-invoices/[id]
+	/api/admin/supplier-invoices/[id]/upload
+	/api/admin/supplier-invoices/[id]/validate
+	/api/admin/users/[id]
+	/api/admin/variants/[id]
+	/api/caisse/credit/clients/[clientId]
+	/api/deliveries/[id]
+	/api/deliveries/[id]/position
+	/api/events/[id]
+	/api/events/[id]/availability
+	/api/events/[id]/cancel
+	/api/events/[id]/payment
+	/api/events/[id]/release-seat
+	/api/events/[id]/waiting-list
+	/api/events/private/[id]
+	/api/events/private/[id]/quotes
+	/api/events/tickets/[code]
+	/api/invoices/[id]
+	/api/orders/[id]
+	/api/products/[id]
+	/api/stations/[station]
+	/api/stations/[station]/refuse-bulk
+	/api/stations/availability/[station]
+	/api/stations/items/[id]/accept
+	/api/stations/items/[id]/advance
+	/api/stations/items/[id]/refuse
+	/api/stations/items/[id]/replace
+export async function GET	/api/admin/audit-logs
+export async function GET	/api/admin/bi
+export async function GET	/api/admin/catalog
+export async function GET	/api/admin/ingredients
+export async function GET	/api/admin/mlops-experiment
+export async function GET	/api/admin/ops-insights
+export async function GET	/api/admin/place-summary
+export async function GET	/api/admin/private-events
+export async function GET	/api/admin/private-events/upcoming
+export async function GET	/api/admin/promotions-analytics
+export async function GET	/api/admin/purchases/reports
+export async function GET	/api/admin/reports-data
+export async function GET	/api/admin/supplier-stats
+export async function GET	/api/agents/stats
+export async function GET	/api/ai/analytics
+export async function GET	/api/ai/anomalies
+export async function GET	/api/ai/auto-decisions
+export async function GET	/api/ai/customer-journey
+export async function GET	/api/ai/forecast
+export async function GET	/api/ai/kitchen
+export async function GET	/api/ai/learning
+export async function GET	/api/ai/marketing
+export async function GET	/api/ai/menu-engineering
+export async function GET	/api/ai/next-gen
+export async function GET	/api/ai/pricing
+export async function GET	/api/ai/quality
+export async function GET	/api/ai/realtime-ops
+export async function GET	/api/ai/stock
+export async function GET	/api/ai/upsell
+export async function GET	/api/ai/vision
+export async function GET	/api/caisse/credit/clients
+export async function GET	/api/caisse/dashboard
+export async function GET	/api/caisse/event-tickets
+export async function GET	/api/caisse/export
+export async function GET	/api/caisse/invoices
+export async function GET	/api/caisse/reports
+export async function GET	/api/caisse/revenue/daily
+export async function GET	/api/caisse/session-financials
+export async function GET	/api/caisse/staff-list
+export async function GET	/api/caisse/tables-overview
+export async function GET	/api/caisse/urgent-purchases
+export async function GET	/api/categories
+export async function GET	/api/cron/private-event-reminders
+export async function GET	/api/expenses/summary
+export async function GET	/api/menu
+export async function GET	/api/menu/health
+export async function GET	/api/orders/live
+export async function GET	/api/pos/daily-summary
+export async function GET	/api/promotions/active
+export async function GET	/api/public/table-resolve
+export async function GET	/api/qr
+export async function GET	/api/stations/availability
+export async function GET	/api/stock/alerts
+export async function GET,export async function PATCH	/api/admin/finance-tax-settings
+export async function GET,export async function PATCH	/api/settings
+export async function GET,export async function POST	/api/admin/modifiers
+export async function GET,export async function POST	/api/admin/ops-hub
+export async function GET,export async function POST	/api/admin/promotional-offers
+export async function GET,export async function POST	/api/admin/purchases/notifications
+export async function GET,export async function POST	/api/admin/purchases/recommendations
+export async function GET,export async function POST	/api/admin/restaurant-tables
+export async function GET,export async function POST	/api/admin/staff
+export async function GET,export async function POST	/api/admin/supplier-invoices
+export async function GET,export async function POST	/api/admin/users
+export async function GET,export async function POST	/api/admin/variants
+export async function GET,export async function POST	/api/ai/coordinator
+export async function GET,export async function POST	/api/ai/memory
+export async function GET,export async function POST	/api/ai/sentiment
+export async function GET,export async function POST	/api/caisse/external-income
+export async function GET,export async function POST	/api/caisse/guest-sessions
+export async function GET,export async function POST	/api/deliveries
+export async function GET,export async function POST	/api/event-reservations
+export async function GET,export async function POST	/api/events
+export async function GET,export async function POST	/api/events/private
+export async function GET,export async function POST	/api/events/tickets
+export async function GET,export async function POST	/api/expenses
+export async function GET,export async function POST	/api/invoices
+export async function GET,export async function POST	/api/orders
+export async function GET,export async function POST	/api/products
+export async function GET,export async function POST	/api/reservations
+export async function GET,export async function POST	/api/staff/cash-register-movements
+export async function GET,export async function POST,export async function PATCH	/api/table-alerts
+export async function GET,export async function PUT	/api/admin/menu-homepage
+export async function POST	/api/admin/categories
+export async function POST	/api/admin/categories/reorder
+export async function POST	/api/admin/products
+export async function POST	/api/admin/products/reorder
+export async function POST	/api/admin/products/upload-image
+export async function POST	/api/admin/purchases/recommendations/generate
+export async function POST	/api/admin/upload-image
+export async function POST	/api/ai/event-planner
+export async function POST	/api/ai/loyalty
+export async function POST	/api/ai/recommendations
+export async function POST	/api/ai/reservation
+export async function POST	/api/caisse/batch-pay
+export async function POST	/api/caisse/cancel-invoice
+export async function POST	/api/caisse/close-table
+export async function POST	/api/caisse/closing
+export async function POST	/api/caisse/credit/invoice
+export async function POST	/api/caisse/credit/payment
+export async function POST	/api/caisse/credit/remind
+export async function POST	/api/caisse/employee-advance
+export async function POST	/api/caisse/invoice-apply-offer
+export async function POST	/api/caisse/invoice-hospitality
+export async function POST	/api/caisse/invoice-items/cancel
+export async function POST	/api/caisse/mark-table-cleaned
+export async function POST	/api/caisse/movement-attachment
+export async function POST	/api/caisse/payment
+export async function POST	/api/caisse/request-payment
+export async function POST	/api/caisse/sortie/annuler
+export async function POST	/api/caisse/transfer-table
+export async function POST	/api/caisse/verify-online-payment
+export async function POST	/api/chatbot
+export async function POST	/api/i18n/translate
+export async function POST	/api/orders/qr
+export async function POST	/api/orders/server
+export async function POST	/api/orders/walk-in
+export async function POST	/api/payments/stripe
+export async function POST	/api/setup/first-admin
+export async function POST	/api/stations/print-ticket
+export async function POST	/api/stock/adjust
+export async function POST	/api/table-sessions/ensure
+export async function POST	/api/translate
+export async function POST	/api/translate-page
+export async function POST,export async function GET	/api/caisse/merge-tables
+export async function POST,export async function GET	/api/reservations/reminders

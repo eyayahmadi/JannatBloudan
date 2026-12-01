@@ -1,0 +1,76 @@
+\documentclass[12pt,a4paper,oneside]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[top=2.3cm,bottom=2.3cm,left=2.3cm,right=2.3cm]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{amsmath,amssymb}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{Jannat Bloudan End-to-End — Conception détaillée et réalisation}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Couleurs & macros harmonisées avec les diagrammes unifiés
+\definecolor{espritCrimson}{HTML}{9B1C26}
+\definecolor{espritSlate}{HTML}{1E293B}
+\definecolor{espritMuted}{HTML}{475569}
+\definecolor{espritSoftBg}{HTML}{F8FAFC}
+\definecolor{espritBorder}{HTML}{CBD5E1}
+
+\newcommand{\captureOuPlaceholder}[5][0.92\textwidth]{%
+  \begin{figure}[H]
+    \centering
+    \IfFileExists{figures/#2}{%
+      \fboxsep=1.5pt\fboxrule=0.6pt%
+      \textcolor{espritBorder}{\fbox{\includegraphics[width=#1]{figures/#2}}}%
+    }{%
+      \begin{tcolorbox}[
+        width=0.94\textwidth,
+        colback=espritSoftBg,
+        colframe=espritCrimson,
+        arc=3pt,
+        boxrule=0.9pt,
+        left=10pt, right=10pt, top=12pt, bottom=12pt
+      ]
+        \centering
+        {\small\bfseries\textcolor{espritCrimson}{[CAPTURE D'ÉCRAN À INSÉRER]}}\\[4pt]
+        {\footnotesize\texttt{figures/#2}}\\[6pt]
+        {\footnotesize\textcolor{espritSlate}{\textit{#4}}}
+      \end{tcolorbox}%
+    }%
+    \caption{#3}
+    \label{#5}
+  \end{figure}
+}
+
+\newcommand{\diagrammeUnifie}[4][0.98\textwidth]{%
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=#1]{figures/#2}
+    \caption{#3}
+    \label{#4}
+  \end{figure}
+}
+
+\begin{document}
+\setcounter{chapter}{4}
+\input{chapitre_realisation}
+\end{document}

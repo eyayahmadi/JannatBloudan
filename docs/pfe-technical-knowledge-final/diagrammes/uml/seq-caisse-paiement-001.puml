@@ -1,0 +1,20 @@
+@startuml SEQ-PAY-001
+title SEQ-PAY-001 — Paiement caisse + TVA
+
+actor Caissier
+participant "POST /api/caisse/payment" as API
+participant "lib/tax/calculate-tax" as Tax
+participant "lib/caisse/*" as Caisse
+database "PostgreSQL" as DB
+
+Caissier -> API : montants TTC, modes paiement
+API -> API : requireRoles ALLOW
+API -> Tax : décomposition centimes
+Tax --> API : HT, TVA par taux
+API -> Caisse : persistance paiement / facture
+Caisse -> DB : UPDATE invoices, payments
+DB --> API : ok
+API -> Caisse : audit chain (hash)
+API --> Caissier : 200 + reçu JSON
+
+@enduml

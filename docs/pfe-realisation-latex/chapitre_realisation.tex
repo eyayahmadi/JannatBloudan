@@ -1,0 +1,313 @@
+\chapter{Conception détaillée et réalisation}
+\label{chap:realisation}
+
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+
+Ce chapitre détaille la conception fine et la mise en \oe{}uvre complète du système d'information intégré de \textbf{Jannat Bloudan} (Mainzer Str.~35, 99089 Erfurt, Allemagne). Plutôt que de fragmenter artificiellement la présentation en une succession répétitive de sprints, le projet ayant été conduit en flux continu selon une démarche \textbf{Kanban}, nous avons choisi d'organiser ce chapitre par \textbf{espace utilisateur} et par \textbf{couche d'ingénierie}. Cette progression suit le cycle opérationnel réel de l'établissement : depuis la découverte de la carte multilingue par le visiteur jusqu'au pilotage décisionnel augmenté (BI Studio, DataOps, MLOps et orchestration multi-agents), puis vers le socle microservices, l'assurance qualité, le durcissement de sécurité et l'hébergement cloud.
+
+Pour chaque espace fonctionnel, l'exposé suit volontairement une trame homogène : un \textbf{diagramme de cas d'utilisation dédié}, l'extrait pertinent du \textbf{diagramme de classes}, un \textbf{diagramme d'activité} illustrant les règles métier critiques, puis l'explication des choix techniques d'implémentation appuyée par les captures d'écran de l'application.
+
+% ==============================================================================
+\section{Environnement de travail et pilotage en flux continu (Kanban)}
+\label{sec:env-travail}
+% ==============================================================================
+
+Le socle applicatif a été développé et consolidé sur la branche \texttt{main} (état gelé au commit \texttt{85398e9}, totalisant 95 commits d'évolution progressive). L'organisation retenue repose sur un tableau Kanban structuré en quatre états (\textit{À spécifier}, \textit{En cours}, \textit{Validation technique}, \textit{Livré}) permettant de faire avancer de front les modules transactionnels de restauration, la couche analytique et les exigences de sécurité sans bloquer la livraison continue.
+
+Sur le plan technique, la plateforme s'appuie sur \textbf{Next.js 16.4.6} (App Router, rendu hybride serveur/client et 167 fichiers de routes API exposant 227 gestionnaires HTTP), \textbf{TypeScript} en mode strict, \textbf{React} et \textbf{Tailwind CSS} pour les 108 pages et 198 composants d'interface, ainsi que \textbf{PostgreSQL managé sur Supabase} (114 tables uniques, 212 clés étrangères, 27 fonctions RPC, 50 déclencheurs, 18 vues et 60 politiques \textit{Row Level Security} réparties sur 35 tables). Les capacités analytiques et intelligentes mobilisent \textbf{Recharts 2.15.4}, l'extension vectorielle \textbf{pgvector} (1\,536 dimensions), l'API \textbf{OpenAI} avec mécanisme de repli déterministe hors-ligne, \textbf{DeepL} pour la traduction du catalogue, \textbf{Stripe 20.1.0} pour l'encaissement en ligne et \textbf{Leaflet 1.9.4} pour le suivi cartographique des livraisons.
+
+Une séparation nette est maintenue entre la boucle de développement locale (exécution Node.js 22, tests automatisés isolés, cluster microservices Fastify local) et la cible de production hébergée sur \textbf{Vercel} et \textbf{Supabase Cloud UE}. L'ensemble des contrôles d'autorisation repose sur un référentiel unique de \textbf{8 rôles canoniques} (\texttt{ADMIN}, \texttt{SERVER}, \texttt{KITCHEN}, \texttt{BAR}, \texttt{SHISHA}, \texttt{CASHIER}, \texttt{DELIVERY}, \texttt{CLIENT}) complété par deux alias historiques normalisés côté serveur (\texttt{STAFF} $\rightarrow$ \texttt{SERVER} et \texttt{CUSTOMER} $\rightarrow$ \texttt{CLIENT}) dans \texttt{lib/auth/roles.ts}.
+
+% ==============================================================================
+\section{Réalisation par espace utilisateur}
+\label{sec:espaces-utilisateurs}
+% ==============================================================================
+
+% ------------------------------------------------------------------------------
+\subsection{Espace Visiteur et Client : parcours omnicanal, commande QR et fidélisation}
+\label{subsec:espace-client}
+% ------------------------------------------------------------------------------
+
+Le premier contact avec l'établissement passe par le portail public, conçu pour une clientèle internationale à Erfurt. Un visiteur anonyme peut parcourir la carte en quatre langues (\textbf{allemand, français, anglais et arabe avec bascule native \texttt{dir="rtl"}}), filtrer les plats selon les allergènes ou préférences alimentaires, scanner le QR Code posé sur sa table pour passer commande directement depuis son smartphone, ou encore réserver une table. Une fois authentifié sous le rôle \texttt{CLIENT}, il accède à son historique de commandes, à son cumul de points de fidélité, à la réservation de billets événementiels munis d'un QR Code de contrôle, aux demandes de privatisation sur devis ainsi qu'à un assistant conversationnel multilingue doté d'une mémoire sémantique RAG.
+
+\diagrammeUnifie{diag-01-uc-client.png}{Diagramme de cas d'utilisation dédié à l'espace Visiteur et Client.}{fig:uc-client}
+
+La modélisation objet de cet espace articule le catalogue multilingue (\texttt{Category}, \texttt{Product}, \texttt{ProductOption}) autour du profil \texttt{User}, tout en reliant directement les réservations de tables, la billetterie événementielle (\texttt{Event}, \texttt{EventBooking}) et la table vectorielle \texttt{client\_memory\_embeddings} exploitée par l'assistant client.
+
+\diagrammeUnifie{diag-01-class-client.png}{Diagramme de classes dédié à l'espace Visiteur et Client.}{fig:class-client}
+
+Lors d'une commande QR à table, le navigateur ne décide jamais du prix final : l'API \texttt{POST /api/orders/qr} résout d'abord la table active, charge le catalogue avec l'en-tête \texttt{Cache-Control: no-store} pour éliminer tout risque d'affichage périmé, vérifie les stocks disponibles, puis invoque la fonction PostgreSQL atomique \texttt{insert\_table\_order\_with\_items}. En cas de rupture simultanée, une réponse HTTP \texttt{409} invite le client à ajuster son panier ; dans le cas nominal, les déclencheurs SQL dispatchent aussitôt les articles vers les stations KDS concernées et synchronisent la facture de session.
+
+\diagrammeUnifie{diag-01-act-client.png}{Diagramme d'activité du parcours client QR, de la validation serveur et du suivi temps réel.}{fig:act-client}
+
+Sur le plan de l'implémentation, la bibliothèque \texttt{lib/menu/menu-i18n.ts} applique un mécanisme de repli hiérarchique déterministe entre traductions afin qu'aucun libellé ne s'affiche jamais vide, même lorsqu'un plat fraîchement ajouté n'a pas encore été traduit dans les quatre langues. Côté authentification, \texttt{@supabase/ssr} repose sur des cookies gérés côté serveur et sur la vérification systématique \texttt{getUser()} plutôt que sur la simple lecture d'un jeton local ; toute tentative d'accès direct d'un client à une page interne du personnel est redirigée proprement vers l'écran \texttt{/forbidden} (HTTP \texttt{403}).
+
+\captureOuPlaceholder{cap-01-vitrine-accueil.png}{Page d'accueil vitrine de Jannat Bloudan présentant l'identité culinaire et les points d'entrée rapides.}{Capture de la page d'accueil / en résolution Desktop 1440x900.}{fig:cap-vitrine}
+
+\captureOuPlaceholder{cap-02-menu-multilingue.png}{Catalogue public multilingue avec filtrage par catégorie, allergènes et synchronisation sans cache obsolète.}{Capture de la page /menu (bascule de langue visible).}{fig:cap-menu}
+
+\captureOuPlaceholder[0.42\textwidth]{cap-03-commande-qr-mobile.png}{Interface mobile de commande QR à table (\texttt{/table/[id]/menu}, format smartphone 375~px sans débordement).}{Capture mobile 375x812 de la page /table/1/menu avec panier actif.}{fig:cap-qr-mobile}
+
+\captureOuPlaceholder{cap-04-authentification-ssr.png}{Portail d'authentification unifié adossé à Supabase Auth SSR et au routage automatique par rôle.}{Capture de la page /login.}{fig:cap-login}
+
+\captureOuPlaceholder{cap-05-compte-client.png}{Espace personnel client regroupant le profil, l'historique des commandes et le suivi fidélité.}{Capture de la page /account connecté en CLIENT.}{fig:cap-account}
+
+\captureOuPlaceholder{cap-06-rbac-refus-403.png}{Écran de refus d'accès (\texttt{/forbidden}) illustrant le cloisonnement RBAC côté serveur.}{Capture de la page /forbidden après tentative d'accès non autorisé.}{fig:cap-403}
+
+\captureOuPlaceholder{cap-07-evenements-reservations.png}{Parcours de réservation de table et billetterie événementielle avec contrôle de capacité et liste d'attente automatique.}{Ouvrir /events ou /reservation (données propres) montrant une soirée avec places disponibles, bouton de réservation QR ou formulaire de privatisation.}{fig:cap-events}
+
+% ------------------------------------------------------------------------------
+\subsection{Espace Salle et Service : pilotage dynamique du plan de salle et cycle de vie des tables}
+\label{subsec:espace-serveur}
+% ------------------------------------------------------------------------------
+
+Pendant les pics d'affluence du soir et du week-end, le personnel de salle (\texttt{SERVER}) doit pouvoir absorber des changements rapides : accueil de groupes nécessitant la fusion de deux tables, déplacement d'une tablée vers une autre zone, saisie rapide d'une commande à emporter (\textit{walk-in}) ou déclenchement de l'addition. L'espace serveur unifie le plan de salle interactif (\texttt{/server/tables}) et l'interface de prise de commande rapide (\texttt{/pos}).
+
+\diagrammeUnifie{diag-02-uc-serveur.png}{Diagramme de cas d'utilisation dédié à l'espace Salle et Service.}{fig:uc-serveur}
+
+Le modèle métier distingue volontairement l'entité physique \texttt{RestaurantTable} de la session d'occupation \texttt{TableSession} et des sous-sessions mobiles \texttt{GuestSession}. Ce découpage permet à plusieurs convives d'une même table de commander depuis leurs smartphones respectifs tout en consolidant leurs lignes d'articles (\texttt{OrderItem}) dans une facture commune de session.
+
+\diagrammeUnifie{diag-02-class-serveur.png}{Diagramme de classes dédié au pilotage de salle, aux sessions et aux commandes.}{fig:class-serveur}
+
+Le cycle de vie d'une table obéit à une machine à états stricte implémentée dans \texttt{lib/table-lifecycle.ts} : \texttt{free} $\rightarrow$ \texttt{occupied} $\rightarrow$ \texttt{billing} $\rightarrow$ \texttt{needs\_cleaning} $\rightarrow$ \texttt{free}. Les opérations sensibles de fusion (\texttt{/api/caisse/merge-tables}) et de transfert (\texttt{/api/caisse/transfer-table}) sont protégées côté serveur par \texttt{requireRoles(["ADMIN", "SERVER", "CASHIER"])} et réconcilient en une seule transaction les commandes et factures rattachées afin qu'aucune ligne consommée ne devienne orpheline.
+
+\diagrammeUnifie{diag-02-act-serveur.png}{Diagramme d'activité du service en salle, des opérations de fusion/transfert et de libération des tables.}{fig:act-serveur}
+
+\captureOuPlaceholder{cap-08-salle-plan-tables.png}{Plan de salle interactif du serveur (\texttt{/server/tables}) affichant en direct les badges d'état des tables et l'accès rapide à la commande.}{Se connecter avec un compte SERVER ou ADMIN, ouvrir /server/tables (ou /pos) en montrant des tables aux statuts free, occupied, billing et needs\_cleaning.}{fig:cap-salle}
+
+% ------------------------------------------------------------------------------
+\subsection{Espace Production Multi-Stations (KDS) : coordination Cuisine, Bar et Chicha}
+\label{subsec:espace-kds}
+% ------------------------------------------------------------------------------
+
+Une commande de restaurant combine fréquemment des grillades chaudes, des boissons fraîches et une chicha. Les préparer sur un écran unique crée rapidement des goulets d'étranglement. L'architecture sépare donc la production en trois écrans KDS dédiés (\texttt{/kitchen/orders}, \texttt{/bar/orders}, \texttt{/shisha/orders}), correspondant aux trois rôles spécialisés \texttt{KITCHEN}, \texttt{BAR} et \texttt{SHISHA}, généralisés dans la modélisation par l'acteur abstrait \textit{Préparateur KDS}.
+
+\diagrammeUnifie{diag-03-uc-kds.png}{Diagramme de cas d'utilisation dédié à l'espace Production Multi-Stations (KDS).}{fig:uc-kds}
+
+La vue SQL \texttt{v\_station\_queue} et la vue de statistiques \texttt{v\_station\_stats} alimentent chaque poste en temps réel sans exposer les articles des autres stations. En complément, la table \texttt{station\_availability} permet à un chef de poste de signaler une surcharge ou une mise en pause temporaire, tandis que le module \texttt{lib/print/kitchen-ticket.ts} met en forme les bons thermiques 80~mm.
+
+\diagrammeUnifie{diag-03-class-kds.png}{Diagramme de classes dédié au routage multi-stations KDS et à l'impression thermique.}{fig:class-kds}
+
+Dès qu'une commande est enregistrée, le routage s'effectue en parallèle (\textit{Fork}) vers les stations concernées. Chaque ligne progresse selon les états \texttt{new} $\rightarrow$ \texttt{accepted} $\rightarrow$ \texttt{preparing} $\rightarrow$ \texttt{ready}. En cas d'indisponibilité d'un ingrédient, le préparateur dispose d'une action de refus unitaire ou par lot (\texttt{refuse-bulk}) accompagnée d'une proposition de remplacement. Le bon imprimé sur rouleau thermique 80~mm est volontairement généré en \textbf{bilingue français/arabe}, \textbf{sans affichage de prix} (confidentialité en cuisine et gain de lisibilité) et avec échappement HTML systématique contre les injections XSS.
+
+\diagrammeUnifie{diag-03-act-kds.png}{Diagramme d'activité du routage parallèle KDS, de l'impression bilingue et de la gestion des refus.}{fig:act-kds}
+
+\captureOuPlaceholder{cap-09-kds-ticket-bilingue.png}{Écran KDS Cuisine (\texttt{/kitchen/orders}) affichant la file par statut et l'aperçu d'un ticket thermique bilingue FR/AR sans prix.}{Se connecter en KITCHEN ou ADMIN, ouvrir /kitchen/orders avec 2 ou 3 commandes actives (statuts new/preparing/ready) et, si possible, la fenêtre d'aperçu d'impression thermique bilingue.}{fig:cap-kds}
+
+% ------------------------------------------------------------------------------
+\subsection{Espace Encaissement et Gouvernance Financière : POS résilient, TVA allemande et audit SHA-256}
+\label{subsec:espace-caisse}
+% ------------------------------------------------------------------------------
+
+L'espace caisse (\texttt{/caisse} et \texttt{/admin/finance}) constitue le pôle le plus critique sur le plan de l'intégrité comptable. Réservé exclusivement aux rôles \texttt{CASHIER} et \texttt{ADMIN} (100~\% des 27 routes \texttt{/api/caisse/*} vérifient l'autorisation côté serveur), il couvre l'encaissement simple, le paiement fractionné multi-moyens (espèces, carte, virement, crédit), le règlement par lot (\texttt{batch-pay}), les factures d'hospitalité à 0~EUR, les remises plafonnées, les comptes de crédits clients (\textit{ardoises}), les mouvements de tiroir-caisse et la clôture journalière interne (rapport~Z).
+
+\diagrammeUnifie{diag-04-uc-caisse.png}{Diagramme de cas d'utilisation dédié à l'espace Encaissement et Gouvernance Financière.}{fig:uc-caisse}
+
+Sur le plan de la modélisation, la facture (\texttt{Invoice}) fédère un ou plusieurs règlements (\texttt{Payment}) et peut être imputée partiellement ou totalement sur un compte crédit (\texttt{CustomerCreditAccount} / \texttt{CreditTransaction}). Le calcul fiscal est isolé dans le moteur pur \texttt{TaxEngine} (\texttt{lib/tax/calculate-tax.ts}), tandis que chaque action financière sensible est consignée dans \texttt{AuditLog} et évaluée au regard de la matrice de préparation fiscale allemande (\texttt{DeFiscalReadiness}).
+
+\diagrammeUnifie{diag-04-class-caisse.png}{Diagramme de classes dédié à l'encaissement, aux crédits clients, à la clôture et à l'audit.}{fig:class-caisse}
+
+Pour éliminer les erreurs d'arrondi en virgule flottante inhérentes à JavaScript, le moteur \texttt{calculateTaxFromTtc} opère intégralement en \textbf{centimes entiers} aux taux allemands de \textbf{19~\%} (consommation sur place) et \textbf{7~\%} (vente à emporter / livraison), en garantissant mathématiquement l'invariant $\text{HT} + \text{TVA} \equiv \text{TTC}$ au centime près (couverture V8 mesurée à 100~\%). Lors d'un encaissement fractionné, \texttt{processInvoicePayment} garantit trois verrous : (1)~l'idempotence absolue (un second appel sur une facture déjà soldée renvoie un statut \texttt{200} sans créer de doublon de paiement), (2)~le rejet (\texttt{409}) sur une facture annulée ou remboursée, et (3)~une tolérance de réconciliation plafonnée à $|\sum p_i - \text{TTC}| \leq 0{,}03\,\text{EUR}$. Chaque opération génère une empreinte cryptographique \textbf{SHA-256} (\texttt{lib/caisse/audit.ts}) couplée à un \texttt{correlation\_id}, puis bascule automatiquement la table en état \texttt{needs\_cleaning}.
+
+Par souci de rigueur réglementaire en Allemagne (\textit{KassenSichV} / \textit{GoBD}), le module \texttt{lib/compliance/de-fiscal-readiness.ts} expose de manière transparente ce qui est opérationnel (calcul TVA exact, audit SHA-256 par événement, aperçu d'export \texttt{DSFinV-K v0}) et ce qui relève d'un connecteur certifié externe hors périmètre académique (\texttt{tseSignature: null}, sans jamais simuler de fausse signature matérielle BSI).
+
+\diagrammeUnifie{diag-04-act-caisse.png}{Diagramme d'activité de l'encaissement résilient, du calcul TVA en centimes et de l'audit SHA-256.}{fig:act-caisse}
+
+\captureOuPlaceholder{cap-10-caisse-split-tva.png}{Interface Caisse (\texttt{/caisse}) illustrant un paiement fractionné (espèces + carte), la ventilation HT/TVA 19~\%/7~\% et l'onglet crédits clients.}{Se connecter en CASHIER ou ADMIN, ouvrir /caisse sur une facture ouverte et afficher le panneau d'encaissement fractionné avec décomposition TVA (ou l'onglet Crédits clients / Clôture Z).}{fig:cap-caisse}
+
+% ------------------------------------------------------------------------------
+\subsection{Espace Livraison : commande en ligne, paiement Stripe durci et suivi GPS}
+\label{subsec:espace-livraison}
+% ------------------------------------------------------------------------------
+
+Afin de proposer un canal de vente directe sans dépendre des commissions élevées des plateformes tierces, Jannat Bloudan intègre un tunnel complet de commande en livraison (\texttt{/delivery}), un tableau de bord dédié aux livreurs (\texttt{/delivery/dashboard}, rôle \texttt{DELIVERY}) et une vue client de suivi en direct sur carte \textbf{Leaflet / OpenStreetMap} (\texttt{/delivery/track/[id]}).
+
+\diagrammeUnifie{diag-05-uc-livraison.png}{Diagramme de cas d'utilisation dédié à l'espace Livraison et au suivi géolocalisé.}{fig:uc-livraison}
+
+Le schéma de classes relie la commande en ligne (\texttt{Order}, canal \texttt{delivery}) à l'entité \texttt{Delivery} (adresse, coordonnées GPS \texttt{current\_lat}/\texttt{current\_lng}, cycle \texttt{assigned} $\rightarrow$ \texttt{picked} $\rightarrow$ \texttt{delivered}) et au livreur assigné. La passerelle de paiement en ligne est encapsulée derrière \texttt{StripeHardeningGuard} (\texttt{lib/security/hardening.ts}).
+
+\diagrammeUnifie{diag-05-class-livraison.png}{Diagramme de classes dédié au module de livraison, au suivi GPS et au durcissement Stripe.}{fig:class-livraison}
+
+La route \texttt{POST /api/payments/stripe} a fait l'objet d'un durcissement ciblé contre les attaques par test automatisé de cartes (\textit{card-testing}) : contrôle de débit par fenêtre glissante FIFO (\texttt{checkSlidingWindowRateLimit}, renvoyant \texttt{429 Too Many Requests} en cas d'abus), verrouillage strict de la devise en \texttt{EUR}, vérification des bornes de montant, transmission systématique d'une clé \texttt{Idempotency-Key} à Stripe et validation cryptographique de la signature sur le webhook \texttt{/api/payments/stripe/webhook} avant le déclenchement de la tournée livreur.
+
+\diagrammeUnifie{diag-05-act-livraison.png}{Diagramme d'activité du tunnel de livraison, du paiement Stripe durci et du suivi cartographique.}{fig:act-livraison}
+
+\captureOuPlaceholder{cap-11-livraison-gps-leaflet.png}{Portail livreur (\texttt{/delivery/dashboard}) et suivi géolocalisé sur carte Leaflet (\texttt{/delivery/track/[id]}).}{Ouvrir /delivery/dashboard (rôle DELIVERY/ADMIN) ou /delivery/track/[id] montrant le statut de course et la carte Leaflet centrée sur Erfurt.}{fig:cap-livraison}
+
+% ------------------------------------------------------------------------------
+\subsection{Espace Administration Opérationnelle : catalogue source unique, gestion intelligente des stocks, OCR factures et RBAC}
+\label{subsec:espace-admin-ops}
+% ------------------------------------------------------------------------------
+
+Le back-office opérationnel (\texttt{/admin/*}, intégralement verrouillé par \texttt{requireAdmin()} côté serveur) centralise la gestion quotidienne de l'établissement autour de quatre leviers à forte valeur ajoutée :
+\begin{itemize}
+  \item \textbf{Catalogue source unique synchronisé en temps réel} : toute modification de prix, de disponibilité ou d'ordre d'affichage sur \texttt{/admin/menu/products} invalide le cache et diffuse un événement \texttt{menu:updated} via \texttt{BroadcastChannel}, alignant en moins d'une seconde le site public, les QR Codes de table et le POS. Les téléversements d'images vers Supabase Storage sont vérifiés par inspection des \textbf{octets magiques binaires} (\texttt{validateImageMagicBytes} : PNG, JPEG, WebP) afin de bloquer tout fichier falsifié (tel qu'un script SVG renommé en PNG).
+  \item \textbf{Gestion intelligente des stocks et aide au réapprovisionnement} : au-delà d'un inventaire déclaratif classique, le système croise en continu les niveaux d'ingrédients (\texttt{ingredients.stock\_quantity}), les seuils critiques (\texttt{min\_stock\_level}), l'historique des mouvements (\texttt{stock\_movements}) et les alertes produites par l'agent stock prédictif (\texttt{/api/ai/stock}) afin de suggérer des bons de commande fournisseurs avant rupture.
+  \item \textbf{Numérisation intelligente par OCR des factures fournisseurs} : sur \texttt{/admin/supplier-invoices}, le téléversement d'une facture (photo ou PDF) déclenche une extraction JSON structurée (\texttt{lib/supplier-invoices/extract.ts} : fournisseur, numéro, lignes, quantités, prix unitaires, TVA et score \texttt{extraction\_confidence}), suivie d'un appariement flou automatique avec le référentiel d'ingrédients (\texttt{match.ts}). Par prudence comptable, aucune écriture de stock n'est validée à l'aveugle : le document passe obligatoirement par l'état \texttt{pending\_review} pour validation humaine avant incrémentation des stocks et recalcul des coûts matières.
+  \item \textbf{Gouvernance du personnel, événements et contrôle d'accès RBAC} : création de comptes internes via \texttt{service\_role} côté serveur, affectation des 8 rôles canoniques, gestion des devis de privatisations et contrôle des billets événementiels par scan QR (\texttt{/admin/events/[id]/scan}) avec protection anti-double scan (\texttt{409}).
+\end{itemize}
+
+\diagrammeUnifie{diag-06-uc-admin-ops.png}{Diagramme de cas d'utilisation dédié à l'administration opérationnelle, aux stocks intelligents et à l'OCR.}{fig:uc-admin-ops}
+
+\diagrammeUnifie{diag-06-class-admin-ops.png}{Diagramme de classes dédié à la chaîne fournisseurs, à l'OCR factures, aux stocks intelligents et au contrôle RBAC.}{fig:class-admin-ops}
+
+\diagrammeUnifie{diag-06-act-admin-ops.png}{Diagramme d'activité de la numérisation OCR des factures fournisseurs et de la mise à jour intelligente des stocks.}{fig:act-admin-ops}
+
+\captureOuPlaceholder{cap-12-admin-catalogue-sync.png}{Administration du catalogue source unique (\texttt{/admin/menu/products}) avec édition produit, disponibilité et synchronisation instantanée.}{Se connecter en ADMIN, ouvrir /admin/menu/products montrant la liste des plats, leurs prix, stations (KITCHEN/BAR/SHISHA) et le bouton de modification/upload image.}{fig:cap-admin-cat}
+
+\captureOuPlaceholder{cap-13-admin-ocr-stocks.png}{Interface de numérisation OCR des factures fournisseurs (\texttt{/admin/supplier-invoices}) et suivi intelligent des niveaux de stocks (\texttt{/admin/inventory}).}{Se connecter en ADMIN, ouvrir /admin/supplier-invoices avec une facture extraite (score de confiance + lignes appariées) ou /admin/inventory montrant les alertes de seuil critique.}{fig:cap-admin-ocr}
+
+% ------------------------------------------------------------------------------
+\subsection{Espace Administration Décisionnelle : BI Studio, DataOps, MLOps et IA Multi-Agents gouvernée}
+\label{subsec:espace-admin-bi}
+% ------------------------------------------------------------------------------
+
+Ce septième espace constitue le c\oe{}ur de notre spécialité \textbf{Business Intelligence}. Il fédère quatre briques complémentaires construites directement sur les données de l'ERP, sans dépendre d'un outil décisionnel externe payant :
+
+\begin{enumerate}
+  \item \textbf{BI Studio décisionnel interactif (\texttt{/admin/bi})} : le moteur \texttt{lib/bi/bi-engine.ts} (couverture V8 de 97{,}27~\%) agrège 8 tables opérationnelles pour exposer \textbf{5 KPI majeurs} selon \textbf{8 dimensions d'analyse} et \textbf{10 visualisations Recharts}. Une heuristique de recommandation (\texttt{recommendChartType}) adapte automatiquement le graphique optimal à la paire (dimension, métrique). L'interface intègre en outre une \textbf{matrice BCG de \textit{Menu Engineering}} classant chaque plat selon sa popularité et sa contribution à la marge (\textit{Stars}, \textit{Plowhorses}, \textit{Puzzles}, \textit{Dogs}), une \textbf{carte thermique 7$\times$6} (jours $\times$ tranches horaires), des recommandations managériales priorisées, un bloc de \textbf{narration automatique (NLG)} déterministe et l'export CSV.
+  \item \textbf{Gouvernance DataOps et Ops Hub (\texttt{/admin/ops-hub})} : pour éviter le biais \textit{Garbage In, Garbage Out}, \texttt{lib/dataops/lineage.ts} (V8 : 96{,}60~\%) cartographie un \textbf{lignage complet de 14 n\oe{}uds et 13 flux} annotés en sensibilité PII et SLA. Le pipeline en lecture seule exécute la déduplication par identifiant, la vérification d'intégrité référentielle des clés étrangères et une \textbf{réconciliation financière commandes/paiements} à $\pm 0{,}02\,\text{EUR}$ assortie d'un garde-fou contre la dérive cumulée (empêchant que de nombreux petits écarts ne se masquent mutuellement). Un \textbf{score de qualité 4D} (\textit{Complétude} 28~\%, \textit{Validité} 24~\%, \textit{Cohérence} 28~\%, \textit{Fraîcheur} 20~\%, noté de \texttt{A} à \texttt{D}) et un \textbf{Feature Store calculé à la demande en mémoire} alimentent ensuite les modèles prédictifs.
+  \item \textbf{Pipeline prédictif MLOps v2.1 (\texttt{/admin/ai/forecast})} : conçu selon la démarche \textbf{CRISP-DM} (compréhension métier, préparation temporelle journalière, modélisation, évaluation anti-fuite et déploiement traçable), le module \texttt{lib/ml/sales-forecast-model.ts} (V8 : 99{,}49~\%) implémente une \textbf{régression OLS Ridge saisonnière} ($\lambda = 2{,}0$) couplée à un lissage bayésien par jour de semaine ($p = 0{,}5$). Pour éliminer toute fuite de données temporelles, le protocole applique un \textbf{découpage chronologique 3-way (58~j entraînement / 14~j validation / 18~j test isolé)} complété par une \textbf{validation croisée à origine glissante (\textit{Rolling-Origin CV}, 4 plis $\times$ 7~j)}. Le sélectionneur compare automatiquement le candidat Ridge à la référence saisonnière \texttt{Naive J-7} sur la fenêtre de validation et déclenche un \textit{rollback} vers le modèle naïf si celui-ci performe mieux. Sur le jeu étiqueté \texttt{synthetic\_benchmark\_90d} utilisé pour la validation reproductible hors connexion base de production, le modèle atteint un \textbf{Test MAE de 43{,}61~EUR (-49{,}17~\% vs Naive J-7)} et une amélioration moyenne de \textbf{-22{,}65~\% en Rolling CV}, avec génération d'intervalles de confiance à 90~\%, surveillance de dérive et export JSON compatible \textbf{MLflow} (\texttt{mlflow-run-export-v1}).
+  \item \textbf{Système Multi-Agents (14 agents) et gouvernance AgentOps v2.2 (\texttt{/admin/ai/coordinator}, \texttt{/admin/copilot})} : l'orchestrateur \texttt{/api/ai/coordinator} supervise 14 agents spécialisés en affichant explicitement leur maturité technique réelle : \textbf{8 agents \texttt{live}} connectés aux données et signaux réels (\texttt{coordinator}, \texttt{chatbot}, \texttt{stock}, \texttt{analytics}, \texttt{anomaly}, \texttt{reservation}, \texttt{recommendation}, \texttt{memory}) et \textbf{6 agents étiquetés \texttt{poc}} (\texttt{kitchen}, \texttt{pricing}, \texttt{sentiment}, \texttt{menuEng}, \texttt{vision}, ainsi que \texttt{forecast} dont le moteur sous-jacent est pourtant déjà promu en v2.1). Le socle \textbf{AgentOps v2.2} (\texttt{lib/ai/agentops.ts}, V8 : 97{,}67~\%) applique les exigences de l'OWASP LLM Top~10 : versionnement des prompts signé par empreinte SHA-256 (\texttt{PROMPT\_REGISTRY}), registre de \textbf{8 outils strictement \texttt{read\_only}} en politique \textit{deny-by-default}, blocage des attaques d'injection directe et d'exfiltration (\texttt{12/12} bloquées), neutralisation des injections indirectes dissimulées dans les avis clients (\texttt{sanitizeUntrustedContextData}), masquage des secrets en sortie (\texttt{validateAgentOutput}) et traçabilité complète dans \texttt{public.agent\_executions}.
+\end{enumerate}
+
+\diagrammeUnifie{diag-07-uc-admin-bi-ia.png}{Diagramme de cas d'utilisation dédié au pilotage décisionnel BI, DataOps, MLOps et IA gouvernée.}{fig:uc-admin-bi}
+
+\diagrammeUnifie{diag-07-class-admin-bi-ia.png}{Diagramme de classes des moteurs BI Studio, DataOps, MLOps v2.1 et AgentOps v2.2.}{fig:class-admin-bi}
+
+\diagrammeUnifie{diag-07-act-admin-bi-ia.png}{Diagramme d'activité de la chaîne décisionnelle complète : DataOps anti-dérive, MLOps anti-fuite, BI Studio et garde-fous AgentOps.}{fig:act-admin-bi}
+
+\captureOuPlaceholder{cap-14-bi-studio-bcg.png}{BI Studio (\texttt{/admin/bi}) : sélecteur dynamique KPI $\times$ Dimension, matrice BCG \textit{Menu Engineering}, carte thermique 7$\times$6 et synthèse narrative NLG.}{Se connecter en ADMIN, ouvrir /admin/bi et capturer la vue principale montrant les cartes KPI, un graphique Recharts, la matrice BCG et la synthèse NLG.}{fig:cap-bi}
+
+\captureOuPlaceholder{cap-15-ops-hub-dataops.png}{Console Ops Hub (\texttt{/admin/ops-hub}) : score de qualité DataOps 4D, lignage 14 n\oe{}uds, santé des services et matrice de préparation fiscale allemande.}{Se connecter en ADMIN, ouvrir /admin/ops-hub en affichant le score qualité 4D (A..D), le graphe/résumé de lignage et la matrice fiscale DE (tseSignature: null).}{fig:cap-ops-hub}
+
+\captureOuPlaceholder{cap-16-mlops-forecast.png}{Tableau de bord prédictif MLOps v2.1 (\texttt{/admin/ai/forecast}) : courbe prévisionnelle avec IC 90~\%, métriques Test MAE/WAPE, tableau Rolling CV 4 plis et badge \texttt{dataOrigin}.}{Se connecter en ADMIN, ouvrir /admin/ai/forecast montrant le graphique de prévision, le badge d'origine des données, le tableau des 4 plis Rolling CV et le bouton d'export MLflow.}{fig:cap-mlops}
+
+\captureOuPlaceholder{cap-17-agents-agentops.png}{Supervision des 14 agents IA (\texttt{/admin/ai/coordinator}) et démonstration du Copilote Exécutif sous garde-fous AgentOps v2.2 (\texttt{/admin/copilot}).}{Se connecter en ADMIN, ouvrir /admin/ai/coordinator (statuts live/poc visibles) ou /admin/copilot avec une question décisionnelle et/ou un test de blocage d'injection de prompt.}{fig:cap-agents}
+
+% ==============================================================================
+\section{Architecture microservices hybride et messagerie asynchrone}
+\label{sec:microservices}
+% ==============================================================================
+
+En parallèle du monolithe modulaire Next.js exploité en production sur Vercel, nous avons conçu et validé une \textbf{couche microservices hybride} isolant les quatre domaines transactionnels à forte criticité dans des services \textbf{Fastify + TypeScript strict} indépendants, placés derrière une passerelle dédiée et interconnectés par un courtier de messages \textbf{RabbitMQ 3.13}.
+
+\diagrammeUnifie{diag-08-microservices.png}{Architecture microservices hybride : API Gateway (:8080), 4 services Fastify (:3001--:3004), PostgreSQL et RabbitMQ avec DLQ.}{fig:arch-microservices}
+
+Le tableau~\ref{tab:microservices} synthétise les responsabilités réelles, les ports d'écoute vérifiés dans \texttt{docker-compose.yml} et les mécanismes de sécurité embarqués dans chacun des cinq services (totalisant 28 endpoints).
+
+\begin{table}[H]
+  \centering
+  \caption{Inventaire vérifié du cluster microservices Fastify et du broker RabbitMQ.}
+  \label{tab:microservices}
+  \renewcommand{\arraystretch}{1.22}
+  \small
+  \begin{tabularx}{\textwidth}{l l X l}
+    \toprule
+    \textbf{Service} & \textbf{Port} & \textbf{Responsabilités et garde-fous vérifiés} & \textbf{Sonde santé} \\
+    \midrule
+    \texttt{api-gateway} & \texttt{:8080} & Reverse proxy Fastify, gestion des timeouts, injection \texttt{x-internal-token}, isolation panne \texttt{503} & \texttt{/health} (15~s) \\
+    \texttt{auth-service} & \texttt{:3001} & Validation JWT \texttt{verifyBearer}, protection anti-IDOR sur les profils & \texttt{/health} (15~s) \\
+    \texttt{menu-service} & \texttt{:3002} & Exposition et mise à jour du catalogue avec \textit{allowlist} SQL stricte & \texttt{/health} (15~s) \\
+    \texttt{order-service} & \texttt{:3003} & Création de commandes et publication AMQP persistante sur \texttt{jannat.orders} & \texttt{/health} (15~s) \\
+    \texttt{reservation-service} & \texttt{:3004} & Gestion des réservations de tables et contrôle de disponibilité & \texttt{/health} (15~s) \\
+    \texttt{rabbitmq} & \texttt{:5672 / :15672} & Broker AMQP 3.13 (réseau \texttt{jannat\_net}), exchange \texttt{jannat.orders} et DLQ \texttt{order.events.dlq} & \texttt{ping} (10~s) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+La résilience de cette topologie a été vérifiée par un test d'injection de panne en conditions réelles (\texttt{npm run test:microservices:fault}, validé en \textbf{2{,}43~s}) : l'arrêt brutal du processus \texttt{reservation-service:3004} provoque le renvoi propre d'une erreur \texttt{503 UPSTREAM\_UNAVAILABLE} par \texttt{api-gateway:8080}, tandis que \texttt{auth-service:3001} continue de répondre \texttt{200 OK} sans dégradation en cascade. Côté messagerie asynchrone, tout message non traitable par un consommateur est redirigé vers la file de lettres mortes \texttt{order.events.dlq} afin d'éviter toute perte silencieuse de commande.
+
+% ==============================================================================
+\section{Assurance qualité, tests automatisés et durcissement de sécurité}
+\label{sec:tests-securite}
+% ==============================================================================
+
+\subsection{Stratégie de tests, couverture V8 et tenue en charge}
+
+La fiabilité du système a été évaluée selon une pyramide de tests multi-niveaux exécutée sur l'état gelé (\texttt{Next.js 16.4.6}) sans jamais altérer la base de production. La commande \texttt{npm run test:all} enchaîne \textbf{13 suites automatisées} totalisant \textbf{76 tests unitaires et d'intégration, tous validés à 100~\% (76/76 PASS)}. Le tableau~\ref{tab:tests-qa} rassemble les résultats mesurés.
+
+\begin{table}[H]
+  \centering
+  \caption{Bilan consolidé des campagnes de tests, couverture V8, E2E et tenue en charge.}
+  \label{tab:tests-qa}
+  \renewcommand{\arraystretch}{1.2}
+  \small
+  \begin{tabularx}{\textwidth}{l l X l}
+    \toprule
+    \textbf{Campagne / Suite} & \textbf{Résultat} & \textbf{Périmètre technique vérifié} & \textbf{Statut} \\
+    \midrule
+    \texttt{test:all} (13 suites Node) & 76 / 76 & TVA centimes, split caisse, tickets FR/AR, RBAC, i18n RTL, BI, DataOps, MLOps, AgentOps, DevSecOps & \textbf{PASS} \\
+    Couverture V8 (9 modules c\oe{}ur) & \textbf{97{,}56~\%} lignes & 100~\% fonctions ; \texttt{calculate-tax.ts} 100~\%, \texttt{sales-forecast-model.ts} 99{,}49~\%, \texttt{agentops.ts} 97{,}67~\%, \texttt{bi-engine.ts} 97{,}27~\%, \texttt{lineage.ts} 96{,}60~\%, \texttt{hardening.ts} 96{,}59~\% & \textbf{PASS} \\
+    Typage strict (\texttt{tsc --noEmit}) & 0 erreur & Application Next.js + 5/5 microservices Fastify & \textbf{PASS} \\
+    Build production (\texttt{next build}) & 202 / 202 routes & Compilation complète sans erreur en 11{,}2~s & \textbf{PASS} \\
+    Playwright 1.59.1 (5 profils) & 96 / 100 & 20/20 Chromium Desktop, 20/20 Mobile 375~px (0 overflow), 56/60 WebKit 26.4 (4 annulations \texttt{fetch} sur \texttt{reload}) & \textbf{PARTIEL} \\
+    Charge locale (\texttt{127.0.0.1}) & 10\,461 req. & 10/50/100 utilisateurs virtuels, \textbf{0~\% d'erreur}, p95 \texttt{/menu} = 54{,}8~ms, \texttt{api-gateway} jusqu'à 1\,218~req/s & \textbf{PASS} \\
+    Isolation de panne microservices & 2{,}43~s & Arrêt live \texttt{reservation-service:3004} $\rightarrow$ \texttt{503} isolé, \texttt{auth-service:3001} en \texttt{200 OK} & \textbf{PASS} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Durcissement issu de l'audit de sécurité (DevSecOps)}
+
+Un audit de sécurité interne mené avant la clôture du dépôt a permis d'identifier puis de corriger plusieurs surfaces d'exposition critiques :
+
+\begin{itemize}
+  \item \textbf{Correction de la chaîne d'approvisionnement (\textit{Supply Chain})} : la montée de version ciblée de \texttt{next@16.2.6} vers \texttt{next@16.4.6}, d'\texttt{axios} et de \texttt{zod} (sans recourir à \texttt{--force}) a ramené les vulnérabilités \texttt{npm audit --omit=dev} de \textbf{1 Critical et 14 High} à \textbf{0 Critical et 0 High}. Les 4 alertes \textit{Moderate} restantes proviennent de la dépendance transitive \texttt{@google-cloud/translate} $\rightarrow$ \texttt{google-gax} et sont documentées comme risque résiduel accepté. Une nomenclature logicielle \textbf{SBOM CycloneDX 1.5} recensant \textbf{435 composants} a été générée (\texttt{docs/final-validation/sbom-cyclonedx.json}) et complétée par \texttt{.github/dependabot.yml}.
+  \item \textbf{En-têtes HTTP de défense en profondeur} : \texttt{next.config.mjs} applique désormais \textbf{7 en-têtes de sécurité} sur toutes les routes, incluant \texttt{Strict-Transport-Security} (HSTS), \texttt{Content-Security-Policy} (CSP) et \texttt{Permissions-Policy}.
+  \item \textbf{Verrouillage RBAC et sécurité applicative} : 100~\% des routes \texttt{/api/admin/*} et \texttt{/api/caisse/*} imposent un contrôle serveur (\texttt{requireAdmin()} ou \texttt{requireRoles()}), combiné à 60 politiques RLS sur 35 tables PostgreSQL. Les uploads d'images sont filtrés par octets magiques binaires et les métadonnées d'audit sont assainies avant hachage SHA-256.
+  \item \textbf{Transparence sur les points résiduels identifiés} : l'audit exhaustif des 167 routes API a également mis en évidence trois axes d'amélioration clairement consignés pour une phase d'industrialisation ultérieure : (a)~20 routes expérimentales \texttt{/api/ai/*} et 2 routes de lecture \texttt{GET /api/stations/*} ne portent pas encore de garde \texttt{requireRoles} explicite, (b)~la normalisation \texttt{STAFF} $\rightarrow$ \texttt{SERVER} restreint de fait à \texttt{ADMIN} les 9 routes déclarant \texttt{requireRoles(["ADMIN", "STAFF"])}, et (c)~la conformité fiscale allemande complète nécessitera le raccordement d'un module TSE certifié BSI.
+\end{itemize}
+
+% ==============================================================================
+\section{Intégration continue (DevOps) et architecture d'hébergement}
+\label{sec:devops-hebergement}
+% ==============================================================================
+
+La livraison du système s'appuie sur une double définition de pipeline CI/CD versionnée dans le dépôt : un \texttt{Jenkinsfile} à \textbf{8 étapes bloquantes} et un workflow \textbf{GitHub Actions} (\texttt{.github/workflows/ci-cd.yml}) structuré en \textbf{3 jobs}. L'architecture de déploiement distingue explicitement l'hébergement actif en production de la topologie conteneurisée hybride.
+
+\diagrammeUnifie{diag-09-devops-hebergement.png}{Chaîne DevOps/DevSecOps (Jenkins 8 stages, GitHub Actions, SBOM) et topologie d'hébergement cloud multi-couches.}{fig:devops-hebergement}
+
+Le tableau~\ref{tab:cicd-gates} récapitule les portes qualité et sécurité vérifiées dans les pipelines CI/CD ainsi que leur statut réel d'exécution.
+
+\begin{table}[H]
+  \centering
+  \caption{Portes qualité et sécurité configurées dans \texttt{Jenkinsfile} et \texttt{ci-cd.yml}.}
+  \label{tab:cicd-gates}
+  \renewcommand{\arraystretch}{1.2}
+  \small
+  \begin{tabularx}{\textwidth}{l l X l}
+    \toprule
+    \textbf{Étape CI/CD} & \textbf{Job GitHub Actions} & \textbf{Commandes exécutées} & \textbf{Statut vérifié} \\
+    \midrule
+    1--2. Checkout \& Install & \texttt{checkout} + \texttt{npm ci} & Node~22, installation reproductible \texttt{npm ci} & Exécuté (\textbf{PASS}) \\
+    3. Analyse statique & \texttt{typecheck} & \texttt{tsc --noEmit} sur Next.js et les 5 microservices & Exécuté (\textbf{0 erreur}) \\
+    4. Porte DevSecOps & \texttt{security-sbom} & \texttt{test:devsecops}, \texttt{test:security}, \texttt{security:sbom} (435 comp.), \texttt{npm audit --audit-level=high} & Exécuté (\textbf{0 Crit/High}) \\
+    5. Suites métier \& BI/IA & \texttt{unit-tests} & 9 suites (TVA, Caisse, BI, DataOps, MLOps, AgentOps) & Exécuté (\textbf{76/76 PASS}) \\
+    6. Build production & \texttt{build} & \texttt{next build} (202/202 routes en 11{,}2~s) & Exécuté (\textbf{PASS}) \\
+    7. Microservices \& Fault & \texttt{microservices} & Compilation 5 services Fastify + \texttt{test:microservices:fault} & Exécuté (\textbf{2{,}43~s PASS}) \\
+    8. Validation Docker & \texttt{docker-compose-validation} & \texttt{docker compose config} (dev \& prod) & Configuré (runner Linux CI) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Topologie d'hébergement et exploitation cloud}
+
+L'hébergement a été pensé pour concilier faible latence pour les terminaux du restaurant à Erfurt, coûts d'exploitation maîtrisés et portabilité conteneurisée. La figure~\ref{fig:vue-deploiement} présente la vue de déploiement UML complète reliant les terminaux physiques sur site, l'hébergement cloud actif, la grappe microservices conteneurisée et l'extension fiscale cible.
+
+\diagrammeUnifie{diag-10-vue-deploiement.png}{Diagramme de vue de déploiement UML~2.5 du système Jannat Bloudan (production active, hybride Docker/Render et extension fiscale cible).}{fig:vue-deploiement}
+
+\begin{itemize}
+  \item \textbf{Hébergement Web et BFF sur Vercel Cloud (Production active)} : l'application Next.js est déployée en continu depuis la branche \texttt{main} sur \texttt{https://jannat-bloudan.vercel.app}. Le réseau \textit{Edge} assure la terminaison TLS~1.3, l'application du middleware RBAC et la distribution rapide des actifs statiques, tandis que les 167 routes API s'exécutent en fonctions \textit{Serverless} élastiques. Les endpoints de catalogue forcent l'en-tête \texttt{no-store} afin de garantir la fraîcheur immédiate des prix.
+  \item \textbf{Hébergement Données, Authentification et Stockage sur Supabase Cloud} : la base PostgreSQL (114 tables, \texttt{pgvector}, 60 politiques RLS), le service d'authentification SSR et les compartiments de stockage des images produits et factures fournisseurs sont managés sur Supabase Cloud (hôte pooler configuré sur \texttt{eu-west-1}, région effective à confirmer dans le tableau de bord avant mise en conformité RGPD définitive).
+  \item \textbf{Hébergement conteneurisé hybride (Docker Compose et Render)} : le fichier \texttt{next.config.mjs} active automatiquement le mode \texttt{output: "standalone"} lorsque la variable \texttt{DOCKER\_BUILD=1} est positionnée, permettant de packager l'application en conteneur léger sans casser la compatibilité Turbopack sur Vercel. Les fichiers \texttt{docker-compose.yml} et \texttt{render.yaml} orchestrent le déploiement des 5 microservices Fastify et de RabbitMQ dans un réseau isolé \texttt{jannat\_net} avec sondes de santé automatiques et redémarrage \texttt{unless-stopped} (configurations prêtes et services Fastify testés localement, non déployés en production à ce stade).
+  \item \textbf{Services SaaS externes et cible fiscale} : les paiements en ligne transitent par \textbf{Stripe API}, l'OCR et l'assistance générative par \textbf{OpenAI} (avec repli déterministe en cas d'indisponibilité), la traduction par \textbf{Google Cloud Translation} et \textbf{DeepL}, tandis que la bibliothèque frontend \textbf{Leaflet 1.9.4} consomme les tuiles externes d'\textbf{OpenStreetMap}. Le raccordement d'un module certifié \textbf{TSE BSI} est documenté comme perspective d'évolution de l'architecture d'hébergement.
+\end{itemize}
+
+\captureOuPlaceholder{cap-18-preuves-terminal-qa-devsecops.png}{Preuves d'exécution en ligne de commande : suite \texttt{npm run test:all} (76/76 PASS), couverture V8 (97{,}56~\%), \texttt{npm audit} (0 Critical / 0 High) et test d'isolation de panne microservices (2{,}43~s).}{Capturer un terminal propre affichant la sortie réussie de npm run test:all, de npm audit --omit=dev --audit-level=high et/ou de npm run test:microservices:fault.}{fig:cap-terminal-qa}
+
+\section*{Conclusion}
+\addcontentsline{toc}{section}{Conclusion}
+
+Au terme de cette phase de conception détaillée et de réalisation, le système d'information de \textbf{Jannat Bloudan} couvre l'intégralité de la chaîne opérationnelle et décisionnelle d'un restaurant moderne : prise de commande omnicanale multilingue, service en salle, production KDS trois stations, encaissement résilient conforme aux taux de TVA allemands, livraison suivie par GPS, gestion intelligente des stocks assistée par OCR, BI Studio interactif, gouvernance DataOps, prévisions MLOps anti-fuite et orchestration multi-agents encadrée par AgentOps. L'effort d'ingénierie logicielle se traduit par des indicateurs mesurables --- 76 tests automatisés validés, 97{,}56~\% de couverture V8 sur les moteurs critiques, zéro vulnérabilité haute ou critique et isolation de panne prouvée sur le cluster microservices --- tout en assumant avec transparence les éléments relevant de la phase d'industrialisation finale.

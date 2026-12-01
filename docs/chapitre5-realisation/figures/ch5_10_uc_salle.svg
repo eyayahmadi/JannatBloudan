@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="540" viewBox="0 0 1160 540">
+  <defs>
+    <marker id="arr-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+    </marker>
+    <marker id="arr-crimson" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9B1C26"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+    </marker>
+    <marker id="arr-open" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="8.5" markerHeight="8.5" orient="auto">
+      <path d="M 1 1 L 10 5 L 1 9" fill="none" stroke="#475569" stroke-width="1.6"/>
+    </marker>
+    <marker id="arr-inherit" viewBox="0 0 14 12" refX="12" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1 L 12 6 L 1 11 z" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.6"/>
+    </marker>
+    <marker id="arr-comp" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 7 1 L 13 5 L 7 9 z" fill="#9B1C26"/>
+    </marker>
+    <filter id="sh" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="1.4" stdDeviation="1.8" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect width="1160" height="540" fill="#FFFFFF"/>
+  <rect x="8" y="8" width="1144" height="524" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <path d="M 8 16 Q 8 8 16 8 L 1144 8 Q 1152 8 1152 16 L 1152 62 L 8 62 Z" fill="#F8FAFC"/>
+  <rect x="8" y="8" width="6" height="54" rx="2" fill="#9B1C26"/>
+  <line x1="8" y1="62" x2="1152" y2="62" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="26" y="31" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16.8" font-weight="700" fill="#0F172A">Cas d'utilisation — Espace Salle et Service</text>
+  <text x="26" y="50" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#475569">Supervision du plan de salle par zone, prise de commande, fusion/transfert de tables et libération</text>
+  <rect x="926" y="18" width="210" height="26" rx="13" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.1"/>
+  <text x="1031" y="35" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.5" fill="#9B1C26">UML · CAS D'UTILISATION</text>
+  <rect x="235" y="82" width="889" height="434" rx="8" fill="#FAFBFC" stroke="#1E293B" stroke-width="1.6"/>
+<rect x="235" y="82" width="889" height="30" rx="8" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.2"/>
+<text x="679.5" y="102" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Jannat Bloudan End-to-End — Salle &amp; Service</text>
+<line x1="130" y1="280" x2="318" y2="145" stroke="#475569" stroke-width="1.4"/>
+<line x1="130" y1="280" x2="318" y2="222" stroke="#475569" stroke-width="1.4"/>
+<line x1="130" y1="280" x2="318" y2="298" stroke="#475569" stroke-width="1.4"/>
+<line x1="130" y1="280" x2="318" y2="375" stroke="#475569" stroke-width="1.4"/>
+<line x1="130" y1="280" x2="318" y2="452" stroke="#475569" stroke-width="1.4"/>
+<path d="M 872 394 L 1096 394 L 1108 406 L 1108 498 L 872 498 Z" fill="#FFFBEB" stroke="#B45309" stroke-width="1.4"/>
+<path d="M 1096 394 L 1096 406 L 1108 406" fill="#FEF3C7" stroke="#B45309" stroke-width="1.2"/>
+<text x="882" y="414" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#B45309">«précondition»</text>
+<text x="882" y="432" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.3" fill="#1E293B">Authentification préalable</text>
+<text x="882" y="447" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.3" fill="#1E293B">requise (rôle Serveur ou</text>
+<text x="882" y="462" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.3" fill="#1E293B">Administrateur).</text>
+<g><circle cx="112" cy="260" r="10" fill="#fff" stroke="#9B1C26" stroke-width="1.9"/>
+      <line x1="112" y1="270" x2="112" y2="294" stroke="#9B1C26" stroke-width="1.9"/>
+      <line x1="97" y1="279" x2="127" y2="279" stroke="#9B1C26" stroke-width="1.9"/>
+      <line x1="112" y1="294" x2="100" y2="311" stroke="#9B1C26" stroke-width="1.9"/>
+      <line x1="112" y1="294" x2="124" y2="311" stroke="#9B1C26" stroke-width="1.9"/>
+      <text x="112" y="327" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Serveur</text>
+      <text x="112" y="341" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" fill="#475569">(Rôle SERVER)</text>
+    </g>
+<g filter="url(#sh)"><ellipse cx="495" cy="145" rx="175" ry="23" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.6"/><text x="495" y="141.75" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#0F172A">Consulter le plan de salle</text><text x="495" y="156.25" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#0F172A">&amp; les statuts en temps réel</text></g>
+<g filter="url(#sh)"><ellipse cx="495" cy="222" rx="175" ry="23" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.6"/><text x="495" y="218.75" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#0F172A">Ouvrir une session &amp; saisir</text><text x="495" y="233.25" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#0F172A">une commande de table</text></g>
+<g filter="url(#sh)"><ellipse cx="495" cy="298" rx="175" ry="23" fill="#FFFBEB" stroke="#B45309" stroke-width="1.6"/><text x="495" y="294.75" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#0F172A">Fusionner deux tables ou</text><text x="495" y="309.25" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#0F172A">transférer une session active</text></g>
+<g filter="url(#sh)"><ellipse cx="495" cy="375" rx="175" ry="23" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6"/><text x="495" y="371.75" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#0F172A">Traiter les appels d'assistance</text><text x="495" y="386.25" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#0F172A">&amp; déclencher l'addition</text></g>
+<g filter="url(#sh)"><ellipse cx="495" cy="452" rx="175" ry="23" fill="#ECFDF5" stroke="#047857" stroke-width="1.6"/><text x="495" y="448.75" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#0F172A">Confirmer le nettoyage</text><text x="495" y="463.25" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#0F172A">&amp; libérer la table</text></g>
+
+</svg>

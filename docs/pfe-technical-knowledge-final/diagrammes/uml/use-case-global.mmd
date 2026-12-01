@@ -1,0 +1,41 @@
+flowchart TB
+  subgraph Acteurs
+    CLIENT((Client))
+    SERVER((Serveur))
+    KITCHEN((Cuisine))
+    BAR((Bar))
+    SHISHA((Chicha))
+    CASHIER((Caissier))
+    DELIVERY((Livreur))
+    ADMIN((Administrateur))
+  end
+
+  subgraph SI_Jannat["Système Jannat Bloudan ERP-BI"]
+    UC1[Consulter menu multilingue]
+    UC2[Commander QR / table]
+    UC3[Saisir commande salle / POS]
+    UC4[Préparer commandes KDS]
+    UC5[Encaisser / clôturer]
+    UC6[Administration catalogue]
+    UC7[Pilotage BI]
+    UC8[Ops DataOps MLOps]
+    UC9[Assistance IA encadrée]
+    UC10[Réservations et événements]
+    UC11[Livraison et suivi]
+  end
+
+  CLIENT --> UC1
+  CLIENT --> UC2
+  CLIENT --> UC10
+  CLIENT --> UC11
+  SERVER --> UC3
+  SERVER --> UC2
+  KITCHEN --> UC4
+  BAR --> UC4
+  SHISHA --> UC4
+  CASHIER --> UC5
+  DELIVERY --> UC11
+  ADMIN --> UC6
+  ADMIN --> UC7
+  ADMIN --> UC8
+  ADMIN --> UC9

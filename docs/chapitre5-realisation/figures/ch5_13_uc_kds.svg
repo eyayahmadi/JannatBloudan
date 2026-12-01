@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="540" viewBox="0 0 1160 540">
+  <defs>
+    <marker id="arr-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+    </marker>
+    <marker id="arr-crimson" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9B1C26"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+    </marker>
+    <marker id="arr-open" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="8.5" markerHeight="8.5" orient="auto">
+      <path d="M 1 1 L 10 5 L 1 9" fill="none" stroke="#475569" stroke-width="1.6"/>
+    </marker>
+    <marker id="arr-inherit" viewBox="0 0 14 12" refX="12" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1 L 12 6 L 1 11 z" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.6"/>
+    </marker>
+    <marker id="arr-comp" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 7 1 L 13 5 L 7 9 z" fill="#9B1C26"/>
+    </marker>
+    <filter id="sh" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="1.4" stdDeviation="1.8" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect width="1160" height="540" fill="#FFFFFF"/>
+  <rect x="8" y="8" width="1144" height="524" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <path d="M 8 16 Q 8 8 16 8 L 1144 8 Q 1152 8 1152 16 L 1152 62 L 8 62 Z" fill="#F8FAFC"/>
+  <rect x="8" y="8" width="6" height="54" rx="2" fill="#9B1C26"/>
+  <line x1="8" y1="62" x2="1152" y2="62" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="26" y="31" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16.8" font-weight="700" fill="#0F172A">Cas d'utilisation — Production multi-stations KDS</text>
+  <text x="26" y="50" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#475569">Traitement spécialisé par station (Cuisine, Bar, Chicha), gestion des refus et bons de préparation bilingues</text>
+  <rect x="926" y="18" width="210" height="26" rx="13" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.1"/>
+  <text x="1031" y="35" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.5" fill="#9B1C26">UML · CAS D'UTILISATION</text>
+  <rect x="235" y="82" width="889" height="434" rx="8" fill="#FAFBFC" stroke="#1E293B" stroke-width="1.6"/>
+<rect x="235" y="82" width="889" height="30" rx="8" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.2"/>
+<text x="679.5" y="102" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Jannat Bloudan End-to-End — KDS Multi-Stations</text>
+<line x1="52" y1="331" x2="112" y2="234" stroke="#1E293B" stroke-width="1.6" marker-end="url(#arr-inherit)"/>
+<line x1="118" y1="331" x2="112" y2="234" stroke="#1E293B" stroke-width="1.6" marker-end="url(#arr-inherit)"/>
+<line x1="184" y1="331" x2="112" y2="234" stroke="#1E293B" stroke-width="1.6" marker-end="url(#arr-inherit)"/>
+<line x1="130" y1="170" x2="333" y2="148" stroke="#475569" stroke-width="1.4"/>
+<line x1="130" y1="170" x2="333" y2="228" stroke="#475569" stroke-width="1.4"/>
+<line x1="130" y1="170" x2="333" y2="315" stroke="#475569" stroke-width="1.4"/>
+<line x1="130" y1="170" x2="333" y2="400" stroke="#475569" stroke-width="1.4"/>
+<line x1="677.0" y1="228.0" x2="763.0" y2="228.0" stroke="#9B1C26" stroke-width="1.35" stroke-dasharray="5,4" marker-end="url(#arr-open)"/>
+<rect x="686.0" y="211.0" width="68" height="14" rx="3" fill="#FAFBFC"/>
+<text x="720.0" y="221.0" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-style="italic" font-weight="600" fill="#9B1C26">«extend»</text>
+<path d="M 872 394 L 1096 394 L 1108 406 L 1108 498 L 872 498 Z" fill="#FFFBEB" stroke="#B45309" stroke-width="1.4"/>
+<path d="M 1096 394 L 1096 406 L 1108 406" fill="#FEF3C7" stroke="#B45309" stroke-width="1.2"/>
+<text x="882" y="414" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#B45309">«précondition»</text>
+<text x="882" y="432" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.3" fill="#1E293B">Authentification préalable</text>
+<text x="882" y="447" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.3" fill="#1E293B">requise selon la station</text>
+<text x="882" y="462" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.3" fill="#1E293B">(Cuisine, Bar ou Chicha).</text>
+<g><circle cx="112" cy="150" r="10" fill="#fff" stroke="#9B1C26" stroke-width="1.9"/>
+      <line x1="112" y1="160" x2="112" y2="184" stroke="#9B1C26" stroke-width="1.9"/>
+      <line x1="97" y1="169" x2="127" y2="169" stroke="#9B1C26" stroke-width="1.9"/>
+      <line x1="112" y1="184" x2="100" y2="201" stroke="#9B1C26" stroke-width="1.9"/>
+      <line x1="112" y1="184" x2="124" y2="201" stroke="#9B1C26" stroke-width="1.9"/>
+      <text x="112" y="217" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Préparateur KDS</text>
+      <text x="112" y="231" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" fill="#475569">(«abstrait»)</text>
+    </g>
+<g><circle cx="52" cy="345" r="10" fill="#fff" stroke="#1E293B" stroke-width="1.9"/>
+      <line x1="52" y1="355" x2="52" y2="379" stroke="#1E293B" stroke-width="1.9"/>
+      <line x1="37" y1="364" x2="67" y2="364" stroke="#1E293B" stroke-width="1.9"/>
+      <line x1="52" y1="379" x2="40" y2="396" stroke="#1E293B" stroke-width="1.9"/>
+      <line x1="52" y1="379" x2="64" y2="396" stroke="#1E293B" stroke-width="1.9"/>
+      <text x="52" y="412" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Cuisine</text>
+      <text x="52" y="426" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" fill="#475569">KITCHEN</text>
+    </g>
+<g><circle cx="118" cy="345" r="10" fill="#fff" stroke="#1E293B" stroke-width="1.9"/>
+      <line x1="118" y1="355" x2="118" y2="379" stroke="#1E293B" stroke-width="1.9"/>
+      <line x1="103" y1="364" x2="133" y2="364" stroke="#1E293B" stroke-width="1.9"/>
+      <line x1="118" y1="379" x2="106" y2="396" stroke="#1E293B" stroke-width="1.9"/>
+      <line x1="118" y1="379" x2="130" y2="396" stroke="#1E293B" stroke-width="1.9"/>
+      <text x="118" y="412" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Bar</text>
+      <text x="118" y="426" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" fill="#475569">BAR</text>
+    </g>
+<g><circle cx="184" cy="345" r="10" fill="#fff" stroke="#1E293B" stroke-width="1.9"/>
+      <line x1="184" y1="355" x2="184" y2="379" stroke="#1E293B" stroke-width="1.9"/>
+      <line x1="169" y1="364" x2="199" y2="364" stroke="#1E293B" stroke-width="1.9"/>
+      <line x1="184" y1="379" x2="172" y2="396" stroke="#1E293B" stroke-width="1.9"/>
+      <line x1="184" y1="379" x2="196" y2="396" stroke="#1E293B" stroke-width="1.9"/>
+      <text x="184" y="412" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Chicha</text>
+      <text x="184" y="426" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" fill="#475569">SHISHA</text>
+    </g>
+<g filter="url(#sh)"><ellipse cx="505" cy="148" rx="170" ry="23" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6"/><text x="505" y="144.75" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#0F172A">Consulter la file filtrée</text><text x="505" y="159.25" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#0F172A">de sa station</text></g>
+<g filter="url(#sh)"><ellipse cx="505" cy="228" rx="170" ry="23" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.6"/><text x="505" y="224.75" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#0F172A">Accepter et faire progresser</text><text x="505" y="239.25" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#0F172A">l'état d'un article</text></g>
+<g filter="url(#sh)"><ellipse cx="885" cy="228" rx="118" ry="23" fill="#ECFDF5" stroke="#047857" stroke-width="1.6"/><text x="885" y="224.75" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#0F172A">Imprimer un bon</text><text x="885" y="239.25" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#0F172A">bilingue FR/AR</text></g>
+<g filter="url(#sh)"><ellipse cx="505" cy="315" rx="170" ry="24" fill="#FFFBEB" stroke="#B45309" stroke-width="1.6"/><text x="505" y="311.75" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#0F172A">Refuser un article indisponible</text><text x="505" y="326.25" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#0F172A">&amp; proposer un remplacement</text></g>
+<g filter="url(#sh)"><ellipse cx="505" cy="400" rx="170" ry="23" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.6"/><text x="505" y="396.75" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#0F172A">Piloter la disponibilité</text><text x="505" y="411.25" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#0F172A">opérationnelle de la station</text></g>
+
+</svg>

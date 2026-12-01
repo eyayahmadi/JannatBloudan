@@ -15,7 +15,8 @@ export function DeliveryPromoStrip() {
 
   useEffect(() => {
     let cancelled = false
-    fetch("/api/promotions/active?context=delivery")
+    const controller = new AbortController()
+    fetch("/api/promotions/active?context=delivery", { signal: controller.signal })
       .then((r) => r.json())
       .then((body) => {
         if (!cancelled) setPromos((body.promos ?? []).slice(0, 12))
@@ -25,6 +26,7 @@ export function DeliveryPromoStrip() {
       })
     return () => {
       cancelled = true
+      controller.abort()
     }
   }, [])
 

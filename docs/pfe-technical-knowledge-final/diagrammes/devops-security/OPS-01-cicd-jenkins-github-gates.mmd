@@ -1,0 +1,10 @@
+flowchart LR
+  G1["1. Checkout & Node 22"]
+  G2["2. npm ci"]
+  G3["3. tsc --noEmit (0 err)"]
+  G4["4. DevSecOps + Financial + RBAC + SBOM CycloneDX + npm audit"]
+  G5["5. Tests Métier, BI, DataOps, MLOps, AgentOps (76/76)"]
+  G6["6. next build (202/202 routes)"]
+  G7["7. 5 Microservices build + Fault-Isolation (PASS 2,43s)"]
+  G8["8. Docker Compose config (Dev & Prod)"]
+  G1 --> G2 --> G3 --> G4 --> G5 --> G6 --> G7 --> G8

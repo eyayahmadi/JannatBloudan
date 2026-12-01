@@ -1,0 +1,58 @@
+@startuml
+title Diagramme de classes — Produits, recettes, ingrédients, mouvements et fournisseurs
+class "Product" as P {
+  - id : uuid {PK}
+  - name : varchar
+  - price : decimal(10,2)
+  - stock_quantity : int
+  - is_available : boolean
+}
+class "ProductIngredient" as PI {
+  - product_id : uuid {PK, FK}
+  - ingredient_id : uuid {PK, FK}
+  - quantity : decimal(12,3)
+}
+class "Ingredient" as I {
+  - id : uuid {PK}
+  - name : varchar {UK}
+  - unit : varchar
+  - stock_quantity : decimal(12,3)
+  - threshold_low : decimal(12,3)
+  - threshold_critical : decimal
+  - cost_per_unit : decimal(10,2)
+}
+class "Supplier" as S {
+  - id : uuid {PK}
+  - name : varchar
+  - email : varchar
+  - phone : varchar
+  - address : text
+}
+class "StockMovement" as M {
+  - id : uuid {PK}
+  - ingredient_id : uuid {FK}
+  - movement_type : in|out|adj
+  - quantity : decimal(12,3)
+  - reason : text
+  - created_at : timestamptz
+}
+class "ReorderRequest" as RR {
+  - id : uuid {PK}
+  - ingredient_id : uuid {FK}
+  - suggested_qty : decimal
+  - estimated_cost : decimal
+  - status : pending|ordered|...
+  - generated_by : ai_agent|manual
+}
+class "VLowStockIngredients" as V {
+  - ingredient_id : uuid
+  - stock_quantity : decimal
+  - alert_level : low|critical
+}
+P "1" -- "0..*" PI : recette
+PI "0..*" -- "1" I : consomme
+I "1" -- "0..*" M : historise
+I "1" -- "0..*" RR : déclenche
+I ..> V : projette alertes
+S ..> RR : fournit
+@enduml

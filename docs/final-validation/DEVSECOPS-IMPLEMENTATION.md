@@ -1,49 +1,43 @@
-# Implémentation DevSecOps & Audit de Sécurité — Jannat Bloudan
+# Implémentation DevSecOps & Audit Comparatif Avant/Après — Jannat Bloudan
 
 ## 1. Approche Défense en Profondeur
 
-La sécurité applicative repose sur plusieurs couches complémentaires vérifiées par des tests automatisés exécutés à chaque intégration continue :
+La sécurité applicative repose sur plusieurs couches complémentaires vérifiées par des tests automatisés à chaque intégration continue (sans jamais considérer le RBAC comme un substitut aux correctifs de sécurité du framework) :
 
-1. **En-têtes de sécurité HTTP (`next.config.mjs`)** :
-   - `Strict-Transport-Security: max-age=31536000; includeSubDomains` (ajouté lors de la finalisation).
-   - `X-Frame-Options: SAMEORIGIN`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=(self)`.
-   - `Cache-Control: no-store` sur `/api/menu` pour garantir la fraîcheur du catalogue.
-2. **Authentification & RBAC serveur (`lib/auth/admin-api.ts` & `lib/auth/roles.ts`)** :
-   - Validation systématique de la session côté serveur via `supabase.auth.getUser()` (et non confiance aveugle au cookie client).
-   - 8 rôles canoniques (`ADMIN`, `MANAGER`, `STAFF`, `SERVER`, `CASHIER`, `KITCHEN`, `DRIVER`, `CLIENT`).
-   - **100 % des routes sensibles** (`/api/admin/*`, `/api/caisse/*`, `/api/staff/*`, `/api/stock/*`, `/api/expenses/*`, `/api/settings`, `/api/pos/*`, `/api/agents/*`, `/api/invoices/[id]`, `/api/ai/coordinator`, `/api/ai/analytics`, `/api/ai/forecast`, `/api/chatbot role=admin`) imposent un garde serveur explicite.
-3. **Sécurité des 5 microservices Fastify** :
-   - **Anti-injection SQL (colonne)** dans `services/menu-service/src/routes/menu.ts` via liste blanche stricte `ALLOWED_PRODUCT_UPDATE_FIELDS`.
-   - **Anti-IDOR** dans `services/auth-service/src/server.ts` (`GET /users/:id` protégé par `verifyBearer` + vérification identité ou rôle admin/staff).
-   - **Validation des statuts et bornes** dans `order-service` et `reservation-service`.
-4. **Protection des secrets & hygiène du code** :
-   - `.gitignore` exclut `.env*` ; aucune clé `SUPABASE_SERVICE_ROLE_KEY` référencée dans un composant client.
-   - Zéro contournement TLS (`NODE_TLS_REJECT_UNAUTHORIZED=0` absent du code source).
-5. **Garde-fous IA (AgentOps)** : filtrage anti-injection, anti-SQL, anti-exfiltration et masquage des fuites de jetons/clés en sortie.
+1. **Framework & Dépendances à jour** : `Next.js 16.4.6` (correctif critique appliqué), `axios 1.21.1`, `zod 4.6.7`, dépendances transitives corrigées sans `--force`.
+2. **En-têtes de sécurité HTTP ([`next.config.mjs`](file:///c:/Users/MSI/Downloads/pfe-main/pfe-main/next.config.mjs))** : `Strict-Transport-Security` (`max-age=31536000; includeSubDomains`), `X-Frame-Options: SAMEORIGIN`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`.
+3. **Authentification & RBAC serveur ([`lib/auth/admin-api.ts`](file:///c:/Users/MSI/Downloads/pfe-main/pfe-main/lib/auth/admin-api.ts))** : validation JWT côté serveur via `supabase.auth.getUser()`, 8 rôles canoniques, 100 % des routes sensibles protégées (`/api/admin/*`, `/api/caisse/*`, `/api/staff/*`, `/api/stock/*`, `/api/expenses/*`, `/api/settings`, `/api/pos/*`, `/api/agents/*`, `/api/invoices/[id]`, `/api/ai/coordinator`, `/api/ai/analytics`, `/api/ai/forecast`, `/api/chatbot role=admin`).
+4. **Sécurité des 5 microservices Fastify** : liste blanche stricte SQL `ALLOWED_PRODUCT_UPDATE_FIELDS` (`menu-service`), anti-IDOR `verifyBearer` sur `GET /users/:id` (`auth-service`), listes blanches statuts & bornes (`order-service`, `reservation-service`).
+5. **Autorisations au niveau des outils IA & Défense AgentOps** : registre `AGENT_TOOL_REGISTRY` en mode `read_only` exclusif, filtrage anti-injection directe et indirecte, masquage de secrets/JWT en sortie.
 
 ---
 
-## 2. Porte DevSecOps automatisée (`npm run test:devsecops`)
+## 2. Audit comparatif des dépendances de production (`npm audit --omit=dev`)
 
-Le scanner [`scripts/devsecops-scan.mjs`](file:///c:/Users/MSI/Downloads/pfe-main/pfe-main/scripts/devsecops-scan.mjs) exécute **5 contrôles systématiques (5/5 PASS en 514 ms)** sans jamais imprimer aucune valeur sensible :
-1. Scan statique sur `app/`, `components/`, `lib/`, `services/`, `scripts/`, `infrastructure/`, `.github/` (OpenAI, Stripe live/webhook, GitHub PAT, AWS keys, clés privées PEM) → **0 secret exposé**.
-2. Vérification de `.gitignore` sur l'exclusion des fichiers `.env*` → **PASS**.
-3. Vérification des 5 en-têtes HTTP de sécurité dans `next.config.mjs` → **PASS**.
-4. Vérification des gardes RBAC et listes blanches sur 8 routes/services critiques (incluant `/api/ai/forecast` et `/api/admin/ops-hub`) → **PASS**.
-5. Vérification de l'absence de `NODE_TLS_REJECT_UNAUTHORIZED=0` dans `app/`, `lib/`, `services/` → **PASS**.
+Exécuté localement le 29/11/2026 avec le magasin de certificats système (`NODE_OPTIONS=--use-system-ca`), sans recours aveugle à `npm audit fix --force` :
 
-Complété par `npm run test:security` (**15/15 PASS**).
+| Sévérité | Avant correctifs (`next@16.2.6`) | Après correctifs (`next@16.4.6`, `axios@1.21.1`, `zod@4.6.7`) | Évolution |
+|---|---:|---:|---:|
+| **Critical** | **1** (`next < 16.2.11`) | **0** | **-100 % (Éliminée)** |
+| **High** | **14** (`axios`, `zod`, `sharp`, `postcss`, `deepl-node`, `adm-zip`, `@grpc/grpc-js`, `brace-expansion`, `browserslist`, `follow-redirects`, `form-data`, `nanoid`, `protobufjs`, `source-map-js`) | **0** | **-100 % (Éliminées)** |
+| **Moderate** | **5** | **4** (`minimatch`, `glob`, `rimraf`, `google-gax`) | **-20 %** |
+| **Low / Info** | **0 / 0** | **0 / 0** | Stable |
+| **Total** | **20** | **4** | **-80 % d'avis (0 Critical / 0 High)** |
+
+### Justification des 4 risques résiduels (`moderate` uniquement)
+Les 4 avis modérés restants forment une **unique chaîne transitive interne** issue de `@google-cloud/translate` :
+`google-gax (5.0.5–5.0.8)` → `rimraf (4.2.0–6.1.3)` → `glob (9.0.0–14.0.1)` → `minimatch (7.0.0–11.0.0)` (GHSA-3g3m-2fjr-6pw4, GHSA-g3hv-75wg-m249).
+- **Exposition réelle** : aucune entrée utilisateur n'est transmise à `glob`, `minimatch` ou `rimraf` côté serveur ; `@google-cloud/translate` n'utilise `google-gax` que pour des appels HTTP/gRPC internes.
+- **Décision d'ingénierie** : ne pas forcer de surcharge majeure sur `@google-cloud/translate` en fin de phase de gel ; le risque résiduel est jugé **faible et maîtrisé**, avec suivi continu via le job `npm audit --omit=dev` de la CI.
 
 ---
 
-## 3. Audit réel des dépendances de production (`npm audit --omit=dev`)
+## 3. Contrôles statiques & dynamiques validés après mise à jour `Next.js 16.4.6`
 
-Exécuté localement le 29/11/2026 via Node.js avec le magasin de certificats système (`NODE_OPTIONS=--use-system-ca`) :
-
-| Sévérité | Nombre constaté | Principaux paquets concernés | Analyse du risque & Plan d'action |
-|---|---:|---|---|
-| **Critical** | **1** | `next` (`16.2.6`, avis `< 16.2.11` — GHSA-6gpp-xcg3-4w24 / GHSA-m99w-x7hq-7vfj) | **Mitigé en profondeur** car chaque route API sensible vérifie `requireAdmin()` / `requireRoles()` côté handler serveur (pas uniquement dans le middleware). **Recommandation** : mettre à jour `next` vers `>= 16.2.11` après soutenance/validation E2E (cf. `MANUAL-ACTIONS.md`). |
-| **High** | **14** | `axios`, `zod`, `sharp`, `postcss`, `@grpc/grpc-js`, `adm-zip` (via `deepl-node`), `brace-expansion`, `browserslist`, `follow-redirects`, `form-data`, `nanoid`, `protobufjs`, `source-map-js` | Majoritairement des dépendances transitives ou liées au traitement d'archives/images non exposées directement en entrée non authentifiée. À traiter via mise à jour ciblée contrôlée hors période de gel pré-soutenance. |
-| **Moderate** | **5** | Dépendances transitives mineures | Suivi planifié dans la CI (`npm audit --omit=dev`). |
-| **Low / Info** | **0 / 0** | — | — |
-| **Total** | **20** | — | Audit tracé et honnêtement documenté ; aucun `npm audit fix --force` risqué exécuté sans validation complète. |
+| Contrôle | Commande | Résultat mesuré |
+|---|---|---|
+| Scan statique DevSecOps (secrets, `.gitignore`, 5 headers, RBAC critique, absence de bypass TLS) | `npm.cmd run test:devsecops` | **5 / 5 PASS** (couverture V8 : 96,80 % lignes) |
+| Couverture RBAC & isolation `SUPABASE_SERVICE_ROLE_KEY` | `npm.cmd run test:security` | **15 / 15 PASS** |
+| Vérification TypeScript strict post-upgrade `Next.js 16.4.6` | `npm.cmd run typecheck` | **0 erreur (PASS)** |
+| Build production `Next.js 16.4.6` (Turbopack) | `npm.cmd run build` | **202 / 202 routes PASS** |
+| Tests E2E Sécurité API (401 sans session sur `/api/admin/*`, `/api/ai/forecast`, `/api/ai/coordinator`, `/api/chatbot role=admin`, etc.) | Playwright (`api-security.spec.ts` + `pfe-critical-workflows.spec.ts`) | **100 % PASS** sur les 5 profils navigateurs |

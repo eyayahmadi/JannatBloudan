@@ -1,0 +1,15 @@
+@startuml
+title Diagramme de séquence — Commande via API Gateway, RabbitMQ et isolation de panne
+participant "Next.js BFF" as bff
+participant "api-gateway" as gw
+participant "menu / order svc" as ms
+participant "RabbitMQ 3.13" as rmq
+participant "DLQ / Fallback" as dlq
+bff -> gw : 1. Requête HTTP + header x-internal-token
+gw -> ms : 2. Proxy vers order-service:3003 (timeout contrôlé)
+ms -> ms : 3. Vérification catalogue (menu-service:3002) & persistance PG
+ms -> rmq : 4. Publier événement persistant order.created (AMQP :5672)
+rmq -> dlq : 4b. Routage message non traitable vers order.events.dlq
+ms --> bff : 5. 201 Created renvoyé au BFF
+gw --> bff : 6b. 503 UPSTREAM_UNAVAILABLE
+@enduml

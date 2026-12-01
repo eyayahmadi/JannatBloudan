@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="590" viewBox="0 0 1220 590">
+  <defs>
+    <marker id="arr-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+    </marker>
+    <marker id="arr-crimson" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9B1C26"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+    </marker>
+    <marker id="arr-open" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="8.5" markerHeight="8.5" orient="auto">
+      <path d="M 1 1 L 10 5 L 1 9" fill="none" stroke="#475569" stroke-width="1.6"/>
+    </marker>
+    <marker id="arr-inherit" viewBox="0 0 14 12" refX="12" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1 L 12 6 L 1 11 z" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.6"/>
+    </marker>
+    <marker id="arr-comp" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 7 1 L 13 5 L 7 9 z" fill="#9B1C26"/>
+    </marker>
+    <filter id="sh" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="1.4" stdDeviation="1.8" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect width="1220" height="590" fill="#FFFFFF"/>
+  <rect x="8" y="8" width="1204" height="574" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <path d="M 8 16 Q 8 8 16 8 L 1204 8 Q 1212 8 1212 16 L 1212 62 L 8 62 Z" fill="#F8FAFC"/>
+  <rect x="8" y="8" width="6" height="54" rx="2" fill="#9B1C26"/>
+  <line x1="8" y1="62" x2="1212" y2="62" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="26" y="31" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16.8" font-weight="700" fill="#0F172A">Cycle MLOps — Sélection champion, rollback, surveillance de dérive et export MLflow</text>
+  <text x="26" y="50" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#475569">Gouvernance reproductible des modèles (datasetHash SHA-256, seuils de dérive 12 % / 25 % et schéma mlflow-run-export-v1)</text>
+  <rect x="986" y="18" width="210" height="26" rx="13" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.1"/>
+  <text x="1091" y="35" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.5" fill="#9B1C26">UML · DIAGRAMME D'ACTIVITÉ</text>
+  <rect x="24" y="80" width="390" height="490" fill="#FAFBFC" stroke="#CBD5E1" stroke-width="1.3"/>
+<rect x="24" y="80" width="390" height="32" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="219" y="100" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">Entraînement &amp; Sélection</text>
+<rect x="414" y="80" width="390" height="490" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+<rect x="414" y="80" width="390" height="32" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="609" y="100" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">Surveillance de Dérive</text>
+<rect x="804" y="80" width="392" height="490" fill="#FAFBFC" stroke="#CBD5E1" stroke-width="1.3"/>
+<rect x="804" y="80" width="392" height="32" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="1000" y="100" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">Traçabilité &amp; Export</text>
+<path d="M 219 142 L 219 171" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<path d="M 219 213 L 219 262" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<path d="M 219 301 L 219 354" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<rect x="232" y="318" width="76" height="14" rx="2" fill="#fff" fill-opacity="0.95"/><text x="270" y="328" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#475569">OLS ≤ Naive</text>
+<path d="M 193 282 L 65 282 L 65 472 L 109 472" fill="none" stroke="#9B1C26" stroke-width="1.5" marker-end="url(#arr-crimson)"/>
+<rect x="74" y="380" width="76" height="14" rx="2" fill="#fff" fill-opacity="0.95"/><text x="112" y="390" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#9B1C26">OLS &gt; Naive</text>
+<path d="M 329 375 L 435 375 L 435 245 L 499 245" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<path d="M 329 472 L 435 472 L 435 375" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<path d="M 609 266 L 609 322" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<path d="M 609 362 L 609 424" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<path d="M 719 445 L 832 445 L 832 280 L 890 280" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<path d="M 1000 301 L 1000 379" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<path d="M 1000 421 L 1000 487" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<circle cx="219" cy="132" r="9.5" fill="#9B1C26"/>
+<g filter="url(#sh)"><rect x="109" y="171" width="220" height="42" rx="11" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/><text x="219" y="189" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.7" font-weight="600" fill="#0F172A">Calculer datasetHash SHA-256</text><text x="219" y="203" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.7" font-weight="600" fill="#0F172A">&amp; entraîner sur fenêtre Train</text></g>
+<polygon points="219,263 245,282 219,301 193,282" fill="#FFFBEB" stroke="#B45309" stroke-width="1.7"/><text x="219" y="285.5" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.2" font-weight="700" fill="#0F172A">Val MAE?</text>
+<g filter="url(#sh)"><rect x="109" y="354" width="220" height="42" rx="11" fill="#ECFDF5" stroke="#047857" stroke-width="1.5"/><text x="219" y="372" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.7" font-weight="600" fill="#0F172A">Promouvoir Champion :</text><text x="219" y="386" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.7" font-weight="600" fill="#0F172A">sales-forecast-seasonal-ols-v2.1</text></g>
+<g filter="url(#sh)"><rect x="109" y="451" width="220" height="42" rx="11" fill="#FFFBEB" stroke="#B45309" stroke-width="1.5"/><text x="219" y="469" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.7" font-weight="600" fill="#0F172A">Rollback automatique :</text><text x="219" y="483" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.7" font-weight="600" fill="#0F172A">seasonal-naive-j7-v1.0</text></g>
+<g filter="url(#sh)"><rect x="499" y="224" width="220" height="42" rx="11" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/><text x="609" y="242" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.7" font-weight="600" fill="#0F172A">Comparer moyenne 7 j récents</text><text x="609" y="256" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.7" font-weight="600" fill="#0F172A">vs moyenne Train (Δ %)</text></g>
+<polygon points="609,323 635,342 609,361 583,342" fill="#FFFBEB" stroke="#B45309" stroke-width="1.7"/><text x="609" y="345.5" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.2" font-weight="700" fill="#0F172A">|Δ| ?</text>
+<g filter="url(#sh)"><rect x="499" y="424" width="220" height="42" rx="11" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.5"/><text x="609" y="442" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.7" font-weight="600" fill="#0F172A">&lt; 12 % : stable | 12–25 % : watch</text><text x="609" y="456" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.7" font-weight="600" fill="#0F172A">≥ 25 % : drift_detected (alerte)</text></g>
+<g filter="url(#sh)"><rect x="890" y="259" width="220" height="42" rx="11" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.5"/><text x="1000" y="277" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.7" font-weight="600" fill="#0F172A">Persister artefact JSON versionné</text><text x="1000" y="291" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.7" font-weight="600" fill="#0F172A">(data/ml-artifacts/sales-forecast-latest.json)</text></g>
+<g filter="url(#sh)"><rect x="890" y="379" width="220" height="42" rx="11" fill="#ECFDF5" stroke="#047857" stroke-width="1.5"/><text x="1000" y="397" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.7" font-weight="600" fill="#0F172A">Générer export compatible MLflow</text><text x="1000" y="411" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.7" font-weight="600" fill="#0F172A">(toMlflowCompatibleRun — format JSON)</text></g>
+<circle cx="1000" cy="500" r="11.5" fill="#fff" stroke="#9B1C26" stroke-width="2"/><circle cx="1000" cy="500" r="6.5" fill="#9B1C26"/>
+
+</svg>

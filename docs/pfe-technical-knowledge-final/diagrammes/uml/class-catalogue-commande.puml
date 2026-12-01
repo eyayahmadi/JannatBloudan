@@ -1,0 +1,54 @@
+@startuml CLS-CAT-ORD-001
+title CLS-CAT-ORD-001 — Modèle conceptuel catalogue & commande (extrait vérifié)
+
+class Category {
+  id: uuid
+  name: string
+  sort_order: int
+}
+class Product {
+  id: uuid
+  category_id: uuid
+  name: string
+  price_ttc: numeric
+  station: Station
+}
+class Order {
+  id: uuid
+  status: OrderStatus
+  channel: string
+  table_session_id: uuid?
+}
+class OrderItem {
+  id: uuid
+  order_id: uuid
+  product_id: uuid
+  quantity: int
+  station_status: ItemStatus
+}
+enum Station {
+  KITCHEN
+  BAR
+  SHISHA
+}
+enum ItemStatus {
+  new
+  accepted
+  preparing
+  ready
+  served
+  refused
+  cancelled
+  ...
+}
+
+Category "1" -- "*" Product
+Order "1" -- "*" OrderItem
+Product "1" -- "*" OrderItem : référence
+
+note right of ItemStatus
+  Source TypeScript :
+  lib/stations/config.ts
+end note
+
+@enduml

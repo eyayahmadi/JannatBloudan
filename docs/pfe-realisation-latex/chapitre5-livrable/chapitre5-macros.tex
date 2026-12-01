@@ -1,0 +1,62 @@
+% Macros chapitre 5 — Jannat Bloudan End-to-End (préfixe figures ch5_)
+% Nécessite \usepackage{graphicx,float} et le package etoolbox ou kernel \IfFileExists (LaTeX2e)
+\newcommand{\chapFiveDiagram}[4][0.98\textwidth]{%
+  \begin{figure}[H]
+    \centering
+    \IfFileExists{figures/#2}{%
+      \includegraphics[width=#1]{figures/#2}%
+    }{%
+      \IfFileExists{figures/ch5_#2.pdf}{%
+        \includegraphics[width=#1]{figures/ch5_#2.pdf}%
+      }{%
+        \IfFileExists{figures/ch5_#2.png}{%
+          \includegraphics[width=#1]{figures/ch5_#2.png}%
+        }{%
+          \IfFileExists{figures/#2.png}{%
+            \includegraphics[width=#1]{figures/#2.png}%
+          }{%
+            \IfFileExists{figures/#2.pdf}{%
+              \includegraphics[width=#1]{figures/#2.pdf}%
+            }{%
+              \fbox{\parbox{0.9\textwidth}{\centering\vspace{1.2cm}\textbf{[FIGURE MANQUANTE]} \texttt{figures/#2}\vspace{1.2cm}}}%
+            }%
+          }%
+        }%
+      }%
+    }%
+    \caption{#3}%
+    \label{#4}%
+  \end{figure}%
+}
+
+% Rétro-compatibilité avec l'ancien pack pfe-realisation-latex
+\newcommand{\diagrammeUnifie}[4][0.98\textwidth]{\chapFiveDiagram[#1]{#2}{#3}{#4}}
+\newcommand{\captureOuPlaceholder}[5][0.92\textwidth]{\chapFiveCapture[#1]{#2}{#3}{#4}{#5}}
+
+\newcommand{\chapFiveCapture}[5][0.92\textwidth]{%
+  \begin{figure}[H]
+    \centering
+    \IfFileExists{figures/#2}{%
+      \includegraphics[width=#1]{figures/#2}%
+    }{%
+      \IfFileExists{figures/ch5_#2.png}{%
+        \includegraphics[width=#1]{figures/ch5_#2.png}%
+      }{%
+        \IfFileExists{figures/#2.png}{%
+          \includegraphics[width=#1]{figures/#2.png}%
+        }{%
+        \begin{minipage}{0.94\textwidth}
+          \fbox{\parbox{\linewidth}{\centering\vspace{0.8cm}
+            \textbf{[CAPTURE À INSÉRER]}\\
+            \texttt{figures/\detokenize{#2}}\\
+            \vspace{0.4cm}
+            {\footnotesize\textit{#4}}
+            \vspace{0.8cm}}}
+        \end{minipage}%
+        }%
+      }%
+    }%
+    \caption{#3}%
+    \label{#5}%
+  \end{figure}%
+}

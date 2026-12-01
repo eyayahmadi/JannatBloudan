@@ -1,0 +1,68 @@
+@startuml
+title Diagramme de classes — Factures, paiements, crédits, dépenses et audit
+class "Invoice" as Inv {
+  - id : varchar(40) {PK}
+  - order_id / session_id : uuid {FK}
+  - subtotal / tva_amount : decimal
+  - tva_rate : decimal(5,4)
+  - discount_amount / total : decimal
+  - status / payment_state : varchar
+}
+class "Payment" as Pay {
+  - id : uuid {PK}
+  - invoice_id : varchar {FK}
+  - amount : decimal(10,2)
+  - currency : varchar ('EUR')
+  - method / status : varchar
+  - processed_by : uuid {FK}
+}
+class "TaxCalculator" as Tax {
+  - defaultRate : 19 %
+  - precision : centimes entiers
+  --
+  + calculateTaxFromTtc()
+  + calculateInvoiceTotals()
+}
+class "AuditLog" as Aud {
+  - id : bigserial {PK}
+  - user_id : uuid {FK}
+  - action : varchar
+  - entity_type / id : varchar
+  - metadata : jsonb (SHA-256)
+}
+class "ClientCreditPayment" as Crd {
+  - id : uuid {PK}
+  - invoice_id : varchar {FK}
+  - amount : decimal(10,2)
+  - payment_method : varchar
+  - recorded_by : uuid {FK}
+}
+class "CashRegisterClosing" as Clo {
+  - id : uuid {PK}
+  - closed_by : uuid {FK}
+  - expected_cash : decimal
+  - counted_cash : decimal
+  - variance : decimal
+}
+class "Expense" as Exp {
+  - id : uuid {PK}
+  - category_id : uuid {FK}
+  - amount : decimal(10,2)
+  - expense_date : date
+  - description : text
+}
+class "DeFiscalReadiness" as Fis {
+  - tseSignature : null
+  - gobdStatus : target
+  - dsfinvkPreview : v0
+  --
+  + buildReadinessMatrix()
+}
+Inv "0..1" -- "0..*" Pay : règle
+Pay ..> Tax : ventile TVA
+Inv "1" -- "0..*" Crd : règlements crédit
+Pay ..> Clo : agrège clôture
+Clo ..> Exp : rapproche
+Exp ..> Fis : évalue
+Aud ..> Fis : prouve audit
+@enduml

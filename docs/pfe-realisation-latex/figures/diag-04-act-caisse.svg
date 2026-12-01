@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="615" viewBox="0 0 1220 615">
+  <defs>
+    <marker id="arr-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+    </marker>
+    <marker id="arr-crimson" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9B1C26"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="arr-open" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="8.5" markerHeight="8.5" orient="auto">
+      <path d="M 1 1 L 10 5 L 1 9" fill="none" stroke="#475569" stroke-width="1.6"/>
+    </marker>
+    <marker id="arr-inherit" viewBox="0 0 14 12" refX="12" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1 L 12 6 L 1 11 z" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.6"/>
+    </marker>
+    <marker id="arr-diamond-fill" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 7 1 L 13 5 L 7 9 z" fill="#1E293B"/>
+    </marker>
+    <filter id="soft-shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Pure White Academic Canvas -->
+  <rect x="0" y="0" width="1220" height="615" fill="#FFFFFF"/>
+  <rect x="8" y="8" width="1204" height="599" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+
+  <!-- Unified Header Band -->
+  <path d="M 8 16 Q 8 8 16 8 L 1204 8 Q 1212 8 1212 16 L 1212 64 L 8 64 Z" fill="#F8FAFC"/>
+  <rect x="8" y="8" width="6" height="56" rx="2" fill="#9B1C26"/>
+  <line x1="8" y1="64" x2="1212" y2="64" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <text x="28" y="33" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Diagramme d'activité — Encaissement Résilient, TVA &amp; Audit SHA-256</text>
+  <text x="28" y="53" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">Contrôle d'idempotence, tolérance de ventilation (≤ 0,03 €), calcul TVA en centimes et libération de table</text>
+
+  <!-- Unified Category Badge -->
+  <rect x="984" y="20" width="212" height="28" rx="14" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.1"/>
+  <text x="1090" y="38.5" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.5" fill="#9B1C26">UML · DIAGRAMME D'ACTIVITÉ</text>
+
+  <rect x="24" y="82" width="365" height="511" fill="#FAFBFC" stroke="#CBD5E1" stroke-width="1.3"/>
+<rect x="24" y="82" width="365" height="34" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="206.5" y="103.5" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Caissier (/caisse)</text>
+<rect x="389" y="82" width="430" height="511" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+<rect x="389" y="82" width="430" height="34" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="604" y="103.5" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Moteur Caisse &amp; TVA (API)</text>
+<rect x="819" y="82" width="377" height="511" fill="#FAFBFC" stroke="#CBD5E1" stroke-width="1.3"/>
+<rect x="819" y="82" width="377" height="34" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="1007.5" y="103.5" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Persistance, Audit &amp; Salle</text>
+<path d="M 206.5 153 L 206.5 184" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<path d="M 314.5 205 L 578 205" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<path d="M 578 217 L 350 295 L 314.5 295" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<rect x="399.1" y="256" width="65.80000000000001" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="432" y="266" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#475569">Déjà paid</text>
+<path d="M 604 225 L 604 280" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<rect x="615.3" y="242" width="53.4" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="642" y="252" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#475569">Ouverte</text>
+<path d="M 578 300 L 355 390 L 314.5 390" fill="none" stroke="#9B1C26" stroke-width="1.5" marker-end="url(#arr-crimson)"/>
+<rect x="400.2" y="346" width="59.6" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="430" y="356" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#9B1C26">&gt; 0,03 €</text>
+<path d="M 604 320 L 604 373" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<rect x="612.2" y="338" width="59.6" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="642" y="348" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#475569">≤ 0,03 €</text>
+<path d="M 712 400 L 899.5 400" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<path d="M 1007.5 421 L 1007.5 469" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<path d="M 899.5 490 L 604 490 L 604 533" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<path d="M 712 555 L 993.5 555" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+<circle cx="206.5" cy="142" r="10" fill="#9B1C26"/>
+<g filter="url(#soft-shadow)">
+  <rect x="99" y="183" width="215" height="44" rx="12" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.5"/>
+  <text x="206.5" y="201.75" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Sélectionner facture ouverte</text>
+  <text x="206.5" y="216.25" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">&amp; choisir mode (simple / split / crédit)</text>
+</g>
+<polygon points="604,185 630,205 604,225 578,205" fill="#FFFBEB" stroke="#B45309" stroke-width="1.8"/>
+<text x="604" y="208.5" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#0F172A">Payée?</text>
+<g filter="url(#soft-shadow)">
+  <rect x="99" y="273" width="215" height="44" rx="12" fill="#ECFDF5" stroke="#047857" stroke-width="1.5"/>
+  <text x="206.5" y="291.75" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Retour idempotent 200 OK</text>
+  <text x="206.5" y="306.25" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">(zéro double encaissement)</text>
+</g>
+<polygon points="604,280 630,300 604,320 578,300" fill="#FFFBEB" stroke="#B45309" stroke-width="1.8"/>
+<text x="604" y="303.5" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#0F172A">|Σp-TTC|?</text>
+<g filter="url(#soft-shadow)">
+  <rect x="99" y="368" width="215" height="44" rx="12" fill="#FFFBEB" stroke="#B45309" stroke-width="1.5"/>
+  <text x="206.5" y="386.75" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Rejet 400 / 409</text>
+  <text x="206.5" y="401.25" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">(écart &gt; 0,03 € ou annulée)</text>
+</g>
+<g filter="url(#soft-shadow)">
+  <rect x="496.5" y="373" width="215" height="54" rx="12" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+  <text x="604" y="389.5" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Calcul TVA en centimes entiers</text>
+  <text x="604" y="404" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">(19 % salle / 7 % emporter)</text>
+  <text x="604" y="418.5" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Invariant : HT + TVA === TTC</text>
+</g>
+<g filter="url(#soft-shadow)">
+  <rect x="900" y="378" width="215" height="44" rx="12" fill="#ECFDF5" stroke="#047857" stroke-width="1.5"/>
+  <text x="1007.5" y="396.75" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">INSERT payments &amp;</text>
+  <text x="1007.5" y="411.25" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">UPDATE invoices (status='paid')</text>
+</g>
+<g filter="url(#soft-shadow)">
+  <rect x="900" y="468" width="215" height="44" rx="12" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.5"/>
+  <text x="1007.5" y="486.75" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Calcul empreinte SHA-256</text>
+  <text x="1007.5" y="501.25" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">&amp; écriture public.audit_logs</text>
+</g>
+<g filter="url(#soft-shadow)">
+  <rect x="496.5" y="533" width="215" height="44" rx="12" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+  <text x="604" y="551.75" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Clôture session table</text>
+  <text x="604" y="566.25" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">&amp; statut needs_cleaning</text>
+</g>
+<circle cx="1007.5" cy="555" r="12" fill="#FFFFFF" stroke="#9B1C26" stroke-width="2"/>
+<circle cx="1007.5" cy="555" r="7" fill="#9B1C26"/>
+
+</svg>

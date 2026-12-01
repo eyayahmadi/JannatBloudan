@@ -1,0 +1,18 @@
+flowchart TB
+  subgraph ASIS["PROCESSUS AS-IS (Déclaré par l'étudiante — Fonctionnement manuel initial)"]
+    A1(("Client arrive")) --> A2["Consultation carte papier"]
+    A2 --> A3["Prise commande papier par serveur"]
+    A3 --> A4["Transmission orale/papier vers Cuisine/Bar/Chicha"]
+    A4 --> A5{"Erreur ou rupture ?"}
+    A5 -->|Oui| A6["Aller-retour salle, retard client"]
+    A5 -->|Non| A7["Service & calcul addition manuel"]
+    A7 --> A8["Saisie Excel / WhatsApp en fin de journée"]
+  end
+  subgraph TOBE["PROCESSUS TO-BE (Système Jannat Bloudan réellement implémenté)"]
+    T1(("Client scanne QR")) --> T2["Menu 4 langues + RTL temps réel (no-store)"]
+    T2 --> T3["Commande QR/Serveur -> RPC atomique PostgreSQL"]
+    T3 --> T4["Routage automatique trigger -> KDS Cuisine / Bar / Chicha"]
+    T4 --> T5["Ticket thermique bilingue FR/AR sans prix + avancement live"]
+    T5 --> T6["Caisse split idempotente + TVA 19%/7% centimes + Audit SHA-256"]
+    T6 --> T7["Alimentation instantanée BI Studio, DataOps & MLOps"]
+  end

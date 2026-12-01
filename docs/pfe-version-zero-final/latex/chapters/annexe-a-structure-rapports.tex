@@ -1,0 +1,28 @@
+\chapter{Alignement avec les rapports exemple ESPRIT}
+\label{ann:structure}
+
+\section{Correspondance des grandes parties}
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabular}{@{}p{5.5cm}p{7.5cm}@{}}
+    \toprule
+    \textbf{Exemples (Mezni, Kanban, etc.)} & \textbf{Ce rapport (\texttt{main.tex})} \\
+    \midrule
+    Dédicaces, remerciements, résumé & \texttt{00-pages-avant.tex} \\
+    Introduction générale & Ch. intro + ch.~\ref{ch:cadre} \\
+    État de l'art (long) & Ch.~\ref{ch:etat-art} --- à allonger avec refs biblio \\
+    Besoins / use cases & Ch.~\ref{ch:besoins} + diagrammes \texttt{diagrammes/} \\
+    Conception UML & Ch.~\ref{ch:conception} + figures Mermaid exportées \\
+    Réalisation + captures & Ch.~\ref{ch:realisation} + \texttt{35-SECTIONS...} \\
+    Kanban / Scrum & Méthode : itérations Git ; ne pas simuler Scrum sans preuve \\
+    Tests & Ch.~\ref{ch:tests} \\
+    Conclusion & \texttt{13-conclusion-generale.tex} \\
+  \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Volume}
+
+Les PDF fournis en \texttt{C:\textbackslash Users\textbackslash MSI\textbackslash Downloads\textbackslash} font 35--135 pages car ils incluent figures pleine page, état de l'art développé et annexes. Compiler ce projet LaTeX \textbf{deux fois}, ajouter 15--25 captures dans \texttt{figures/}, et étendre le ch.~\ref{ch:etat-art} avec 10--15 références pour viser 60--90 pages.

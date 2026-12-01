@@ -1,0 +1,16 @@
+@startuml
+title Architecture du moteur décisionnel BI Studio (lib/bi/bi-engine.ts)
+rectangle "Commandes & Lignes" as s1
+rectangle "Catalogue & Stocks" as s2
+rectangle "Finance & Paiements" as s3
+rectangle "Salle & Réservations" as s4
+rectangle "Repli étiqueté hors-ligne" as s5
+rectangle "5 KPI × 8 Dimensions × 4 Périodes" as m1
+rectangle "recommendChartType(dimension, metric)" as m2
+rectangle "Menu Engineering & Heatmap 7×6" as m3
+rectangle "Décisions priorisées & Narration NLG" as m4
+rectangle "Cartes KPI & Comparaison N vs N-1" as r1
+rectangle "10 Visualisations Interactives Recharts" as r2
+rectangle "Synthèse Exécutive & Actions" as r3
+rectangle "Export CSV & Audit Chiffré" as r4
+@enduml

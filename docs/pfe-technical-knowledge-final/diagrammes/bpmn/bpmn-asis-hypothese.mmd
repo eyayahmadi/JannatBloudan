@@ -1,0 +1,10 @@
+flowchart TD
+  Start([Client à table]) --> Oral[Commande orale au serveur]
+  Oral --> Paper[Note papier / WhatsApp cuisine]
+  Paper --> Prep[Préparation sans traçabilité centralisée]
+  Prep --> Cash[Paiement caisse manuelle]
+  Cash --> Excel[Consolidation Excel périodique]
+  Excel --> End([Décision tardive])
+
+  note1["HYPOTHÈSE AS-IS — à confirmer par l'étudiante"]
+  Start -.-> note1

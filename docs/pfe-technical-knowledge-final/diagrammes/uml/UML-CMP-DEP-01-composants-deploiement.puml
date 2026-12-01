@@ -1,0 +1,66 @@
+@startuml UML-CMP-DEP-01-composants-deploiement
+title Diagramme de Composants & Déploiement — Production (Vercel/Supabase) vs Microservices (Docker/Render)
+
+node "Postes Clients & Restaurant (Erfurt)" {
+  component "Navigateur Mobile QR
+(4 langues + RTL)" as C_QR
+  component "Tablettes Salle & KDS
+(Serveur / Cuisine / Bar / Chicha)" as C_KDS
+  component "Poste Caisse & Admin BI
+(/caisse, /admin/bi, /admin/ops-hub)" as C_ADM
+}
+
+cloud "Vercel Edge / Serverless (Production Actuelle)" {
+  component "Next.js 16.4.6 App Router
+(108 pages · 167 APIs · 7 headers OWASP)" as C_NEXT
+  component "Moteurs Métier lib/
+(Tax, Caisse, BI, DataOps, MLOps, AgentOps)" as C_LIB
+  C_NEXT --> C_LIB
+}
+
+cloud "Supabase Cloud UE (PostgreSQL Managed)" {
+  database "PostgreSQL
+(114 tables · 27 RPC · 50 triggers · 60 RLS · pgvector)" as DB
+  storage "Supabase Storage
+(menu-product-images)" as STG
+  component "Supabase Auth (JWT)" as SAUTH
+}
+
+node "Hôte Docker / Render (Microservices Hybrides)" {
+  component "api-gateway :8080" as MS_GW
+  component "auth-service :3001" as MS_AUTH
+  component "menu-service :3002" as MS_MENU
+  component "order-service :3003" as MS_ORD
+  component "reservation-service :3004" as MS_RESV
+  queue "RabbitMQ :5672 / :15672
+(jannat.orders + DLQ)" as MS_RMQ
+  MS_GW --> MS_AUTH
+  MS_GW --> MS_MENU
+  MS_GW --> MS_ORD
+  MS_GW --> MS_RESV
+  MS_ORD --> MS_RMQ
+}
+
+cloud "Services Externes" {
+  component "Stripe API (EUR)" as EXT_STR
+  component "OpenAI API (LLM/Vision/Emb)" as EXT_OAI
+  component "DeepL / Google Translate" as EXT_TR
+  component "Redis / Pinecone (Optionnel)" as EXT_RED
+}
+
+C_QR --> C_NEXT : HTTPS
+C_KDS --> C_NEXT : HTTPS + BroadcastChannel
+C_ADM --> C_NEXT : HTTPS
+C_NEXT --> DB : Pooler IPv4 / Service Role
+C_NEXT --> STG : Upload magic bytes
+C_NEXT --> SAUTH : Cookies SSR
+C_NEXT ..> MS_GW : Mode hybride BFF
+MS_AUTH --> DB
+MS_MENU --> DB
+MS_ORD --> DB
+MS_RESV --> DB
+C_NEXT --> EXT_STR
+C_NEXT --> EXT_OAI
+C_NEXT --> EXT_TR
+C_NEXT ..> EXT_RED
+@enduml

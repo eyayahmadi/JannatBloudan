@@ -1,0 +1,14 @@
+@startuml
+title Architecture DataOps et graphe de lignage (14 nœuds · 13 flux)
+rectangle "orders · order_items" as e1
+rectangle "payments · audit_logs" as e2
+rectangle "products · categories" as e3
+rectangle "reservations · reviews" as e4
+rectangle "Contrôles en lecture seule" as e5
+rectangle "tf_quality_reconcile" as t1
+rectangle "tf_rag_embeddings" as t2
+rectangle "store_bi_studio" as st1
+rectangle "store_feature_store" as st2
+rectangle "cons_ml_forecast" as c1
+rectangle "cons_multi_agents" as c2
+@enduml

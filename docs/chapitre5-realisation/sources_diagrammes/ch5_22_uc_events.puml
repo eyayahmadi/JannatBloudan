@@ -1,0 +1,18 @@
+@startuml
+title Cas d'utilisation — Réservations de tables et gestion événementielle
+left to right direction
+actor "Visiteur / Client" as vis
+actor "Staff / Admin" as adm
+rectangle "Jannat Bloudan End-to-End — Réservations & Événements" {
+  usecase "Réserver une table\n(date, heure, couverts, zone)" as u1
+  usecase "Réserver des billets d'événement\n(QR) ou rejoindre la liste d'attente" as u2
+  usecase "Soumettre une demande\nde privatisation sur devis" as u3
+  usecase "Créer événements, éditer devis\n& suivre les participants" as u4
+  usecase "Scanner les billets QR à l'entrée\n(protection anti-double scan)" as u5
+}
+vis -- u1
+vis -- u2
+vis -- u3
+adm -- u4
+adm -- u5
+@enduml

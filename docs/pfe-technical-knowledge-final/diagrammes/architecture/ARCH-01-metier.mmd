@@ -1,0 +1,28 @@
+flowchart LR
+  subgraph FrontOffice["Processus Front-Office (Expérience Client)"]
+    M1["Accueil & Menu 4 Langues (FR/EN/DE/AR RTL)"]
+    M2["Commande QR Table / Salle / Walk-in"]
+    M3["Livraison Web + Paiement Stripe + GPS"]
+    M4["Réservations Tables & Événements Publics/Privés"]
+  end
+  subgraph Production["Processus Production (3 Stations)"]
+    P1["KDS Cuisine + Ticket Bilingue FR/AR"]
+    P2["KDS Bar & Boissons"]
+    P3["KDS Lounge Chicha"]
+  end
+  subgraph Finance["Processus Finance & Approvisionnement"]
+    F1["Caisse Multi-Moyens, Split & TVA 19%/7%"]
+    F2["Crédits Clients, Sorties, Avances & Clôture"]
+    F3["Stocks, Achats & OCR Factures Fournisseurs"]
+  end
+  subgraph Pilotage["Processus Décisionnel & IA (Direction)"]
+    B1["BI Studio (KPI, BCG Menu Engineering, NLG)"]
+    B2["DataOps (Qualité 4D, Lignage, Réconciliation)"]
+    B3["MLOps Prévision Ventes & Multi-Agents IA"]
+  end
+  M1 --> M2 & M3
+  M2 & M3 --> P1 & P2 & P3
+  P1 & P2 & P3 --> F1
+  F1 --> F2
+  F3 --> P1
+  F1 & F2 & F3 & M4 --> B2 --> B1 & B3

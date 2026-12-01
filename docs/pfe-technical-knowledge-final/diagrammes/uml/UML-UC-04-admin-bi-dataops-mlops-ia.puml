@@ -1,0 +1,50 @@
+@startuml UML-UC-04-admin-bi-dataops-mlops-ia
+title Cas d'Utilisation Détaillé — Administration, BI Studio, DataOps, MLOps & IA Multi-Agents
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Administrateur (ADMIN)" as ADM
+actor "OpenAI API (GPT / Vision / Embeddings)" as OPENAI <<system>>
+actor "DeepL / Google Translate" as TRANS <<system>>
+
+rectangle "Domaine Gouvernance, BI, DataOps, MLOps & IA" {
+  usecase "S'authentifier (requireAdmin / requireRoles)" as UC_AUTH
+  usecase "Gérer catalogue (CRUD, tri, variantes, magic bytes upload)" as UC_CAT
+  usecase "Traduire automatiquement fiches produits (4 langues)" as UC_TR
+  usecase "Gérer utilisateurs, personnel & rôles canoniques (8 rôles)" as UC_USR
+  usecase "Numériser facture fournisseur par OCR IA & matcher ingrédients" as UC_OCR
+  usecase "Gérer événements publics/privés, devis & scan billets QR" as UC_EVT
+  usecase "Consulter journal audit_logs (SHA-256) & matrice fiscale DE" as UC_AUD
+  usecase "Explorer BI Studio (5 KPI x 8 dimensions x 10 graphiques)" as UC_BI
+  usecase "Analyser Matrice BCG Menu Engineering & Synthèse NLG" as UC_BCG
+  usecase "Contrôler DataOps (Qualité 4D, Lignage 14 nœuds, Réconciliation)" as UC_DOPS
+  usecase "Lancer prévision ventes MLOps v2.1 (3-way, Rolling CV, Drift)" as UC_ML
+  usecase "Exporter artefact MLflow JSON (mlflow-run-export-v1)" as UC_MLF
+  usecase "Superviser Coordinateur Multi-Agents (14 agents) & Copilote IA" as UC_MA
+}
+
+ADM --> UC_CAT
+ADM --> UC_USR
+ADM --> UC_OCR
+ADM --> UC_EVT
+ADM --> UC_AUD
+ADM --> UC_BI
+ADM --> UC_DOPS
+ADM --> UC_ML
+ADM --> UC_MA
+
+UC_CAT ..> UC_TR : <<extend>>
+UC_BI ..> UC_BCG : <<include>>
+UC_ML ..> UC_MLF : <<extend>>
+
+UC_CAT ..> UC_AUTH : <<include>>
+UC_OCR ..> UC_AUTH : <<include>>
+UC_BI ..> UC_AUTH : <<include>>
+UC_DOPS ..> UC_AUTH : <<include>>
+UC_ML ..> UC_AUTH : <<include>>
+UC_MA ..> UC_AUTH : <<include>>
+
+UC_TR --> TRANS
+UC_OCR --> OPENAI
+UC_MA --> OPENAI
+@enduml

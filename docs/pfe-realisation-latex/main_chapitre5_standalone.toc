@@ -1,0 +1,115 @@
+\babel@toc {french}{}\relax 
+\contentsline {chapter}{\numberline {1}Réalisation}{3}{chapter.1}%
+\contentsline {section}{Introduction}{3}{section*.2}%
+\contentsline {section}{\numberline {1.1}Environnement de réalisation et organisation du développement}{3}{section.1.1}%
+\contentsline {paragraph}{Pilotage en flux continu.}{3}{section*.3}%
+\contentsline {paragraph}{Organisation du code.}{4}{section*.4}%
+\contentsline {paragraph}{Socle technique.}{4}{section*.5}%
+\contentsline {paragraph}{Environnements cible et local.}{4}{section*.6}%
+\contentsline {paragraph}{Trame de lecture du chapitre.}{4}{section*.7}%
+\contentsline {paragraph}{Cartographie technologique consolidée.}{5}{section*.8}%
+\contentsline {section}{\numberline {1.2}Réalisation du portail public et du parcours client}{6}{section.1.2}%
+\contentsline {subsection}{\numberline {1.2.1}Présentation du module et périmètre utilisateur}{6}{subsection.1.2.1}%
+\contentsline {subsection}{\numberline {1.2.2}Cas d'utilisation et modèle objet}{7}{subsection.1.2.2}%
+\contentsline {subsection}{\numberline {1.2.3}Scénarios transverses et politique d'accès}{8}{subsection.1.2.3}%
+\contentsline {subsection}{\numberline {1.2.4}Réalisation technique de l'internationalisation et du catalogue}{8}{subsection.1.2.4}%
+\contentsline {paragraph}{Composants front et routage.}{8}{section*.9}%
+\contentsline {subsection}{\numberline {1.2.5}Interfaces réalisées}{9}{subsection.1.2.5}%
+\contentsline {subsection}{\numberline {1.2.6}Apport fonctionnel}{11}{subsection.1.2.6}%
+\contentsline {subsection}{\numberline {1.2.7}Artefacts logiciels du portail}{11}{subsection.1.2.7}%
+\contentsline {section}{\numberline {1.3}Réalisation de la commande omnicanale et du système QR Code}{11}{section.1.3}%
+\contentsline {subsection}{\numberline {1.3.1}Présentation et objectifs}{11}{subsection.1.3.1}%
+\contentsline {subsection}{\numberline {1.3.2}Modélisation des sessions et des commandes}{11}{subsection.1.3.2}%
+\contentsline {subsection}{\numberline {1.3.3}Séquence technique commande QR}{12}{subsection.1.3.3}%
+\contentsline {paragraph}{Interface mobile et ergonomie.}{12}{section*.10}%
+\contentsline {subsection}{\numberline {1.3.4}Apport}{13}{subsection.1.3.4}%
+\contentsline {subsection}{\numberline {1.3.5}Contrats d'API et invariants de commande}{13}{subsection.1.3.5}%
+\contentsline {section}{\numberline {1.4}Réalisation de l'espace Salle et Service}{14}{section.1.4}%
+\contentsline {subsection}{\numberline {1.4.1}Présentation}{14}{subsection.1.4.1}%
+\contentsline {subsection}{\numberline {1.4.2}Modèle métier tables, sessions et convives}{14}{subsection.1.4.2}%
+\contentsline {subsection}{\numberline {1.4.3}Machine à états et opérations critiques}{15}{subsection.1.4.3}%
+\contentsline {subsection}{\numberline {1.4.4}Apport}{16}{subsection.1.4.4}%
+\contentsline {section}{\numberline {1.5}Réalisation du système de production multi-stations KDS}{16}{section.1.5}%
+\contentsline {subsection}{\numberline {1.5.1}Contexte métier et séparation des stations}{16}{subsection.1.5.1}%
+\contentsline {subsection}{\numberline {1.5.2}Files d'attente, vues SQL et impression}{17}{subsection.1.5.2}%
+\contentsline {subsection}{\numberline {1.5.3}Routage parallèle, refus et ticket bilingue}{17}{subsection.1.5.3}%
+\contentsline {subsection}{\numberline {1.5.4}Surfaces API station et supervision}{18}{subsection.1.5.4}%
+\contentsline {section}{\numberline {1.6}Réalisation du système d'encaissement et de gestion de la caisse}{18}{section.1.6}%
+\contentsline {subsection}{\numberline {1.6.1}Présentation et périmètre critique}{18}{subsection.1.6.1}%
+\contentsline {subsection}{\numberline {1.6.2}Modélisation facture, paiements et crédits}{19}{subsection.1.6.2}%
+\contentsline {subsection}{\numberline {1.6.3}Calcul monétaire en centimes et invariants TVA}{20}{subsection.1.6.3}%
+\contentsline {subsection}{\numberline {1.6.4}Encaissement fractionné, idempotence et audit}{20}{subsection.1.6.4}%
+\contentsline {subsection}{\numberline {1.6.5}Positionnement réglementaire allemand}{21}{subsection.1.6.5}%
+\contentsline {section}{\numberline {1.7}Réalisation de la gestion financière et du suivi des dépenses}{22}{section.1.7}%
+\contentsline {subsection}{\numberline {1.7.1}Complémentarité avec la caisse opérationnelle}{22}{subsection.1.7.1}%
+\contentsline {subsection}{\numberline {1.7.2}Écritures, audit et traçabilité}{22}{subsection.1.7.2}%
+\contentsline {subsection}{\numberline {1.7.3}Préparation fiscale et console Ops}{22}{subsection.1.7.3}%
+\contentsline {section}{\numberline {1.8}Réalisation du module de livraison et de suivi géolocalisé}{22}{section.1.8}%
+\contentsline {subsection}{\numberline {1.8.1}Motivation et périmètre}{22}{subsection.1.8.1}%
+\contentsline {subsection}{\numberline {1.8.2}Modèle commande, livraison et passerelle Stripe}{23}{subsection.1.8.2}%
+\contentsline {subsection}{\numberline {1.8.3}Durcissement des paiements et suivi cartographique}{24}{subsection.1.8.3}%
+\contentsline {section}{\numberline {1.9}Réalisation du système de réservation et de gestion événementielle}{24}{section.1.9}%
+\contentsline {subsection}{\numberline {1.9.1}Présentation et articulation avec le portail public}{24}{subsection.1.9.1}%
+\contentsline {paragraph}{Lien avec la fidélisation et l'assistant.}{25}{section*.11}%
+\contentsline {subsection}{\numberline {1.9.2}Modélisation et règles métier}{25}{subsection.1.9.2}%
+\contentsline {paragraph}{Anti-double scan et intégrité billetterie.}{25}{section*.12}%
+\contentsline {subsection}{\numberline {1.9.3}Réalisation technique des routes et automatisations}{25}{subsection.1.9.3}%
+\contentsline {paragraph}{Synchronisation avec la salle.}{25}{section*.13}%
+\contentsline {subsection}{\numberline {1.9.4}Interfaces réalisées}{26}{subsection.1.9.4}%
+\contentsline {subsection}{\numberline {1.9.5}Apport}{26}{subsection.1.9.5}%
+\contentsline {subsection}{\numberline {1.9.6}Inventaire des surfaces API événementielles}{27}{subsection.1.9.6}%
+\contentsline {paragraph}{Traçabilité billetterie.}{27}{section*.14}%
+\contentsline {section}{\numberline {1.10}Réalisation du back-office administratif}{27}{section.1.10}%
+\contentsline {subsection}{\numberline {1.10.1}Présentation et périmètre \texttt {/admin/*}}{27}{subsection.1.10.1}%
+\contentsline {subsection}{\numberline {1.10.2}Catalogue source unique et synchronisation temps réel}{28}{subsection.1.10.2}%
+\contentsline {paragraph}{Détail d'implémentation.}{29}{section*.15}%
+\contentsline {subsection}{\numberline {1.10.3}Gestion intelligente des stocks (aperçu)}{29}{subsection.1.10.3}%
+\contentsline {subsection}{\numberline {1.10.4}Gouvernance du personnel, événements et contrôle d'accès RBAC}{29}{subsection.1.10.4}%
+\contentsline {paragraph}{Personnel et habilitations.}{29}{section*.16}%
+\contentsline {subsection}{\numberline {1.10.5}Activité de maintenance catalogue}{29}{subsection.1.10.5}%
+\contentsline {subsection}{\numberline {1.10.6}Apport}{30}{subsection.1.10.6}%
+\contentsline {subsection}{\numberline {1.10.7}Périmètre \texttt {/admin/*} et cloisonnement}{30}{subsection.1.10.7}%
+\contentsline {section}{\numberline {1.11}Réalisation du système intelligent de gestion des stocks et des approvisionnements}{31}{section.1.11}%
+\contentsline {subsection}{\numberline {1.11.1}Référentiel matière et mouvements}{31}{subsection.1.11.1}%
+\contentsline {paragraph}{Croisement temps réel et agent \texttt {/api/ai/stock}.}{31}{section*.17}%
+\contentsline {subsection}{\numberline {1.11.2}Lien avec les prévisions de ventes}{31}{subsection.1.11.2}%
+\contentsline {section}{\numberline {1.12}Réalisation de la numérisation intelligente des factures fournisseurs}{32}{section.1.12}%
+\contentsline {subsection}{\numberline {1.12.1}Pipeline OCR et appariement}{32}{subsection.1.12.1}%
+\contentsline {subsection}{\numberline {1.12.2}Validation humaine obligatoire}{33}{subsection.1.12.2}%
+\contentsline {section}{\numberline {1.13}Réalisation de la plateforme décisionnelle BI Studio}{34}{section.1.13}%
+\contentsline {subsection}{\numberline {1.13.1}Positionnement dans la spécialité BI}{34}{subsection.1.13.1}%
+\contentsline {subsection}{\numberline {1.13.2}Moteur analytique et interface \texttt {/admin/bi}}{34}{subsection.1.13.2}%
+\contentsline {paragraph}{KPI, dimensions et visualisations.}{34}{section*.18}%
+\contentsline {subsection}{\numberline {1.13.3}Menu Engineering, heatmap et narration NLG}{34}{subsection.1.13.3}%
+\contentsline {section}{\numberline {1.14}Réalisation de la gouvernance des données et du DataOps}{36}{section.1.14}%
+\contentsline {subsection}{\numberline {1.14.1}Lignage et prévention \textit {Garbage In, Garbage Out}}{36}{subsection.1.14.1}%
+\contentsline {subsection}{\numberline {1.14.2}Pipeline de qualité et réconciliation financière}{36}{subsection.1.14.2}%
+\contentsline {section}{\numberline {1.15}Réalisation du modèle prédictif de Machine Learning}{37}{section.1.15}%
+\contentsline {subsection}{\numberline {1.15.1}Problème, variable cible et démarche CRISP-DM}{37}{subsection.1.15.1}%
+\contentsline {subsection}{\numberline {1.15.2}Protocole anti-fuite temporelle}{37}{subsection.1.15.2}%
+\contentsline {section}{\numberline {1.16}Réalisation du cycle MLOps et de la supervision des modèles}{38}{section.1.16}%
+\contentsline {subsection}{\numberline {1.16.1}Distinct du cœur algorithmique}{38}{subsection.1.16.1}%
+\contentsline {subsection}{\numberline {1.16.2}Étapes du cycle documenté}{38}{subsection.1.16.2}%
+\contentsline {section}{\numberline {1.17}Réalisation des assistants intelligents et du système RAG}{39}{section.1.17}%
+\contentsline {subsection}{\numberline {1.17.1}Chatbot client multilingue}{39}{subsection.1.17.1}%
+\contentsline {subsection}{\numberline {1.17.2}Copilot administrateur}{39}{subsection.1.17.2}%
+\contentsline {section}{\numberline {1.18}Réalisation du système multi-agents et de l'orchestration intelligente}{39}{section.1.18}%
+\contentsline {subsection}{\numberline {1.18.1}Orchestrateur et maturité \texttt {live} / \texttt {poc}}{39}{subsection.1.18.1}%
+\contentsline {section}{\numberline {1.19}Réalisation de la gouvernance AgentOps et de la sécurité de l'IA}{40}{section.1.19}%
+\contentsline {subsection}{\numberline {1.19.1}Socle AgentOps v2.2}{40}{subsection.1.19.1}%
+\contentsline {paragraph}{Entrées et sorties gardées.}{40}{section*.19}%
+\contentsline {section}{\numberline {1.20}Réalisation de l'architecture microservices hybride}{41}{section.1.20}%
+\contentsline {subsection}{\numberline {1.20.1}Monolithe production et couche Fastify complémentaire}{41}{subsection.1.20.1}%
+\contentsline {subsection}{\numberline {1.20.2}Résilience et files mortes}{42}{subsection.1.20.2}%
+\contentsline {section}{\numberline {1.21}Réalisation de la sécurité applicative et du contrôle d'accès}{42}{section.1.21}%
+\contentsline {subsection}{\numberline {1.21.1}Assurance qualité et durcissement (aperçu réalisation)}{42}{subsection.1.21.1}%
+\contentsline {paragraph}{Familles de routes sensibles.}{43}{section*.20}%
+\contentsline {subsection}{\numberline {1.21.2}Durcissement issu de l'audit de sécurité (DevSecOps)}{43}{subsection.1.21.2}%
+\contentsline {section}{\numberline {1.22}Réalisation de la chaîne DevOps et DevSecOps}{44}{section.1.22}%
+\contentsline {subsection}{\numberline {1.22.1}Double pipeline CI/CD versionné}{44}{subsection.1.22.1}%
+\contentsline {paragraph}{Artefacts de conformité.}{47}{section*.21}%
+\contentsline {section}{\numberline {1.23}Réalisation du déploiement et de l'hébergement cloud}{47}{section.1.23}%
+\contentsline {subsection}{\numberline {1.23.1}Topologie d'hébergement et exploitation cloud}{47}{subsection.1.23.1}%
+\contentsline {subsection}{\numberline {1.23.2}Lecture transversale : modules \texttt {lib/} décisionnels}{48}{subsection.1.23.2}%
+\contentsline {paragraph}{Boucle opérationnelle complète.}{49}{section*.22}%
+\contentsline {section}{Conclusion}{49}{section*.23}%

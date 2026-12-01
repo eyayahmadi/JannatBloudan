@@ -1,0 +1,92 @@
+@startuml UML-CL-04-bi-dataops-mlops-ia
+title Diagramme de Classes Logiciel (TypeScript) — BI Studio, DataOps, MLOps & AgentOps
+skinparam classAttributeIconSize 0
+
+class BiEngine <<Module: lib/bi/bi-engine.ts>> {
+  +BI_METRICS: BiMetricMeta[5]
+  +BI_DIMENSIONS: BiDimensionMeta[8]
+  +BI_CHARTS: BiChartMeta[10]
+  +recommendChartType(dim, metric): ChartRecommendation
+  +classifyMenuEngineering(rows): BiRow[]
+  +generateBiDecisions(input): BiDecision[]
+  +buildExecutiveNarrative(input): string
+}
+
+class BiPayload <<DTO>> {
+  +source: supabase | demo-fallback
+  +period: today|7d|30d|90d
+  +kpis: BiKpiSummary
+  +dimensions: Record<BiDimensionId, BiRow[]>
+  +heatmap: BiHeatmapCell[42]
+  +decisions: BiDecision[]
+  +executiveNarrative: string
+}
+
+class DataOpsLineage <<Module: lib/dataops/lineage.ts>> {
+  +DATAOPS_LINEAGE_GRAPH: 14 nodes, 13 edges
+  +deduplicateById(rows): DeduplicationResult
+  +cleanAndValidateOrders(rows): CleaningReport
+  +checkReferentialIntegrity(input): ReferentialIntegrityReport
+  +reconcileOrdersVsPayments(orders, payments, 0.02): FinancialReconciliationReport
+}
+
+class OpsHubEngine <<Module: lib/ops/devops-dataops-mlops.ts>> {
+  +computeDataQualityReport(raw): DataQualityReport
+  +buildAiFeatureStore(raw): FeatureStoreEntry[]
+  +buildMlOpsModels(): MlOpsModelEntry[]
+}
+
+class SalesForecastModel <<Module: lib/ml/sales-forecast-model.ts>> {
+  +aggregateOrdersToDailySeries(orders): DailySalesPoint[]
+  +buildOfflineBenchmarkDailySeries(90): DailySalesPoint[]
+  +runRollingOriginValidation(series, 2.0, 4, 7): RollingOriginEvaluation
+  +trainAndForecastSales(series, opts): SalesForecastArtifact
+}
+
+class SalesForecastArtifact <<Artifact: data/ml-artifacts/*.json>> {
+  +modelVersion: sales-forecast-seasonal-ols-v2.1
+  +selectedChampion: string
+  +dataOrigin: live_supabase_orders | synthetic_benchmark_90d | isolated_test_fixture
+  +split: chronological_3way_train_val_test
+  +validationSelection: ModelEvaluationMetrics
+  +evaluation: ModelEvaluationMetrics
+  +rollingOriginCv: RollingOriginEvaluation
+  +drift: DriftMonitorResult
+  +predictions: ForecastPredictionPoint[]
+}
+
+class MlflowExporter <<Module: lib/mlops/mlflow-compatible.ts>> {
+  +toMlflowCompatibleRun(artifact): MlflowCompatibleRun
+}
+
+class AgentOpsGuard <<Module: lib/ai/agentops.ts>> {
+  +PROMPT_REGISTRY: 3 versioned prompts
+  +AGENT_TOOL_REGISTRY: 8 read_only tools
+  +authorizeAgentTool(toolId, role): AuthResult
+  +guardAgentInput(msg, role): InputGuardResult
+  +sanitizeUntrustedContextData(raw): SanitizeResult
+  +validateAgentOutput(reply, opts): OutputValidationResult
+}
+
+class MultiAgentCoordinator <<Route: /api/ai/coordinator>> {
+  +agents: 14 CoordinatedAgent (8 live + 6 poc)
+  +gatherLiveSignals(): LiveSignals
+  +buildCoordinatorPayload(signals): Payload
+}
+
+class ClientMemoryEmbedding <<Entity: client_memory_embeddings>> {
+  +id: uuid <<PK>>
+  +session_id: text
+  +content: text
+  +embedding: vector(1536)
+}
+
+BiEngine --> BiPayload : produit
+DataOpsLineage --> OpsHubEngine : alimente qualité & réconciliation
+DataOpsLineage --> SalesForecastModel : série nettoyée
+SalesForecastModel --> SalesForecastArtifact : persiste JSON
+SalesForecastArtifact --> MlflowExporter : exporte mlflow-run-export-v1
+OpsHubEngine --> MultiAgentCoordinator : features & alertes
+AgentOpsGuard --> MultiAgentCoordinator : gouvernance & RBAC outils
+ClientMemoryEmbedding <-- MultiAgentCoordinator : RAG pgvector
+@enduml

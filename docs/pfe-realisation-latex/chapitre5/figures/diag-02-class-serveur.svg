@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="590" viewBox="0 0 1260 590">
+  <defs>
+    <marker id="arr-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+    </marker>
+    <marker id="arr-crimson" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9B1C26"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="arr-open" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="8.5" markerHeight="8.5" orient="auto">
+      <path d="M 1 1 L 10 5 L 1 9" fill="none" stroke="#475569" stroke-width="1.6"/>
+    </marker>
+    <marker id="arr-inherit" viewBox="0 0 14 12" refX="12" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1 L 12 6 L 1 11 z" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.6"/>
+    </marker>
+    <marker id="arr-diamond-fill" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 7 1 L 13 5 L 7 9 z" fill="#1E293B"/>
+    </marker>
+    <filter id="soft-shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Pure White Academic Canvas -->
+  <rect x="0" y="0" width="1260" height="590" fill="#FFFFFF"/>
+  <rect x="8" y="8" width="1244" height="574" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+
+  <!-- Unified Header Band -->
+  <path d="M 8 16 Q 8 8 16 8 L 1244 8 Q 1252 8 1252 16 L 1252 64 L 8 64 Z" fill="#F8FAFC"/>
+  <rect x="8" y="8" width="6" height="56" rx="2" fill="#9B1C26"/>
+  <line x1="8" y1="64" x2="1252" y2="64" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <text x="28" y="33" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Diagramme de classes — Espace Salle &amp; Service</text>
+  <text x="28" y="53" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">Cycle de vie des tables, sessions multi-convives, commandes salle/walk-in et lignes routées</text>
+
+  <!-- Unified Category Badge -->
+  <rect x="1024" y="20" width="212" height="28" rx="14" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.1"/>
+  <text x="1130" y="38.5" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.5" fill="#9B1C26">UML · DIAGRAMME DE CLASSES</text>
+
+  <path d="M 320 212 L 425 220" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+<path d="M 720 220 L 830 196" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+<path d="M 532.5 325 L 532.5 335 L 387.5 335 L 387.5 370" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+<path d="M 550 467 L 660 459" fill="none" stroke="#1E293B" stroke-width="1.5" marker-start="url(#arr-diamond-fill)"/>
+<g filter="url(#soft-shadow)">
+  <rect x="40" y="115" width="280" height="194" rx="4" fill="#FFFFFF" stroke="#9B1C26" stroke-width="1.6"/>
+  <rect x="40" y="115" width="280" height="42" rx="4" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.6"/>
+  <text x="180" y="130" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" font-style="italic" fill="#475569">«entity: restaurant_tables»</text>
+  <text x="180" y="148" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">RestaurantTable</text>
+  <text x="50" y="173" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ id : uuid {PK}</text>
+  <text x="50" y="189" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ table_number : text {UK}</text>
+  <text x="50" y="205" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ zone : Salle|Terrasse|VIP</text>
+  <text x="50" y="221" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ capacity : int</text>
+  <text x="50" y="237" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ status : TableStatus</text>
+  <text x="50" y="253" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ qr_token : text</text>
+  <line x1="40" y1="265" x2="320" y2="265" stroke="#9B1C26" stroke-width="1.2"/>
+  <text x="50" y="281" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#9B1C26">+ markCleaned() : void</text>
+  <text x="50" y="297" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#9B1C26">+ transitionStatus(next)</text>
+</g>
+<g filter="url(#soft-shadow)">
+  <rect x="425" y="115" width="295" height="210" rx="4" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.6"/>
+  <rect x="425" y="115" width="295" height="42" rx="4" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6"/>
+  <text x="572.5" y="130" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" font-style="italic" fill="#475569">«entity: table_sessions»</text>
+  <text x="572.5" y="148" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">TableSession</text>
+  <text x="435" y="173" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ id : uuid {PK}</text>
+  <text x="435" y="189" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ table_id : uuid {FK}</text>
+  <text x="435" y="205" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ server_id : uuid {FK}</text>
+  <text x="435" y="221" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ status : open|billing|closed</text>
+  <text x="435" y="237" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ paid : boolean</text>
+  <text x="435" y="253" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ opened_at / closed_at : timestamptz</text>
+  <line x1="425" y1="265" x2="720" y2="265" stroke="#1D4ED8" stroke-width="1.2"/>
+  <text x="435" y="281" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#9B1C26">+ mergeInto(targetSession)</text>
+  <text x="435" y="297" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#9B1C26">+ transferToTable(tableId)</text>
+  <text x="435" y="313" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#9B1C26">+ requestBilling()</text>
+</g>
+<g filter="url(#soft-shadow)">
+  <rect x="830" y="115" width="270" height="162" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.6"/>
+  <rect x="830" y="115" width="270" height="42" rx="4" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.6"/>
+  <text x="965" y="130" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" font-style="italic" fill="#475569">«entity: guest_sessions»</text>
+  <text x="965" y="148" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">GuestSession</text>
+  <text x="840" y="173" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ id : uuid {PK}</text>
+  <text x="840" y="189" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ table_session_id : uuid {FK}</text>
+  <text x="840" y="205" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ guest_alias : text</text>
+  <text x="840" y="221" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ device_token : text</text>
+  <text x="840" y="237" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ joined_at : timestamptz</text>
+  <line x1="830" y1="249" x2="1100" y2="249" stroke="#1E293B" stroke-width="1.2"/>
+  <text x="840" y="265" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#9B1C26">+ attachOrder(orderId)</text>
+</g>
+<g filter="url(#soft-shadow)">
+  <rect x="225" y="370" width="325" height="194" rx="4" fill="#FFFFFF" stroke="#9B1C26" stroke-width="1.6"/>
+  <rect x="225" y="370" width="325" height="42" rx="4" fill="#FEF2F2" stroke="#9B1C26" stroke-width="1.6"/>
+  <text x="387.5" y="385" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" font-style="italic" fill="#475569">«entity: public.orders»</text>
+  <text x="387.5" y="403" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Order</text>
+  <text x="235" y="428" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ id : uuid {PK}</text>
+  <text x="235" y="444" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ table_id / session_id : uuid {FK}</text>
+  <text x="235" y="460" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ channel : qr|server|walk_in|delivery</text>
+  <text x="235" y="476" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ status : OrderStatus</text>
+  <text x="235" y="492" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ notes : text</text>
+  <text x="235" y="508" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ total : numeric(10,2)</text>
+  <line x1="225" y1="520" x2="550" y2="520" stroke="#9B1C26" stroke-width="1.2"/>
+  <text x="235" y="536" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#9B1C26">+ createTableOrder()</text>
+  <text x="235" y="552" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#9B1C26">+ createWalkInOrder()</text>
+</g>
+<g filter="url(#soft-shadow)">
+  <rect x="660" y="370" width="325" height="178" rx="4" fill="#FFFFFF" stroke="#047857" stroke-width="1.6"/>
+  <rect x="660" y="370" width="325" height="42" rx="4" fill="#ECFDF5" stroke="#047857" stroke-width="1.6"/>
+  <text x="822.5" y="385" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" font-style="italic" fill="#475569">«entity: public.order_items»</text>
+  <text x="822.5" y="403" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">OrderItem</text>
+  <text x="670" y="428" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ id : uuid {PK}</text>
+  <text x="670" y="444" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ order_id : uuid {FK}</text>
+  <text x="670" y="460" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ product_id : uuid {FK}</text>
+  <text x="670" y="476" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ quantity : int</text>
+  <text x="670" y="492" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ unit_price : numeric(10,2)</text>
+  <text x="670" y="508" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E293B">+ station : KITCHEN|BAR|SHISHA</text>
+  <line x1="660" y1="520" x2="985" y2="520" stroke="#047857" stroke-width="1.2"/>
+  <text x="670" y="536" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#9B1C26">+ routeToStation()</text>
+</g>
+<rect x="341.3" y="197.0" width="62.4" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
+<text x="372.5" y="207.0" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#475569">sessions</text>
+<text x="328" y="227" text-anchor="start" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#9B1C26">1</text>
+<text x="417" y="235" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#9B1C26">0..*</text>
+<rect x="734.4" y="189.0" width="81.3" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
+<text x="775.0" y="199.0" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#475569">convives QR</text>
+<text x="730" y="212" text-anchor="start" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#9B1C26">1</text>
+<text x="840" y="211" text-anchor="start" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#9B1C26">0..*</text>
+<rect x="428.8" y="316.0" width="62.4" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
+<text x="460.0" y="326.0" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#475569">regroupe</text>
+<text x="542.5" y="340" text-anchor="start" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#9B1C26">0..1</text>
+<text x="397.5" y="362" text-anchor="start" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#9B1C26">1..*</text>
+<rect x="580.1" y="444.0" width="49.8" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
+<text x="605.0" y="454.0" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#475569">lignes</text>
+<text x="558" y="482" text-anchor="start" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#9B1C26">1</text>
+<text x="652" y="474" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#9B1C26">1..*</text>
+
+</svg>

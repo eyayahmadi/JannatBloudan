@@ -1,0 +1,13 @@
+flowchart TB
+  IN["Montant Brut TTC (G) + Remise (D) + Taux TVA (19% ou 7%)"]
+  CAP["Plafonnement Remise : D_cap = min(max(0,D), G)
+Payable TTC = G - D_cap"]
+  CENTS["Arithmétique Centimes Entiers (lib/tax/calculate-tax.ts)
+TTC_c = round((TTC + eps) * 100)
+HT_c = round(TTC_c / (1 + r/100))
+TVA_c = TTC_c - HT_c"]
+  INV["Invariant Garanti : HT_c + TVA_c === TTC_c (V8 100%)"]
+  SPLIT["Validation Split : |sum(p_k) - TTC| <= 0.03 EUR
+Modes : cash | card | online | wallet | hospitality"]
+  AUD["Audit Caisse : sanitizeAuditMetadata() + correlation_id + SHA-256"]
+  IN --> CAP --> CENTS --> INV --> SPLIT --> AUD

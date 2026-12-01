@@ -1,0 +1,89 @@
+\label{ch:etat-art}
+
+\section{Introduction}
+
+L'état de l'art situe ce projet par rapport aux systèmes ERP restauration, aux plateformes cloud « full-stack », et aux démarches BI modernes (gouvernance des données, MLOps). Il ne prétend pas à l'exhaustivité bibliographique d'un article scientifique, mais fournit les références conceptuelles attendues d'un mémoire d'ingénieur.
+
+\section{ERP et systèmes restaurant}
+
+Les ERP sectoriels (Toast, Lightspeed, Square for Restaurants, etc.) intègrent POS, gestion de stocks, rapportage et parfois réservation. Leurs forces : maturité terrain, conformité locale packagée, support matériel. Leurs limites pour un PFE : boîte noire, coût de personnalisation, et faible transparence pour démontrer une contribution ingénierie (moteur BI maison, DataOps explicite).
+
+Les approches \textbf{compose your stack} (framework web + base relationnelle + auth managée) permettent d'atteindre un périmètre ERP large tout en gardant le code auditable --- choix aligné sur Next.js et PostgreSQL (Supabase) dans ce projet.
+
+\section{Business Intelligence : du reporting à la confiance}
+
+La BI classique (Kimball, Inmon) repose sur entrepôts, faits et dimensions. Pour les PME restaurant, un DWH séparé est souvent retardé au profit d'agrégats opérationnels. Ce projet adopte volontairement un calcul \textbf{à la demande} sur la base transactionnelle : compromis entre fraîcheur et simplicité, à discuter face à des volumes multi-années.
+
+Les travaux sur la \textbf{qualité des données} (completude, validité, fraîcheur) montrent que les tableaux de bord sans gouvernance perdent la confiance des décideurs. D'où l'insertion d'un module DataOps en amont du BI Studio.
+
+\section{Visualisation et aide au choix de graphiques}
+
+Stephen Few \cite{few2006} rappelle que le type de graphique doit servir la question métier (comparaison, distribution, composition dans le temps). Les outils modernes laissent souvent l'utilisateur choisir arbitrairement un diagramme. La fonction \texttt{recommendChartType} dans ce projet applique une heuristique déterministe --- contribution pédagogique sans recourir à un grand modèle de langage.
+
+\section{Menu engineering}
+
+Davis et al.\ popularisent la matrice Stars / Plowhorses / Puzzles / Dogs croisant volume et marge (ou revenu). Cette grille aide à repositionner la carte. Ici, les seuils sont relatifs à la médiane sur la période BI sélectionnée --- adaptation automatique au contexte de ventes du restaurant.
+
+\section{MLOps et prévision en restauration}
+
+La demande en restauration présente saisonnalité intra-semaine et événements ponctuels. Les modèles naïfs (même jour semaine précédente) constituent des \textbf{baselines} obligatoires avant tout modèle complexe. La régression OLS avec facteurs jour et régularisation ridge, combinée à une validation rolling-origin, suit les bonnes pratiques anti-fuite temporelle.
+
+L'industrialisation MLOps (MLflow, suivi d'expériences) est partielle dans le dépôt : export compatible sans serveur dédié --- à mentionner honnêtement au jury.
+
+\section{Agents et LLM en entreprise}
+
+Les assistants « AgentOps » doivent être cantonnés en lecture seule sur des outils validés, avec garde-fous injection et filtrage de sortie. Le registre d'outils et le tracking de latence/tokens relèvent de l'ingénierie de confiance, non de la promesse d'automatisation totale des décisions financières.
+
+\section{Conformité caisse en Allemagne}
+
+La législation allemande impose une traçabilité des transactions via TSE pour de nombreux cas. Ce projet prépare TVA, audit cryptographique et exports, mais \textbf{n'intègre pas} de TSE certifiée --- limite explicite, distincte d'une solution POS homologuée.
+
+\section{Synthèse comparative}
+
+\begin{table}[H]
+  \centering
+  \caption{Positionnement par rapport aux solutions du marché}
+  \label{tab:comparatif}
+  \small
+  \begin{tabular}{@{}p{3.2cm}p{4.2cm}p{4.2cm}@{}}
+    \toprule
+    \textbf{Critère} & \textbf{ERP SaaS classique} & \textbf{Projet Jannat (dépôt)} \\
+    \midrule
+    Personnalisation & Faible / coûteuse & Élevée (code ouvert local) \\
+    BI intégrée & Rapports standards & Moteur dédié + DataOps \\
+    MLOps & Rarement exposé & OLS saisonnier + métriques \\
+    Preuve ingénierie & Faible & Inventaire + tests documentés \\
+    Conformité DE & Souvent incluse & TVA + préparation ; pas TSE \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Environnement de développement et choix techniques}
+
+Texte détaillé (stack, versions, outils, tableau récapitulatif, figures logos) : voir \texttt{docs/pfe-technical-knowledge-final/ETAT-ART-2.7-ENVIRONNEMENT-ET-CHOIX-TECHNIQUES.md} --- même structure que les mémoires type SHIFTWISE (Python/FastAPI) adaptée à notre stack Next.js, Supabase, TypeScript.
+
+\subsection{Synthèse (tableau)}
+
+\begin{table}[H]
+  \centering
+  \caption{Stack technique --- projet Jannat Bloudan (extrait \texttt{package.json})}
+  \begin{tabular}{@{}lp{9cm}@{}}
+    \toprule
+    \textbf{Couche} & \textbf{Technologies} \\
+    \midrule
+    Runtime / langage & Node.js $\geq$ 20.9, TypeScript 5 \\
+    Application & Next.js 16.4, React 19.2 \\
+    UI & Tailwind CSS 4.1, Radix UI \\
+    Données & Supabase, PostgreSQL, RLS \\
+    Paiements & Stripe \\
+    BI / MLOps & Recharts, \texttt{lib/bi}, \texttt{lib/ml} (TypeScript) \\
+    Microservices [CONFIG] & Docker Compose, RabbitMQ 3.13, ports 8080, 3001--3004 \\
+    Tests & 76 Node, 80 E2E Playwright (documentés) \\
+    Déploiement [PROD] & Vercel + Supabase cloud \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Conclusion du chapitre}
+
+L'état de l'art justifie un ERP sur mesure couplé à une chaîne BI explicite, plutôt qu'un empilement de feuilles Excel. Les choix techniques (monolithe typé, PostgreSQL, agrégats à la demande) sont des compromis assumés, documentés aux chapitres suivants.

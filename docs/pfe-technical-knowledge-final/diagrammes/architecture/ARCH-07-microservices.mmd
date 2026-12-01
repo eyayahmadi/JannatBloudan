@@ -1,0 +1,22 @@
+flowchart LR
+  BFF["Next.js BFF / Clients"]
+  GW["api-gateway :8080
+9 routes · /health · /ready · 503 UPSTREAM_UNAVAILABLE"]
+  AUTH["auth-service :3001
+5 routes · verifyBearer JWT · anti-IDOR"]
+  MENU["menu-service :3002
+6 routes · Allowlist SQL · /internal/products"]
+  ORD["order-service :3003
+4 routes · Validation prix menu-service · Publisher"]
+  RESV["reservation-service :3004
+4 routes · Créneaux & capacité"]
+  RMQ(("RabbitMQ :5672 / :15672
+Exchange topic: jannat.orders
+DLQ: order.events.dlq"))
+  PG[("PostgreSQL (Pooler IPv4)")]
+
+  BFF --> GW
+  GW --> AUTH & MENU & ORD & RESV
+  ORD -->|"x-internal-token"| MENU
+  ORD -->|"order.created"| RMQ
+  AUTH & MENU & ORD & RESV --> PG

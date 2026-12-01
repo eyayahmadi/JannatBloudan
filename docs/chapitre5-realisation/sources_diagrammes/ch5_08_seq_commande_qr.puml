@@ -1,0 +1,16 @@
+@startuml
+title Diagramme de séquence — Commande QR complète avec RPC atomique
+participant "Client QR" as c
+participant "/table/[id]/menu" as ui
+participant "POST /api/orders/qr" as api
+participant "validateOrderItems()" as val
+participant "PostgreSQL RPC" as db
+c -> ui : 1. Scanner QR & composer panier
+ui -> api : 2. POST /api/orders/qr (tableId, items, options)
+api -> val : 3. Charger prix & stocks réels depuis public.products
+val --> api : 4. Recalcul serveur sous-total / options / station
+api -> db : 5. RPC insert_table_order_with_items() (transaction)
+db -> db : 6. Triggers : routage KDS + synchro facture session
+db --> ui : 7. 201 Created (order_number, suivi temps réel)
+val --> ui : 7b. 409 Conflict : produit indisponible / stock insuffisant
+@enduml
