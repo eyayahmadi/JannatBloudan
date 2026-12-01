@@ -159,7 +159,7 @@
     "react-leaflet": "^5.0.0",
     "react-resizable-panels": "^2.1.7",
     "recharts": "2.15.4",
-    "redis": "^4.7.0",
+    "redis": "^6.4.0",
     "sonner": "^1.7.4",
     "stripe": "^20.1.0",
     "tailwind-merge": "^2.5.5",
