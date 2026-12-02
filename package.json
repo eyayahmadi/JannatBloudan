@@ -19,6 +19,8 @@
     "db:migrate:env": "node --env-file=.env.local scripts/run-migrations.mjs",
     "db:migrate:baseline": "node --env-file=.env.local scripts/run-migrations.mjs --baseline",
     "db:migrate:status": "node --env-file=.env.local scripts/run-migrations.mjs --status",
+    "db:migrate:new": "node --env-file=.env.local scripts/preflight-new-supabase.mjs && node --env-file=.env.local scripts/run-migrations.mjs",
+    "db:setup": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup-supabase-db.ps1",
     "db:test-connection": "node --env-file=.env.local scripts/test-db-connection.mjs",
     "db:bootstrap": "node --env-file=.env.local scripts/bootstrap-new-supabase.mjs",
     "db:check-rls": "node --env-file=.env.local scripts/check-rls-tables.mjs",

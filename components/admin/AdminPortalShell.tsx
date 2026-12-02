@@ -379,7 +379,7 @@ export function AdminPortalShell({ children }: { children: ReactNode }) {
         <aside
           aria-label={t("admin.shell.navTitle", "Navigation admin")}
           className={cn(
-            "hidden shrink-0 border-r border-[color:var(--suite-sidebar-border)] bg-[linear-gradient(180deg,var(--suite-sidebar-bg)_0%,var(--suite-sidebar-bg-deep)_100%)] text-[color:var(--suite-sidebar-text)] shadow-[4px_0_28px_-14px_rgba(20,14,10,0.45)] transition-[width] duration-250 ease-out lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col",
+            "hidden shrink-0 overflow-hidden border-r border-[color:var(--suite-sidebar-border)] bg-[linear-gradient(180deg,var(--suite-sidebar-bg)_0%,var(--suite-sidebar-bg-deep)_100%)] text-[color:var(--suite-sidebar-text)] shadow-[4px_0_28px_-14px_rgba(20,14,10,0.45)] transition-[width] duration-250 ease-out lg:sticky lg:top-0 lg:flex lg:h-dvh lg:max-h-dvh lg:flex-col",
             sidebarCollapsed ? "lg:w-[4.75rem]" : "lg:w-[276px] xl:w-[292px]",
           )}
         >
@@ -413,7 +413,7 @@ export function AdminPortalShell({ children }: { children: ReactNode }) {
             </Link>
           </div>
 
-          <ScrollArea className="flex-1">
+          <ScrollArea className="min-h-0 flex-1 overflow-hidden">
             <SuiteSidebarNav
               openGroupId={openGroupId}
               toggleGroup={toggleGroup}
